@@ -30,3 +30,16 @@ design/**/P7-render*.html
 design/**/*.zip
 design/**/node_modules/
 design/**/*.tmp
+
+# old-generation design screenshots and render previews
+# (kept on disk for reference, excluded from the sealed repo; v9 screenshots stay tracked)
+design/a-ultimate/screenshots/
+design/a-ultimate-v2/screenshots/
+design/a-ultimate-v3/screenshots/
+design/a-ultimate-v4/screenshots/
+design/a-ultimate-v5/shot-*.png
+design/a-ultimate-v5/shots-v5/
+design/a-ultimate-v7/shots/*.png
+design/a-ultimate-v7/after-*/
+design/a-ultimate-v7/baseline-before/screenshots/
+design/ui-variants/preview/

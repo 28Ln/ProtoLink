@@ -637,40 +637,10 @@
       "sha256": "47b53936aee9cfbc656d1e5d403dcac2ee6e133c1347dfa43eef8a2fede74195"
     },
     {
-      "path": "tools/cdp_errors.js",
-      "category": "tool",
-      "bytes": 1518,
-      "sha256": "a5d2f3e39c34e026410bd13130a7ed03061375d247d6f2c3c2d9b10c36497793"
-    },
-    {
-      "path": "tools/cdp_probe.js",
-      "category": "tool",
-      "bytes": 1154,
-      "sha256": "df6baf79cf323d15bc5ffb6939258581f9c77bb1807190ee52bbe076932b8144"
-    },
-    {
-      "path": "tools/cdp_probe2.js",
-      "category": "tool",
-      "bytes": 1223,
-      "sha256": "f9df452e548ac5e2e60c9607b8b693cfa41fdd702d2c2296f6164d6c38b09419"
-    },
-    {
       "path": "tools/check_delivery.py",
       "category": "tool",
       "bytes": 9014,
       "sha256": "41e1b6d27b45985f59937725e772425d3fe97c341b0f32d8cf31176da8585fce"
-    },
-    {
-      "path": "tools/fix_theme_cli.py",
-      "category": "tool",
-      "bytes": 968,
-      "sha256": "96cab45714ed8e2d793916ab737f91582bbf34702f388b2da82bfc236fac24c1"
-    },
-    {
-      "path": "tools/fix_workflow_paths.py",
-      "category": "tool",
-      "bytes": 626,
-      "sha256": "a43561aab10c69c814ede2414037ffc5f18d909c283ee32f0a6465e69c941d10"
     },
     {
       "path": "tools/package_pack.py",
@@ -689,12 +659,6 @@
       "category": "tool",
       "bytes": 12216,
       "sha256": "98220b3bc84e152ffa0512c344909eec79526783d6e46ebb9e7c2cd1a85300d4"
-    },
-    {
-      "path": "tools/patch_theme.py",
-      "category": "tool",
-      "bytes": 12887,
-      "sha256": "946d8945475a2e0372c584f8a83115fddf8301b336e0b03bc5c879c3d20cdf78"
     },
     {
       "path": "tools/workflow_next.py",
