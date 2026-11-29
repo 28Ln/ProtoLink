@@ -44,8 +44,11 @@ class PacketInspectorRow:
 
 
 class PacketInspectorState:
-    def __init__(self, max_entries: int = 5000) -> None:
+    def __init__(self, max_entries: int = 50_000) -> None:
         self._entries: deque[StructuredLogEntry] = deque(maxlen=max_entries)
+        self._entry_ids: set[str] = set()
+        self._level_counts: Counter[LogLevel] = Counter()
+        self._session_counts: Counter[str] = Counter()
         self._listeners: list[Callable[[], None]] = []
         self.filter = PacketInspectorFilter()
         self.payload_view_mode = PayloadViewMode.HEX
@@ -61,15 +64,40 @@ class PacketInspectorState:
         return unsubscribe
 
     def append(self, entry: StructuredLogEntry) -> None:
-        self._entries.append(entry)
-        self._sync_selection()
+        previous_last_id = self._entries[-1].entry_id if self._entries else None
+        self._append_entry(entry)
+        if not self.filter_is_active() and (
+            self.selected_entry_id is None or self.selected_entry_id == previous_last_id
+        ):
+            self.selected_entry_id = self._entries[-1].entry_id
+        else:
+            self._sync_selection()
         self._notify()
 
     def extend(self, entries: Iterable[StructuredLogEntry]) -> None:
         for entry in entries:
-            self._entries.append(entry)
+            self._append_entry(entry)
         self._sync_selection()
         self._notify()
+
+    def _append_entry(self, entry: StructuredLogEntry) -> None:
+        if self._entries.maxlen is not None and len(self._entries) >= self._entries.maxlen:
+            if self._entries:
+                self._forget_entry(self._entries[0])
+                self._entries.popleft()
+        self._entries.append(entry)
+        self._entry_ids.add(entry.entry_id)
+        self._level_counts[entry.level] += 1
+        if entry.session_id:
+            self._session_counts[entry.session_id] += 1
+
+    def _forget_entry(self, entry: StructuredLogEntry) -> None:
+        self._entry_ids.discard(entry.entry_id)
+        self._level_counts[entry.level] -= 1
+        if entry.session_id:
+            self._session_counts[entry.session_id] -= 1
+            if self._session_counts[entry.session_id] <= 0:
+                del self._session_counts[entry.session_id]
 
     def set_filter(self, packet_filter: PacketInspectorFilter) -> None:
         self.filter = packet_filter
@@ -116,19 +144,29 @@ class PacketInspectorState:
 
         return entries
 
+    def all_rows(self) -> list[PacketInspectorRow]:
+        return [self._row_for_entry(entry) for entry in self._entries]
+
+    def latest_entry(self) -> StructuredLogEntry | None:
+        return self._entries[-1] if self._entries else None
+
+    def row_for_entry(self, entry: StructuredLogEntry) -> PacketInspectorRow:
+        return self._row_for_entry(entry)
+
     def rows(self) -> list[PacketInspectorRow]:
-        return [
-            PacketInspectorRow(
-                entry_id=entry.entry_id,
-                timestamp=entry.timestamp,
-                level=entry.level,
-                category=entry.category,
-                message=entry.message,
-                session_id=entry.session_id,
-                payload_size=len(entry.raw_payload or b""),
-            )
-            for entry in self.visible_entries()
-        ]
+        return [self._row_for_entry(entry) for entry in self.visible_entries()]
+
+    @staticmethod
+    def _row_for_entry(entry: StructuredLogEntry) -> PacketInspectorRow:
+        return PacketInspectorRow(
+            entry_id=entry.entry_id,
+            timestamp=entry.timestamp,
+            level=entry.level,
+            category=entry.category,
+            message=entry.message,
+            session_id=entry.session_id,
+            payload_size=len(entry.raw_payload or b""),
+        )
 
     def selected_entry(self) -> StructuredLogEntry | None:
         if self.selected_entry_id is None:
@@ -169,12 +207,10 @@ class PacketInspectorState:
         return render_modbus_rtu_result(parse_modbus_rtu_frame(entry.raw_payload))
 
     def counts_by_level(self) -> dict[LogLevel, int]:
-        counts = Counter(entry.level for entry in self._entries)
-        return {level: counts.get(level, 0) for level in LogLevel}
+        return {level: self._level_counts.get(level, 0) for level in LogLevel}
 
     def available_session_ids(self) -> tuple[str, ...]:
-        session_ids = {entry.session_id for entry in self._entries if entry.session_id}
-        return tuple(sorted(session_ids))
+        return tuple(sorted(self._session_counts))
 
     def filter_is_active(self) -> bool:
         return self.filter != PacketInspectorFilter()
@@ -190,6 +226,14 @@ class PacketInspectorState:
         return len(self._entries)
 
     def _sync_selection(self) -> None:
+        if not self.filter_is_active():
+            if not self._entries:
+                self.selected_entry_id = None
+                return
+            if self.selected_entry_id is None or self.selected_entry_id not in self._entry_ids:
+                self.selected_entry_id = self._entries[-1].entry_id
+            return
+
         visible_entries = self.visible_entries()
         if not visible_entries:
             self.selected_entry_id = None

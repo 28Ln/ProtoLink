@@ -8,7 +8,15 @@ from typing import Any, Generic, TypeVar
 
 from protolink.application.runtime import AsyncTaskRunner
 from protolink.core.event_bus import EventBus
-from protolink.core.transport import ConnectionState, TransportConfig, TransportEvent, TransportEventType, TransportKind, TransportRegistry
+from protolink.core.transport import (
+    ConnectionState,
+    RawTransportMessage,
+    TransportConfig,
+    TransportEvent,
+    TransportEventType,
+    TransportKind,
+    TransportRegistry,
+)
 from protolink.core.wiring import bind_transport_to_event_bus
 from protolink.presentation import display_transport_name
 
@@ -53,6 +61,7 @@ class ConnectionSessionServiceBase(Generic[SnapshotT]):
         self._transport_kind = transport_kind
         self._unknown_error_message = unknown_error_message
         self._listeners: list[Callable[[SnapshotT], None]] = []
+        self._message_listeners: list[Callable[[RawTransportMessage], None]] = []
         self._dispatch_scheduler: Callable[[Callable[[], None]], None] | None = None
         self._shutdown_failure_recorder: Callable[[str, str, Mapping[str, str]], None] | None = None
         self._runtime: AsyncTaskRunner | None = None
@@ -71,6 +80,21 @@ class ConnectionSessionServiceBase(Generic[SnapshotT]):
         def unsubscribe() -> None:
             if listener in self._listeners:
                 self._listeners.remove(listener)
+
+        return unsubscribe
+
+    def subscribe_messages(self, listener: Callable[[RawTransportMessage], None]) -> Callable[[], None]:
+        """Subscribe to session frames without persisting them in a snapshot.
+
+        High-rate traffic must stay in panel-owned bounded buffers. Snapshot
+        listeners remain for low-frequency connection state only.
+        """
+
+        self._message_listeners.append(listener)
+
+        def unsubscribe() -> None:
+            if listener in self._message_listeners:
+                self._message_listeners.remove(listener)
 
         return unsubscribe
 
@@ -152,6 +176,12 @@ class ConnectionSessionServiceBase(Generic[SnapshotT]):
         if self._adapter is None or self._adapter.session is None:
             return
         if event.session.session_id != self._adapter.session.session_id:
+            return
+
+        if event.event_type == TransportEventType.MESSAGE and event.message is not None:
+            message = event.message
+            for listener in list(self._message_listeners):
+                listener(message)
             return
 
         if event.event_type == TransportEventType.ERROR:

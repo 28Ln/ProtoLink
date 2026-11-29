@@ -160,6 +160,41 @@ class SerialTransportAdapter(TransportAdapter):
         if callable(flush):
             await asyncio.to_thread(flush)
 
+    # ------------------------------------------------------- DTR / RTS levels
+    async def set_dtr(self, value: bool) -> bool:
+        """Set the DTR line level. Returns the actual level after the write.
+
+        Raises RuntimeError when the transport is closed so the caller can roll
+        back its UI state. pyserial exposes ``dtr`` as a read/write property; the
+        write is done off the event loop because it is a blocking ioctl.
+        """
+        serial_handle = self._require_serial_handle()
+        await asyncio.to_thread(setattr, serial_handle, "dtr", bool(value))
+        return bool(await asyncio.to_thread(getattr, serial_handle, "dtr"))
+
+    async def set_rts(self, value: bool) -> bool:
+        serial_handle = self._require_serial_handle()
+        await asyncio.to_thread(setattr, serial_handle, "rts", bool(value))
+        return bool(await asyncio.to_thread(getattr, serial_handle, "rts"))
+
+    def current_dtr(self) -> bool | None:
+        serial_handle = self._serial_handle
+        if serial_handle is None:
+            return None
+        try:
+            return bool(getattr(serial_handle, "dtr"))
+        except Exception:
+            return None
+
+    def current_rts(self) -> bool | None:
+        serial_handle = self._serial_handle
+        if serial_handle is None:
+            return None
+        try:
+            return bool(getattr(serial_handle, "rts"))
+        except Exception:
+            return None
+
     def _require_serial_handle(self) -> Any:
         if self._serial_handle is None:
             raise RuntimeError("串口传输未打开。")

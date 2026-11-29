@@ -69,6 +69,32 @@ def test_packet_inspector_tracks_sessions_and_reselects_visible_entries() -> Non
     assert inspector.filter_is_active() is False
 
 
+def test_packet_inspector_follows_newest_until_user_selects_an_older_row() -> None:
+    inspector = PacketInspectorState()
+    first = create_log_entry(level=LogLevel.INFO, category="transport.message", message="first")
+    second = create_log_entry(level=LogLevel.INFO, category="transport.message", message="second")
+    inspector.extend([first, second])
+    assert inspector.selected_entry_id == second.entry_id
+
+    inspector.select(first.entry_id)
+    third = create_log_entry(level=LogLevel.INFO, category="transport.message", message="third")
+    inspector.append(third)
+    assert inspector.selected_entry_id == first.entry_id
+
+    inspector.select(second.entry_id)
+    fourth = create_log_entry(level=LogLevel.INFO, category="transport.message", message="fourth")
+    inspector.append(fourth)
+    assert inspector.selected_entry_id == second.entry_id
+
+
+def test_packet_inspector_default_window_is_fifty_thousand() -> None:
+    inspector = PacketInspectorState()
+    for index in range(50_001):
+        inspector.append(create_log_entry(level=LogLevel.INFO, category="transport.message", message=f"frame {index}"))
+    assert len(inspector) == 50_000
+    assert inspector.all_rows()[0].message == "frame 1"
+
+
 def test_packet_inspector_receives_logged_transport_entries_via_event_bus(tmp_path: Path) -> None:
     context = bootstrap_app_context(tmp_path, persist_settings=False)
     adapter = DummyAdapter()

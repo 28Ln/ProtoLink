@@ -282,6 +282,24 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def apply_ui_theme(app) -> None:
+    """Apply the A precision-instrument token map, with a legacy rollback switch."""
+    import os
+
+    if os.environ.get("PROTOLINK_LEGACY_STYLE") == "1":
+        from protolink.ui.theme import APP_STYLESHEET
+
+        app.setStyleSheet(APP_STYLESHEET)
+        return
+
+    from protolink.ui.theme_qt import ThemeManager
+
+    theme = os.environ.get("PROTOLINK_THEME", "dark")
+    manager = ThemeManager(app, theme=theme, persist=True)
+    manager.apply()
+    app._protolink_theme_manager = manager
+
+
 def run_ui_smoke_check() -> str:
     import os
 
@@ -296,7 +314,6 @@ def run_ui_smoke_check() -> str:
 
     from protolink.ui.main_window import ProtoLinkMainWindow
     from protolink.ui.qt_dispatch import QtCallbackDispatcher
-    from protolink.ui.theme import APP_STYLESHEET
 
     previous_qt_message_handler = None
 
@@ -308,7 +325,7 @@ def run_ui_smoke_check() -> str:
 
     previous_qt_message_handler = qInstallMessageHandler(handle_qt_message)
     app = QApplication([])
-    app.setStyleSheet(APP_STYLESHEET)
+    apply_ui_theme(app)
     try:
         with tempfile.TemporaryDirectory() as temp_dir:
             context = bootstrap_app_context(Path(temp_dir), persist_settings=False)
@@ -1674,11 +1691,10 @@ def main(argv: list[str] | None = None) -> int:
 
     from protolink.ui.main_window import ProtoLinkMainWindow
     from protolink.ui.qt_dispatch import QtCallbackDispatcher
-    from protolink.ui.theme import APP_STYLESHEET
 
     app = QApplication([])
     app.setApplicationName("ProtoLink")
-    app.setStyleSheet(APP_STYLESHEET)
+    apply_ui_theme(app)
     dispatcher = QtCallbackDispatcher()
     context.serial_session_service.set_dispatch_scheduler(dispatcher.dispatch)
     context.mqtt_client_service.set_dispatch_scheduler(dispatcher.dispatch)
