@@ -144,7 +144,7 @@ def _create_qapplication():
     from PySide6.QtCore import qInstallMessageHandler
     from PySide6.QtWidgets import QApplication
 
-    from protolink.ui.theme import APP_STYLESHEET
+    from protolink.ui.theme_qt import ThemeManager
 
     previous_qt_message_handler = None
 
@@ -159,7 +159,8 @@ def _create_qapplication():
     created = app is None
     if app is None:
         app = QApplication([])
-    app.setStyleSheet(APP_STYLESHEET)
+    manager = ThemeManager(app, theme=os.environ.get("PROTOLINK_THEME", "dark"), persist=False)
+    manager.apply()
     return app, created, previous_qt_message_handler, qInstallMessageHandler
 
 
