@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtoLink · 项目进度雷达 · 2026-11-28</title>
+<style>
+:root{
+  --bg:#080b0e; --bg-2:#0b0f13; --surface:#0e1318; --surface-2:#121a22; --surface-3:#17212b;
+  --line:#25313b; --line-soft:#1a242d; --text:#dce6ed; --muted:#8b9aa6; --dim:#5f727f;
+  --accent:#d9ae5f; --accent-2:#f1cf8d; --accent-soft:#2a2417; --accent-line:#5c4a28;
+  --ok:#70c8a0; --ok-soft:#14261f; --ok-line:#2d5746;
+  --warn:#d8ac58; --warn-soft:#2a2417; --warn-line:#5b4a2b;
+  --bad:#de7777; --bad-soft:#2a1719; --bad-line:#5d3034;
+  --blue:#7daed5; --blue-soft:#152531;
+  --mono:"Cascadia Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --sans:"Noto Sans SC","Microsoft YaHei UI","Microsoft YaHei",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --radius:3px;
+}
+html[data-theme="light"]{
+  --bg:#eef1f3; --bg-2:#e8ecef; --surface:#f8fafb; --surface-2:#f1f4f6; --surface-3:#e9edf0;
+  --line:#cbd4db; --line-soft:#dde4e9; --text:#1d2a33; --muted:#5f707c; --dim:#7e8d98;
+  --accent:#9b701f; --accent-2:#7d5816; --accent-soft:#f4ead3; --accent-line:#d4bd8b;
+  --ok:#287a5a; --ok-soft:#e5f3ec; --ok-line:#a8d6c1;
+  --warn:#8b611b; --warn-soft:#f8efd9; --warn-line:#e1c891;
+  --bad:#a33a3a; --bad-soft:#fae9e9; --bad-line:#e5b2b2;
+  --blue:#3d6f98; --blue-soft:#e5eff7;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:
+    radial-gradient(1000px 600px at 6% -8%, rgba(217,174,95,.12), transparent 70%),
+    radial-gradient(800px 500px at 100% 5%, rgba(125,174,213,.08), transparent 70%),
+    var(--bg);
+  color:var(--text); font-family:var(--sans); font-size:14px; line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+::selection{background:var(--accent);color:#15120b}
+.wrap{max-width:1520px;margin:0 auto;padding:28px 32px 64px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-family:var(--mono);font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:var(--accent)}
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid var(--line-soft);padding-bottom:14px}
+.brandline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.brand{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--text)}
+.brand b{font-weight:700}
+.top-meta{font-family:var(--mono);font-size:10px;color:var(--dim)}
+.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--text);padding:7px 12px;border-radius:2px;font:10px var(--mono);cursor:pointer;transition:background .15s,border-color .15s,color .15s;text-decoration:none;display:inline-flex;align-items:center;gap:7px}
+.btn:hover{border-color:var(--accent-line);color:var(--accent-2);background:var(--surface-3)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#171209;font-weight:700}
+.btn.primary:hover{background:var(--accent-2);color:#171209}
+.hero{padding:42px 0 30px;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(280px,.55fr);gap:38px;align-items:end}
+.hero h1{font-size:clamp(32px,4.2vw,58px);line-height:1.08;letter-spacing:-.03em;margin:12px 0 14px;font-weight:750;color:var(--text)}
+.hero h1 .thin{color:var(--muted);font-weight:400}
+.hero p{margin:0;max-width:760px;color:var(--muted);font-size:14px;line-height:1.85}
+.hero p strong{color:var(--text);font-weight:600}
+.hero-stamp{border-left:1px solid var(--line);padding-left:24px;align-self:stretch;display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.hero-stamp .big{font-family:var(--mono);font-size:30px;line-height:1;color:var(--accent-2)}
+.hero-stamp .small{font-family:var(--mono);font-size:10px;letter-spacing:.06em;color:var(--dim)}
+.hero-stamp .bar{height:2px;background:var(--accent);margin-top:10px;width:62%}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:1px;background:var(--line-soft);border:1px solid var(--line-soft);margin-top:8px}
+.stat{background:var(--surface);padding:16px 16px 14px;min-height:102px;display:flex;flex-direction:column;justify-content:space-between}
+.stat .n{font-family:var(--mono);font-size:clamp(24px,2.8vw,38px);line-height:1;color:var(--text);letter-spacing:-.03em}
+.stat .n small{font-size:12px;color:var(--dim);letter-spacing:0}
+.stat .l{font-size:11px;color:var(--muted);margin-top:9px}
+.stat .s{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:8px}
+.stat:nth-child(1) .n{color:var(--accent-2)}
+.stat:nth-child(3) .n{color:var(--bad)}
+.critical-strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--bad-line);background:linear-gradient(90deg,var(--bad-soft),transparent 72%),var(--surface);padding:10px 14px;margin-top:12px;font-size:11px;color:var(--muted)}
+.critical-strip .tag{flex:none}
+.critical-strip b{color:var(--text);font-weight:600}
+.section{padding-top:46px}
+.sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:20px}
+.sec-title{display:flex;align-items:baseline;gap:12px}
+.sec-num{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.1em}
+.sec-title h2{font-size:22px;margin:0;font-weight:650;letter-spacing:-.01em}
+.sec-note{font-family:var(--mono);font-size:10px;color:var(--dim);text-align:right;line-height:1.7}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius)}
+.callout.primary{border-left:3px solid var(--accent);background:linear-gradient(90deg,var(--accent-soft),transparent 55%),var(--surface)}
+.callout{padding:20px 22px;margin-bottom:16px}
+.callout h3{margin:0 0 8px;font-size:17px;font-weight:650;line-height:1.55}
+.callout p{margin:0;color:var(--muted);line-height:1.8}
+.callout strong{color:var(--text)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.insight{padding:22px}
+.insight h3{margin:0 0 12px;font-size:16px;display:flex;align-items:center;gap:9px}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:var(--ok);box-shadow:0 0 0 3px var(--ok-soft)}
+.dot.warn{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.dot.bad{background:var(--bad);box-shadow:0 0 0 3px var(--bad-soft)}
+ul.clean{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+ul.clean li{display:block;position:relative;padding-left:18px;color:var(--muted);line-height:1.75}
+ul.clean li::before{content:"";position:absolute;left:0;top:7px;width:8px;height:8px;border:1px solid var(--line);background:var(--surface-2)}
+ul.clean li.ok::before{border-color:var(--ok-line);background:var(--ok-soft)}
+ul.clean li.bad::before{border-color:var(--bad-line);background:var(--bad-soft)}
+ul.clean li b{color:var(--text);font-weight:600}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.tag{font-family:var(--mono);font-size:9px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);padding:3px 7px;border-radius:2px;white-space:nowrap}
+.tag.ok{border-color:var(--ok-line);background:var(--ok-soft);color:var(--ok)}
+.tag.warn{border-color:var(--warn-line);background:var(--warn-soft);color:var(--warn)}
+.tag.bad{border-color:var(--bad-line);background:var(--bad-soft);color:var(--bad)}
+.tag.accent{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+.phases{display:grid;grid-template-columns:repeat(6,minmax(160px,1fr));gap:0;border-top:1px solid var(--line);padding-top:18px}
+.phase{position:relative;padding:18px 16px 16px;border-right:1px solid var(--line-soft);min-height:180px}
+.phase:last-child{border-right:0}
+.phase::before{content:"";position:absolute;top:-18px;left:16px;right:16px;height:2px;background:var(--line)}
+.phase.done::before{background:var(--ok)}
+.phase.part::before{background:var(--warn)}
+.phase.pending::before{background:var(--dim)}
+.phase .pid{font-family:var(--mono);font-size:10px;color:var(--dim);letter-spacing:.1em}
+.phase h3{font-size:14px;margin:5px 0 8px;font-weight:650}
+.phase .status{font-family:var(--mono);font-size:9px;display:inline-flex;align-items:center;gap:6px;color:var(--muted)}
+.phase .status i{width:5px;height:5px;border-radius:50%;background:var(--dim)}
+.phase.done .status i{background:var(--ok)}
+.phase.part .status i{background:var(--warn)}
+.phase ul{margin:11px 0 0;padding:0;list-style:none;color:var(--muted);font-size:11px;line-height:1.7;display:grid;gap:4px}
+.phase ul li::before{content:"·";color:var(--dim);margin-right:5px}
+.phase .gate{font-family:var(--mono);font-size:9px;color:var(--dim);margin-top:12px}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.compare-card{background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.compare-card .cap{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-bottom:1px solid var(--line-soft);font:10px var(--mono);color:var(--muted)}
+.compare-card .cap b{color:var(--text);font-weight:600}
+.compare-card img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;background:var(--surface-2)}
+.compare-note{padding:13px 14px;color:var(--muted);font-size:11px;line-height:1.75;border-top:1px solid var(--line-soft)}
+.compare-note b{color:var(--text)}
+.compare-head{grid-column:1/-1;display:flex;justify-content:space-between;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:10px 14px;margin-bottom:2px;font-size:11px;color:var(--muted)}
+.compare-head b{color:var(--text)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.filter{appearance:none;background:transparent;border:1px solid var(--line);color:var(--muted);border-radius:2px;padding:5px 9px;font:9px var(--mono);cursor:pointer}
+.filter:hover{border-color:var(--accent-line);color:var(--accent-2)}
+.filter.active{background:var(--accent);border-color:var(--accent);color:#171209}
+.filter span{opacity:.65;margin-left:4px}
+.page-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.page-card{background:var(--surface);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column;min-width:0;transition:border-color .15s,transform .15s}
+.page-card:hover{border-color:var(--accent-line);transform:translateY(-1px)}
+.page-thumb{position:relative;background:var(--surface-2);border-bottom:1px solid var(--line-soft);aspect-ratio:16/10;overflow:hidden;cursor:zoom-in}
+.page-thumb img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.page-thumb .idx{position:absolute;top:8px;left:8px;font:9px var(--mono);color:var(--text);background:rgba(8,11,14,.8);border:1px solid var(--line);padding:3px 6px}
+html[data-theme="light"] .page-thumb .idx{background:rgba(248,250,251,.85)}
+.page-thumb .flag{position:absolute;right:8px;top:8px;font:9px var(--mono);padding:3px 6px;border:1px solid var(--bad-line);background:var(--bad-soft);color:var(--bad)}
+.page-body{padding:13px 14px 14px;display:flex;flex-direction:column;flex:1}
+.page-heading{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.page-heading h3{margin:0;font-size:14px;line-height:1.35;font-weight:650}
+.page-heading .area{font:9px var(--mono);color:var(--dim);white-space:nowrap;padding-top:2px}
+.page-badges{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0 9px}
+.page-gap{margin:0;color:var(--muted);font-size:11px;line-height:1.75}
+.page-meta{margin-top:auto;padding-top:10px;border-top:1px dashed var(--line-soft);display:flex;justify-content:space-between;gap:8px;font:9px var(--mono);color:var(--dim)}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font:9px var(--mono);color:var(--dim);margin-top:12px}
+.legend i{display:inline-block;width:8px;height:8px;border:1px solid;margin-right:4px;vertical-align:-1px}
+.resource-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}
+.asset-list{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line-soft);border:1px solid var(--line-soft)}
+.asset{background:var(--surface);padding:14px 15px;min-height:86px}
+.asset .k{font:9px var(--mono);color:var(--accent);letter-spacing:.08em}
+.asset h4{margin:4px 0 3px;font-size:13px;font-weight:600}
+.asset p{margin:0;font-size:10px;color:var(--muted);line-height:1.65}
+.meter{padding:18px 18px 16px}
+.meter h3{margin:0 0 14px;font-size:15px}
+.meter-row{margin:0 0 17px}
+.meter-row .top{display:flex;justify-content:space-between;font-size:11px;margin-bottom:6px;color:var(--muted)}
+.meter-row .top b{font-family:var(--mono);color:var(--text)}
+.track{height:7px;background:var(--surface-3);border:1px solid var(--line-soft);position:relative;overflow:hidden}
+.track span{display:block;height:100%;background:var(--accent)}
+.track.ok span{background:var(--ok)}
+.track.bad span{background:var(--bad)}
+.track.warn span{background:var(--warn)}
+.meter small{display:block;color:var(--dim);font-size:10px;line-height:1.65}
+.meter .divider{height:1px;background:var(--line-soft);margin:16px 0}
+.missing{display:grid;gap:8px;margin-top:14px}
+.missing .row{display:grid;grid-template-columns:18px 1fr;gap:7px;font-size:11px;color:var(--muted);line-height:1.65}
+.missing .row i{width:8px;height:8px;border:1px solid var(--bad-line);background:var(--bad-soft);margin-top:5px}
+.decision-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.decision{background:var(--surface);border:1px solid var(--line);padding:17px 18px;display:grid;grid-template-columns:32px 1fr;gap:12px}
+.decision .num{font:11px var(--mono);color:var(--accent);border-right:1px solid var(--line-soft);padding-right:10px;align-self:start;padding-top:1px}
+.decision h3{margin:0 0 5px;font-size:13px;font-weight:650}
+.decision p{margin:0;font-size:11px;color:var(--muted);line-height:1.75}
+.decision .rec{margin-top:8px;font:9px var(--mono);color:var(--accent-2)}
+.footnote{margin-top:42px;border-top:1px solid var(--line);padding-top:16px;display:grid;grid-template-columns:1fr auto;gap:20px;color:var(--dim);font-size:10px;line-height:1.8}
+.footnote b{color:var(--muted)}
+.modal{position:fixed;inset:0;background:rgba(3,6,8,.88);display:none;align-items:center;justify-content:center;padding:26px;z-index:50}
+.modal.open{display:flex}
+.modal-box{background:var(--surface);border:1px solid var(--line);max-width:1180px;width:100%;max-height:92vh;overflow:auto;position:relative;box-shadow:0 24px 80px rgba(0,0,0,.35)}
+.modal-box .mhead{position:sticky;top:0;background:var(--surface);border-bottom:1px solid var(--line);padding:11px 15px;display:flex;justify-content:space-between;gap:12px;z-index:2}
+.modal-box .mhead b{font-size:13px}
+.modal-box .mhead .close{appearance:none;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);border-radius:2px;padding:4px 9px;font:9px var(--mono);cursor:pointer}
+.modal-box img{display:block;width:100%;height:auto;background:#070a0c}
+.modal-meta{padding:12px 15px;color:var(--muted);font-size:11px;line-height:1.75;border-top:1px solid var(--line)}
+html[data-theme="light"] .modal{background:rgba(230,235,239,.9)}
+@media (max-width:1180px){
+  .hero{grid-template-columns:1fr;gap:22px}
+  .hero-stamp{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:14px;max-width:420px}
+  .stats{grid-template-columns:repeat(3,1fr)}
+  .page-grid{grid-template-columns:repeat(2,1fr)}
+  .phases{grid-template-columns:repeat(3,1fr)}
+  .phase:nth-child(3n){border-right:0}
+  .resource-grid{grid-template-columns:1fr}
+}
+@media (max-width:760px){
+  .wrap{padding:20px 16px 48px}
+  .topbar{align-items:flex-start;flex-direction:column}
+  .stats{grid-template-columns:1fr 1fr}
+  .two-col,.compare,.resource-grid,.decision-grid{grid-template-columns:1fr}
+  .compare-head{grid-column:1}
+  .page-grid{grid-template-columns:1fr}
+  .phases{grid-template-columns:1fr 1fr}
+  .phase:nth-child(2n){border-right:0}
+  .phase:nth-child(3n){border-right:1px solid var(--line-soft)}
+  .footnote{grid-template-columns:1fr}
+  .sec-head{align-items:flex-start;flex-direction:column}
+  .sec-note{text-align:left}
+  .asset-list{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="topbar">
+  <div class="brandline">
+    <div class="brand"><b>ProtoLink</b> / PROJECT STATUS RADAR</div>
+    <div class="top-meta">2026-11-28 · 本地审计版 · 不按工期估算</div>
+  </div>
+  <div class="top-actions">
+    <a class="btn" href="../design/a-ultimate/A-终极版.html" target="_blank" rel="noopener">打开 A 原型</a>
+    <a class="btn" href="../design/a-ultimate/A-设计系统-终极.html" target="_blank" rel="noopener">设计系统</a>
+    <button class="btn" id="themeBtn" type="button">切到亮色</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div>
+    <div class="eyebrow">Project Status / 2026-11-28</div>
+    <h1>项目进度雷达<br><span class="thin">壳层已落地，页面还没定稿。</span></h1>
+    <p>当前 <strong>14 / 15</strong> 个模块有实际可运行页面，<strong>388</strong> 项自动测试通过。A 级页面设计只详细覆盖了 <strong>Modbus TCP</strong> 一个工作面；其余页面仍沿用旧功能布局，套上了新主题和共享状态原语。<strong>“全局资源齐了”不等于“每个页面定稿了”。</strong></p>
+  </div>
+  <aside class="hero-stamp">
+    <div class="small">AUDIT SCOPE</div>
+    <div class="big">15<span style="font-size:12px;color:var(--dim)"> / 15 模块</span></div>
+    <div class="small">1440×900 · Qt offscreen 实机截图</div>
+    <div class="bar"></div>
+    <div class="small">代码 / 设计包 / 运行态三方核对</div>
+  </aside>
+</section>
+
+<section class="stats" aria-label="总览指标">
+  <div class="stat"><div class="n">388</div><div class="l">自动测试通过</div><div class="s">P4 后全量 · 0 failed</div></div>
+  <div class="stat"><div class="n">14<small>/15</small></div><div class="l">模块有实际功能页</div><div class="s">报文分析台无独立页</div></div>
+  <div class="stat"><div class="n">1<small>/15</small></div><div class="l">页面级 A 设计详细</div><div class="s">仅 Modbus TCP</div></div>
+  <div class="stat"><div class="n">3<small>/6</small></div><div class="l">阶段已完成</div><div class="s">P2/P4 进行中 · P5 未开始</div></div>
+  <div class="stat"><div class="n">62</div><div class="l">可视证据</div><div class="s">47 设计截图 + 15 页面审计</div></div>
+</section>
+<div class="critical-strip">
+  <span class="tag bad">页面级 A 定稿 0 / 15</span>
+  <p style="margin:0">只有 1 个详细原型（Modbus TCP）；该页实机也未按原型重排。其余 14 个模块都没有页级布局、状态、文案的最终定稿。</p>
+</div>
+
+<section class="section">
+  <div class="sec-head">
+    <div class="sec-title"><span class="sec-num">01</span><h2>一句话结论</h2></div>
+    <div class="sec-note">先分清三种“完成”<br>壳层 / 功能页 / 页面级设计</div>
+  </div>
+  <div class="callout primary">
+    <h3>项目不是“页面都做完了、只差配色”，而是“骨架和功能都在，页面级信息架构还没统一”。</h3>
+    <p>已有的是一套可运行的工作台：新壳层、亮暗主题、五状态原语、命令面板、帮助抽屉、临时交接、虚拟报文表和暂停跟随。缺的是把各个模块从<strong>旧式表单 + 页签</strong>逐个重排成 A 的<strong>卡片层级、主操作、状态区、右侧上下文</strong>。所以现在能演示，还不能称为“所有页面设计完成”。</p>
+  </div>
+  <div class="two-col">
+    <div class="panel insight">
+      <h3><span class="dot"></span>现在确定有的</h3>
+      <ul class="clean">
+        <li class="ok"><b>全局视觉与壳层</b><br>50px 顶栏、226px 侧栏、64px Hero、25px 状态栏、216px 报文 Dock；双主题 token/QSS 已接入生产入口。</li>
+        <li class="ok"><b>共享交互原语</b><br>StateChip / StateView / FaultCard / Toast / HelpDrawer / CommandPalette / TempHandoff 已有独立实现。</li>
+        <li class="ok"><b>功能页不是空的</b><br>14 个模块有真实表单、按钮、页签或工作区；每个页面都能打开并截图。</li>
+        <li class="ok"><b>长数据主路径</b><br>50k 保留、虚拟表、过滤、暂停/跟随、回到最新已落地；P4 仍缺加载更早、降采样、导出和 soak。</li>
+        <li class="ok"><b>可验证基线</b><br>388 tests + `smoke-check-ok`；本轮另有 15 张逐页实机截图。</li>
+      </ul>
+      <div class="tagrow"><span class="tag ok">壳层</span><span class="tag ok">主题</span><span class="tag ok">共享原语</span><span class="tag ok">虚拟表</span><span class="tag">不是页面级设计</span></div>
+    </div>
+    <div class="panel insight">
+      <h3><span class="dot bad"></span>现在还没有定的</h3>
+      <ul class="clean">
+        <li class="bad"><b>页面级设计只定了一个</b><br>A 原型只有 Modbus TCP 工作面；其余导航点击后是 Toast：`原型仅演示 Modbus TCP 工作面`。</li>
+        <li class="bad"><b>其他页面仍是旧布局</b><br>串口、MQTT、TCP、UDP、寄存器、自动化、脚本、数据工具、网络诊断都没有按 A 重排；当前只是旧控件套新 QSS。</li>
+        <li class="bad"><b>Modbus TCP 实机也没对齐原型</b><br>原型有实时寄存器、阶段时间线、链路卡；实机仍是参数表 + 监控点位，页内信息架构未迁移。</li>
+        <li class="bad"><b>报文分析台没有独立页</b><br>侧栏“报文分析台”实际回落到工作台总览；Dock 是有的，独立页面和导航语义没定。</li>
+        <li class="bad"><b>状态覆盖不完整</b><br>五状态主要落在 Modbus TCP 与报文台；串口/MQTT/TCP/UDP/自动化等没有逐页空、等待、处理中、故障闭环。</li>
+        <li class="bad"><b>页级文案/空状态/验收矩阵缺失</b><br>copy-deck 以 Modbus TCP 为主；其他页面的空状态、异常 owner、恢复动作和截图验收还没定义。</li>
+      </ul>
+      <div class="tagrow"><span class="tag bad">页级设计 14 缺</span><span class="tag bad">报文独立页 0</span><span class="tag bad">状态覆盖局部</span><span class="tag bad">页级资源未齐</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div class="sec-title"><span class="sec-num">02</span><h2>阶段进度：按真实出口条件看</h2></div>
+    <div class="sec-note">P0/P1/P3 完成 · P2/P4 局部 · P5 未开始<br>不用百分比掩盖未完成项</div>
+  </div>
+  <div class="phases">
+    <div class="phase done"><div class="pid">P0 / BASELINE</div><h3>基线冻结</h3><div class="status"><i></i>完成</div><ul><li>373 passed 起点</li><li>objectName 清单</li><li>冒烟入口保留</li></ul><div class="gate">GATE · 通过</div></div>
+    <div class="phase done"><div class="pid">P1 / TOKENS</div><h3>Token / 主题</h3><div class="status"><i></i>完成</div><ul><li>theme_qt + ThemeManager</li><li>dark / light / dark 无 warning</li><li>旧主题保留回滚</li></ul><div class="gate">GATE · 通过</div></div>
+    <div class="phase part"><div class="pid">P2 / SHELL</div><h3>壳层重排</h3><div class="status"><i></i>局部</div><ul><li>顶栏/侧栏/Hero/状态栏已落</li><li>1180/1440/1680 壳层截图</li><li>窄屏 64 图标侧栏未做</li><li>Dock 34 折叠 / 页签重构未做</li></ul><div class="gate">GATE · 约 70%</div></div>
+    <div class="phase done"><div class="pid">P3 / STATES</div><h3>状态原语</h3><div class="status"><i></i>完成</div><ul><li>五状态/异常卡/Toast/帮助/命令</li><li>Modbus TCP 真实异常路径</li><li>11 张 Qt 状态截图</li><li>注意：未铺到所有页面</li></ul><div class="gate">GATE · 通过</div></div>
+    <div class="phase part"><div class="pid">P4 / LONG DATA</div><h3>长数据</h3><div class="status"><i></i>局部</div><ul><li>50k 虚拟表 + 过滤达标</li><li>暂停/跟随/回到最新</li><li>加载更早/降采样/导出/8h 未做</li><li>FrameBuffer 24h/500MB 未接生产</li></ul><div class="gate">GATE · 未全绿</div></div>
+    <div class="phase pending"><div class="pid">P5 / RELEASE</div><h3>验收与交付</h3><div class="status"><i></i>未开始</div><ul><li>125% DPI 实机未验</li><li>安装包回归未做</li><li>默认主题未拍板</li><li>完整截图矩阵未补</li></ul><div class="gate">GATE · 未开始</div></div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div class="sec-title"><span class="sec-num">03</span><h2>设计稿 vs 实机：差距在页内，不在壳层</h2></div>
+    <div class="sec-note">同一模块 Modbus TCP<br>左：A 原型 / 右：当前 Qt 实机</div>
+  </div>
+  <div class="compare">
+    <div class="compare-head"><span><b>壳层语言已经接近</b>；但页面内部的信息架构没有迁移。</span><span class="mono">SHELL ≈ / PAGE ≠</span></div>
+    <div class="compare-card">
+      <div class="cap"><span><b>A 终极原型</b> · 1440×900</span><span>dark · Modbus TCP</span></div>
+      <img src="../design/a-ultimate/screenshots/dark-normal.png" alt="A 终极原型暗色首屏">
+      <div class="compare-note"><b>有：</b>实时寄存器表、解析时间线、请求/响应卡、右侧链路上下文、底部报文 Dock。</div>
+    </div>
+    <div class="compare-card">
+      <div class="cap"><span><b>当前 Qt 实机</b></span><span>1440×900 · 本轮截图</span></div>
+      <img src="progress/pages/03-modbus_tcp_lab.png" alt="当前 Qt Modbus TCP 实机页面">
+      <div class="compare-note"><b>仍是：</b>旧式请求参数表 + 监控点位表 + 下方操作区；状态卡已接，但页面层级未按原型重排。</div>
+    </div>
+  </div>
+  <div class="legend"><span><i style="border-color:var(--ok-line);background:var(--ok-soft)"></i>已落地</span><span><i style="border-color:var(--warn-line);background:var(--warn-soft)"></i>局部可用</span><span><i style="border-color:var(--bad-line);background:var(--bad-soft)"></i>未定/缺失</span></div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div class="sec-title"><span class="sec-num">04</span><h2>15 个模块页面的真实覆盖</h2></div>
+    <div class="sec-note" id="pageCount"><strong style="color:var(--bad)">A 级页面定稿 0 / 15</strong><br>显示 15 / 15 个模块 · 点击缩略图查看实机</div>
+  </div>
+  <div class="filters" role="group" aria-label="页面筛选">
+    <button class="filter active" data-filter="all" type="button">全部 <span>15</span></button>
+    <button class="filter" data-filter="live" type="button">有实机页 <span>14</span></button>
+    <button class="filter" data-filter="design-gap" type="button">待补页级设计 <span>14</span></button>
+    <button class="filter" data-filter="missing" type="button">无独立页 <span>1</span></button>
+  </div>
+  <div class="page-grid" id="pageGrid" style="margin-top:14px"></div>
+  <div class="legend"><span><i style="border-color:var(--ok-line);background:var(--ok-soft)"></i>实际页</span><span><i style="border-color:var(--warn-line);background:var(--warn-soft)"></i>仅壳层/模式复用</span><span><i style="border-color:var(--bad-line);background:var(--bad-soft)"></i>未定义/无独立页</span></div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div class="sec-title"><span class="sec-num">05</span><h2>布局与资源：有全局，缺页级</h2></div>
+    <div class="sec-note">把“资源齐”拆成两层看<br>全局设计系统 / 每页交付物</div>
+  </div>
+  <div class="resource-grid">
+    <div class="panel">
+      <div class="asset-list">
+        <div class="asset"><div class="k">GLOBAL / TOKENS</div><h4>双主题 token 与 QSS</h4><p>theme_qt.py、dark/light QSS、design-tokens.json；生产已接入，暗色为默认。</p></div>
+        <div class="asset"><div class="k">GLOBAL / SHELL</div><h4>壳层布局</h4><p>50 / 226 / 64 / 25 / 216 的尺寸体系已落地；窄屏 64 图标侧栏、Dock 34 折叠未做。</p></div>
+        <div class="asset"><div class="k">GLOBAL / COMPONENTS</div><h4>共享原语</h4><p>五状态、异常卡、Toast、帮助抽屉、命令面板、交接弹窗均有代码与截图。</p></div>
+        <div class="asset"><div class="k">GLOBAL / DIAGRAMS</div><h4>三张 SVG 结构图</h4><p>shell-wireframe / state-machine / data-pipeline，已随设计包交付。</p></div>
+        <div class="asset"><div class="k">GLOBAL / SCREENSHOTS</div><h4>47 张设计截图</h4><p>主要覆盖壳层、五状态、浮层、尺寸与 Modbus TCP；不是 15 页逐页设计稿。</p></div>
+        <div class="asset"><div class="k">GLOBAL / DOCS</div><h4>31 任务工作流</h4><p>workflow.yaml、QA matrix、copy-deck、objectName 映射、设计包说明齐全。</p></div>
+        <div class="asset"><div class="k">THIS AUDIT</div><h4>15 张逐页实机截图</h4><p>本轮在 1440×900 Qt offscreen 下逐模块切换采集，保存在 docs/progress/pages。</p></div>
+        <div class="asset"><div class="k">PACKAGE</div><h4>A-终极资源包.zip</h4><p>9.1 MB，但生成于 P3 后；P4 虚拟表截图与新主题变更未重新打包。</p></div>
+      </div>
+    </div>
+    <div class="panel meter">
+      <h3>覆盖度拆解</h3>
+      <div class="meter-row"><div class="top"><span>实际功能页</span><b>14 / 15</b></div><div class="track ok"><span style="width:93.3%"></span></div><small>仅“报文分析台”无独立页面；其余页面都可打开。</small></div>
+      <div class="meter-row"><div class="top"><span>页面级 A 设计详细</span><b>1 / 15</b></div><div class="track bad"><span style="width:6.7%"></span></div><small>Modbus TCP 有详细原型；其余只有壳层/模式复用或未定义。</small></div>
+      <div class="meter-row"><div class="top"><span>状态原语接入</span><b>2 / 15</b></div><div class="track warn"><span style="width:13.3%"></span></div><small>Modbus TCP 与报文台 Dock 有局部状态；两者都还不是完整页级五状态。</small></div>
+      <div class="meter-row"><div class="top"><span>P4 出口条件</span><b>2 / 6 核心落地</b></div><div class="track warn"><span style="width:33.3%"></span></div><small>P4-02 达标；P4-01 核心未接生产淘汰；P4-03 仅暂停/跟随，加载更早尚未做。</small></div>
+      <div class="divider"></div>
+      <h3 style="font-size:13px;margin-bottom:9px">页级资源缺口</h3>
+      <div class="missing">
+        <div class="row"><i></i><span>14 个页面缺各自的 hi-fi 布局稿/截图验收集</span></div>
+        <div class="row"><i></i><span>缺页面级空、等待、处理、故障文案与 owner/恢复动作</span></div>
+        <div class="row"><i></i><span>缺窄屏、125% DPI、Dock 折叠的逐页截图</span></div>
+        <div class="row"><i></i><span>报文分析台缺独立页面/导航落点与页级信息架构</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="sec-head">
+    <div class="sec-title"><span class="sec-num">06</span><h2>需要拍板的 6 件事</h2></div>
+    <div class="sec-note">这不是工期表，是下一轮设计的输入<br>未拍板前不要声称“页面完成”</div>
+  </div>
+  <div class="decision-grid">
+    <div class="decision"><div class="num">01</div><div><h3>页面模板策略：一个母版还是四类模板？</h3><p>传输会话、协议调试、自动化、工具页面的信息密度完全不同。全部复制 Modbus TCP 会过重；每页自由发挥又会回到旧布局。</p><div class="rec">建议：四类模板 + 共享壳层/状态原语。</div></div></div>
+    <div class="decision"><div class="num">02</div><div><h3>报文分析台：独立页还是只保留 Dock？</h3><p>当前侧栏有入口但实际回落到工作台总览；Dock 已有 50k 虚拟表与暂停。需要决定页面的主视图、Dock 的关系和导航落点。</p><div class="rec">建议：先修导航；独立页做深检视，Dock 做常驻摘要。</div></div></div>
+    <div class="decision"><div class="num">03</div><div><h3>每页的主操作与数据区是什么？</h3><p>现在 13 个模块页仍是旧式表单/页签。需要逐页定义标题、主操作、数据区、上下文栏，以及什么必须留在首屏。</p><div class="rec">建议：每页先出 1 张 1440×900 布局稿，再改 Qt。</div></div></div>
+    <div class="decision"><div class="num">04</div><div><h3>五状态铺到哪些页面？</h3><p>共享原语已有，但页面还没接。先全铺会拖慢主线；只留在 Modbus TCP 又无法验证跨模块一致性。</p><div class="rec">建议：先协议页 + 传输页，再自动化/工具页。</div></div></div>
+    <div class="decision"><div class="num">05</div><div><h3>窄窗与 DPI 是否纳入本轮？</h3><p>P2 还缺 64px 图标侧栏、Dock 34 折叠和页签重构；P5 才验 125% DPI。两者会影响所有页面的布局定稿。</p><div class="rec">建议：先定稿 1440，再补 1180/125% 约束。</div></div></div>
+    <div class="decision"><div class="num">06</div><div><h3>默认主题与状态优先顺序？</h3><p>当前默认暗色；亮色是否首次启动默认未拍板。异常/等待/处理中先覆盖哪些模块也会影响文案与截图矩阵。</p><div class="rec">建议：暗色默认；先做能真实触发的异常路径。</div></div></div>
+  </div>
+</section>
+
+<footer class="footnote">
+  <div><b>审计口径：</b>本页的状态来自本轮代码/设计包核对 + 1440×900 Qt offscreen 实机截图；截图时隐藏报文 Dock 以露出页面主体。测试数以 2026-11-28 全量 388 passed 为准。设计包完成度不等于 UI 页面完成度，三者不要混用。</div>
+  <div class="mono">ProtoLink · v0.2.5<br>LOCAL WORKBENCH</div>
+</footer>
+</div>
+
+<div class="modal" id="modal" aria-hidden="true">
+  <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="mhead"><b id="modalTitle"></b><button class="close" id="modalClose" type="button">ESC / 关闭</button></div>
+    <img id="modalImg" src="" alt="">
+    <div class="modal-meta" id="modalMeta"></div>
+  </div>
+</div>
+
+<script>
+const PAGES = [
+  {id:"dashboard", name:"工作台总览", area:"基础底座", img:"progress/pages/00-dashboard.png", actual:"有实机页", design:"未定义", detail:"未定", state:"无", gap:"当前只放工作区说明和 4 条提示；没有总览指标、最近会话、模块健康图。", flag:"", live:1, dgap:1},
+  {id:"serial_studio", name:"串口工作台", area:"传输链路", img:"progress/pages/01-serial_studio.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"旧式表单 + 页签；未按 A 的卡片层级重排，未接五状态。", flag:"", live:1, dgap:1},
+  {id:"modbus_rtu_lab", name:"Modbus RTU 调试台", area:"协议调试", img:"progress/pages/02-modbus_rtu_lab.png", actual:"有实机页", design:"模式复用", detail:"未定稿", state:"无", gap:"可参考 TCP 原型，但没有 RTU 专属布局、时序和寄存器呈现方案。", flag:"", live:1, dgap:1},
+  {id:"modbus_tcp_lab", name:"Modbus TCP 调试台", area:"协议调试", img:"progress/pages/03-modbus_tcp_lab.png", actual:"有实机页", design:"详细原型", detail:"部分对齐", state:"局部", gap:"原型有实时寄存器、阶段时间线和链路卡；实机仍是旧表单 + 监控点位，页内结构未重排。", flag:"", live:1, dgap:0},
+  {id:"mqtt_client", name:"MQTT 客户端", area:"传输链路", img:"progress/pages/04-mqtt_client.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"连接/发布/订阅仍是旧式页签；没有 A 的状态区和页级异常闭环。", flag:"", live:1, dgap:1},
+  {id:"mqtt_server", name:"MQTT 服务端", area:"传输链路", img:"progress/pages/05-mqtt_server.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"监听/发布仍是旧式表单；页面级空、等待、故障状态未定义。", flag:"", live:1, dgap:1},
+  {id:"tcp_client", name:"TCP 客户端", area:"传输链路", img:"progress/pages/06-tcp_client.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"连接、发送、预设共用一个旧式页签；没有 A 的主操作/上下文层级。", flag:"", live:1, dgap:1},
+  {id:"tcp_server", name:"TCP 服务端", area:"传输链路", img:"progress/pages/07-tcp_server.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"监听/广播仍是旧式表单；多会话统计和页级状态未设计。", flag:"", live:1, dgap:1},
+  {id:"udp_lab", name:"UDP 工作台", area:"传输链路", img:"progress/pages/08-udp_lab.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"绑定/远端/发送仍是旧式页签；未接五状态与页级错误说明。", flag:"", live:1, dgap:1},
+  {id:"packet_inspector", name:"报文分析台", area:"共享能力", img:"progress/pages/09-packet_inspector.png", actual:"无独立页", design:"仅 Dock", detail:"入口缺失", state:"Dock 有", gap:"侧栏入口实际回落到工作台总览；Dock 有 50k 虚拟表，但独立页面、导航语义和页级信息架构没定。", flag:"导航回落", live:0, dgap:1},
+  {id:"register_monitor", name:"寄存器监视", area:"共享能力", img:"progress/pages/10-register_monitor.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"输入/解码仍是旧式工具页；没有点位概览、字节序可视化和异常状态设计。", flag:"", live:1, dgap:1},
+  {id:"automation_rules", name:"自动化规则", area:"自动化", img:"progress/pages/11-automation_rules.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"规则/动作/运行安全仍是密集表单；没有 A 的规则时间线、命中证据和故障卡。", flag:"", live:1, dgap:1},
+  {id:"script_console", name:"脚本控制台", area:"自动化", img:"progress/pages/12-script_console.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"脚本/输出仍是旧式双文本区；缺运行状态、超时、失败证据的页面级设计。", flag:"", live:1, dgap:1},
+  {id:"data_tools", name:"数据工具", area:"共享能力", img:"progress/pages/13-data_tools.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"工具选择/输入/输出是通用表单；缺工具分组、结果可读性和错误状态。", flag:"", live:1, dgap:1},
+  {id:"network_tools", name:"网络诊断", area:"运维诊断", img:"progress/pages/14-network_tools.png", actual:"有实机页", design:"仅壳层", detail:"旧布局", state:"无", gap:"本地信息/解析/探测仍是旧式纵向区；缺只读边界提示、结果状态与页级空态。", flag:"", live:1, dgap:1}
+];
+
+const badge = (text, cls) => `<span class="tag ${cls}">${text}</span>`;
+function designClass(v){ return v === "详细原型" ? "accent" : (v === "未定义" || v === "仅 Dock" ? "bad" : "warn"); }
+function actualClass(v){ return v === "有实机页" ? "ok" : "bad"; }
+function detailClass(v){ return v === "部分对齐" ? "warn" : "bad"; }
+function renderPages(filter="all"){
+  const grid = document.getElementById("pageGrid");
+  const shown = PAGES.filter(p => filter === "all" || (filter === "live" && p.live) || (filter === "design-gap" && p.dgap) || (filter === "missing" && !p.live));
+  grid.innerHTML = shown.map((p, i) => `
+    <article class="page-card">
+      <div class="page-thumb" data-img="${p.img}" data-title="${p.name}" data-meta="${p.area} · ${p.design} · ${p.actual}">
+        <img src="${p.img}" alt="${p.name} 当前实机截图" loading="lazy">
+        <span class="idx">${String(PAGES.indexOf(p)+1).padStart(2,"0")}</span>
+        ${p.flag ? `<span class="flag">${p.flag}</span>` : ""}
+      </div>
+      <div class="page-body">
+        <div class="page-heading"><h3>${p.name}</h3><span class="area">${p.area}</span></div>
+        <div class="page-badges">${badge(p.actual, actualClass(p.actual))}${badge(p.design, designClass(p.design))}${badge(p.detail, detailClass(p.detail))}${badge("状态 " + p.state, p.state === "无" ? "bad" : "warn")}</div>
+        <p class="page-gap">${p.gap}</p>
+        <div class="page-meta"><span>${p.live ? "ACTUAL PAGE" : "NO PAGE"}</span><span>${p.dgap ? "DESIGN GAP" : "DETAILED"}</span></div>
+      </div>
+    </article>`).join("");
+  document.getElementById("pageCount").innerHTML = `<strong style="color:var(--bad)">A 级页面定稿 0 / 15</strong><br>显示 ${shown.length} / 15 个模块 · 点击缩略图查看实机`;
+  document.querySelectorAll(".page-thumb").forEach(el => el.addEventListener("click", () => openModal(el.dataset.img, el.dataset.title, el.dataset.meta)));
+}
+function openModal(src, title, meta){
+  const m = document.getElementById("modal");
+  document.getElementById("modalImg").src = src;
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalMeta").textContent = meta + " · 本轮 1440×900 Qt 实机截图（隐藏报文 Dock）";
+  m.classList.add("open"); m.setAttribute("aria-hidden","false");
+}
+function closeModal(){ const m=document.getElementById("modal"); m.classList.remove("open"); m.setAttribute("aria-hidden","true"); }
+document.querySelectorAll(".filter").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll(".filter").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active"); renderPages(btn.dataset.filter);
+}));
+document.getElementById("modalClose").addEventListener("click", closeModal);
+document.getElementById("modal").addEventListener("click", e => { if(e.target.id === "modal") closeModal(); });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeModal(); });
+document.getElementById("themeBtn").addEventListener("click", () => {
+  const html = document.documentElement;
+  const next = html.dataset.theme === "dark" ? "light" : "dark";
+  html.dataset.theme = next;
+  document.getElementById("themeBtn").textContent = next === "dark" ? "切到亮色" : "切到暗色";
+});
+renderPages("all");
+</script>
+</body>
+</html>
