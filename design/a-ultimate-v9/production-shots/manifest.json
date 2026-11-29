@@ -1,0 +1,95 @@
+{
+  "generated_at": "2026-11-29T03:25:06",
+  "shots": [
+    {
+      "file": "serial-main-dark-1440x900.png",
+      "page": "serial_studio",
+      "theme": "dark",
+      "state": "normal",
+      "size": "1440x900",
+      "captured_at": "2026-11-29T03:24:50",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-main-dark-1440x900.png"
+    },
+    {
+      "file": "serial-main-dark-1280x800.png",
+      "page": "serial_studio",
+      "theme": "dark",
+      "state": "normal",
+      "size": "1280x800",
+      "captured_at": "2026-11-29T03:24:50",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-main-dark-1280x800.png"
+    },
+    {
+      "file": "serial-main-light-1440x900.png",
+      "page": "serial_studio",
+      "theme": "light",
+      "state": "normal",
+      "size": "1440x900",
+      "captured_at": "2026-11-29T03:24:54",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-main-light-1440x900.png"
+    },
+    {
+      "file": "serial-main-light-1280x800.png",
+      "page": "serial_studio",
+      "theme": "light",
+      "state": "normal",
+      "size": "1280x800",
+      "captured_at": "2026-11-29T03:24:54",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-main-light-1280x800.png"
+    },
+    {
+      "file": "serial-config-dark.png",
+      "page": "serial_config",
+      "theme": "dark",
+      "state": "dialog",
+      "size": "680x420",
+      "captured_at": "2026-11-29T03:24:58",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-config-dark.png"
+    },
+    {
+      "file": "serial-config-light.png",
+      "page": "serial_config",
+      "theme": "light",
+      "state": "dialog",
+      "size": "680x420",
+      "captured_at": "2026-11-29T03:25:02",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-config-light.png"
+    },
+    {
+      "file": "serial-sequence-drawer-dark.png",
+      "page": "serial_studio",
+      "theme": "dark",
+      "state": "sequence_drawer",
+      "size": "1440x900",
+      "captured_at": "2026-11-29T03:25:05",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-sequence-drawer-dark.png"
+    },
+    {
+      "file": "serial-file-drawer-dark.png",
+      "page": "serial_studio",
+      "theme": "dark",
+      "state": "file_drawer",
+      "size": "1440x900",
+      "captured_at": "2026-11-29T03:25:05",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-file-drawer-dark.png"
+    },
+    {
+      "file": "serial-paused-dark.png",
+      "page": "serial_studio",
+      "theme": "dark",
+      "state": "paused",
+      "size": "1440x900",
+      "captured_at": "2026-11-29T03:25:06",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-paused-dark.png"
+    },
+    {
+      "file": "serial-pressure-dark.png",
+      "page": "serial_studio",
+      "theme": "dark",
+      "state": "pressure",
+      "size": "1440x900",
+      "captured_at": "2026-11-29T03:25:06",
+      "evidence": "design/a-ultimate-v9/production-shots/serial-pressure-dark.png"
+    }
+  ]
+}

@@ -1,0 +1,496 @@
+schema: protolink-ui-workflow/v1
+project: ProtoLink P7
+baseline_version: "9.1"
+design_root: design/a-ultimate-v9
+production_root: .
+python_entry: .venv/Scripts/python.exe
+ui_framework: PySide6 6.8
+min_python: "3.13"
+target_os: Windows 10/11
+
+execution_state:
+  updated_at: "2026-11-29"
+  progress: "19/19"
+  completed:
+    - P7-01
+    - P7-02
+    - P7-03
+    - P7-04
+    - P7-05
+    - P7-06
+    - P7-07
+    - P7-08
+    - P7-09
+    - P7-10
+    - P7-11
+    - P7-12
+    - P7-13
+    - P7-14
+    - P7-15
+    - P7-16
+    - P7-17
+    - P7-18
+    - P7-19
+  active: P7-19
+  note: >
+    P7-01 已产出 42 张基线截图、manifest 与入口清单；P7-02 已产出单文件四套母版、
+    12 张母版截图与 P7-PAGE-GRAMMAR.md；P7-03 已产出 p7_primitives.py、P7 QSS 与
+    9 个原语测试。生产页面迁移尚未开始。
+
+execution_contract:
+  rule: >
+    先做 P7-01、P7-02、P7-03 三个基础任务，再按页面任务顺序逐页迁移。
+    每个任务只改 scope；共享文件 main_window.py / theme_qt.py / 共享 widgets 必须串行。
+    设计稿只做视觉/交互基线；生产复用现有 service / transport / catalog。
+    当前工作区非干净；禁止 reset / checkout / clean / 自动 commit。
+  forbidden:
+    - 用“4 工作面”替代 15 模块
+    - 删除或重命名 catalog page id
+    - 新增第二套 UI 框架或 QWebEngine 页面
+    - 在 panel 内硬编码颜色或第二套 QSS
+    - 用 QTableWidget 承载大数据表
+    - 每帧创建 widget 或每行加循环动画
+    - 保留可见的“原型示意 / DEMO / MOCK / TEMP / DEBUG”
+  definition_of_done:
+    - 14 个页面全部从左侧导航进入，页面不再是旧 Tab 表单拼贴
+    - 四套页面母版在 1440/1280 暗/亮下无横向溢出
+    - 每页五态提示与证据区可测
+    - 共享 token / QSS 无第二套颜色
+    - 全量 pytest 不回退；compileall 通过
+    - P7-18 产出 14 页生产截图与 manifest
+
+phases:
+  - id: P7A
+    name: 基线与页面语法
+  - id: P7B
+    name: 页面族迁移
+  - id: P7C
+    name: 跨页验收与交付
+
+tasks:
+  - id: P7-01
+    phase: P7A
+    title: 冻结 14 页现状与截图基线
+    depends_on: []
+    scope:
+      - design/a-ultimate-v9/p7-baseline/**
+      - scripts/capture_p7_pages.py
+      - worklog.md
+    objective: >
+      在任何 P7 页面改动前，记录 14 个非串口页面的入口、当前结构、尺寸和截图，建立逐页可回滚基线。
+    steps:
+      - 遍历 14 个 catalog key，记录当前 panel 类、主要控件、Tab 数、右栏/Dock 结构。
+      - 用生产 GUI 或 offscreen QTest 生成 14 页 1440 暗/亮 + 1280 暗基线截图；无显示时标 SIMULATED_CAPTURE。
+      - 生成 p7-baseline/manifest.json：page / key / theme / size / evidence / notes。
+      - 在 worklog 写明“14 页仍是旧 UI，只有串口页 v9 完成”。
+    acceptance:
+      - 14 页均有入口记录与至少 3 张基线图。
+      - packet_inspector 的“无独立页面”事实被明确记录。
+      - 未修改 src/。
+    verify:
+      - "Test-Path design/a-ultimate-v9/p7-baseline/manifest.json"
+      - "git status --short"
+    rollback: 只读任务；无代码改动。
+
+  - id: P7-02
+    phase: P7A
+    title: 定义四套页面母版与页面语法
+    depends_on: [P7-01]
+    scope:
+      - design/a-ultimate-v9/p7-pages/**
+    objective: >
+      用 v9 token 设计 A 总览 / B 传输 / C 协议 / D 工具四套页面母版，作为 14 页生产迁移的统一视觉基线。
+    steps:
+      - 输出单文件 HTML：A 总览、B 传输、C 协议、D 工具四类页面，默认暗色。
+      - 每套母版明确：模块头、主区、右栏/证据区、底部状态、五态提示、主/次动作。
+      - 覆盖 1440/1280、暗/亮；B 传输类必须有链路条 + 接收/消息流 + 常驻发送台。
+      - C 协议类必须有请求组装 + 响应/寄存器表 + 帧详情；D 工具类必须有输入/规则 + 结果 + 证据。
+      - 补页面语法说明：哪些组件复用 v9，哪些新增；禁止新增第二套颜色。
+    acceptance:
+      - 四套母版在 1440/1280 暗/亮下无横向溢出。
+      - 页面母版与实际 catalog key 一一映射。
+      - 设计稿不包含可见 DEMO/MOCK/原型示意。
+    verify:
+      - "Test-Path design/a-ultimate-v9/p7-pages/P7-页面母版.html"
+      - "Get-ChildItem design/a-ultimate-v9/p7-pages -Recurse | Measure-Object"
+    rollback: 删除 p7-pages 目录；不影响生产。
+
+  - id: P7-03
+    phase: P7A
+    title: 落地 P7 共享页面原语
+    depends_on: [P7-02]
+    scope:
+      - src/protolink/ui/widgets/p7_primitives.py
+      - src/protolink/ui/widgets/__init__.py
+      - src/protolink/ui/theme_qt.py
+      - tests/test_ui_p7_primitives.py
+    objective: >
+      把页面母版中的通用结构落成可复用 Qt 原语，避免 14 页各自复制布局和状态逻辑。
+    steps:
+      - 新增 PageHeader（eyebrow/标题/状态/动作）、WorkbenchPage（主区+右栏+底栏）。
+      - 新增 LinkBar（链路状态/端点/参数/连接动作）和 EvidenceStrip（计数/降采样/证据边界）。
+      - 新增 RecordTable（QTableView + 通用列/空态/选择信号）、DetailPane（键值/原始字节/复制）。
+      - 新增 FormDrawer（3 列字段、内联错误、保存/取消）、EmptyState（五态文案+动作）。
+      - 在 theme_qt.py 补 P7 对象名选择器；不新增第二套 palette。
+    acceptance:
+      - 原语可独立实例化并通过 QTest。
+      - 不依赖串口 panel；页面可按需组合。
+      - QSS 生成 0 告警；编译通过。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_p7_primitives.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 删除 p7_primitives.py 与 QSS 选择器；旧页面仍可运行。
+
+  - id: P7-04
+    phase: P7B
+    title: 工作台总览迁移到 A 母版
+    depends_on: [P7-03]
+    scope:
+      - src/protolink/ui/main_window.py
+      - tests/test_ui_main_window.py
+    objective: >
+      把 dashboard 从“模块说明卡+目录+验收清单”改为 v9 总览工作面：工作区状态、最近会话、模块健康、快捷动作。
+    steps:
+      - 使用 PageHeader；保留 15 模块导航和 workspace 信息。
+      - 增加工作区状态卡、最近会话/最近失败、模块健康分组、快捷动作。
+      - 移除大段说明文本堆叠；保留可展开的模块说明。
+      - 暗/亮、1440/1280 截图验收。
+    acceptance:
+      - 首屏 3 秒内可看懂“工作区、连接、异常、下一步”。
+      - 15 模块导航不变；dashboard 不依赖串口。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_main_window.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 main_window.py dashboard 构建函数。
+
+  - id: P7-05
+    phase: P7B
+    title: TCP 客户端迁移到 B 母版
+    depends_on: [P7-03, P7-04]
+    scope:
+      - src/protolink/ui/tcp_client_panel.py
+      - tests/test_ui_tcp_client_panel.py
+    objective: >
+      用 B 传输母版重排 TCP 客户端：链路条、接收流、常驻发送台、状态/详情右栏。
+    steps:
+      - 连接参数进 FormDrawer；主区改接收表 + 发送台；右栏状态/详情。
+      - 保留现有 service 绑定、发送编码、事件日志和导出能力。
+      - 增加空/等待/异常五态与连接/断开动作。
+      - 发送成功追加 TX/RX；不抢滚动位置。
+    acceptance:
+      - 1440/1280 暗/亮无横向溢出；接收表可滚动。
+      - 连接/断开/发送/接收与旧功能一致。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_tcp_client_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 tcp_client_panel.py；旧 Tab 页面仍可用。
+
+  - id: P7-06
+    phase: P7B
+    title: TCP 服务端迁移到 B 母版
+    depends_on: [P7-05]
+    scope:
+      - src/protolink/ui/tcp_server_panel.py
+      - tests/test_ui_tcp_server_panel.py
+    objective: >
+      重排 TCP 服务端：监听状态、客户端会话表、广播/单会话发送、会话详情。
+    steps:
+      - 顶部链路条显示监听地址/端口/客户端数。
+      - 主区客户端会话表 + 接收流；发送台支持广播/单会话。
+      - 右栏显示选中会话状态与证据；空态提示如何监听。
+      - 保留多会话隔离与原有 service 行为。
+    acceptance:
+      - 多会话可区分；广播不误发单会话。
+      - 1440/1280 暗/亮无溢出。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_tcp_server_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 tcp_server_panel.py。
+
+  - id: P7-07
+    phase: P7B
+    title: UDP 工作台迁移到 B 母版
+    depends_on: [P7-06]
+    scope:
+      - src/protolink/ui/udp_panel.py
+      - tests/test_ui_udp_panel.py
+    objective: >
+      重排 UDP：绑定状态、远端目标、数据报流、发送台、收发详情。
+    steps:
+      - 顶部链路条显示绑定地址/远端目标；参数进 FormDrawer。
+      - 主区数据报流 + 发送台；选中行更新右栏详情。
+      - 保留无连接语义，不伪装成 TCP 连接态。
+      - 增加绑定/解绑/发送失败提示。
+    acceptance:
+      - 绑定与发送分离；数据报原文可复制。
+      - 1440/1280 暗/亮无溢出。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_udp_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 udp_panel.py。
+
+  - id: P7-08
+    phase: P7B
+    title: MQTT 客户端迁移到 B 母版
+    depends_on: [P7-07]
+    scope:
+      - src/protolink/ui/mqtt_client_panel.py
+      - tests/test_ui_mqtt_client_panel.py
+    objective: >
+      重排 MQTT 客户端：Broker 链路条、订阅主题、消息流、发布台、消息详情。
+    steps:
+      - Broker/认证参数进 FormDrawer；顶部链路条显示连接状态。
+      - 左/中主题列表 + 消息流；发布台常驻；右栏消息详情。
+      - 保留订阅、发布、QoS、负载格式转换。
+      - 增加连接失败、订阅空、消息等待提示。
+    acceptance:
+      - 订阅/发布/消息流各司其职；主题与消息可筛选。
+      - 1440/1280 暗/亮无溢出。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_mqtt_client_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 mqtt_client_panel.py。
+
+  - id: P7-09
+    phase: P7B
+    title: MQTT 服务端迁移到 B 母版
+    depends_on: [P7-08]
+    scope:
+      - src/protolink/ui/mqtt_server_panel.py
+      - tests/test_ui_mqtt_server_panel.py
+    objective: >
+      重排 MQTT 服务端：Broker 状态、客户端列表、主题/消息流、发布/广播、认证详情。
+    steps:
+      - 顶部链路条显示监听地址/端口/客户端数。
+      - 主区客户端表 + 消息流 + 发送台；右栏客户端/认证详情。
+      - 保留启动/停止、认证配置、消息留痕。
+      - 空态提示如何启动 Broker。
+    acceptance:
+      - 客户端列表可选中；消息与客户端关联清晰。
+      - 1440/1280 暗/亮无溢出。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_mqtt_server_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 mqtt_server_panel.py。
+
+  - id: P7-10
+    phase: P7B
+    title: Modbus RTU 调试台迁移到 C 母版
+    depends_on: [P7-09]
+    scope:
+      - src/protolink/ui/modbus_rtu_panel.py
+      - tests/test_ui_modbus_rtu_panel.py
+    objective: >
+      重排 Modbus RTU：请求组装、响应/寄存器表、帧详情、证据链，保持串口链路上下文。
+    steps:
+      - 请求参数进左侧 FormDrawer 或固定组装区；响应入虚拟表。
+      - 右栏显示原始帧、解析、事务 id、证据边界；底部报文台保留。
+      - 请求/响应/寄存器不再分散到多个 Tab。
+      - 保留 RTU 解析、寄存器监视联动、发送能力。
+    acceptance:
+      - 请求与响应可在一屏对照；原始字节不被中文映射改写。
+      - 1440/1280 暗/亮无溢出。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_modbus_rtu_panel.py tests/test_modbus_rtu_parser.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 modbus_rtu_panel.py。
+
+  - id: P7-11
+    phase: P7B
+    title: Modbus TCP 调试台迁移到 C 母版
+    depends_on: [P7-10]
+    scope:
+      - src/protolink/ui/modbus_tcp_panel.py
+      - tests/test_ui_modbus_tcp_panel.py
+    objective: >
+      重排 Modbus TCP：请求组装、响应表、MBAP/PDU 详情、TCP 链路上下文。
+    steps:
+      - 复用 C 母版结构，差异化 TCP 链路条与 MBAP 字段。
+      - 响应表 + 右栏原始帧/解析；保留事务 id。
+      - 保留 TCP 发送与寄存器联动。
+    acceptance:
+      - MBAP/PDU 可读；请求/响应一致。
+      - 与 RTU 页面共享语法但不复制粘贴。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_modbus_tcp_panel.py tests/test_modbus_tcp_parser.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 modbus_tcp_panel.py。
+
+  - id: P7-12
+    phase: P7B
+    title: 寄存器监视迁移到 C 母版
+    depends_on: [P7-11]
+    scope:
+      - src/protolink/ui/register_monitor_panel.py
+      - tests/test_ui_register_monitor_panel.py
+    objective: >
+      重排寄存器监视：点位表、字节序/缩放、选中详情、导入导出、证据边界。
+    steps:
+      - 使用虚拟表；固定列宽；地址/名称/原始值/解码值/单位/时间。
+      - 右侧详情显示字节序、缩放、原始字节、来源链路。
+      - 保留导入/导出、点位模型、解码能力。
+      - 长表滚动不冻结。
+    acceptance:
+      - 1280 可横向/纵向滚动且不压扁主操作。
+      - 原始值与解码值可对照；导入导出不丢字段。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_register_monitor_panel.py tests/test_register_monitor.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 register_monitor_panel.py。
+
+  - id: P7-13
+    phase: P7B
+    title: 自动化规则迁移到 D 母版
+    depends_on: [P7-12]
+    scope:
+      - src/protolink/ui/automation_rules_panel.py
+      - tests/test_ui_automation_rules_panel.py
+    objective: >
+      重排自动化规则：规则列表、编辑器、运行日志、启停状态和证据。
+    steps:
+      - 左栏规则列表 + 中间编辑区 + 右栏运行日志/命中详情。
+      - 保留规则启停、匹配、转换、响应流水线。
+      - 增加空规则、运行中、失败、禁用四态提示。
+      - 禁用/停止边界必须清楚。
+    acceptance:
+      - 规则列表与编辑器同步；运行日志可追溯。
+      - 1440/1280 暗/亮无溢出。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_automation_rules_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 automation_rules_panel.py。
+
+  - id: P7-14
+    phase: P7B
+    title: 脚本控制台迁移到 D 母版
+    depends_on: [P7-13]
+    scope:
+      - src/protolink/ui/script_console_panel.py
+      - tests/test_ui_script_console_panel.py
+    objective: >
+      重排脚本控制台：代码编辑、运行/停止、输出、错误证据、历史。
+    steps:
+      - 左侧脚本列表/模板，中间编辑器，底部输出，右栏错误/证据。
+      - 保留受限宿主、输出、失败证据。
+      - 增加运行中/失败/空脚本状态。
+    acceptance:
+      - 编辑器与输出可键盘操作；错误可复制。
+      - 运行/停止不冻结 UI。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_script_console_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 script_console_panel.py。
+
+  - id: P7-15
+    phase: P7B
+    title: 报文分析台补独立页面
+    depends_on: [P7-14]
+    scope:
+      - src/protolink/ui/packet_inspector_panel.py
+      - src/protolink/ui/main_window.py
+      - tests/test_ui_packet_console.py
+    objective: >
+      把 packet_inspector 从“底部 Dock + dashboard 回落”提升为独立页面：筛选、虚拟表、详情、回放。
+    steps:
+      - 新建 PacketInspectorPanel，包住现有 PacketConsoleWidget 或复用其模型。
+      - 注册 packet_inspector 页面；保留底部 Dock 作为跨页证据。
+      - 页面提供筛选、原始字节、解析、回放、导出。
+      - 不重复实现第二套报文模型。
+    acceptance:
+      - 选 packet_inspector 显示独立页面，不再回落 dashboard。
+      - 筛选/详情/回放与底部 Dock 数据一致。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_packet_console.py tests/test_packet_inspector.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 删除新 panel；保留 Dock 旧路径。
+
+  - id: P7-16
+    phase: P7B
+    title: 数据工具迁移到 D 母版
+    depends_on: [P7-15]
+    scope:
+      - src/protolink/ui/data_tools_panel.py
+      - tests/test_ui_data_tools_panel.py
+    objective: >
+      重排数据工具：工具卡片、输入、结果、校验、复制/历史。
+    steps:
+      - 左侧工具选择，中间输入，右侧结果/错误；保留编码/校验/JSON 工具。
+      - 结果可复制；非法输入内联提示。
+      - 增加空/处理/成功/失败状态。
+    acceptance:
+      - 工具无需传输链路即可使用。
+      - 转换结果可预测；复制/清空可用。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_data_tools_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 data_tools_panel.py。
+
+  - id: P7-17
+    phase: P7B
+    title: 网络诊断迁移到 D 母版
+    depends_on: [P7-16]
+    scope:
+      - src/protolink/ui/network_tools_panel.py
+      - tests/test_ui_network_tools_panel.py
+    objective: >
+      重排网络诊断：诊断项、运行状态、结果、风险边界和回退指引。
+    steps:
+      - 左侧诊断项列表，中间结果，右侧说明/风险；保留只读优先。
+      - 高权限操作明确确认和回退指引。
+      - 增加运行中/失败/不可用状态。
+    acceptance:
+      - 诊断结果可复制；危险操作边界清晰。
+      - 1440/1280 暗/亮无溢出。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_network_tools_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 network_tools_panel.py。
+
+  - id: P7-18
+    phase: P7C
+    title: 14 页跨页验收与截图
+    depends_on: [P7-04, P7-05, P7-06, P7-07, P7-08, P7-09, P7-10, P7-11, P7-12, P7-13, P7-14, P7-15, P7-16, P7-17]
+    scope:
+      - scripts/capture_p7_pages.py
+      - design/a-ultimate-v9/p7-production-shots/**
+      - tests/test_ui_main_window.py
+      - worklog.md
+    objective: >
+      对 14 页做暗/亮、1440/1280、五态、键盘、DPI 和长表回归，产出可对照的截图与 manifest。
+    steps:
+      - 生成每页 1440 暗/亮 + 1280 暗至少 3 张，共至少 42 张。
+      - 录制每页空/异常状态；传输/协议页补等待/压力/暂停。
+      - manifest 写 page / key / theme / state / size / evidence。
+      - 修裁切/溢出；不通过项回到对应页面任务。
+    acceptance:
+      - 14 页全部有截图；1440/1280 无横向溢出。
+      - 全量 pytest 无回退；compileall OK。
+    verify:
+      - ".venv/Scripts/python.exe scripts/capture_p7_pages.py"
+      - ".venv/Scripts/python.exe -m pytest -q"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 保留旧截图；新目录可删除。
+
+  - id: P7-19
+    phase: P7C
+    title: P7 交付文档与回滚说明
+    depends_on: [P7-18]
+    scope:
+      - design/a-ultimate-v9/P7-14PAGES-PLAN.md
+      - design/a-ultimate-v9/P7-EXECUTION_PROGRESS.md
+      - design/a-ultimate-v9/README.md
+      - design/a-ultimate-v9/worklog.md
+    objective: >
+      把 14 页改造结果、截图、测试、残余风险整理成可交接的 P7 交付包。
+    steps:
+      - 更新 P7 进度板：19/19 或逐项实际状态。
+      - 更新 README 页面索引与打开方式。
+      - 记录每页回滚文件、测试命令、模拟项。
+      - 输出 git diff --stat；不自动 commit。
+    acceptance:
+      - 新成员 10 分钟内能打开 14 页截图并找到每页回滚点。
+      - 不把模拟截图/模拟硬件当成真机验收。
+    verify:
+      - "git status --short"
+      - "Test-Path design/a-ultimate-v9/p7-production-shots/manifest.json"
+    rollback: 保留上一版 P7 文档。

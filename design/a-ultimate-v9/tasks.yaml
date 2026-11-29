@@ -1,0 +1,483 @@
+schema: protolink-ui-workflow/v1
+project: ProtoLink
+baseline_version: "9.0"
+design_root: design/a-ultimate-v9
+production_root: .
+python_entry: .venv/Scripts/python.exe
+ui_framework: PySide6 6.8
+min_python: "3.13"
+target_os: Windows 10/11
+
+execution_contract:
+  rule: >
+    按 phase 顺序执行；同一 phase 内除 depends_on 外可并行。
+    每个任务只允许改 scope 内文件；改完必须跑 verify；失败则回到本任务修复，不进入下一任务。
+    设计稿只作为视觉/交互基线，生产实现必须复用现有 service、catalog 和 transport，不重写业务。
+    当前工作区可能非干净；禁止 reset / checkout / clean / 自动 commit。
+  forbidden:
+    - 用“4 工作面”替代 15 模块
+    - 删除或重命名 catalog page id
+    - 新增第二套 UI 框架或 QWebEngine 页面
+    - 在 panel 内硬编码颜色或第二套 QSS
+    - 用 QTableWidget 承载 50k 行
+    - 用固定像素写死整页高度
+    - 在 paintEvent 遍历全部帧
+    - 每帧重建 model 或每行加循环动画
+    - 保留“原型示意 / DEMO / MOCK / TEMP / DEBUG”可见字段
+  definition_of_done:
+    - 15 个模块均可从左侧导航进入
+    - 串口页在 1440×900 与 1280×800 暗/亮下无横向溢出
+    - 接收表 50k 帧可滚动；30 分钟内存增长 < 50MB
+    - 发送台支持双向同步、定时、序列、文件、预设
+    - 会话配置支持端口/参数/DTR/RTS/缓冲/保留
+    - 所有可见业务标签为中文；技术缩写按白名单保留
+    - .venv pytest 基线不回退；compileall 通过
+
+phases:
+  - id: P0
+    name: 冻结与审计
+  - id: P1
+    name: 设计系统与组件原语
+  - id: P2
+    name: 长数据与接收表
+  - id: P3
+    name: 串口布局与配置
+  - id: P4
+    name: 发送工作台
+  - id: P5
+    name: 状态、提示与动效
+  - id: P6
+    name: 验收与交付
+
+tasks:
+  - id: P0-01
+    phase: P0
+    title: 冻结生产基线与测试快照
+    depends_on: []
+    scope:
+      - design/a-ultimate-v9/baseline/**
+      - worklog.md
+    objective: >
+      在任何代码改动前记录 git 状态、当前测试、编译结果和基线截图，确保每个任务可回滚。
+    steps:
+      - 运行 git status --short 和 git log -1 --oneline，写入 baseline/git.txt。
+      - 运行 .venv pytest -q，把通过/失败数写入 baseline/pytest.txt。
+      - 运行 compileall -q src，把结果写入 baseline/compileall.txt。
+      - 用 scripts/capture_serial_studio.py 生成当前串口页 1440 暗/亮基线图，存 baseline/shots/。
+      - 在 worklog.md 写明“生产未验收改动仍在工作区”，不要清理。
+    acceptance:
+      - 有 git、测试、编译、截图四类快照。
+      - 未修改 src/ 下任何文件。
+    verify:
+      - "git status --short"
+      - ".venv/Scripts/python.exe -m pytest -q"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 只读任务；无代码改动。
+
+  - id: P0-02
+    phase: P0
+    title: 审计未验收 P2-02 串口改动
+    depends_on: [P0-01]
+    scope:
+      - design/a-ultimate-v9/baseline/production.diff
+      - worklog.md
+    objective: >
+      把当前工作区里未验收的串口改动与 HEAD 差异存档，标记哪些会与 v9 任务冲突；不自动回退。
+    steps:
+      - 运行 git diff -- src/protolink/ui/serial_panel.py src/protolink/ui/widgets/receive_log.py src/protolink/ui/widgets/tx_console.py src/protolink/ui/serial_context.py src/protolink/ui/main_window.py > baseline/production.diff。
+      - 在 worklog.md 列出每个文件“保留 / 重写 / 待人工决定”，并注明原因。
+      - 如果用户要求从 HEAD 重做，另建分支或备份；workflow 不执行 reset。
+    acceptance:
+      - 差异已存档，未丢失任何未提交改动。
+      - 冲突文件清单已写入 worklog。
+    verify:
+      - "git diff --stat"
+      - "Test-Path design/a-ultimate-v9/baseline/production.diff"
+    rollback: 只读任务；无代码改动。
+
+  - id: P1-01
+    phase: P1
+    title: 接入 v9 token 与双主题 QSS
+    depends_on: [P0-02]
+    scope:
+      - src/protolink/ui/theme_qt.py
+      - src/protolink/resources/theme_dark.qss
+      - src/protolink/resources/theme_light.qss
+      - design/a-ultimate-v9/resources/tokens.json
+    objective: >
+      让生产 ThemeManager 输出与 v9 设计基线一致的双主题，并补齐串口组件的表格、状态、焦点、提示条选择器。
+    steps:
+      - 以 resources/tokens.json 的 dark/light 值为准；保留现有 key 名，不新增第二套 palette。
+      - 在 theme_qt.py 增加 SerialLinkBar、RxTable、RxWindowChip、SamplingChip、PressureBanner、PauseNote、FrameDetail 的对象名选择器。
+      - 补 tabular-nums、focus ring、disabled、hover、selected、error/warn/info 六类基础态。
+      - 用 theme_qt 重新生成 dark/light QSS，确认 0 条告警。
+    acceptance:
+      - 暗色 bg #090C0F；亮色 bg #F3F0E8；accent 与 token 一致。
+      - 组件选择器集中，不在 panel 内硬编码颜色。
+      - PROTOLINK_LEGACY_STYLE=1 仍可启动。
+    verify:
+      - ".venv/Scripts/python.exe -m protolink.ui.theme_qt --out design/a-ultimate-v9/resources"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_main_window.py"
+    rollback: 还原 theme_qt.py 与两个 QSS；旧值在 git。
+
+  - id: P1-02
+    phase: P1
+    title: 建立串口状态与折叠原语
+    depends_on: [P1-01]
+    scope:
+      - src/protolink/ui/widgets/
+      - tests/test_ui_serial_context.py
+    objective: >
+      把窗口计数、降采样、暂停提示、压力提示、折叠摘要做成可复用控件，避免串口面板堆临时 QLabel。
+    steps:
+      - 新增 WindowCountChip：显示“窗口 N / 总数”，带 tooltip。
+      - 新增 SamplingChip：显示“降采样 1:10”，只在超阈值出现。
+      - 新增 InlineNotice：info/warn/error 三态，支持一个动作和关闭。
+      - 复用 StateChip 与 FoldPanel；所有控件暴露 set_data/update_state。
+    acceptance:
+      - 控件可独立实例化并通过 QTest。
+      - 状态同时有文案和颜色；关闭/动作信号可测。
+    verify:
+      - ".venv/Scripts/python.exe -m compileall -q src"
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_serial_context.py"
+    rollback: 删除新增 widgets；串口面板仍可回退旧 QLabel。
+
+  - id: P2-01
+    phase: P2
+    title: 复用 50k FrameBuffer 与 FrameTableModel
+    depends_on: [P0-02]
+    scope:
+      - src/protolink/core/frame_buffer.py
+      - src/protolink/ui/models/
+      - tests/test_frame_buffer.py
+      - tests/test_ui_receive_log.py
+    objective: >
+      复用已存在的 FrameBuffer（50k/24h/500MB），补 UI 侧帧模型；不新建重复缓冲。原始证据与 UI 环形缓冲分层。
+    steps:
+      - 审计未跟踪的 src/protolink/core/frame_buffer.py；若满足 50k/24h/500MB，直接复用，不复制第二套。
+      - 新增 FrameRecord（id、时间、方向、长度、摘要、hex、校验、事务 id）。
+      - 新增 FrameTableModel：QAbstractTableModel；rowCount 返回缓冲长度；data 只取行；append 用 beginInsertRows。
+      - 支持批量 5,000 帧；超过阈值暴露 downsampling=1:10 与 dropped 计数。
+      - 测试 50k 追加、淘汰、选择稳定性、批量加载。
+    acceptance:
+      - 无 QTableWidget；模型不按帧重建；没有第二套 FrameBuffer。
+      - 50k 帧下 rowCount 与统计一致；淘汰不改变 frame id。
+      - 内存增长可测。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_receive_log.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 保留旧 receive_log.py；模型文件可删除。
+
+  - id: P2-02
+    phase: P2
+    title: 迁移 ReceiveLogView 到 QTableView
+    depends_on: [P2-01, P1-02]
+    scope:
+      - src/protolink/ui/widgets/receive_log.py
+      - src/protolink/ui/serial_panel.py
+      - tests/test_ui_receive_log.py
+      - tests/test_ui_serial_panel.py
+    objective: >
+      用 QTableView + FrameTableModel 替换 QListWidget + delegate，接收区成为真正的 50k 长跑视图。
+    steps:
+      - 删除 MAX_RECORDS=2000 与逐行 QListWidgetItem；使用 QTableView。
+      - 固定行高 28px；表头 sticky；两行内容省略；无 word wrap。
+      - 增加窗口计数、降采样、异常隔离、暂停提示、加载更早、暂停/跟随、清屏/导出。
+      - 选中行发 frame_selected(frame_id)，不在行号上绑定业务。
+      - 暂停只停视图；恢复从环重建；导出走后台/分块。
+    acceptance:
+      - 50k 帧滚动不冻结；1280 可滚动，1440 显示 10 行。
+      - 暂停 5 分钟恢复不丢帧；清屏不改原始证据。
+      - 无 QTableWidget，无每帧 widget。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_receive_log.py tests/test_ui_serial_panel.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 还原 receive_log.py / serial_panel.py；新模型保留但不使用。
+
+  - id: P2-03
+    phase: P2
+    title: 帧详情与选中帧桥接
+    depends_on: [P2-02]
+    scope:
+      - src/protolink/ui/serial_context.py
+      - src/protolink/ui/serial_panel.py
+      - tests/test_ui_serial_context.py
+    objective: >
+      点击接收行后，右栏帧详情显示原始字节、事务、邻近帧和证据边界；插入/淘汰后不跑偏。
+    steps:
+      - 串口面板把 frame_selected 传给 SerialContextPanel。
+      - 帧详情渲染方向、摘要、时间、长度、校验、RAW BYTES、ASCII、解码、关联事务。
+      - 增加上一帧/下一帧/定位；用 frame_id 查找，不用行号。
+      - 增加证据边界（未修改、保留 24h/500MB、事务 id）。
+    acceptance:
+      - 选中行与详情一致；淘汰后仍能定位到同一 frame id。
+      - 原始 HEX 不被中文映射改写。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_serial_context.py tests/test_ui_serial_panel.py"
+    rollback: 还原 serial_context.py；接收表仍可用。
+
+  - id: P3-01
+    phase: P3
+    title: 串口四行壳层与右栏布局
+    depends_on: [P1-02, P2-03]
+    scope:
+      - src/protolink/ui/main_window.py
+      - src/protolink/ui/serial_panel.py
+      - src/protolink/ui/serial_context.py
+      - tests/test_ui_main_window.py
+      - tests/test_ui_serial_panel.py
+    objective: >
+      复刻 v9 串口页：隐藏串口页 tabbar，链路条 30px，主列接收/发送，右栏 300/278，Dock 34。
+    steps:
+      - 串口页使用显式四行网格：模块头 / 0 / 1fr / 34；不使用 auto 让 workarea 塌陷。
+      - 主列：接收区 flex:1，发送台 224/210/198；中间 8px。
+      - 右栏 300px，1280 278px；状态/帧详情双页签；默认帧详情。
+      - 串口页隐藏 tabbar，但 15 模块导航保持不变。
+      - 底部报文台压到 34px；显示条数/分析摘要。
+    acceptance:
+      - 1440 接收 10 行、发送 224、右栏 300；1280 接收 7 行、发送 198、右栏 278。
+      - 无横向滚动；隐藏 tabbar 不压扁 workarea。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_main_window.py tests/test_ui_serial_panel.py"
+      - ".venv/Scripts/python.exe scripts/capture_serial_studio.py"
+    rollback: 还原 main_window.py / serial_panel.py；保留数据层。
+
+  - id: P3-02
+    phase: P3
+    title: 会话配置弹框扩展
+    depends_on: [P3-01]
+    scope:
+      - src/protolink/ui/serial_panel.py
+      - src/protolink/core/serial_profiles.py
+      - tests/test_ui_serial_panel.py
+    objective: >
+      把 460×260 两字段弹框升级为 680px、3 列 12 字段，支持参数校验与持久化。
+    steps:
+      - 增加端口、波特率、数据位、校验、停止位、流控、读取超时、自动重连、DTR、RTS、缓冲上限、保留策略。
+      - 3 列 4 行；标签在上、单位右置；错误内联在字段下。
+      - 保存写入 workspace/profiles/serial_studio.json；不覆盖其他页面配置。
+      - 端口占用时弹框不关闭，显示占用者与恢复建议。
+      - DTR/RTS 字段先驱动 UI 状态；实际电平在 P4-04 接入。
+    acceptance:
+      - 12 字段可保存/重开；暗/亮不溢出。
+      - 非法波特率/超时被拦截并说明。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_serial_panel.py tests/test_serial_service.py"
+    rollback: 还原 serial_panel.py / serial_profiles.py。
+
+  - id: P4-01
+    phase: P4
+    title: TxConsole 完整发送台与双向同步
+    depends_on: [P3-01]
+    scope:
+      - src/protolink/ui/widgets/tx_console.py
+      - src/protolink/ui/serial_panel.py
+      - tests/test_ui_tx_console.py
+      - tests/test_ui_serial_panel.py
+    objective: >
+      把共享发送台从“单行/只读预览”升级为完整工作台：双栏双向同步、最终字节、定时、队列、预设。
+    steps:
+      - 文本与 HEX 都可编辑；输入时 16ms 内互转；非法 HEX 标红并禁用发送。
+      - 编码/行尾/校验变化时实时更新最终字节。
+      - 增加最终字节预览、复制、停止、Ctrl+Enter、定时/队列、快捷预设。
+      - 串口页使用 compact=False；编辑器最小 58px，低高度 56px。
+      - 发送成功追加 TX/RX 两帧；不抢用户滚动位置。
+    acceptance:
+      - 双向同步可测；非法 HEX 不发信号。
+      - 定时/停止后不再发信号；最终字节与编辑器一致。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_tx_console.py tests/test_ui_serial_panel.py"
+    rollback: 还原 tx_console.py；串口页保留旧发送条。
+
+  - id: P4-02
+    phase: P4
+    title: 序列步骤表与等待响应
+    depends_on: [P4-01]
+    scope:
+      - src/protolink/ui/widgets/tx_console.py
+      - src/protolink/ui/serial_panel.py
+      - src/protolink/core/serial_sequence.py
+      - tests/test_ui_tx_console.py
+    objective: >
+      把“定时次数”升级为真正的序列：步骤、间隔、等待响应、失败策略、循环、现场保留。
+    steps:
+      - 新增步骤表：帧/内容、间隔、等待响应、失败策略。
+      - 新增序列 runner：成功/超时/异常/停止；循环与步骤间隔。
+      - 失败策略：重试 2 / 停止并保留现场 / 继续下一步。
+      - 抽屉显示 3 步示例、全局超时、运行状态；运行中可停止。
+    acceptance:
+      - 3 步序列按顺序执行；每步可等待响应。
+      - 超时/异常按策略处理；停止后不再发下一帧。
+      - 不是“定时次数”伪装。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_tx_console.py tests/test_serial_service.py"
+    rollback: 删除 serial_sequence.py；保留定时发送。
+
+  - id: P4-03
+    phase: P4
+    title: 文件分块发送
+    depends_on: [P4-01]
+    scope:
+      - src/protolink/ui/widgets/tx_console.py
+      - src/protolink/ui/serial_panel.py
+      - src/protolink/core/file_send.py
+      - tests/test_ui_tx_console.py
+    objective: >
+      实现文件发送抽屉：大小/进度/速率、分块、块间隔、暂停/继续、失败重试、SHA-256。
+    steps:
+      - 选择文件，显示大小、修改时间、可发送状态。
+      - 分块 256B/块间隔 20ms 可配置；进度与速率实时。
+      - 开始/暂停/继续/取消；失败自动重试但不重复整文件。
+      - 发送前校验 SHA-256；发送后关闭端口为可选。
+    acceptance:
+      - 1.8MB 文件可分块发送；暂停不断连接。
+      - 重试不重复已确认块；取消可恢复。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_tx_console.py tests/test_serial_service.py"
+    rollback: 删除 file_send.py；保留普通发送。
+
+  - id: P4-04
+    phase: P4
+    title: DTR/RTS 实际电平控制
+    depends_on: [P3-02]
+    scope:
+      - src/protolink/transports/serial.py
+      - src/protolink/core/serial_profiles.py
+      - src/protolink/ui/serial_panel.py
+      - tests/test_serial_service.py
+    objective: >
+      让 DTR/RTS 真正控制串口电平，并在链路条/配置弹框同步显示；失败回滚。
+    steps:
+      - 在 SerialTransportAdapter 增加 set_dtr/set_rts，调用 pyserial 属性。
+      - 打开串口后读取实际 DTR/RTS；配置保存时应用。
+      - 链路条按钮显示实际电平；点击失败恢复旧值并 toast。
+      - 断开/重开时保持配置，不把流控与 DTR/RTS 混用。
+    acceptance:
+      - 点击切换电平生效；失败回滚。
+      - 配置重开后显示实际值，不是默认 1/0。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_serial_service.py tests/test_ui_serial_panel.py"
+    rollback: 还原 serial.py / serial_profiles.py；按钮改为只读状态。
+
+  - id: P5-01
+    phase: P5
+    title: 五状态文案与友好提示
+    depends_on: [P3-01]
+    scope:
+      - src/protolink/ui/serial_panel.py
+      - src/protolink/ui/serial_context.py
+      - src/protolink/ui/text.py
+      - tests/test_ui_serial_panel.py
+    objective: >
+      串口页在空/等待/处理/异常/正常五态下都有可执行提示；内联提示说明边界和证据。
+    steps:
+      - 空态：还没有打开串口；扫描端口/从模板开始；不显示示例帧。
+      - 等待：请求已写入 COM3，但没有收到从站字节；取消/重试；说明不阻塞采集。
+      - 处理：只处理已保留帧；取消只丢派生索引。
+      - 异常：串口被占用；显示占用者、证据、修复路径。
+      - 压力 >80%：“缓冲已用 82% · 降采样 1:10 · 原始证据保留 · 不会丢帧。”
+      - 暂停：“已暂停渲染 · 后台仍采集 · 恢复不丢帧。”
+    acceptance:
+      - 五个状态都有标题、说明、主/次动作。
+      - 提示不混用“异常/失败/错误”；不出现 DEMO/MOCK。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_serial_panel.py tests/test_ui_serial_context.py"
+    rollback: 还原 serial_panel.py / serial_context.py / text.py。
+
+  - id: P5-02
+    phase: P5
+    title: 动效、减少动效、键盘与 DPI
+    depends_on: [P5-01]
+    scope:
+      - src/protolink/ui/theme_qt.py
+      - src/protolink/ui/widgets/
+      - src/protolink/ui/main_window.py
+      - tests/test_ui_main_window.py
+    objective: >
+      只保留有信息量的动效，并在 100/125/150/200% DPI、键盘和减少动效下可用。
+    steps:
+      - 页面 220ms 淡入+3px；折叠 160ms；提示 180ms；行到达 480ms 单次；状态点 2.8s。
+      - 增加“减少动效”设置；等价 prefers-reduced-motion。
+      - 焦点环 1px accent；Tab 顺序固定；Esc 关闭最上层；表格上下移动。
+      - 125% 下侧栏 200、右栏 340；1280 仍无横向滚动。
+    acceptance:
+      - 减少动效后无位移；状态颜色保留。
+      - 200% DPI 标题/表头/按钮不重叠。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_main_window.py"
+      - ".venv/Scripts/python.exe -m compileall -q src"
+    rollback: 关闭新增动画；保留静态布局。
+
+  - id: P6-01
+    phase: P6
+    title: 生产截图与视觉回归
+    depends_on: [P5-02]
+    scope:
+      - scripts/capture_serial_studio.py
+      - design/a-ultimate-v9/production-shots/
+      - design/a-ultimate-v9/production-shots/manifest.json
+    objective: >
+      生成生产版 1440/1280 暗/亮、配置、抽屉、暂停/压力截图，与 v9 设计稿逐项对比。
+    steps:
+      - 修改截图脚本输出到 production-shots，不覆盖 v7/v8 历史截图。
+      - 生成 1440/1280 暗/亮四张主图；配置暗/亮；序列/文件各一张。
+      - 生成暂停/压力提示各一张；记录 page/theme/state/尺寸。
+      - 建立 manifest.json 和差异清单；裁切/溢出必须修复。
+    acceptance:
+      - 至少 10 张生产截图；无横向溢出。
+      - 主图与设计稿的布局差异有解释。
+    verify:
+      - ".venv/Scripts/python.exe scripts/capture_serial_studio.py"
+      - "Test-Path design/a-ultimate-v9/production-shots"
+    rollback: 保留旧截图；新目录可删除。
+
+  - id: P6-02
+    phase: P6
+    title: 50k 与 30 分钟长跑回归
+    depends_on: [P6-01]
+    scope:
+      - tests/test_ui_receive_log.py
+      - tests/test_serial_service.py
+      - scripts/stress_serial_ui.py
+      - worklog.md
+    objective: >
+      证明 50k 帧、30 分钟、暂停恢复、筛选、导出在真实 UI 下不冻结、不丢证据。
+    steps:
+      - 造 50k 帧灌入；滚动 60 秒；记录帧率/响应。
+      - 30 分钟持续接收；每 5 分钟记录内存；增长 < 50MB。
+      - 暂停 5 分钟恢复；对比窗口/计数/原始证据。
+      - 超过 50k 检查降采样/丢弃提示；导出 10k 帧检查完整性。
+      - 失败项回到 P2-01/P2-02 修复，不在验收层掩盖。
+    acceptance:
+      - 50k 不冻结；30 分钟内存 < 50MB；暂停恢复不丢帧。
+      - 导出字段完整；降采样与原始计数一致。
+    verify:
+      - ".venv/Scripts/python.exe -m pytest -q tests/test_ui_receive_log.py tests/test_serial_service.py"
+      - ".venv/Scripts/python.exe scripts/stress_serial_ui.py"
+    rollback: 不改生产代码；失败项记录 blocker。
+
+  - id: P6-03
+    phase: P6
+    title: 交付包与回滚说明
+    depends_on: [P6-02]
+    scope:
+      - design/a-ultimate-v9/README.md
+      - design/a-ultimate-v9/WORKFLOW.md
+      - design/a-ultimate-v9/worklog.md
+      - design/a-ultimate-v9/production-shots/manifest.json
+    objective: >
+      把设计稿、资源、任务、生产截图、测试结果和阻塞整理成一份可交接的交付包。
+    steps:
+      - 更新 README 的文件索引、打开方式、发布方式。
+      - 更新 worklog：逐任务“已完成/未完成/阻塞/总进度”。
+      - 附生产截图 manifest 与设计稿对照结论。
+      - 输出 git diff --stat；不自动 commit。
+    acceptance:
+      - 新成员 10 分钟内能打开设计稿与截图。
+      - 每个失败/放弃项有原因和替代方案。
+      - 交付包不含临时脚本或旧版本截图。
+    verify:
+      - "git status --short"
+      - "Get-ChildItem design/a-ultimate-v9 -Recurse | Measure-Object"
+    rollback: 保留上一版交付包目录。

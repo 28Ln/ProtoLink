@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A · 精密仪表 — 设计系统与决策备忘录</title>
+<style>
+:root{
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;
+  --sans:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --maxw:1180px; --radius:2px;
+}
+html[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#090c0f; --panel:#10151a; --panel2:#0d1217; --line:#1d252d; --line2:#2a343e;
+  --text:#e7edf3; --muted:#8d9aa7; --dim:#5f6c79; --accent:#d7a05c; --accent2:#e4b274;
+  --accent-soft:#241a0f; --accent-line:#4a3a24; --green:#57a982; --red:#d06d6d; --blue:#6fa7c7;
+  --code:#b9c8d6; --chip:#161d24; --hover:#151d25;
+}
+html[data-theme="light"]{
+  color-scheme:light;
+  --bg:#f3f0e8; --panel:#fcfaf4; --panel2:#f6f2e9; --line:#ddd6c7; --line2:#c6bda9;
+  --text:#1e241f; --muted:#5f6b61; --dim:#8d968c; --accent:#8a5b1e; --accent2:#a56c24;
+  --accent-soft:#f2e5cb; --accent-line:#d9be8e; --green:#3f7a5b; --red:#b03b36; --blue:#3e6f8f;
+  --code:#2f4438; --chip:#efe9dc; --hover:#eee8db;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:13px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none;border-bottom:1px solid var(--accent-line)}
+a:hover{color:var(--accent2)}
+::selection{background:var(--accent-soft)}
+.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.top-in{max-width:var(--maxw);margin:auto;height:52px;display:flex;align-items:center;gap:10px;padding:0 22px}
+.mark{width:22px;height:22px;border:1px solid var(--accent);position:relative;display:grid;place-items:center}
+.mark:before{content:"";position:absolute;width:8px;height:1px;left:7px;top:6px;background:var(--accent);box-shadow:0 4px 0 var(--accent),0 8px 0 var(--accent)}
+.brand{font-weight:650;letter-spacing:.03em;font-size:14px}
+.brand em{font-style:normal;color:var(--dim);font:10px var(--mono);border:1px solid var(--line);padding:2px 4px;margin-left:6px}
+.crumb{color:var(--dim);font-size:11px}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:9px}
+.theme{display:flex;border:1px solid var(--line);background:var(--panel2);padding:2px;border-radius:var(--radius)}
+.theme button{height:22px;border:0;background:transparent;color:var(--dim);font:10px var(--mono);padding:0 7px;cursor:pointer;border-radius:1px}
+.theme button.on{background:var(--accent-soft);color:var(--accent)}
+.open{height:25px;border:1px solid var(--accent-line);background:var(--accent-soft);color:var(--accent);display:inline-flex;align-items:center;gap:5px;padding:0 9px;font:10px var(--mono);border-radius:var(--radius);text-decoration:none}
+.open:hover{border-color:var(--accent);color:var(--accent2)}
+.shell{max-width:var(--maxw);margin:auto;display:grid;grid-template-columns:196px minmax(0,1fr);gap:34px;padding:0 22px 60px}
+.toc{position:sticky;top:70px;align-self:start;padding-top:26px}
+.toc-h{font:9px var(--mono);letter-spacing:.14em;color:var(--dim);padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.toc a{display:flex;gap:8px;align-items:baseline;padding:5px 0;border:0;color:var(--muted);font-size:11.5px}
+.toc a:hover{color:var(--text)}
+.toc a.on{color:var(--accent)}
+.toc a .n{font:9px var(--mono);color:var(--dim);width:18px;flex:0 0 18px}
+.toc a.on .n{color:var(--accent)}
+.doc{padding-top:26px;min-width:0}
+.hero{border-bottom:1px solid var(--line2);padding-bottom:22px;margin-bottom:8px}
+.kicker{font:9px var(--mono);letter-spacing:.16em;color:var(--accent);margin-bottom:9px}
+h1{font-size:32px;line-height:1.12;letter-spacing:-.01em;margin:0 0 9px;font-weight:650}
+.hero p{margin:0;max-width:760px;color:var(--muted);font-size:13.5px;line-height:1.7}
+.hero-meta{display:flex;flex-wrap:wrap;gap:18px;margin-top:16px;font:10px var(--mono);color:var(--dim)}
+.hero-meta b{color:var(--text);font-weight:500}
+.section{padding:28px 0 24px;border-bottom:1px solid var(--line)}
+.section:last-child{border-bottom:0}
+.s-head{display:flex;align-items:baseline;gap:10px;margin-bottom:14px}
+.s-num{font:10px var(--mono);color:var(--accent);border:1px solid var(--accent-line);padding:2px 5px}
+h2{font-size:19px;line-height:1.2;margin:0;font-weight:650;letter-spacing:.01em}
+.s-note{margin-left:auto;font:9px var(--mono);color:var(--dim);text-align:right}
+.lead{margin:0 0 14px;color:var(--muted);max-width:820px}
+p{margin:0 0 10px}
+strong{color:var(--text);font-weight:650}
+.callout{border-left:3px solid var(--accent);background:var(--panel2);padding:12px 14px;margin:14px 0;color:var(--text)}
+.callout .tag{font:9px var(--mono);letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:5px}
+.callout p{margin:0;font-size:12.5px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px 14px}
+.card .h{display:flex;align-items:center;gap:7px;margin-bottom:6px}
+.card .h b{font-size:12px;font-weight:650}
+.card .h .num{font:9px var(--mono);color:var(--accent);border:1px solid var(--accent-line);padding:1px 4px}
+.card p{margin:0;color:var(--muted);font-size:11.5px;line-height:1.65}
+.card .mono{font:10px var(--mono);color:var(--dim);margin-top:7px;display:block;line-height:1.6}
+.grid4 .cell{background:var(--panel);padding:11px 12px;min-height:86px}
+.grid4 .cell .n{font:9px var(--mono);color:var(--dim)}
+.grid4 .cell b{display:block;margin-top:6px;font-size:12px}
+.grid4 .cell p{margin:4px 0 0;color:var(--muted);font-size:10.5px;line-height:1.55}
+.table-wrap{border:1px solid var(--line);overflow:auto;background:var(--panel)}
+table{width:100%;border-collapse:collapse;min-width:620px}
+th{text-align:left;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:500;padding:7px 10px;border-bottom:1px solid var(--line);background:var(--panel2);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);font-size:11px;line-height:1.55;vertical-align:top}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--hover)}
+td b{font-weight:600}
+td .mono,th .mono{font-family:var(--mono);font-size:9.5px}
+.pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line2);padding:2px 6px;font:9px var(--mono);color:var(--muted);white-space:nowrap}
+.pill:before{content:"";width:4px;height:4px;border-radius:50%;background:currentColor}
+.pill.ok{color:var(--green);border-color:var(--line)} .pill.warn{color:var(--accent);border-color:var(--accent-line)}
+.pill.bad{color:var(--red);border-color:var(--line)} .pill.info{color:var(--blue)}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+.swatch{border:1px solid var(--line);background:var(--panel);padding:11px 12px}
+.swatch .title{display:flex;align-items:center;justify-content:space-between;font:10px var(--mono);color:var(--muted);margin-bottom:8px}
+.swatch .title b{color:var(--text);font:600 11px var(--sans)}
+.sw-row{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:4px 0;border-top:1px dashed var(--line)}
+.sw{width:14px;height:14px;border:1px solid rgba(120,120,120,.28)}
+.sw-row .k{font-size:10.5px;color:var(--muted)}
+.sw-row .v{font:9px var(--mono);color:var(--dim)}
+.tokens{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.token{background:var(--panel);padding:10px 11px}
+.token .path{font:9.5px var(--mono);color:var(--accent)}
+.token .val{font:10px var(--mono);color:var(--muted);margin-top:4px}
+.token p{margin:4px 0 0;color:var(--dim);font-size:10.5px}
+.state-grid{display:grid;grid-template-columns:1fr;border:1px solid var(--line);background:var(--panel);margin-top:12px}
+.state-row{display:grid;grid-template-columns:92px 1.1fr 1fr 1.1fr;gap:0;border-bottom:1px solid var(--line)}
+.state-row:last-child{border-bottom:0}
+.state-row>div{padding:9px 10px;border-right:1px solid var(--line);font-size:10.5px;line-height:1.55}
+.state-row>div:last-child{border-right:0}
+.state-row .name{background:var(--panel2);font:10px var(--mono);color:var(--text)}
+.state-row .name span{display:block;margin-top:4px;font:9px var(--mono);color:var(--dim)}
+.state-row .m{color:var(--muted)} .state-row .a{color:var(--text)} .state-row .d{color:var(--dim)}
+.rules{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.rule{background:var(--panel);padding:11px 12px}
+.rule b{display:block;font-size:11.5px;margin-bottom:3px}
+.rule span{display:block;color:var(--muted);font-size:10.5px;line-height:1.6}
+.kbd{display:inline-block;font:9px var(--mono);border:1px solid var(--line2);border-bottom-width:2px;padding:1px 5px;color:var(--text);background:var(--chip);border-radius:2px;white-space:nowrap}
+.score-hero{display:grid;grid-template-columns:150px 1fr;gap:20px;align-items:center;border:1px solid var(--line);background:var(--panel);padding:16px 18px;margin:12px 0}
+.score-big{font:650 44px/1 var(--sans);color:var(--accent);letter-spacing:-.03em}
+.score-big small{font:10px var(--mono);color:var(--dim);display:block;margin-top:6px;letter-spacing:0}
+.score-copy p{margin:0 0 6px;color:var(--muted);font-size:11.5px}
+.score-copy b{color:var(--text)}
+.bar{height:5px;border:1px solid var(--line);background:var(--panel2);position:relative;margin-top:4px}
+.bar span{display:block;height:100%;background:var(--accent)}
+.score-table td:nth-child(2){font:10px var(--mono);color:var(--dim);white-space:nowrap}
+.score-table td:nth-child(3){width:64px}
+.score-table td:nth-child(4){font:10px var(--mono);color:var(--accent);white-space:nowrap}
+.horizon{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.h-card{border:1px solid var(--line);background:var(--panel);padding:13px 14px;position:relative}
+.h-card .tag{font:9px var(--mono);color:var(--accent);border:1px solid var(--accent-line);padding:2px 5px;display:inline-block;margin-bottom:7px}
+.h-card b{display:block;font-size:12px;line-height:1.4}
+.h-card p{margin:5px 0 0;color:var(--muted);font-size:10.5px;line-height:1.65}
+.h-card .goal{margin-top:8px;padding-top:7px;border-top:1px dashed var(--line);font:9.5px var(--mono);color:var(--dim);line-height:1.6}
+.impact td:first-child{font-weight:600;color:var(--text);width:20%}
+.impact td:nth-child(2),.impact td:nth-child(3){color:var(--muted)}
+.impact td:nth-child(4){color:var(--dim)}
+.stop{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line);margin-top:12px}
+.stop div{background:var(--panel);padding:9px 12px;font-size:10.5px;color:var(--muted)}
+.stop b{color:var(--red);font:9px var(--mono);margin-right:7px}
+.road{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.phase{border:1px solid var(--line);background:var(--panel);padding:12px 13px}
+.phase .p{font:9px var(--mono);color:var(--accent);border-bottom:1px solid var(--line);padding-bottom:6px;margin-bottom:7px}
+.phase b{display:block;font-size:11.5px;margin-bottom:5px}
+.phase ul{margin:0;padding-left:14px;color:var(--muted);font-size:10.5px;line-height:1.7}
+.phase ul li{margin-bottom:3px}
+.decisions{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.decision{background:var(--panel);padding:11px 12px}
+.decision .q{font:9px var(--mono);color:var(--dim);margin-bottom:4px}
+.decision b{font-size:11.5px}
+.decision p{margin:4px 0 0;color:var(--muted);font-size:10.5px;line-height:1.6}
+.footer{padding:18px 0 0;color:var(--dim);font-size:10px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.footer .mono{font-family:var(--mono);font-size:9.5px}
+@media (max-width:980px){
+  .shell{grid-template-columns:1fr;gap:0}
+  .toc{position:static;display:flex;flex-wrap:wrap;gap:6px 12px;padding:18px 0 0;border-bottom:1px solid var(--line)}
+  .toc-h{display:none}.toc a{padding:3px 0}.toc a .n{width:auto}
+  .grid2,.grid3,.horizon,.road,.grid4,.swatches,.tokens,.rules,.stop,.decisions{grid-template-columns:1fr}
+  .state-row{grid-template-columns:1fr 1fr}
+  .state-row>div{border-bottom:1px solid var(--line)}
+  h1{font-size:26px}.score-hero{grid-template-columns:110px 1fr}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <span class="mark"></span><span class="brand">ProtoLink <em>A / DS</em></span>
+    <span class="crumb">Design system &amp; decision memo</span>
+    <div class="top-right">
+      <div class="theme" role="group" aria-label="页面主题">
+        <button type="button" data-theme-btn="dark" class="on">暗</button><button type="button" data-theme-btn="light">亮</button>
+      </div>
+      <a class="open" href="A-双主题状态版.html">打开交互原型 ↗</a>
+    </div>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="toc" aria-label="目录">
+    <div class="toc-h">CONTENTS / 09</div>
+    <a href="#s0" class="on"><span class="n">00</span>需求诊断</a>
+    <a href="#s1"><span class="n">01</span>竞品与空隙</a>
+    <a href="#s2"><span class="n">02</span>双主题 token</a>
+    <a href="#s3"><span class="n">03</span>五状态契约</a>
+    <a href="#s4"><span class="n">04</span>组件与快捷</a>
+    <a href="#s5"><span class="n">05</span>评分卡</a>
+    <a href="#s6"><span class="n">06</span>蓝图与目标</a>
+    <a href="#s7"><span class="n">07</span>二阶/三阶影响</a>
+    <a href="#s8"><span class="n">08</span>默认与待确认</a>
+  </aside>
+
+  <main class="doc">
+    <section class="hero">
+      <div class="kicker">A / PRECISION INSTRUMENT · DESIGN SYSTEM</div>
+      <h1>先做仪表，再做皮肤。</h1>
+      <p>这不是四套主题的选美，而是一套可落地的 PC GUI 契约：语义 token 管亮/暗，状态原语管空/等/算/错，壳层管未来模块。本页记录判断、取舍与可验收的标准；交互样张见 <a href="A-双主题状态版.html">A-双主题状态版</a>。</p>
+      <div class="hero-meta"><span>审计日 <b>2026-11-28</b></span><span>项目 <b>ProtoLink v0.2.5</b></span><span>性质 <b>概念稿 / 非产品验收</b></span><span>自评 <b>8.1 / 10</b></span></div>
+    </section>
+
+    <section class="section" id="s0">
+      <div class="s-head"><span class="s-num">00</span><h2>需求诊断：你说“丑”，但问题可能不在颜色</h2><span class="s-note">SYMPTOM ≠ CAUSE</span></div>
+      <p class="lead">先不接住“做几套主题”这个手段。对 PC 调试工具来说，视觉不满通常只是表象；底层是<strong>状态不确定、层级不清晰、故障不可归责</strong>。如果只换配色，三周后还会再丑一次。</p>
+      <div class="grid3">
+        <div class="card"><div class="h"><span class="num">01</span><b>症状：看起来旧 / 乱</b></div><p>信息密度高，但没有稳定的阅读顺序；边框、强调色、字号都在争夺注意力。</p><span class="mono">→ 不是“缺一套皮肤”，是缺层级</span></div>
+        <div class="card"><div class="h"><span class="num">02</span><b>症状：状态看不懂</b></div><p>空、等、算、错都长得像“正常”，操作员要靠日志猜现在发生了什么。</p><span class="mono">→ 不是“加个 banner”，是缺状态语义</span></div>
+        <div class="card"><div class="h"><span class="num">03</span><b>症状：出错后不知道找谁</b></div><p>Fault 只写“失败”，不写本地/链路/远端/配置，支持成本被转嫁给人。</p><span class="mono">→ 真正值得解决：fault ownership</span></div>
+      </div>
+      <div class="callout"><span class="tag">REFRAME / 更值得解决的问题</span><p>把“UI 太丑”重述为：<strong>操作员能否在 3 秒内判断当前对象是谁、处于什么状态、下一步做什么、出了事该找谁。</strong>两套主题和五状态是达成这个目标的手段；不是目标本身。</p></div>
+      <div class="table-wrap"><table>
+        <thead><tr><th>你提的诉求</th><th>真实目标（推断）</th><th>判断</th><th>建议</th></tr></thead>
+        <tbody>
+          <tr><td><b>两套亮/暗主题</b></td><td>环境适应 + 长时间可读</td><td>手段</td><td>做语义 token，不做两套独立 QSS</td></tr>
+          <tr><td><b>异常/空/等待/数据处理</b></td><td>降低不确定性、可恢复</td><td>目标的一部分</td><td>做状态契约 + 状态原语，全站复用</td></tr>
+          <tr><td><b>方便快捷</b></td><td>减少操作步数</td><td>手段，有副作用</td><td>命令面板 + 可见按钮，快捷键不能是唯一入口</td></tr>
+          <tr><td><b>面向未来迭代</b></td><td>降低新增模块成本</td><td>真正的长期目标</td><td>先锁壳层、token、状态契约，再加协议</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section class="section" id="s1">
+      <div class="s-head"><span class="s-num">01</span><h2>竞品与空隙：不要做第二个 MQTTX / Modbus Poll</h2><span class="s-note">MARKET SCAN</span></div>
+      <p class="lead">市面同款大致分两类：<strong>单协议、老 UI、功能堆叠</strong>，或<strong>账号/云优先、本地能力靠补丁</strong>。通用“匿名临时传输”工具又和调试证据链脱节。空隙不在“再多一个协议”，在“本地优先 + 证据可保留 + 临时交接”。</p>
+      <div class="table-wrap"><table>
+        <thead><tr><th>产品</th><th>已做对的</th><th>没覆盖的空隙</th><th>可借用</th></tr></thead>
+        <tbody>
+          <tr><td><b>MQTTX</b><br><a href="https://mqttx.app/docs" target="_blank">mqttx.app/docs</a></td><td>多连接、Topic Tree、Traffic Monitor、Light/Dark/Night 主题、空状态引导</td><td>MQTT 单协议；账号/云优先；调试证据与交接弱</td><td>双主题 + 空状态已是基线，不是差异化</td></tr>
+          <tr><td><b>Modbus Poll</b><br><a href="https://modbustools.com/modbus_poll.html" target="_blank">modbustools.com</a></td><td>RTU/ASCII/TCP/UDP、全功能码、多窗口、异常显示在状态行</td><td>视觉与信息架构偏旧；单协议；无临时交接</td><td>功能完整度；状态行可借鉴，但要升级为 fault card</td></tr>
+          <tr><td><b>Modbus Tester</b><br><a href="https://www.modbustester.com/" target="_blank">modbustester.com</a></td><td>免费、无需注册、poller + slave + HMI + 原始帧</td><td>低端工具定位；视觉与状态语义弱</td><td>免登录 + 多角色合一的用户心智</td></tr>
+          <tr><td><b>Hoppscotch</b><br><a href="https://docs.hoppscotch.io/documentation/clients/web/" target="_blank">docs.hoppscotch.io</a></td><td>浏览器端、无需登录、多协议</td><td>localhost/内网需 Agent；工业现场不适用</td><td>“无账号”可以做，但本地执行要另有架构</td></tr>
+          <tr><td><b>LocalSend / Wormhole</b><br><a href="https://localsend.org/zh-CN" target="_blank">localsend.org</a></td><td>无账号、局域网、端到端加密、临时链接/过期</td><td>通用文件传输，和调试会话/证据链无关</td><td>临时、过期、端到端的心智</td></tr>
+        </tbody>
+      </table></div>
+      <div class="callout"><span class="tag">“匿名 / 临时”到底指什么</span><p>我按三种可能分别判断：<b>A 无账号/免登录</b>——值得做，做成“本地优先 guest mode”，数据不出机；<b>B 一次性临时交接</b>——值得做，做成有 TTL、脱敏、凭据永不进入的交接包；<b>C 通用匿名文件传输</b>——不建议做，会把产品拖进网盘/传输赛道，偏离证据链。当前按 <b>A + B</b> 执行，C 不做。</p></div>
+      <div class="grid3">
+        <div class="card"><div class="h"><span class="num">A</span><b>无账号 / 免登录</b></div><p>启动即用，本地工作区；不因登录阻断现场调试。</p><span class="mono">必须：本地执行 + 显式导出</span></div>
+        <div class="card"><div class="h"><span class="num">B</span><b>临时会话 / 交接包</b></div><p>一次现场问题交给同事复现，24h 失效，默认脱敏。</p><span class="mono">必须：TTL + redaction + no creds</span></div>
+        <div class="card"><div class="h"><span class="num">C</span><b>通用匿名传输</b></div><p>无账号发文件、临时链接、匿名收件。</p><span class="mono">不做：偏离定位，支持成本高</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="s2">
+      <div class="s-head"><span class="s-num">02</span><h2>双主题：亮/暗只是 token 的值，不是两套界面</h2><span class="s-note">SEMANTIC TOKENS</span></div>
+      <p class="lead">如果维护两套独立 QSS，视觉 QA、组件新增、对比度修复都会翻倍。正确结构是三层：<strong>primitive → semantic → component</strong>；组件只消费 semantic token，亮/暗只替换第二层的值。</p>
+      <div class="tokens">
+        <div class="token"><div class="path">layer 1 / primitive</div><div class="val">raw color · spacing · type scale</div><p>只被 semantic 引用，组件不直接使用。换品牌时只改这里。</p></div>
+        <div class="token"><div class="path">layer 2 / semantic</div><div class="val">bg · surface · line · text · accent · state</div><p>亮/暗各一套值；新增主题只加一层映射。</p></div>
+        <div class="token"><div class="path">layer 3 / component</div><div class="val">button · card · tab · dock · state</div><p>结构与状态不变；只消费 semantic，禁止硬编码颜色。</p></div>
+        <div class="token"><div class="path">contract / non-negotiable</div><div class="val">1px line · 2px radius · mono numerals</div><p>A 的 DNA 不随主题变化；否则会退化成通用 SaaS 皮肤。</p></div>
+      </div>
+      <div class="swatches">
+        <div class="swatch"><div class="title"><b>暗色 · 石墨 / 黄铜</b><span>DARK</span></div>
+          <div class="sw-row"><span class="sw" style="background:#090c0f"></span><span class="k">bg / 画布</span><span class="v">#090C0F</span></div>
+          <div class="sw-row"><span class="sw" style="background:#10151a"></span><span class="k">surface / 卡片</span><span class="v">#10151A</span></div>
+          <div class="sw-row"><span class="sw" style="background:#1d252d"></span><span class="k">line / 分隔</span><span class="v">#1D252D</span></div>
+          <div class="sw-row"><span class="sw" style="background:#e7edf3"></span><span class="k">text / 主文本</span><span class="v">#E7EDF3</span></div>
+          <div class="sw-row"><span class="sw" style="background:#d7a05c"></span><span class="k">accent / 交互</span><span class="v">#D7A05C</span></div>
+          <div class="sw-row"><span class="sw" style="background:#57a982"></span><span class="k">ok / 正常</span><span class="v">#57A982</span></div>
+          <div class="sw-row"><span class="sw" style="background:#d06d6d"></span><span class="k">fault / 异常</span><span class="v">#D06D6D</span></div>
+        </div>
+        <div class="swatch"><div class="title"><b>亮色 · 象牙纸 / 石墨</b><span>LIGHT</span></div>
+          <div class="sw-row"><span class="sw" style="background:#f3f0e8"></span><span class="k">bg / 画布</span><span class="v">#F3F0E8</span></div>
+          <div class="sw-row"><span class="sw" style="background:#fcfaf4"></span><span class="k">surface / 卡片</span><span class="v">#FCFAF4</span></div>
+          <div class="sw-row"><span class="sw" style="background:#ddd6c7"></span><span class="k">line / 分隔</span><span class="v">#DDD6C7</span></div>
+          <div class="sw-row"><span class="sw" style="background:#1e241f"></span><span class="k">text / 主文本</span><span class="v">#1E241F</span></div>
+          <div class="sw-row"><span class="sw" style="background:#8a5b1e"></span><span class="k">accent / 交互</span><span class="v">#8A5B1E</span></div>
+          <div class="sw-row"><span class="sw" style="background:#3f7a5b"></span><span class="k">ok / 正常</span><span class="v">#3F7A5B</span></div>
+          <div class="sw-row"><span class="sw" style="background:#b03b36"></span><span class="k">fault / 异常</span><span class="v">#B03B36</span></div>
+        </div>
+      </div>
+      <div class="grid2">
+        <div class="card"><div class="h"><b>Do</b><span class="pill ok">KEEP</span></div><p>所有组件只引用 semantic token；新增对比度修复只改一处；亮色保持暖纸感，不要变成冷白 SaaS。</p></div>
+        <div class="card"><div class="h"><b>Don't</b><span class="pill bad">AVOID</span></div><p>不要在组件里写 `#fff` / `#111`；不要用阴影补层级；不要把亮色做成“反相暗色”。</p></div>
+      </div>
+      <p class="mono" style="color:var(--dim);font:9.5px var(--mono);margin-top:10px">对比度目标是正文 ≥ 4.5:1、关键状态 ≥ 7:1；交付前用工具实测，不靠肉眼拍板。</p>
+    </section>
+
+    <section class="section" id="s3">
+      <div class="s-head"><span class="s-num">03</span><h2>五状态契约：状态属于“对象”，不属于“页面”</h2><span class="s-note">STATE CONTRACT</span></div>
+      <p class="lead">空、等、算、错不是四种插画，而是<strong>同一对象在不同生命周期阶段的可操作事实</strong>。契约先定“谁、发生了什么、能做什么、数据怎么办”，再让每个模块去映射，避免每个面板各写一套。</p>
+      <div class="state-grid">
+        <div class="state-row"><div class="name">NORMAL<span>S-01</span></div><div class="m"><b>触发</b><br>对象健康、链路在线、无未决任务</div><div class="a"><b>主消息</b><br>不打扰；只保留计数器与最近值</div><div class="d"><b>动作 / 数据</b><br>发送、轮询、导出；原始帧持续落盘</div></div>
+        <div class="state-row"><div class="name">EMPTY<span>S-02</span></div><div class="m"><b>触发</b><br>无会话、无记录、首次进入</div><div class="a"><b>主消息</b><br>下一步是什么：连接 / 模板 / 最近</div><div class="d"><b>动作 / 数据</b><br>1 主 + 2 次；不显示假 0，不假装有数据</div></div>
+        <div class="state-row"><div class="name">WAITING<span>S-03</span></div><div class="m"><b>触发</b><br>外部 IO 阻塞：等设备 / 等网络 / 等锁</div><div class="a"><b>主消息</b><br>等谁、等多久、超时多少、能否取消</div><div class="d"><b>动作 / 数据</b><br>取消 / 重试 / 上次成功；请求与证据不丢</div></div>
+        <div class="state-row"><div class="name">PROCESSING<span>S-04</span></div><div class="m"><b>触发</b><br>本地任务 &gt; 300ms：解析 / 索引 / 导出</div><div class="a"><b>主消息</b><br>阶段、进度、预计剩余、部分结果</div><div class="d"><b>动作 / 数据</b><br>取消 / 后台继续；取消只丢派生，不丢原始</div></div>
+        <div class="state-row"><div class="name">FAULT<span>S-05</span></div><div class="m"><b>触发</b><br>失败 / 异常码 / 校验失败 / 超时</div><div class="a"><b>主消息</b><br>fault code、owner、boundary、证据</div><div class="d"><b>动作 / 数据</b><br>修复并重试 / 仅重试 / 诊断包；原始帧保留</div></div>
+      </div>
+      <div class="rules">
+        <div class="rule"><b>一个表面只有一个主状态</b><span>不要横幅叠横幅；异常时不要让“空状态”和“错误”同时出现。</span></div>
+        <div class="rule"><b>颜色不是唯一信号</b><span>点 + 文字 + 代码同时存在；色盲模式下仍可读。</span></div>
+        <div class="rule"><b>位置稳定</b><span>状态切换不改变顶栏/页签/表格列宽；预留高度，避免跳动。</span></div>
+        <div class="rule"><b>不允许死胡同</b><span>每个 fault 必须有 owner 和 next action；每个等待必须可取消。</span></div>
+        <div class="rule"><b>状态不整页 takeover</b><span>除非应用不可用；否则保持上下文与导航可见。</span></div>
+        <div class="rule"><b>空状态不造假</b><span>不要用 0 值、示例曲线、假计数器填充；给出真实下一步。</span></div>
+      </div>
+      <div class="callout"><span class="tag">IMPLEMENTATION NOTE</span><p>状态原语命名为 <b>state-empty / state-waiting / state-processing / state-fault</b>；模块只提供“对象 + 文案 + 动作”，不复制布局。这样新增协议时，状态页不用重做。</p></div>
+    </section>
+
+    <section class="section" id="s4">
+      <div class="s-head"><span class="s-num">04</span><h2>组件与快捷：先让入口可见，再让高手变快</h2><span class="s-note">COMPONENTS / KEYS</span></div>
+      <p class="lead">A 的壳层由 8 个固定区域组成：顶栏、侧栏、模块头、页签、工作区、右侧上下文、底部 Dock、状态栏。快捷能力必须长在壳层上，而不是藏在帮助文档里。</p>
+      <div class="grid2">
+        <div class="card"><div class="h"><b>壳层 / Shell</b><span class="pill info">8 REGIONS</span></div><p>顶栏（链路/主题/命令/交接）、侧栏（模块树）、模块头（对象/状态/动作）、页签（配置/解析/回放）、工作区（主卡）、上下文（会话/快捷/事件）、Dock（报文）、状态栏（运行/错误/证据）。</p><span class="mono">原则：Dock 永远在底部；短屏自动收起，把高度让给工作面，一键展开</span></div>
+        <div class="card"><div class="h"><b>原语 / Primitives</b><span class="pill info">10 REUSABLE</span></div><p>link-state、state-pill、action-row、meta-grid、progress/stage、fault-card、empty-quickstart、evidence-row、toast、command-palette。</p><span class="mono">原则：状态原语全站一套，模块只填内容</span></div>
+      </div>
+      <div class="table-wrap" style="margin-top:12px"><table>
+        <thead><tr><th style="width:120px">快捷键</th><th>动作</th><th>为什么</th><th style="width:110px">状态</th></tr></thead>
+        <tbody>
+          <tr><td><span class="kbd">Ctrl K</span></td><td>打开命令面板</td><td>搜索模块/报文/动作；不是唯一入口</td><td><span class="pill ok">已实现</span></td></tr>
+          <tr><td><span class="kbd">Ctrl Enter</span></td><td>发送当前请求</td><td>高频动作；需防误触，写入类二次确认</td><td><span class="pill warn">待接</span></td></tr>
+          <tr><td><span class="kbd">Space</span></td><td>暂停 / 继续实时流</td><td>不打断阅读；焦点不在输入框时生效</td><td><span class="pill warn">待接</span></td></tr>
+          <tr><td><span class="kbd">Ctrl E</span></td><td>导出当前视图</td><td>保留原始字节，不只是截图</td><td><span class="pill warn">待接</span></td></tr>
+          <tr><td><span class="kbd">1–5</span></td><td>切换状态样张</td><td>仅原型演示；生产不绑业务状态</td><td><span class="pill ok">原型</span></td></tr>
+          <tr><td><span class="kbd">Esc</span></td><td>关闭浮层 / 取消等待</td><td>可逆优先；取消不丢证据</td><td><span class="pill ok">已实现</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="mono" style="color:var(--dim);font:9.5px var(--mono);margin-top:9px">密度：基础 12.5px / 数据行 24px / 8px 间距网格 / 2px 圆角。小字只放辅助元信息，关键状态不复用 9px。</p>
+    </section>
+
+    <section class="section" id="s5">
+      <div class="s-head"><span class="s-num">05</span><h2>如果我来评分：8 个维度，概念稿 8.1</h2><span class="s-note">SELF-REVIEW · NOT PRODUCT SCORE</span></div>
+      <div class="score-hero">
+        <div class="score-big">8.1<small>CONCEPT / 10</small></div>
+        <div class="score-copy"><p><b>这是“概念稿自评”，不是产品验收分。</b>它衡量的是方向、契约和可落地性；真实产品分还要看实现、性能、安装与支持。</p><p>对照：项目整体此前约 <b>7.1</b>，其中 UI 现状约 <b>4.8</b>；这版概念稿把 UI 方向拉到 <b>8.1</b>，但“可交付度”约 <b>7.4</b>。</p></div>
+      </div>
+      <div class="table-wrap"><table class="score-table">
+        <thead><tr><th>维度</th><th>权重</th><th>分布</th><th>得分</th><th>判断</th></tr></thead>
+        <tbody>
+          <tr><td><b>需求定义质量</b><br><span class="mono">症状 vs 原因、手段 vs 目标</span></td><td>10%</td><td><div class="bar"><span style="width:75%"></span></div></td><td>7.5</td><td>已重述，但“匿名/临时”仍待确认</td></tr>
+          <tr><td><b>信息架构</b><br><span class="mono">壳层 / 模块 / 上下文</b></td><td>15%</td><td><div class="bar"><span style="width:80%"></span></div></td><td>8.0</td><td>八区稳定，右侧上下文仍可再分层</td></tr>
+          <tr><td><b>状态语义</b><br><span class="mono">空 / 等 / 算 / 错</span></td><td>15%</td><td><div class="bar"><span style="width:85%"></span></div></td><td>8.5</td><td>契约完整；缺真实后端状态机</td></tr>
+          <tr><td><b>视觉一致性</b><br><span class="mono">细线 / 等宽 / 黄铜</span></td><td>15%</td><td><div class="bar"><span style="width:85%"></span></div></td><td>8.5</td><td>DNA 保持；亮色仍需实测对比度</td></tr>
+          <tr><td><b>主题可维护性</b><br><span class="mono">token 化程度</span></td><td>10%</td><td><div class="bar"><span style="width:90%"></span></div></td><td>9.0</td><td>单文件双主题已验证；QSS 尚未落地</td></tr>
+          <tr><td><b>交互效率</b><br><span class="mono">快捷 / 可发现性</span></td><td>15%</td><td><div class="bar"><span style="width:75%"></span></div></td><td>7.5</td><td>命令面板可用；生产快捷键未接</td></tr>
+          <tr><td><b>可访问性 / 可读性</b><br><span class="mono">对比度 / 键盘 / 小字</span></td><td>10%</td><td><div class="bar"><span style="width:70%"></span></div></td><td>7.0</td><td>焦点环有；9px 元信息偏小，未做屏幕阅读器</td></tr>
+          <tr><td><b>未来扩展性</b><br><span class="mono">新增协议成本</span></td><td>10%</td><td><div class="bar"><span style="width:80%"></span></div></td><td>8.0</td><td>壳层可复用；缺第二协议实测</td></tr>
+        </tbody>
+      </table></div>
+      <p class="mono" style="color:var(--dim);font:9.5px var(--mono);margin-top:9px">加权合计：7.5×.10 + 8.0×.15 + 8.5×.15 + 8.5×.15 + 9.0×.10 + 7.5×.15 + 7.0×.10 + 8.0×.10 ≈ <b style="color:var(--accent)">8.1</b>。要上 9，优先补：真实快捷键、可访问性审计、第二协议复用、视觉回归。</p>
+    </section>
+
+    <section class="section" id="s6">
+      <div class="s-head"><span class="s-num">06</span><h2>蓝图与目标：三条时间线，不是一张功能清单</h2><span class="s-note">BLUEPRINT</span></div>
+      <p class="lead">把 ProtoLink 定位成“本地优先的多传输调试与证据工作台”，而不是“多协议客户端合集”。蓝图按能力分层，避免每加一个协议就重做一次 UI。</p>
+      <div class="horizon">
+        <div class="h-card"><span class="tag">H1 / 1.0</span><b>一个工作区，所有链路</b><p>串口 / TCP / UDP / MQTT / Modbus 共用会话、壳层、Dock 与导出。</p><div class="goal">验收：新增 1 个传输，不改壳层；3 秒看懂状态。</div></div>
+        <div class="h-card"><span class="tag">H2 / 2.0</span><b>可复现的证据链</b><p>原始帧、解析、fault owner、last-good、回放与 diff 同属一个证据对象。</p><div class="goal">验收：30 秒内复现一次现场问题；证据可导出。</div></div>
+        <div class="h-card"><span class="tag">H3 / 3.0</span><b>团队可交接</b><p>临时交接包：TTL、脱敏清单、凭据永不进入；默认本地，不依赖账号。</p><div class="goal">验收：零账号完成一次交接；过期即失效。</div></div>
+      </div>
+      <div class="grid4" style="margin-top:12px">
+        <div class="cell"><span class="n">GOAL 01</span><b>3 秒</b><p>操作员看懂“对象 / 状态 / 下一步 / 找谁”。</p></div>
+        <div class="cell"><span class="n">GOAL 02</span><b>30 秒</b><p>从一条异常复现到可交接的证据包。</p></div>
+        <div class="cell"><span class="n">GOAL 03</span><b>0 账号</b><p>本地调试不因登录/云依赖被阻断。</p></div>
+        <div class="cell"><span class="n">GOAL 04</span><b>≤ 5 天</b><p>新增一个协议的 UI 接入成本（在契约内）。</p></div>
+      </div>
+      <div class="callout"><span class="tag">NON-GOALS / 明确不做</span><p>不做云账号体系、不做通用匿名文件传输、不做社交/告警平台、不做“更多协议数量”的军备竞赛。先把证据链和本地优先做穿。</p></div>
+    </section>
+
+    <section class="section" id="s7">
+      <div class="s-head"><span class="s-num">07</span><h2>二阶 / 三阶影响：每个“方便”都有维护账单</h2><span class="s-note">SECOND &amp; THIRD ORDER</span></div>
+      <div class="table-wrap"><table class="impact">
+        <thead><tr><th>改动</th><th>一阶</th><th>二阶</th><th>三阶 / 长期成本</th></tr></thead>
+        <tbody>
+          <tr><td>两套主题</td><td>环境适应、可读性提升</td><td>QA 矩阵 ×2；组件若硬编码颜色会分叉</td><td>必须 token 化 + 视觉回归；否则维护成本翻倍</td></tr>
+          <tr><td>四类状态</td><td>不确定性下降</td><td>每个模块都要映射状态；状态可能“到处长”</td><td>需要状态契约 + lint；否则组件爆炸</td></tr>
+          <tr><td>命令面板</td><td>高手变快</td><td>新用户不知道入口；快捷键冲突</td><td>可见按钮必须保留；快捷键要可发现、可改</td></tr>
+          <tr><td>临时交接</td><td>现场协作变快</td><td>脱敏、过期、凭据、支持成本上升</td><td>默认本地 + 显式导出 + 安全策略；不做云中转</td></tr>
+          <tr><td>高密度布局</td><td>一屏更多信息</td><td>认知负荷上升；小字可读性下降</td><td>渐进披露 + 位置稳定 + 关键状态不用 9px</td></tr>
+          <tr><td>多协议统一</td><td>复用壳层与证据模型</td><td>过早抽象会把协议差异硬塞进一个模型</td><td>先做 2 个协议验证；只共享会话/证据/壳层</td></tr>
+        </tbody>
+      </table></div>
+      <div class="stop">
+        <div><b>STOP 01</b>不要做四套独立主题/QSS；亮暗只是 token 值。</div>
+        <div><b>STOP 02</b>不要在状态契约前加第三个协议；会重复造状态页。</div>
+        <div><b>STOP 03</b>不要把临时交接做成云服务；先做本地 TTL 包。</div>
+        <div><b>STOP 04</b>不要用颜色单独表达 fault；必须带 code + owner。</div>
+      </div>
+      <div class="road">
+        <div class="phase"><div class="p">P0 / THIS SPRINT</div><b>锁契约</b><ul><li>token 表 + 8 区壳层</li><li>Modbus TCP 正常/空/等/错</li><li>命令面板 + 导出入口</li><li>双主题首屏 QA</li></ul></div>
+        <div class="phase"><div class="p">P1 / NEXT</div><b>补真实感</b><ul><li>接真实快捷键与焦点管理</li><li>处理中状态接后台任务</li><li>临时交接 TTL/脱敏原型</li><li>对比度与键盘审计</li></ul></div>
+        <div class="phase"><div class="p">P2 / THEN</div><b>验证复用</b><ul><li>第二协议（RTU 或 MQTT）接入</li><li>状态 lint + 视觉回归</li><li>安装包与首次启动</li><li>支持成本/崩溃率观测</li></ul></div>
+      </div>
+    </section>
+
+    <section class="section" id="s8">
+      <div class="s-head"><span class="s-num">08</span><h2>已定的默认与仍待你确认的点</h2><span class="s-note">DECISIONS</span></div>
+      <div class="decisions">
+        <div class="decision"><div class="q">DEFAULT 01</div><b>单文件 + 双主题切换</b><p>便于对比与演示；生产再拆 token/QSS。若你要两个独立 HTML，我可以拆，但维护成本更高。</p></div>
+        <div class="decision"><div class="q">DEFAULT 02</div><b>A 骨架 + STATE LAB</b><p>状态样张只用于演示；生产不把 1–5 绑到业务状态。切状态不改变壳层位置。</p></div>
+        <div class="decision"><div class="q">DEFAULT 03</div><b>本地优先 + 临时交接</b><p>无账号、数据不出机；交接包默认脱敏、24h、凭据永不进入。当前仅交互原型，不生成真实文件。</p></div>
+        <div class="decision"><div class="q">OPEN 01</div><b>“匿名/临时”的准确定义</b><p>我按“无账号 + 一次性交接”执行；若你指通用匿名传输，需要重新评估定位与支持成本。</p></div>
+        <div class="decision"><div class="q">OPEN 02</div><b>第二协议先做谁</b><p>建议 RTU（与 Modbus TCP 共享寄存器/解析）或 MQTT（验证主题树）。这决定下一轮复用验证。</p></div>
+        <div class="decision"><div class="q">OPEN 03</div><b>亮色默认场景</b><p>现场强光/打印/演示用亮色；暗色为默认。若现场以强光为主，可把亮色设为首次启动。</p></div>
+      </div>
+      <div class="footer"><span>ProtoLink · A / 精密仪表 · 设计系统与决策备忘录 · 2026-11-28</span><span class="mono">概念稿，不替代产品验收 / 竞品信息来自公开页面</span></div>
+    </section>
+  </main>
+</div>
+<script>
+(function(){
+  const btns = Array.from(document.querySelectorAll('[data-theme-btn]'));
+  function set(t){
+    document.documentElement.dataset.theme = t;
+    btns.forEach(b=>b.classList.toggle('on', b.dataset.themeBtn === t));
+    try{ localStorage.setItem('procolink-spec-theme', t); }catch(e){}
+  }
+  btns.forEach(b=>b.addEventListener('click', ()=>set(b.dataset.themeBtn)));
+  let stored = null; try{ stored = localStorage.getItem('procolink-spec-theme'); }catch(e){}
+  const qp = new URLSearchParams(location.search);
+  set(qp.get('theme') || stored || 'dark');
+  const links = Array.from(document.querySelectorAll('.toc a'));
+  const secs = links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function onScroll(){
+    let cur = secs[0];
+    secs.forEach(s=>{ if(s.getBoundingClientRect().top < 120) cur = s; });
+    links.forEach(a=>a.classList.toggle('on', a.getAttribute('href') === '#' + cur.id));
+  }
+  document.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+})();
+</script>
+</body>
+</html>

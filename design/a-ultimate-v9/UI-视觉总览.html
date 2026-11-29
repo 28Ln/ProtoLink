@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtoLink v9 · UI 视觉总览</title>
+<style>
+  :root{--bg:#F3F0E8;--surface:#FCFAF4;--line:#DDD6C7;--text:#1E241F;--muted:#566257;--dim:#5D6A60;--accent:#8A5B1E;--accent-soft:#F2E5CB;--ok:#3F7A5B;--mono:"Cascadia Code","JetBrains Mono",Consolas,monospace;--sans:"Microsoft YaHei UI","Microsoft YaHei","Segoe UI",sans-serif}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--text);font:12px/1.6 var(--sans)}
+  header{padding:28px 32px 18px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .kicker{font:9px var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  h1{font-size:26px;line-height:1.15;margin:6px 0 8px;font-weight:650}
+  header p{margin:0;color:var(--muted);max-width:760px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{padding:4px 7px;border:1px solid var(--line);background:var(--surface);font:9px var(--mono);color:var(--dim)}
+  .chip b{color:var(--text);font-weight:500}
+  main{padding:22px 32px 50px}
+  .toolbar{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+  .toolbar b{font-size:13px}
+  .toolbar .spacer{flex:1}
+  .filter{display:inline-flex;border:1px solid var(--line);background:var(--surface)}
+  .filter button{height:24px;padding:0 10px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--muted);font:9px var(--mono);cursor:pointer}
+  .filter button:last-child{border-right:0}
+  .filter button.on{background:var(--accent-soft);color:var(--accent)}
+  .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .card{display:block;border:1px solid var(--line);background:var(--surface);min-width:0;color:inherit;text-decoration:none}
+  .card .imgbox{background:#090C0F;border-bottom:1px solid var(--line);aspect-ratio:16/10;overflow:hidden}
+  .card.light .imgbox{background:#F3F0E8}
+  .card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center}
+  .card .cap{padding:9px 11px 11px}
+  .card .cap b{display:block;font-size:11px;font-weight:600;margin-bottom:3px}
+  .card .cap span{display:block;color:var(--dim);font:9px/1.5 var(--mono)}
+  .card .path{color:var(--muted);font:8px var(--mono);margin-top:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .note{margin-top:20px;padding:12px 14px;border-left:2px solid var(--accent);background:var(--surface);color:var(--muted)}
+  .note b{color:var(--text)}
+  footer{padding:0 32px 34px;color:var(--dim);font:10px var(--mono)}
+  @media(max-width:900px){.grid{grid-template-columns:1fr}header,main,footer{padding-left:18px;padding-right:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="kicker">ProtoLink Design Package · v9.0</div>
+  <h1>串口终极版 · UI 视觉总览</h1>
+  <p>这是生产改造的视觉基线：接收流 + 常驻发送台 + 状态/帧详情右栏；配置进 680px 弹框，序列/文件进紧凑抽屉；暗/亮双主题，长跑窗口与友好提示已落在界面里。</p>
+  <div class="chips">
+    <span class="chip"><b>PySide6 6.8</b> · 生产框架</span>
+    <span class="chip"><b>1440×900</b> 基线</span>
+    <span class="chip"><b>1280×800</b> 紧凑</span>
+    <span class="chip"><b>50k</b> 环形缓冲</span>
+    <span class="chip"><b>24h / 500MB</b> 证据保留</span>
+  </div>
+</header>
+<main>
+  <div class="toolbar">
+    <b>11 张验收图</b><span class="chip">点击卡片看原图</span>
+    <span class="spacer"></span>
+    <div class="filter" role="group" aria-label="按主题筛选">
+      <button type="button" class="on" data-filter="all">全部</button>
+      <button type="button" data-filter="dark">暗色</button>
+      <button type="button" data-filter="light">亮色</button>
+    </div>
+  </div>
+  <div class="grid" id="grid">
+    <a class="card" href="shots/serial-v9-dark-1440x900.png" target="_blank" data-theme="dark"><div class="imgbox"><img src="shots/serial-v9-dark-1440x900.png" alt="v9 暗色主界面 1440" loading="lazy"></div><div class="cap"><b>主界面 · 暗色 · 1440×900</b><span>接收 10 行 / 发送 224px / 右栏 300px</span><div class="path">shots/serial-v9-dark-1440x900.png</div></div></a>
+    <a class="card light" href="shots/serial-v9-light-1440x900.png" target="_blank" data-theme="light"><div class="imgbox"><img src="shots/serial-v9-light-1440x900.png" alt="v9 亮色主界面 1440" loading="lazy"></div><div class="cap"><b>主界面 · 亮色 · 1440×900</b><span>暖纸工作台；同一结构，两套值</span><div class="path">shots/serial-v9-light-1440x900.png</div></div></a>
+    <a class="card" href="shots/serial-v9-dark-1280x800.png" target="_blank" data-theme="dark"><div class="imgbox"><img src="shots/serial-v9-dark-1280x800.png" alt="v9 暗色紧凑 1280" loading="lazy"></div><div class="cap"><b>紧凑 · 暗色 · 1280×800</b><span>接收 7 行 + 滚动 / 发送 198px / 右栏 278px</span><div class="path">shots/serial-v9-dark-1280x800.png</div></div></a>
+    <a class="card light" href="shots/serial-v9-light-1280x800.png" target="_blank" data-theme="light"><div class="imgbox"><img src="shots/serial-v9-light-1280x800.png" alt="v9 亮色紧凑 1280" loading="lazy"></div><div class="cap"><b>紧凑 · 亮色 · 1280×800</b><span>无横向溢出；右栏不压缩主数据</span><div class="path">shots/serial-v9-light-1280x800.png</div></div></a>
+    <a class="card" href="shots/serial-v9-dark-paused-1440x900.png" target="_blank" data-theme="dark"><div class="imgbox"><img src="shots/serial-v9-dark-paused-1440x900.png" alt="v9 暂停渲染" loading="lazy"></div><div class="cap"><b>暂停渲染 · 后台仍采集</b><span>内联提示：恢复不丢帧；表格仍可滚动</span><div class="path">shots/serial-v9-dark-paused-1440x900.png</div></div></a>
+    <a class="card" href="shots/serial-v9-dark-pressure-1440x900.png" target="_blank" data-theme="dark"><div class="imgbox"><img src="shots/serial-v9-dark-pressure-1440x900.png" alt="v9 缓冲压力提示" loading="lazy"></div><div class="cap"><b>缓冲压力 · 82%</b><span>降采样 1:10 · 原始帧保留 24h · 不会丢帧</span><div class="path">shots/serial-v9-dark-pressure-1440x900.png</div></div></a>
+    <a class="card" href="shots/serial-v9-dark-status-1440x900.png" target="_blank" data-theme="dark"><div class="imgbox"><img src="shots/serial-v9-dark-status-1440x900.png" alt="v9 状态页长跑折叠" loading="lazy"></div><div class="cap"><b>状态页 · 长跑与保留</b><span>视图窗口 / 原始保留 / 丢弃 / 内存</span><div class="path">shots/serial-v9-dark-status-1440x900.png</div></div></a>
+    <a class="card" href="shots/serial-v9-dark-config-1440x900.png" target="_blank" data-theme="dark"><div class="imgbox"><img src="shots/serial-v9-dark-config-1440x900.png" alt="v9 会话配置暗色" loading="lazy"></div><div class="cap"><b>会话配置 · 暗色 · 680px</b><span>3 列 12 字段；DTR/RTS/缓冲/保留</span><div class="path">shots/serial-v9-dark-config-1440x900.png</div></div></a>
+    <a class="card light" href="shots/serial-v9-light-config-1440x900.png" target="_blank" data-theme="light"><div class="imgbox"><img src="shots/serial-v9-light-config-1440x900.png" alt="v9 会话配置亮色" loading="lazy"></div><div class="cap"><b>会话配置 · 亮色</b><span>字段、单位、错误位与按钮层次</span><div class="path">shots/serial-v9-light-config-1440x900.png</div></div></a>
+    <a class="card" href="shots/serial-v9-dark-sequence-1440x900.png" target="_blank" data-theme="dark"><div class="imgbox"><img src="shots/serial-v9-dark-sequence-1440x900.png" alt="v9 序列抽屉" loading="lazy"></div><div class="cap"><b>序列抽屉 · 3 步</b><span>等待响应 / 失败策略 / 循环 / 超时</span><div class="path">shots/serial-v9-dark-sequence-1440x900.png</div></div></a>
+    <a class="card" href="shots/serial-v9-dark-file-1440x900.png" target="_blank" data-theme="dark"><div class="imgbox"><img src="shots/serial-v9-dark-file-1440x900.png" alt="v9 文件发送" loading="lazy"></div><div class="cap"><b>文件发送 · 分块</b><span>进度 / 速率 / 暂停 / SHA-256</span><div class="path">shots/serial-v9-dark-file-1440x900.png</div></div></a>
+  </div>
+  <div class="note"><b>看图的顺序：</b>先看 1440 暗/亮主界面，确认信息层级；再看 1280 紧凑，确认折叠与滚动；最后看配置/序列/文件，确认弹框不是把主界面塞满。暂停与压力提示是长跑友好化，不是异常页。</div>
+</main>
+<footer>ProtoLink v9 · Design package · 2026-11-29 · 设计稿不是生产实现；生产使用 PySide6 6.8 + QSS。</footer>
+<script>
+  const buttons=[...document.querySelectorAll('[data-filter]')];
+  const cards=[...document.querySelectorAll('#grid .card')];
+  buttons.forEach(b=>b.addEventListener('click',()=>{
+    buttons.forEach(x=>x.classList.toggle('on',x===b));
+    const f=b.dataset.filter;
+    cards.forEach(c=>{c.style.display=(f==='all'||c.dataset.theme===f)?'':'none'});
+  }));
+</script>
+</body>
+</html>

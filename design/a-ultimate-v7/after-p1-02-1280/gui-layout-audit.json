@@ -1,0 +1,2503 @@
+{
+  "workspace": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\protolink-gui-audit-4_9dbj75\\workspace",
+  "temporary_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\protolink-gui-audit-4_9dbj75",
+  "temporary_workspace_removed": true,
+  "output_dir": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280",
+  "json_file": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\gui-layout-audit.json",
+  "screenshot_dir": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots",
+  "available_modules": [
+    {
+      "key": "dashboard",
+      "name": "工作台总览"
+    },
+    {
+      "key": "serial_studio",
+      "name": "串口工作台"
+    },
+    {
+      "key": "modbus_rtu_lab",
+      "name": "Modbus RTU 调试台"
+    },
+    {
+      "key": "modbus_tcp_lab",
+      "name": "Modbus TCP 调试台"
+    },
+    {
+      "key": "mqtt_client",
+      "name": "MQTT 客户端"
+    },
+    {
+      "key": "mqtt_server",
+      "name": "MQTT 服务端"
+    },
+    {
+      "key": "tcp_client",
+      "name": "TCP 客户端"
+    },
+    {
+      "key": "tcp_server",
+      "name": "TCP 服务端"
+    },
+    {
+      "key": "udp_lab",
+      "name": "UDP 工作台"
+    },
+    {
+      "key": "packet_inspector",
+      "name": "报文分析台"
+    },
+    {
+      "key": "register_monitor",
+      "name": "寄存器监视"
+    },
+    {
+      "key": "automation_rules",
+      "name": "自动化规则"
+    },
+    {
+      "key": "script_console",
+      "name": "脚本控制台"
+    },
+    {
+      "key": "data_tools",
+      "name": "数据工具"
+    },
+    {
+      "key": "network_tools",
+      "name": "网络诊断"
+    }
+  ],
+  "requested_modules": [
+    "dashboard",
+    "serial_studio",
+    "modbus_rtu_lab",
+    "modbus_tcp_lab",
+    "mqtt_client",
+    "mqtt_server",
+    "tcp_client",
+    "tcp_server",
+    "udp_lab",
+    "packet_inspector",
+    "register_monitor",
+    "automation_rules",
+    "script_console",
+    "data_tools",
+    "network_tools"
+  ],
+  "requested_resolutions": [
+    {
+      "width": 1280,
+      "height": 800,
+      "label": "1280x800"
+    }
+  ],
+  "duration_ms": 6843.127,
+  "summary": {
+    "resolution_count": 1,
+    "module_audit_count": 15,
+    "screenshot_count": 31,
+    "severity_counts": {
+      "clean": 15,
+      "info": 0,
+      "warn": 2,
+      "error": 0
+    },
+    "highest_severity": "warn",
+    "flagged_targets": [
+      {
+        "scope": "resolution",
+        "resolution": "1280x800",
+        "severity": "warn"
+      },
+      {
+        "scope": "module",
+        "resolution": "1280x800",
+        "module_key": "modbus_tcp_lab",
+        "module_name": "Modbus TCP 调试台",
+        "severity": "warn"
+      }
+    ]
+  },
+  "resolution_results": [
+    {
+      "resolution": {
+        "width": 1280,
+        "height": 800,
+        "label": "1280x800"
+      },
+      "window_metrics": {
+        "window": {
+          "width": 1280,
+          "height": 800
+        },
+        "panel_stack_height": 372,
+        "panel_stack_width": 671,
+        "packet_console_dock_height": 216,
+        "packet_console_dock_width": 1280,
+        "module_context_visible": true,
+        "module_context_width": 349,
+        "content_splitter_sizes": [
+          697,
+          349
+        ],
+        "hero_height": 74,
+        "sidebar_width": 192
+      },
+      "window_issues": [
+        {
+          "severity": "warn",
+          "kind": "packet_console_dock_too_tall",
+          "detail": "dock_height=216"
+        },
+        {
+          "severity": "warn",
+          "kind": "module_context_not_collapsed",
+          "detail": "module_context_width=349"
+        }
+      ],
+      "packet_console": {
+        "screenshot_file": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\packet-console.png",
+        "widget": {
+          "class_name": "QDockWidget",
+          "object_name": "PacketInspectorDock",
+          "geometry": {
+            "x": 0,
+            "y": 560,
+            "width": 1280,
+            "height": 216
+          },
+          "size": {
+            "width": 1280,
+            "height": 216
+          },
+          "size_hint": {
+            "width": 555,
+            "height": 358
+          },
+          "minimum_size_hint": {
+            "width": 477,
+            "height": 176
+          },
+          "visible": true
+        },
+        "packet_console_widget": {
+          "class_name": "PacketConsoleWidget",
+          "object_name": "PacketConsoleWidget",
+          "geometry": {
+            "x": 0,
+            "y": 28,
+            "width": 1280,
+            "height": 188
+          },
+          "size": {
+            "width": 1280,
+            "height": 188
+          },
+          "size_hint": {
+            "width": 555,
+            "height": 330
+          },
+          "minimum_size_hint": {
+            "width": 477,
+            "height": 288
+          },
+          "visible": true
+        },
+        "tabs": [
+          {
+            "object_name": "PacketConsoleTabs",
+            "tab_count": 3,
+            "current_index": 0,
+            "current_tab": "分析",
+            "tabs": [
+              "分析",
+              "构建",
+              "重放"
+            ],
+            "geometry": {
+              "x": 11,
+              "y": 11,
+              "width": 1258,
+              "height": 166
+            }
+          },
+          {
+            "object_name": "PacketConsoleInspectorTabs",
+            "tab_count": 3,
+            "current_index": 0,
+            "current_tab": "载荷",
+            "tabs": [
+              "载荷",
+              "元数据",
+              "协议解析"
+            ],
+            "geometry": {
+              "x": 705,
+              "y": 0,
+              "width": 551,
+              "height": 98
+            }
+          }
+        ],
+        "splitters": [
+          {
+            "object_name": "PacketConsoleInspectorSplitter",
+            "orientation": "horizontal",
+            "sizes": [
+              701,
+              551
+            ],
+            "geometry": {
+              "x": 0,
+              "y": 35,
+              "width": 1256,
+              "height": 98
+            }
+          }
+        ],
+        "overflow_summary": {
+          "severity": "clean",
+          "issue_count": 0,
+          "vertical_scroll_area_count": 0,
+          "horizontal_scroll_area_count": 0,
+          "scroll_areas": [],
+          "text_pressure_count": 0,
+          "text_pressure_examples": [],
+          "tab_pressure_count": 0,
+          "tab_pressure_examples": [],
+          "issues": []
+        }
+      },
+      "module_results": [
+        {
+          "module_key": "dashboard",
+          "module_name": "工作台总览",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\dashboard-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\dashboard-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QFrame",
+              "object_name": "Panel",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 423,
+                "height": 427
+              },
+              "minimum_size_hint": {
+                "width": 423,
+                "height": 293
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "QFrame",
+              "object_name": "Panel",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 423,
+                "height": 427
+              },
+              "minimum_size_hint": {
+                "width": 423,
+                "height": 293
+              },
+              "visible": true
+            }
+          },
+          "tabs": [],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 0,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": []
+          }
+        },
+        {
+          "module_key": "serial_studio",
+          "module_name": "串口工作台",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\serial_studio-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\serial_studio-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "SerialStudioPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 635
+              },
+              "size": {
+                "width": 662,
+                "height": 635
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 635
+              },
+              "minimum_size_hint": {
+                "width": 482,
+                "height": 613
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 263,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "SerialStudioTabs",
+              "tab_count": 2,
+              "current_index": 0,
+              "current_tab": "连接配置",
+              "tabs": [
+                "连接配置",
+                "负载与预设"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 88,
+                "width": 624,
+                "height": 503
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 504,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 263,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 263,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "modbus_rtu_lab",
+          "module_name": "Modbus RTU 调试台",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\modbus_rtu_lab-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\modbus_rtu_lab-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 576,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "ModbusRtuLabPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 620
+              },
+              "size": {
+                "width": 662,
+                "height": 620
+              },
+              "size_hint": {
+                "width": 614,
+                "height": 620
+              },
+              "minimum_size_hint": {
+                "width": 558,
+                "height": 599
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 248,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "ModbusRtuTabs",
+              "tab_count": 3,
+              "current_index": 0,
+              "current_tab": "请求配置",
+              "tabs": [
+                "请求配置",
+                "预览与解析",
+                "回放与导出"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 73,
+                "width": 624,
+                "height": 503
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 576,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 248,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 576,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 248,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "modbus_tcp_lab",
+          "module_name": "Modbus TCP 调试台",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\modbus_tcp_lab-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\modbus_tcp_lab-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 576,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "ModbusTcpLabPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 709
+              },
+              "size": {
+                "width": 662,
+                "height": 709
+              },
+              "size_hint": {
+                "width": 614,
+                "height": 709
+              },
+              "minimum_size_hint": {
+                "width": 558,
+                "height": 685
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 337,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "ModbusTcpTabs",
+              "tab_count": 3,
+              "current_index": 0,
+              "current_tab": "请求配置",
+              "tabs": [
+                "请求配置",
+                "预览与解析",
+                "回放与导出"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 159,
+                "width": 624,
+                "height": 506
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "warn",
+            "issue_count": 2,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 576,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 337,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 2,
+            "text_pressure_examples": [
+              {
+                "class_name": "QLabel",
+                "object_name": "StateViewTitle",
+                "text": "等待连接",
+                "axis": "height",
+                "available": 9,
+                "required": 17
+              },
+              {
+                "class_name": "QLabel",
+                "object_name": "StateViewDetail",
+                "text": "目标尚未连接。可先填写请求参数；连接成功后发送按钮才会启用。",
+                "axis": "height",
+                "available": 8,
+                "required": 15
+              }
+            ],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [
+              {
+                "severity": "warn",
+                "kind": "text_pressure",
+                "class_name": "QLabel",
+                "object_name": "StateViewTitle",
+                "text": "等待连接",
+                "axis": "height",
+                "available": 9,
+                "required": 17
+              },
+              {
+                "severity": "warn",
+                "kind": "text_pressure",
+                "class_name": "QLabel",
+                "object_name": "StateViewDetail",
+                "text": "目标尚未连接。可先填写请求参数；连接成功后发送按钮才会启用。",
+                "axis": "height",
+                "available": 8,
+                "required": 15
+              }
+            ],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 576,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 337,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "mqtt_client",
+          "module_name": "MQTT 客户端",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\mqtt_client-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\mqtt_client-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "MqttClientPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 650
+              },
+              "size": {
+                "width": 662,
+                "height": 650
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 650
+              },
+              "minimum_size_hint": {
+                "width": 443,
+                "height": 628
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 278,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "MqttClientTabs",
+              "tab_count": 3,
+              "current_index": 0,
+              "current_tab": "连接配置",
+              "tabs": [
+                "连接配置",
+                "主题订阅",
+                "负载与预设"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 103,
+                "width": 624,
+                "height": 503
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 504,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 278,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 278,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "mqtt_server",
+          "module_name": "MQTT 服务端",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\mqtt_server-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\mqtt_server-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "MqttServerPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 575
+              },
+              "size": {
+                "width": 662,
+                "height": 575
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 575
+              },
+              "minimum_size_hint": {
+                "width": 453,
+                "height": 572
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 203,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "MqttServerTabs",
+              "tab_count": 2,
+              "current_index": 0,
+              "current_tab": "监听配置",
+              "tabs": [
+                "监听配置",
+                "发布与负载"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 103,
+                "width": 624,
+                "height": 428
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 504,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 203,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 203,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "tcp_client",
+          "module_name": "TCP 客户端",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\tcp_client-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\tcp_client-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 529,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "TcpClientPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 673
+              },
+              "size": {
+                "width": 662,
+                "height": 673
+              },
+              "size_hint": {
+                "width": 529,
+                "height": 673
+              },
+              "minimum_size_hint": {
+                "width": 473,
+                "height": 651
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 301,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "TcpClientTabs",
+              "tab_count": 2,
+              "current_index": 0,
+              "current_tab": "连接配置",
+              "tabs": [
+                "连接配置",
+                "发送与预设"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 88,
+                "width": 624,
+                "height": 541
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 529,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 301,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 529,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 301,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "tcp_server",
+          "module_name": "TCP 服务端",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\tcp_server-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\tcp_server-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "TcpServerPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 575
+              },
+              "size": {
+                "width": 662,
+                "height": 575
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 575
+              },
+              "minimum_size_hint": {
+                "width": 473,
+                "height": 572
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 203,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "TcpServerTabs",
+              "tab_count": 2,
+              "current_index": 0,
+              "current_tab": "监听配置",
+              "tabs": [
+                "监听配置",
+                "发送与目标"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 103,
+                "width": 624,
+                "height": 428
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 504,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 203,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 504,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 203,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "udp_lab",
+          "module_name": "UDP 工作台",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\udp_lab-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\udp_lab-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 529,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "UdpPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 688
+              },
+              "size": {
+                "width": 662,
+                "height": 688
+              },
+              "size_hint": {
+                "width": 529,
+                "height": 688
+              },
+              "minimum_size_hint": {
+                "width": 473,
+                "height": 666
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 316,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "UdpTabs",
+              "tab_count": 2,
+              "current_index": 0,
+              "current_tab": "地址配置",
+              "tabs": [
+                "地址配置",
+                "发送与预设"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 103,
+                "width": 624,
+                "height": 541
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 529,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 316,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 529,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 316,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "packet_inspector",
+          "module_name": "报文分析台",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\packet_inspector-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\packet_inspector-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QFrame",
+              "object_name": "Panel",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 423,
+                "height": 427
+              },
+              "minimum_size_hint": {
+                "width": 423,
+                "height": 293
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "QFrame",
+              "object_name": "Panel",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 423,
+                "height": 427
+              },
+              "minimum_size_hint": {
+                "width": 423,
+                "height": 293
+              },
+              "visible": true
+            }
+          },
+          "tabs": [],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 0,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": []
+          }
+        },
+        {
+          "module_key": "register_monitor",
+          "module_name": "寄存器监视",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\register_monitor-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\register_monitor-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 550,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "RegisterMonitorPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 474
+              },
+              "size": {
+                "width": 662,
+                "height": 474
+              },
+              "size_hint": {
+                "width": 550,
+                "height": 474
+              },
+              "minimum_size_hint": {
+                "width": 534,
+                "height": 471
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 102,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "RegisterMonitorTabs",
+              "tab_count": 2,
+              "current_index": 0,
+              "current_tab": "点位配置",
+              "tabs": [
+                "点位配置",
+                "解码预览"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 73,
+                "width": 624,
+                "height": 382
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 550,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 102,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 550,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 102,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "automation_rules",
+          "module_name": "自动化规则",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\automation_rules-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\automation_rules-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 516,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "AutomationRulesPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 641
+              },
+              "size": {
+                "width": 662,
+                "height": 641
+              },
+              "size_hint": {
+                "width": 516,
+                "height": 656
+              },
+              "minimum_size_hint": {
+                "width": 452,
+                "height": 638
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 269,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [
+            {
+              "object_name": "AutomationRulesTabs",
+              "tab_count": 2,
+              "current_index": 0,
+              "current_tab": "规则编辑",
+              "tabs": [
+                "规则编辑",
+                "运行安全"
+              ],
+              "geometry": {
+                "x": 19,
+                "y": 123,
+                "width": 624,
+                "height": 499
+              }
+            },
+            {
+              "object_name": "AutomationActionTabs",
+              "tab_count": 3,
+              "current_index": 0,
+              "current_tab": "回放计划",
+              "tabs": [
+                "回放计划",
+                "设备扫描",
+                "自动响应"
+              ],
+              "geometry": {
+                "x": 15,
+                "y": 65,
+                "width": 592,
+                "height": 104
+              }
+            }
+          ],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 516,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 269,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 516,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 269,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "script_console",
+          "module_name": "脚本控制台",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\script_console-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\script_console-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 364,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "ScriptConsolePanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 669
+              },
+              "size": {
+                "width": 662,
+                "height": 669
+              },
+              "size_hint": {
+                "width": 364,
+                "height": 669
+              },
+              "minimum_size_hint": {
+                "width": 349,
+                "height": 428
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 297,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 364,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 297,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 364,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 297,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "data_tools",
+          "module_name": "数据工具",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\data_tools-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\data_tools-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 328,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "DataToolsPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 580
+              },
+              "size": {
+                "width": 662,
+                "height": 580
+              },
+              "size_hint": {
+                "width": 328,
+                "height": 595
+              },
+              "minimum_size_hint": {
+                "width": 286,
+                "height": 342
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 208,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 328,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 208,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 328,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 208,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        },
+        {
+          "module_key": "network_tools",
+          "module_name": "网络诊断",
+          "screenshots": {
+            "window": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\network_tools-window.png",
+            "panel": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\a-ultimate-v7\\after-p1-02-1280\\screenshots\\1280x800\\network_tools-panel.png"
+          },
+          "panel": {
+            "wrapper": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 411,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true
+            },
+            "root": {
+              "class_name": "NetworkToolsPanel",
+              "object_name": "",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 645
+              },
+              "size": {
+                "width": 662,
+                "height": 645
+              },
+              "size_hint": {
+                "width": 411,
+                "height": 645
+              },
+              "minimum_size_hint": {
+                "width": 380,
+                "height": 404
+              },
+              "visible": true
+            },
+            "viewport": {
+              "x": 0,
+              "y": 0,
+              "width": 662,
+              "height": 372
+            },
+            "scrollbars": {
+              "vertical_maximum": 273,
+              "horizontal_maximum": 0
+            }
+          },
+          "tabs": [],
+          "splitters": [],
+          "overflow_summary": {
+            "severity": "clean",
+            "issue_count": 0,
+            "vertical_scroll_area_count": 1,
+            "horizontal_scroll_area_count": 0,
+            "scroll_areas": [
+              {
+                "class_name": "QScrollArea",
+                "object_name": "PanelScrollArea",
+                "geometry": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 671,
+                  "height": 372
+                },
+                "size": {
+                  "width": 671,
+                  "height": 372
+                },
+                "size_hint": {
+                  "width": 411,
+                  "height": 384
+                },
+                "minimum_size_hint": {
+                  "width": 55,
+                  "height": 55
+                },
+                "visible": true,
+                "viewport": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 662,
+                  "height": 372
+                },
+                "vertical_scroll_maximum": 273,
+                "horizontal_scroll_maximum": 0
+              }
+            ],
+            "text_pressure_count": 0,
+            "text_pressure_examples": [],
+            "tab_pressure_count": 0,
+            "tab_pressure_examples": [],
+            "issues": [],
+            "wrapper_scroll_area": {
+              "class_name": "QScrollArea",
+              "object_name": "PanelScrollArea",
+              "geometry": {
+                "x": 0,
+                "y": 0,
+                "width": 671,
+                "height": 372
+              },
+              "size": {
+                "width": 671,
+                "height": 372
+              },
+              "size_hint": {
+                "width": 411,
+                "height": 384
+              },
+              "minimum_size_hint": {
+                "width": 55,
+                "height": 55
+              },
+              "visible": true,
+              "viewport": {
+                "x": 0,
+                "y": 0,
+                "width": 662,
+                "height": 372
+              },
+              "vertical_scroll_maximum": 273,
+              "horizontal_scroll_maximum": 0
+            }
+          }
+        }
+      ],
+      "severity": "warn"
+    }
+  ]
+}

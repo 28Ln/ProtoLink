@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="700" viewBox="0 0 1200 700">
+  <style>
+    .bg { fill:#090C0F; }
+    .panel { fill:#10151A; stroke:#1D252D; stroke-width:1; }
+    .sub { fill:#0E1318; stroke:#1D252D; stroke-width:1; }
+    .dock { fill:#0C1014; stroke:#2A343E; stroke-width:1; }
+    .accent { fill:#D7A05C; }
+    .accentline { stroke:#D7A05C; stroke-width:1; fill:none; }
+    .txt { fill:#E7EDF3; font-family:Segoe UI,Microsoft YaHei UI,sans-serif; }
+    .muted { fill:#8D9AA7; font-family:Segoe UI,Microsoft YaHei UI,sans-serif; }
+    .dim { fill:#6E7C89; font-family:Consolas,monospace; }
+    .mono { fill:#B9C8D6; font-family:Consolas,monospace; }
+    .green { fill:#57A982; font-family:Consolas,monospace; }
+    .label { fill:#D7A05C; font-family:Consolas,monospace; font-size:11px; }
+  </style>
+  <rect class="bg" width="1200" height="700"/>
+  <text x="28" y="32" class="txt" font-size="18" font-weight="700">ProtoLink A v2 · 壳层尺寸图</text>
+  <text x="28" y="53" class="muted" font-size="11">参考 1440×900 · 最小 1180×760 · 侧栏 226/64 · 1px 边框 · 无阴影</text>
+
+  <!-- frame -->
+  <rect x="28" y="72" width="1144" height="596" class="panel"/>
+  <rect x="28" y="72" width="1144" height="50" class="sub"/>
+  <text x="46" y="102" class="txt" font-size="13" font-weight="700">ProtoLink</text>
+  <text x="138" y="102" class="dim" font-size="10">v0.2.5 · 默认工作区 / 协议调试</text>
+  <rect x="910" y="84" width="82" height="25" class="sub"/>
+  <text x="922" y="101" class="dim" font-size="9">LINK 02 · RX 184k</text>
+  <rect x="1002" y="84" width="70" height="25" class="sub"/>
+  <text x="1012" y="101" class="dim" font-size="9">MEM 84%</text>
+  <text x="1092" y="101" class="dim" font-size="9">—  ▢  ×</text>
+  <text x="1040" y="67" class="label" font-size="9">50</text>
+
+  <!-- sidebar -->
+  <rect x="28" y="122" width="226" height="518" class="sub"/>
+  <text x="44" y="146" class="dim" font-size="9">当前工作区 · LOCAL</text>
+  <text x="44" y="166" class="txt" font-size="12" font-weight="600">默认工作区</text>
+  <text x="44" y="184" class="dim" font-size="9">…\ProtoLink\workspace</text>
+  <line x1="28" y1="196" x2="254" y2="196" stroke="#1D252D"/>
+  <text x="44" y="218" class="dim" font-size="9">工作台 · 00</text>
+  <text x="44" y="236" class="txt" font-size="11">▦ 工作台总览</text>
+  <text x="44" y="262" class="dim" font-size="9">传输链路 · 01</text>
+  <text x="44" y="280" class="txt" font-size="11">◫ 串口工作台</text>
+  <text x="44" y="298" class="txt" font-size="11">◎ TCP 客户端 / 服务端</text>
+  <text x="44" y="316" class="txt" font-size="11">◌ UDP / MQTT 客户端 / 服务端</text>
+  <text x="44" y="342" class="dim" font-size="9">协议调试 · 02</text>
+  <text x="44" y="360" class="txt" font-size="11">∿ Modbus RTU / TCP</text>
+  <text x="44" y="378" class="txt" font-size="11">▤ 寄存器监视</text>
+  <text x="44" y="404" class="dim" font-size="9">自动化 · 03</text>
+  <text x="44" y="422" class="txt" font-size="11">☷ 自动化规则 / 脚本控制台</text>
+  <text x="44" y="448" class="dim" font-size="9">共享能力 · 04</text>
+  <text x="44" y="466" class="txt" font-size="11">▥ 报文分析 / 数据工具 / 网络诊断</text>
+  <text x="218" y="628" class="dim" font-size="9">226</text>
+
+  <!-- body -->
+  <text x="270" y="142" class="dim" font-size="9">协议调试 · Modbus TCP 调试台 · 会话 TCP-C-01</text>
+  <text x="270" y="164" class="txt" font-size="21" font-weight="700">Modbus TCP 调试台</text>
+  <text x="270" y="184" class="muted" font-size="10">请求组包、链路发送、解析与寄存器监视共用同一会话上下文。</text>
+  <rect x="1080" y="128" width="76" height="22" class="sub"/>
+  <text x="1090" y="143" class="green" font-size="9">● 已连接 · RTT 12ms</text>
+  <rect x="1058" y="158" width="50" height="25" class="sub"/><rect x="1114" y="158" width="42" height="25" class="sub"/>
+  <rect x="1120" y="158" width="36" height="25" fill="#D7A05C"/><text x="1124" y="174" font-size="9" fill="#1A1207">发送</text>
+
+  <rect x="270" y="196" width="840" height="38" class="sub"/>
+  <text x="284" y="220" class="txt" font-size="11">01 请求配置</text>
+  <line x1="280" y1="230" x2="356" y2="230" class="accentline"/>
+  <text x="385" y="220" class="muted" font-size="10">02 预览与解析</text><text x="505" y="220" class="muted" font-size="10">03 回放与导出</text>
+  <text x="1044" y="220" class="dim" font-size="9">协议调试 · TCP-C-01</text>
+  <text x="1032" y="253" class="label" font-size="9">38</text>
+
+  <rect x="270" y="242" width="840" height="24" class="sub"/>
+  <text x="284" y="258" class="dim" font-size="9">页面状态</text>
+  <rect x="348" y="246" width="34" height="16" fill="#3A2A18" stroke="#4A3A24"/><text x="354" y="257" class="accent" font-size="8">正常</text>
+  <text x="394" y="258" class="muted" font-size="9">空</text><text x="420" y="258" class="muted" font-size="9">等待</text><text x="454" y="258" class="muted" font-size="9">处理中</text><text x="500" y="258" class="muted" font-size="9">异常</text>
+  <text x="1032" y="258" class="label" font-size="9">28</text>
+
+  <!-- workarea -->
+  <rect x="270" y="276" width="548" height="294" class="panel"/>
+  <rect x="270" y="276" width="548" height="32" class="sub"/>
+  <text x="284" y="296" class="txt" font-size="11">请求配置</text><text x="780" y="296" class="dim" font-size="9">TCP-C-01 · UNIT 1</text>
+  <rect x="284" y="320" width="160" height="24" class="sub"/><rect x="454" y="320" width="160" height="24" class="sub"/><rect x="624" y="320" width="180" height="24" class="sub"/>
+  <rect x="284" y="366" width="520" height="24" class="sub"/>
+  <rect x="284" y="406" width="520" height="58" class="sub"/><text x="296" y="438" class="mono" font-size="10">00 01 00 00 00 06 01 03 00 00 00 0A</text>
+  <rect x="284" y="482" width="520" height="60" class="sub"/><text x="296" y="504" class="muted" font-size="10">实时寄存器 · 地址 / 名称 / DEC / HEX / 更新</text>
+  <text x="782" y="286" class="label" font-size="9">1.6fr</text>
+
+  <rect x="830" y="276" width="280" height="294" class="panel"/>
+  <rect x="830" y="276" width="280" height="32" class="sub"/><text x="842" y="296" class="txt" font-size="11">链路上下文</text><text x="1068" y="296" class="dim" font-size="9">SESSION</text>
+  <text x="842" y="324" class="muted" font-size="9">本地端点</text><text x="1058" y="324" class="mono" font-size="9">192.168.1.100:53422</text>
+  <text x="842" y="344" class="muted" font-size="9">远端端点</text><text x="1058" y="344" class="mono" font-size="9">192.168.1.10:502</text>
+  <text x="842" y="364" class="muted" font-size="9">往返延迟</text><text x="1064" y="364" class="green" font-size="9">12 ms</text>
+  <text x="842" y="384" class="muted" font-size="9">收发帧</text><text x="1024" y="384" class="mono" font-size="9">92,160 / 92,160</text>
+  <text x="842" y="404" class="muted" font-size="9">内存</text><text x="1024" y="404" class="accent" font-size="9">84% · 512 MB</text>
+  <path d="M842 452 L860 440 L878 446 L896 432 L914 438 L932 428 L950 436 L968 430 L986 440 L1004 426 L1022 434 L1040 428 L1058 438 L1076 432 L1094 436" stroke="#6FA7C7" stroke-width="1" fill="none"/>
+  <text x="844" y="476" class="dim" font-size="9">RTT · 最近 60 s</text>
+  <rect x="830" y="490" width="280" height="80" class="sub"/><text x="842" y="512" class="muted" font-size="9">快速动作 / 事件流</text>
+  <text x="1074" y="286" class="label" font-size="9">300 min</text>
+
+  <!-- dock -->
+  <rect x="270" y="582" width="840" height="62" class="dock"/>
+  <text x="284" y="604" class="txt" font-size="11">▤ 报文分析台</text><text x="380" y="604" class="dim" font-size="9">184,320 条 · 保留 50,000 · 渲染 8</text>
+  <rect x="896" y="592" width="48" height="18" class="sub"/><rect x="950" y="592" width="48" height="18" class="sub"/><rect x="1004" y="592" width="36" height="18" class="sub"/>
+  <text x="284" y="626" class="dim" font-size="9">时间 / 方向 / 会话 / 协议 / 摘要 / 长度 / 原始字节</text>
+  <text x="1076" y="626" class="dim" font-size="9">216 / 34</text>
+
+  <rect x="270" y="644" width="840" height="24" class="sub"/>
+  <text x="284" y="660" class="dim" font-size="9">工作区 …\ProtoLink\workspace</text><text x="552" y="660" class="green" font-size="9">● 日志写入正常</text><text x="704" y="660" class="accent" font-size="9">● 错误 1</text><text x="900" y="660" class="dim" font-size="9">缓冲 184,320 / 50,000</text><text x="1090" y="660" class="dim" font-size="9">25</text>
+
+  <text x="28" y="688" class="dim" font-size="9">All measurements in CSS px at 100% DPI. Radius: control 2 / panel 3. Border: 1px. No shadow.</text>
+</svg>

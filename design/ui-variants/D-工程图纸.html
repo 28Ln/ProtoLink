@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtoLink · 方案 D · 工程图纸</title>
+<style>
+:root{
+  --side-w:226px; --top-h:52px; --dock-h:212px; --base:12.5px;
+  --radius:2px; --radius-sm:2px; --radius-lg:3px; --pill:10px;
+  --nav-h:30px; --row-h:25px; --thumb:#232d37;
+  --mono:"Cascadia Code","JetBrains Mono",Consolas,"Courier New",monospace;
+  --sans:"Segoe UI","Microsoft YaHei UI","Microsoft YaHei","PingFang SC",sans-serif;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:var(--base)/1.45 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+::selection{background:var(--accent-soft);color:var(--text)}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:var(--thumb);border:2px solid transparent;background-clip:content-box}
+::-webkit-scrollbar-track{background:transparent}
+
+.app{height:100vh;display:grid;grid-template-columns:var(--side-w) minmax(0,1fr);grid-template-rows:var(--top-h) minmax(0,1fr) 26px;grid-template-areas:"top top" "side body" "foot foot"}
+
+/* top bar */
+.topbar{grid-area:top;display:flex;align-items:stretch;background:var(--top);border-bottom:1px solid var(--line);min-width:0}
+.brand{width:var(--side-w);flex:0 0 var(--side-w);display:flex;align-items:center;gap:9px;padding:0 14px;border-right:1px solid var(--line)}
+.mark{width:22px;height:22px;border:1px solid var(--accent);position:relative;display:grid;place-items:center;background:var(--mark-bg)}
+.mark:before,.mark:after{content:"";position:absolute;background:var(--mark-bar)}
+.mark:before{width:8px;height:1px;left:7px;top:6px;box-shadow:0 4px 0 var(--mark-bar),0 8px 0 var(--mark-bar)}
+.mark:after{width:1px;height:8px;right:-4px;top:7px;background:var(--line-strong)}
+.brand-name{font-size:15px;font-weight:650;letter-spacing:.04em}
+.brand-ver{font:10px/1 var(--mono);color:var(--dim);border:1px solid var(--line);padding:2px 4px;margin-left:2px}
+.crumbs{display:flex;align-items:center;gap:8px;padding:0 18px;min-width:0;flex:1;color:var(--muted);font-size:12px}
+.crumbs .sep{color:var(--dim)}
+.crumbs strong{color:var(--text);font-weight:600}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:0;flex:0 0 auto}
+.tick{display:flex;align-items:center;gap:7px;padding:0 14px;border-left:1px solid var(--line);font:10.5px/1 var(--mono);color:var(--muted);height:100%}
+.led{width:6px;height:6px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.led.amber{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.cmd{height:26px;display:flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface-2);color:var(--dim);padding:0 8px;margin:0 10px;font-size:11px;border-radius:var(--radius-sm)}
+.cmd kbd{font:10px var(--mono);border:1px solid var(--line-strong);padding:1px 4px;color:var(--muted)}
+.search{height:32px;display:flex;align-items:center;gap:8px;border:1px solid var(--line-strong);background:var(--input-bg);color:var(--muted);padding:0 10px;margin:0 10px;font-size:11.5px;border-radius:var(--radius-pill-ctl);min-width:248px;box-shadow:var(--shadow);text-align:left}
+.search .ico{width:14px;height:14px;color:var(--dim)}
+.search span{flex:1;text-align:left}
+.search kbd{font:10px var(--mono);border:1px solid var(--line);background:var(--surface-2);border-radius:4px;padding:2px 5px;color:var(--dim)}
+.avatar{width:30px;height:30px;border-radius:50%;border:1px solid var(--line-strong);background:var(--accent-soft);color:var(--accent);font:600 11px var(--sans);display:grid;place-items:center;margin:0 6px}
+.prompt{font:11px var(--mono);color:var(--accent)}
+.winbtn{width:38px;height:var(--top-h);border:0;border-left:1px solid var(--line);background:transparent;color:var(--muted);font-size:13px}
+.winbtn:hover{background:var(--hover);color:var(--text)}
+.winbtn.close:hover{background:var(--danger);color:#fff}
+
+/* sidebar */
+.sidebar{grid-area:side;background:var(--side);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.ws{margin:12px 12px 6px;border:1px solid var(--line);background:var(--surface);padding:9px 10px;border-radius:var(--radius-sm)}
+.ws-top{display:flex;align-items:center;justify-content:space-between;font:9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.ws-name{font-size:12.5px;font-weight:600;margin-top:6px;display:flex;align-items:center;gap:6px}
+.ws-path{font:10px/1.5 var(--mono);color:var(--dim);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav{overflow:auto;padding:4px 10px 10px;flex:1;min-height:0}
+.group{margin-top:12px}
+.group-h{display:flex;justify-content:space-between;align-items:center;padding:0 6px 5px;font:9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.group-h span.num{font:9px var(--mono);color:var(--dim)}
+.nav-item{display:flex;align-items:center;gap:9px;height:var(--nav-h);padding:0 8px;border-left:2px solid transparent;color:var(--muted);text-decoration:none;font-size:12px;position:relative;border-radius:var(--nav-radius)}
+.nav-item:hover{background:var(--hover);color:var(--text)}
+.nav-item.active{background:var(--active-bg);border-left-color:var(--accent);color:var(--text)}
+.nav-item.active .ico{color:var(--accent)}
+.nav-item .ico{width:14px;height:14px;flex:0 0 14px;color:var(--icon)}
+.nav-item .label{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-item .tag{font:9.5px/1 var(--mono);color:var(--green);border:1px solid var(--ok-line);padding:2px 4px;white-space:nowrap;border-radius:var(--radius-sm)}
+.nav-item .tag.warn{color:var(--warn);border-color:var(--warn-line)}
+.nav-item .cnt{font:9.5px var(--mono);color:var(--dim)}
+.side-foot{border-top:1px solid var(--line);padding:9px 14px 11px;display:flex;align-items:center;justify-content:space-between;color:var(--dim);font-size:10.5px}
+.side-foot .path{font:10px var(--mono);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:132px}
+
+/* body */
+.body{grid-area:body;min-width:0;min-height:0;display:grid;grid-template-rows:auto 40px minmax(0,1fr) var(--dock-h);background:var(--bg)}
+.module{padding:12px 20px 10px;border-bottom:1px solid var(--line);display:flex;gap:18px;align-items:flex-start}
+.module-main{min-width:0;flex:1}
+.eyebrow{display:flex;align-items:center;gap:8px;font:9.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.eyebrow b{color:var(--accent);font-weight:600}
+.eyebrow .dot{width:3px;height:3px;background:var(--line-strong);border-radius:50%}
+h1{margin:0;font-size:22px;line-height:1.15;font-weight:650;letter-spacing:.01em}
+.subtitle{margin:6px 0 0;color:var(--muted);font-size:12px;max-width:640px}
+.module-side{display:flex;flex-direction:column;align-items:flex-end;gap:9px;flex:0 0 auto;padding-top:2px}
+.link-state{display:flex;align-items:center;gap:8px;border:1px solid var(--ok-line);background:var(--ok-soft);padding:5px 9px;font:10.5px/1 var(--mono);border-radius:var(--radius-sm)}
+.link-state .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.link-state .state{color:var(--green)}
+.link-state .addr{color:var(--text)}
+.link-state .rtt{color:var(--dim);border-left:1px solid var(--ok-line);padding-left:8px;margin-left:2px}
+.link-state.off{border-color:var(--bad-line);background:var(--bad-soft)}
+.link-state.off .dot{background:var(--red)}
+.link-state.off .state{color:var(--red)}
+.actions{display:flex;gap:7px}
+.btn{height:28px;padding:0 11px;border:1px solid var(--line-strong);background:var(--surface-2);color:var(--text);display:inline-flex;align-items:center;gap:6px;font-size:11.5px;border-radius:var(--radius-sm);white-space:nowrap}
+.btn:hover{background:var(--hover);border-color:var(--accent-dim);color:var(--text)}
+.btn.primary{background:var(--accent);border-color:var(--accent-hi);color:var(--accent-ink);font-weight:650}
+.btn.primary:hover{background:var(--accent-hi);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--muted)}
+.btn .ico{width:13px;height:13px}
+.btn:focus-visible,.nav-item:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible{outline:1px solid var(--accent);outline-offset:1px}
+
+/* tabs */
+.tabbar{display:flex;align-items:stretch;border-bottom:1px solid var(--line);background:var(--top);padding:0 20px;gap:2px}
+.tab{border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);padding:0 13px;display:flex;align-items:center;gap:8px;font-size:12px;border-radius:var(--tab-radius) var(--tab-radius) 0 0}
+.tab .n{font:9px var(--mono);color:var(--dim);border:1px solid var(--line);padding:2px 4px;border-radius:2px}
+.tab:hover{color:var(--text);background:var(--hover)}
+.tab.active{color:var(--text);border-bottom-color:var(--accent);background:var(--surface)}
+.tab.active .n{color:var(--accent);border-color:var(--accent-line)}
+.tab .badge{font:9.5px var(--mono);color:var(--green)}
+.tab-spacer{flex:1}
+.tab-meta{display:flex;align-items:center;gap:12px;color:var(--dim);font:10px var(--mono);padding-right:2px}
+.tab-meta .item{display:flex;gap:5px;align-items:center}
+
+/* workarea */
+.workarea{min-height:0;overflow:auto;padding:12px 20px 14px;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(300px,.86fr);gap:12px;align-content:start}
+.col{display:flex;flex-direction:column;gap:12px;min-width:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);min-width:0;box-shadow:var(--shadow);position:relative}
+.card-h{height:34px;display:flex;align-items:center;gap:8px;padding:0 11px;border-bottom:1px solid var(--line);background:var(--surface-2);border-radius:var(--radius) var(--radius) 0 0}
+.card-h .idx{font:9px var(--mono);color:var(--accent);border:1px solid var(--accent-line);padding:2px 4px;border-radius:2px}
+.card-title{font-size:11.5px;font-weight:650;letter-spacing:.02em}
+.card-h .right{margin-left:auto;font:9.5px var(--mono);color:var(--dim);display:flex;gap:10px;align-items:center;white-space:nowrap}
+.card-b{padding:12px}
+.card-b.tight{padding:8px 10px}
+.mono{font-family:var(--mono)}
+.dim{color:var(--dim)}
+.muted{color:var(--muted)}
+.ok-dot{color:var(--green)}
+.accent{color:var(--accent)}
+.bad{color:var(--red)}
+.ok-text{color:var(--green)}
+
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field.span2{grid-column:span 2}
+.field label{font-size:10.5px;color:var(--muted);display:flex;justify-content:flex-start;gap:6px}
+.field label .hint{font:9px var(--mono);color:var(--dim);margin-top:1px}
+.input .unit{margin-left:auto;font:9px var(--mono);color:var(--dim);padding-left:8px}
+.input,.select{height:29px;background:var(--input-bg);border:1px solid var(--line-strong);border-radius:var(--radius-sm);padding:0 8px;display:flex;align-items:center;gap:6px;font:11.5px var(--mono);color:var(--text);min-width:0}
+.select{font-family:var(--sans);justify-content:space-between;cursor:pointer}
+.select .chev{width:12px;height:12px;color:var(--dim)}
+.input:focus,.select:focus{outline:1px solid var(--accent);border-color:var(--accent)}
+.form-foot{display:flex;align-items:center;gap:10px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
+.form-foot .note{font-size:10.5px;color:var(--dim);flex:1;min-width:0}
+.form-foot .btn{height:26px}
+
+.hex{padding:10px 11px 8px;background:var(--hex-bg);border:1px solid var(--line);margin:0 12px 10px;border-radius:var(--radius-sm)}
+.hex-ruler{display:flex;gap:2px;font:8.5px var(--mono);color:var(--dim);margin-bottom:5px;padding-left:2px}
+.hex-row{display:flex;flex-wrap:wrap;gap:4px 7px}
+.hex-g{display:flex;gap:3px;padding-right:6px;border-right:1px solid var(--line)}
+.hex-g:last-child{border-right:0}
+.byte{font:11px/1 var(--mono);color:var(--code);background:var(--hex-byte);border:1px solid var(--hex-byte-line);padding:4px 3px;min-width:22px;text-align:center;border-radius:1px}
+.byte.hi{color:var(--hex-hi-text);border-color:var(--hex-hi-line);background:var(--hex-hi-bg)}
+.hex-labels{display:flex;justify-content:space-between;margin-top:9px;font:9px var(--mono);color:var(--dim)}
+.hex-tools{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:9px;border-top:1px solid var(--line)}
+.hex-tools .spacer{flex:1}
+.icon-btn{height:24px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);padding:0 7px;display:inline-flex;align-items:center;gap:5px;font-size:10.5px;border-radius:var(--radius-sm)}
+.icon-btn:hover{color:var(--text);border-color:var(--line-strong)}
+.icon-btn .ico{width:12px;height:12px}
+
+table{width:100%;border-collapse:collapse}
+th{text-align:left;font:9px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--dim);font-weight:600;padding:6px 9px;border-bottom:1px solid var(--line);background:var(--table-head);white-space:nowrap}
+td{padding:5px 9px;border-bottom:1px solid var(--line);font-size:11px;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+tbody tr:hover{background:var(--row-hover)}
+td.num,th.num{text-align:right}
+.mono-cell{font:10.5px var(--mono);color:var(--code)}
+.up{color:var(--green)} .down{color:var(--red)} .flat{color:var(--dim)}
+.reg-wrap{max-height:198px;overflow:auto}
+.addr{color:var(--blue);font-family:var(--mono);font-size:10.5px}
+
+.link-grid{display:grid;grid-template-columns:1fr auto;gap:7px 12px;font-size:11px}
+.link-grid .k{color:var(--muted)}
+.link-grid .v{color:var(--text);font-family:var(--mono);font-size:10.5px;text-align:right}
+.link-grid .v.ok{color:var(--green)}
+.session-head{display:flex;align-items:center;gap:7px;margin-bottom:10px}
+.session-head .dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+.session-head .id{font:11px var(--mono);color:var(--text)}
+.session-head .kind{font:9px var(--mono);color:var(--dim);border:1px solid var(--line);padding:2px 4px;margin-left:auto}
+.spark{margin-top:10px;border-top:1px dashed var(--line);padding-top:8px}
+.spark-h{display:flex;justify-content:space-between;font:9px var(--mono);color:var(--dim);margin-bottom:4px}
+.spark svg{width:100%;height:30px;display:block}
+.spark-line{stroke:var(--blue);stroke-width:1}
+.spark-fill{fill:var(--blue);opacity:.07}
+.quick{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.qbtn{height:30px;display:flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);padding:0 8px;font-size:10.5px;text-align:left;border-radius:var(--radius-sm)}
+.qbtn:hover{border-color:var(--line-strong);color:var(--text);background:var(--hover)}
+.qbtn .ico{width:13px;height:13px;color:var(--accent);flex:0 0 13px}
+.events{display:flex;flex-direction:column;gap:0}
+.ev{display:grid;grid-template-columns:56px 8px 1fr;gap:7px;padding:5px 0;border-bottom:1px dashed var(--line);align-items:start}
+.ev:last-child{border-bottom:0}
+.ev .t{font:9.5px var(--mono);color:var(--dim);padding-top:1px}
+.ev .d{width:5px;height:5px;border-radius:50%;background:var(--icon);margin-top:4px}
+.ev.ok .d{background:var(--green)} .ev.warn .d{background:var(--warn)} .ev.err .d{background:var(--red)}
+.ev .tx{font-size:10.5px;color:var(--muted);line-height:1.35}
+.ev .tx b{font-weight:600;color:var(--text)}
+
+.panel-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:12px;align-items:start}
+.dump{padding:10px 12px;font:10.5px/1.85 var(--mono);background:var(--hex-bg);border:1px solid var(--line);overflow:auto;max-height:330px;border-radius:var(--radius-sm)}
+.dump-line{display:grid;grid-template-columns:34px 1fr;gap:10px}
+.dump-off{color:var(--dim)}
+.dump-bytes{color:var(--code);letter-spacing:.03em;word-spacing:.18em}
+.dump-bytes .sel{background:var(--hex-hi-bg);color:var(--hex-hi-text);border-bottom:1px solid var(--hex-hi-line)}
+.parse-tree{font-size:11px}
+.pt-row{display:grid;grid-template-columns:150px 1fr;gap:8px;padding:5px 0;border-bottom:1px dashed var(--line)}
+.pt-row:last-child{border-bottom:0}
+.pt-row .k{color:var(--muted);padding-left:10px}
+.pt-row .v{font:10.5px var(--mono);color:var(--text)}
+.pt-row.head{padding-top:8px}
+.pt-row.head .k{color:var(--accent);padding-left:0;font-weight:650;font-family:var(--sans);font-size:11px}
+.plan td{padding:7px 9px}
+.plan .sw{width:22px;height:12px;border:1px solid var(--line-strong);background:var(--input-bg);position:relative;display:inline-block;border-radius:6px;vertical-align:middle}
+.plan .sw.on{background:var(--accent-soft);border-color:var(--accent)}
+.plan .sw:after{content:"";position:absolute;width:8px;height:8px;border-radius:50%;background:var(--dim);top:1px;left:1px}
+.plan .sw.on:after{background:var(--accent);left:11px}
+.export-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:11px}
+.export-row:last-child{border-bottom:0}
+.radio{width:13px;height:13px;border:1px solid var(--line-strong);border-radius:50%;display:inline-block;position:relative}
+.radio.on{border-color:var(--accent)}
+.radio.on:after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--accent)}
+.export-row .fmt{font:10.5px var(--mono);color:var(--text)}
+.export-row .desc{color:var(--dim);font-size:10px;margin-left:auto}
+
+/* dock */
+.dock{border-top:1px solid var(--line-strong);background:var(--top);display:flex;flex-direction:column;min-height:0;overflow:hidden}
+.dock-h{height:36px;display:flex;align-items:center;gap:10px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--surface-2)}
+.dock-title{display:flex;align-items:center;gap:7px;font-size:11.5px;font-weight:650}
+.dock-title .ico{width:13px;height:13px;color:var(--accent)}
+.count{font:9.5px var(--mono);color:var(--dim);border-left:1px solid var(--line);padding-left:9px;margin-left:2px}
+.dock-tabs{display:flex;gap:1px;margin-left:8px}
+.dtab{height:24px;border:1px solid transparent;background:transparent;color:var(--muted);padding:0 9px;font-size:10.5px;border-radius:var(--radius-sm)}
+.dtab:hover{color:var(--text);background:var(--hover)}
+.dtab.active{color:var(--text);background:var(--active-bg);border-color:var(--line-strong)}
+.dock-h .right{margin-left:auto;display:flex;align-items:center;gap:6px}
+.live{display:flex;align-items:center;gap:5px;font:9.5px var(--mono);color:var(--green);padding-right:4px}
+.live .pulse{width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
+@keyframes pulse{0%,100%{opacity:1;box-shadow:0 0 0 0 var(--green-soft)}50%{opacity:.55;box-shadow:0 0 0 4px transparent}}
+.dock-filter{height:31px;display:flex;align-items:center;gap:5px;padding:0 14px;border-bottom:1px solid var(--line);background:var(--surface)}
+.chip{height:20px;border:1px solid var(--line);background:var(--surface-2);color:var(--muted);padding:0 7px;font:9.5px var(--mono);border-radius:var(--pill);display:inline-flex;align-items:center;gap:5px}
+.chip:hover{color:var(--text);border-color:var(--line-strong)}
+.chip.active{color:var(--accent);border-color:var(--accent-line);background:var(--accent-soft)}
+.chip .n{color:var(--dim)}
+.dock-filter .right{margin-left:auto;font:9.5px var(--mono);color:var(--dim);display:flex;gap:10px;align-items:center}
+.packets{flex:1;min-height:0;overflow:auto}
+.packets table{min-width:900px}
+.packets th{position:sticky;top:0;z-index:2;height:26px;padding:0 9px;font-size:8.5px}
+.packets td{height:var(--row-h);padding:0 9px;font-size:10.5px;border-bottom:1px solid var(--line)}
+.packets tbody tr:nth-child(even){background:var(--stripe)}
+.packets tbody tr:hover{background:var(--row-hover)}
+.dir{display:inline-flex;align-items:center;gap:4px;font:9.5px var(--mono)}
+.dir.tx{color:var(--blue)} .dir.rx{color:var(--green)}
+.arrow{font-size:9px}
+.sum{color:var(--text);max-width:250px;overflow:hidden;text-overflow:ellipsis}
+.sum.err{color:var(--red)}
+.badge-err{font:8.5px var(--mono);color:var(--red);border:1px solid var(--bad-line);padding:1px 4px;margin-left:5px}
+.raw{font:9.5px var(--mono);color:var(--code);max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row-flash{animation:flash 0.9s ease-out}
+@keyframes flash{0%{background:var(--accent-soft)}100%{background:transparent}}
+
+/* statusbar */
+.statusbar{grid-area:foot;background:var(--top);border-top:1px solid var(--line);display:flex;align-items:center;gap:16px;padding:0 12px;font:9.5px var(--mono);color:var(--dim);white-space:nowrap;overflow:hidden}
+.statusbar .path{max-width:38vw;overflow:hidden;text-overflow:ellipsis}
+.statusbar .mid{display:flex;gap:14px;margin-left:auto}
+.statusbar .item{display:flex;gap:5px;align-items:center}
+.statusbar .ok{color:var(--green)}
+.statusbar .warn{color:var(--warn)}
+.statusbar .sep{width:1px;height:10px;background:var(--line)}
+
+.ico{width:14px;height:14px;display:inline-block;vertical-align:-2px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+
+.toast{position:fixed;left:50%;bottom:38px;transform:translate(-50%,10px);background:var(--surface-3);border:1px solid var(--line-strong);color:var(--text);font-size:11px;padding:7px 12px;border-radius:var(--radius-sm);opacity:0;pointer-events:none;transition:.18s;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+@media (max-width:1240px){
+  .app{grid-template-columns:64px minmax(0,1fr)}
+  .brand{width:64px;flex-basis:64px;justify-content:center;padding:0}
+  .brand-name,.brand-ver,.search,.cmd,.avatar{display:none}
+  .crumbs{padding-left:14px}
+  .ws,.group-h,.nav-item .label,.nav-item .tag,.nav-item .cnt,.side-foot{display:none}
+  .nav{padding:6px}
+  .nav-item{justify-content:center;height:38px;border-left:0;border-bottom:1px solid var(--line);margin:0}
+  .nav-item.active{border-left:0;border-bottom-color:var(--accent)}
+  .nav-item .ico{width:16px;height:16px}
+  .module{flex-wrap:wrap}
+  .module-side{flex-direction:row;align-items:center;width:100%;justify-content:space-between}
+  .workarea{grid-template-columns:1fr}
+  .col.context{display:grid;grid-template-columns:1fr 1fr;grid-column:1}
+  .body{grid-template-rows:auto 40px minmax(0,1fr) 220px}
+}
+@media (max-width:900px){
+  .form{grid-template-columns:1fr 1fr}
+  .col.context{grid-template-columns:1fr}
+  .tab-meta{display:none}
+}
+
+
+:root{
+  --bg:#F2EFE6; --top:#F7F4EC; --side:#EDE8DC; --surface:#FBF9F3; --surface-2:#F5F1E7; --surface-3:#FBF7EE;
+  --line:#D7D0BF; --line-strong:#BFB6A1; --text:#1E2A24; --muted:#5F6B61; --dim:#8A8577;
+  --accent:#0E5A4A; --accent-hi:#0B4639; --accent-ink:#FBF9F3; --accent-soft:#E4EDE7; --accent-line:#A9C2B4; --accent-dim:#7E9C8B;
+  --blue:#2F5D7C; --green:#2F7D5B; --red:#B23A2E; --warn:#C25E2E; --warn-line:#E3BFA6; --warn-soft:#F8EADF;
+  --ok-soft:#E8F0E9; --ok-line:#A9C2B4; --bad-soft:#F6E4DF; --bad-line:#DCA79D;
+  --hover:#E8E2D5; --active-bg:#E4EDE7; --input-bg:#FBF9F3; --table-head:#F0EBDF; --stripe:#F7F3E9; --row-hover:#F2EDE1;
+  --code:#3B4A42; --icon:#6B7267; --danger:#8E2F25;
+  --hex-bg:#F7F3E9; --hex-byte:#FBF9F3; --hex-byte-line:#D7D0BF; --hex-hi-bg:#F8EADF; --hex-hi-line:#D9A87F; --hex-hi-text:#9A471F;
+  --green-soft:rgba(47,125,91,.10); --radius-pill-ctl:0; --nav-radius:0; --tab-radius:0;
+  --mark-bg:#0E5A4A; --mark-bar:#F7F4EC; --thumb:#BFB6A1; --shadow:2px 2px 0 rgba(30,42,36,.06);
+}
+body{font-size:13px}
+.app{grid-template-columns:236px minmax(0,1fr);grid-template-rows:56px minmax(0,1fr) 26px;background:linear-gradient(rgba(30,42,36,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(30,42,36,.025) 1px,transparent 1px),var(--bg);background-size:24px 24px}
+.brand{width:236px;flex-basis:236px;border-right:1px solid #D7D0BF;padding-left:16px}
+.mark{width:24px;height:24px;border:0;border-radius:0}
+.mark:before{left:7px;top:7px;width:9px}
+.mark:after{right:-4px;top:8px;background:#F7F4EC}
+.brand-name{font-size:17px;letter-spacing:.06em;font-weight:700}
+.brand-ver{border:0;background:#EDE8DC;padding:3px 5px;border-radius:0;color:#5F6B61}
+.crumbs{font-size:12px;letter-spacing:.02em}
+.tick{border-left:1px solid #D7D0BF;font-size:10px;letter-spacing:.04em}
+.led{border-radius:1px;box-shadow:none}
+.cmd{height:28px;border-radius:0;background:#FBF9F3;border-color:#BFB6A1;color:#5F6B61}
+.cmd kbd{border-radius:0;background:#F0EBDF}
+.winbtn{width:38px;height:56px;border-left:1px solid #D7D0BF;color:#8A8577}
+.winbtn.close:hover{background:#8E2F25;color:#FBF9F3}
+.sidebar{background:#EDE8DC;border-right:1px solid #D7D0BF}
+.ws{margin:13px 12px 7px;background:#F7F4EC;border-color:#D7D0BF;border-radius:0;box-shadow:none;padding:10px}
+.ws-top{letter-spacing:.16em;font-size:9px;color:#8A8577}
+.ws-name{font-size:13px;margin-top:7px;letter-spacing:.02em}
+.ws-path{font-size:9.5px}
+.nav{padding:2px 10px 10px}
+.group{margin-top:13px}
+.group-h{padding:0 6px 5px;letter-spacing:.16em;font-size:9.5px;color:#8A8577;border-bottom:1px solid #D7D0BF;margin-bottom:3px}
+.group-h span.num{font-size:9px;color:#BFB6A1}
+.nav-item{height:31px;padding:0 7px;border-left:2px solid transparent;font-size:12.5px}
+.nav-item:hover{background:#E8E2D5}
+.nav-item.active{background:#F7F4EC;border-left-color:#0E5A4A;color:#1E2A24}
+.nav-item.active .ico{color:#0E5A4A}
+.nav-item .tag{border-radius:0;background:#E8F0E9;border-color:#A9C2B4;color:#2F7D5B;padding:2px 5px}
+.nav-item .tag.warn{background:#F8EADF;border-color:#E3BFA6;color:#C25E2E}
+.side-foot{border-top:1px solid #D7D0BF;background:#EDE8DC;color:#6B7267}
+.module{padding:14px 22px 11px;background:rgba(251,249,243,.55)}
+.eyebrow{letter-spacing:.18em;font-size:9.5px;color:#8A8577;margin-bottom:7px}
+.eyebrow b{color:#0E5A4A;letter-spacing:.2em}
+h1{font-size:25px;font-weight:700;letter-spacing:.01em;color:#1E2A24}
+.subtitle{font-size:12.5px;margin-top:6px;color:#5F6B61;max-width:700px}
+.module-side{gap:9px}
+.link-state{border-radius:0;background:#E8F0E9;border-color:#A9C2B4;padding:5px 9px}
+.link-state .dot{border-radius:1px}
+.link-state .rtt{border-left:1px solid #A9C2B4}
+.btn{height:30px;border-radius:0;background:#FBF9F3;border-color:#BFB6A1;font-size:12px;box-shadow:1px 1px 0 rgba(30,42,36,.06)}
+.btn:hover{background:#F2EDE1;border-color:#0E5A4A;color:#0E5A4A}
+.btn.primary{background:#0E5A4A;border-color:#0B4639;color:#FBF9F3}
+.btn.primary:hover{background:#0B4639;color:#FBF9F3}
+.btn.ghost{background:transparent;border-color:#BFB6A1;color:#5F6B61}
+.tabbar{height:42px;background:#F7F4EC;border-bottom:1px solid #BFB6A1;padding:0 22px}
+.tab{font-size:12.5px;padding:0 14px}
+.tab .n{border:1px solid #D7D0BF;border-radius:0;background:#F0EBDF;color:#8A8577}
+.tab.active{background:#FBF9F3;border-bottom-color:#0E5A4A}
+.tab.active .n{background:#E4EDE7;border-color:#A9C2B4;color:#0E5A4A}
+.tab .badge{color:#2F7D5B}
+.tab-meta{font-size:9.5px}
+.workarea{padding:14px 22px 16px;gap:14px;grid-template-columns:minmax(0,1.6fr) minmax(300px,.86fr)}
+.col{gap:14px}
+.card{border-radius:0;border-color:#D7D0BF;background:#FBF9F3;box-shadow:2px 2px 0 rgba(30,42,36,.05)}
+.card-h{height:36px;background:#F5F1E7;border-bottom:1px solid #BFB6A1;border-radius:0;padding:0 12px}
+.card-h .idx{border:0;background:#0E5A4A;color:#F7F4EC;border-radius:0;padding:3px 5px;font-weight:600}
+.card-title{font-size:12px;letter-spacing:.04em}
+.card-h .right{color:#8A8577}
+.card-b{padding:12px 14px}
+.form{gap:9px 13px}
+.field label{font-size:10.5px;color:#5F6B61;letter-spacing:.02em}
+.input,.select{height:31px;border-radius:0;background:#FBF9F3;border-color:#BFB6A1}
+.input:focus,.select:focus{outline:2px solid rgba(14,90,74,.25);border-color:#0E5A4A}
+.form-foot{margin-top:13px;padding-top:11px;border-top:1px solid #D7D0BF}
+.form-foot .btn{height:28px}
+.hex{margin:0 12px 11px;border-radius:0;background:#F7F3E9;border-color:#D7D0BF;padding:10px 11px 9px}
+.byte{border-radius:0;background:#FBF9F3;border-color:#D7D0BF;color:#3B4A42}
+.byte.hi{background:#F8EADF;border-color:#D9A87F;color:#9A471F}
+.icon-btn{border-radius:0;background:#F5F1E7;border-color:#D7D0BF;height:25px}
+.icon-btn:hover{border-color:#0E5A4A;color:#0E5A4A}
+th{background:#F0EBDF;border-bottom:1px solid #BFB6A1;padding:7px 9px;color:#6B7267}
+td{padding:6px 9px;border-bottom:1px solid #E4DED0;font-size:11.5px}
+.reg-wrap{max-height:200px}
+.link-grid{gap:8px 12px}
+.session-head .kind{border-radius:0;background:#F5F1E7;border-color:#D7D0BF}
+.spark{border-top:1px solid #D7D0BF;padding-top:9px}
+.qbtn{height:32px;border-radius:0;background:#F5F1E7;border-color:#D7D0BF;font-size:10.5px}
+.qbtn:hover{background:#E4EDE7;border-color:#A9C2B4;color:#0E5A4A}
+.ev{border-bottom:1px solid #E4DED0;padding:6px 0}
+.pt-row{border-bottom:1px solid #E4DED0;padding:6px 0}
+.export-row{border-bottom:1px solid #E4DED0;padding:9px 0}
+.dock{border-top:1px solid #BFB6A1;background:#F7F4EC}
+.dock-h{height:38px;background:#F0EBDF;border-bottom:1px solid #BFB6A1;padding:0 14px}
+.dtab{height:26px;border-radius:0;font-size:10.5px}
+.dtab.active{background:#FBF9F3;border-color:#BFB6A1;color:#0E5A4A}
+.dock-filter{height:33px;background:#F7F4EC;border-bottom:1px solid #D7D0BF;padding:0 14px}
+.chip{height:22px;border-radius:0;background:#FBF9F3;border-color:#D7D0BF;font-size:9.5px;padding:0 8px}
+.chip.active{background:#E4EDE7;border-color:#A9C2B4;color:#0E5A4A}
+.packets th{height:28px;background:#F0EBDF}
+.packets td{height:28px;font-size:10.5px;border-bottom:1px solid #E4DED0}
+.packets tbody tr:nth-child(even){background:#F7F3E9}
+.packets tbody tr:hover{background:#F2EDE1}
+.raw{font-size:9.5px;color:#5F6B61}
+.statusbar{background:#EDE8DC;border-top:1px solid #BFB6A1;color:#6B7267}
+.toast{border-radius:0;background:#FBF9F3;border-color:#BFB6A1;box-shadow:2px 2px 0 rgba(30,42,36,.12)}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 16 16"><rect x="2.5" y="2.5" width="4.5" height="4.5"/><rect x="9" y="2.5" width="4.5" height="4.5"/><rect x="2.5" y="9" width="4.5" height="4.5"/><rect x="9" y="9" width="4.5" height="4.5"/></symbol>
+  <symbol id="i-serial" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h7"/><circle cx="12.5" cy="11.5" r="1"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.5"/><ellipse cx="8" cy="8" rx="2.4" ry="5.5"/><path d="M2.7 8h10.6"/></symbol>
+  <symbol id="i-server" viewBox="0 0 16 16"><rect x="2.5" y="3" width="11" height="4" rx="1"/><rect x="2.5" y="9" width="11" height="4" rx="1"/><circle cx="4.8" cy="5" r=".7"/><circle cx="4.8" cy="11" r=".7"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 16 16"><path d="M2.5 6.2a8 8 0 0 1 11 0M4.7 8.7a5 5 0 0 1 6.6 0M6.8 11a2.2 2.2 0 0 1 2.4 0"/><circle cx="8" cy="13" r=".6"/></symbol>
+  <symbol id="i-chip" viewBox="0 0 16 16"><rect x="4" y="4" width="8" height="8" rx="1"/><path d="M6 1.8v2M10 1.8v2M6 12.2v2M10 12.2v2M1.8 6h2M12.2 6h2M1.8 10h2M12.2 10h2"/></symbol>
+  <symbol id="i-wave" viewBox="0 0 16 16"><path d="M1.8 8h2l1.6-3.6 2.2 7.2 2-4.4 1.6 2.2h3"/></symbol>
+  <symbol id="i-terminal" viewBox="0 0 16 16"><rect x="2" y="3" width="12" height="10" rx="1"/><path d="M4.5 6.3l2 1.7-2 1.7M8 9.6h3.2"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 16 16"><path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11"/><circle cx="5" cy="4.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="10.5" cy="8" r="1.2" fill="currentColor" stroke="none"/><circle cx="7" cy="11.5" r="1.2" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-book" viewBox="0 0 16 16"><path d="M3 3.5h4.3c.7 0 1.2.5 1.2 1.2v8.3H4.2A1.2 1.2 0 0 0 3 14.2z"/><path d="M13 3.5H8.7c-.7 0-1.2.5-1.2 1.2v8.3h4.3A1.2 1.2 0 0 1 13 14.2z"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 16 16"><path d="M1.8 9h2.4l1.4-5 2.4 8 1.8-6 1.4 3h2.8"/></symbol>
+  <symbol id="i-search" viewBox="0 0 16 16"><circle cx="6.8" cy="6.8" r="4"/><path d="M9.8 9.8l3.4 3.4"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><path d="M8 1.6v2M8 12.4v2M1.6 8h2M12.4 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M12.5 3.5l-1.4 1.4M4.9 11.1l-1.4 1.4"/></symbol>
+  <symbol id="i-play" viewBox="0 0 16 16"><path d="M5 3.2l7.2 4.8L5 12.8z"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 16 16"><path d="M5.2 3v10M10.8 3v10"/></symbol>
+  <symbol id="i-download" viewBox="0 0 16 16"><path d="M8 2v8M4.8 7.2L8 10.4l3.2-3.2M2.8 13.2h10.4"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 16 16"><path d="M2.2 3.2h11.6l-4.4 5.2v4.6l-2.8-1.4v-3.2z"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><rect x="5.5" y="5.5" width="8" height="8" rx="1"/><path d="M10.5 5.5V3.5A1 1 0 0 0 9.5 2.5h-6A1 1 0 0 0 2.5 3.5v6A1 1 0 0 0 3.5 10.5h2"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 16 16"><path d="M8.8 1.8L3.5 9h4l-.8 5.2 5.5-7.4h-4z"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4"/></symbol>
+  <symbol id="i-x" viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 16 16"><path d="M2.5 13.5V2.5M2.5 13.5h11M5 11l2.4-3.4 2.2 1.8 3.4-4.6"/></symbol>
+</svg>
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <span class="brand-name">ProtoLink</span>
+      <span class="brand-ver">v0.2.5</span>
+    </div>
+    <div class="crumbs">
+      <span>默认工作区</span><span class="sep">/</span><span>协议调试</span><span class="sep">/</span><strong>Modbus TCP 调试台</strong>
+    </div>
+    <div class="top-right">
+      <div class="tick"><span class="led"></span><span>LINK 02</span></div>
+      <div class="tick"><span>RX 1,284</span><span class="sep">·</span><span>ERR 1</span></div>
+      <button class="cmd" type="button" title="命令面板（原型未接线）">检索 / 命令 <kbd>Ctrl K</kbd></button>
+      <button class="winbtn" type="button" aria-label="最小化">—</button>
+      <button class="winbtn" type="button" aria-label="最大化">▢</button>
+      <button class="winbtn close" type="button" aria-label="关闭">✕</button>
+    </div>
+  </header>
+
+  <aside class="sidebar">
+    <div class="ws">
+      <div class="ws-top"><span>当前工作区</span><span>LOCAL</span></div>
+      <div class="ws-name"><span class="led"></span>默认工作区</div>
+      <div class="ws-path" title="C:\Users\Administrator\Desktop\ProtoLink\workspace">…\ProtoLink\workspace</div>
+    </div>
+    <nav class="nav" aria-label="模块导航">
+      <div class="group">
+        <div class="group-h"><span>工作台</span><span class="num">00</span></div>
+        <a class="nav-item" href="#" data-nav="工作台总览"><svg class="ico"><use href="#i-grid"/></svg><span class="label">工作台总览</span></a>
+      </div>
+      <div class="group">
+        <div class="group-h"><span>传输链路</span><span class="num">01</span></div>
+        <a class="nav-item" href="#" data-nav="串口工作台"><svg class="ico"><use href="#i-serial"/></svg><span class="label">串口工作台</span><span class="tag">COM3</span></a>
+        <a class="nav-item" href="#" data-nav="TCP 客户端"><svg class="ico"><use href="#i-globe"/></svg><span class="label">TCP 客户端</span><span class="tag">LINK</span></a>
+        <a class="nav-item" href="#" data-nav="TCP 服务端"><svg class="ico"><use href="#i-server"/></svg><span class="label">TCP 服务端</span></a>
+        <a class="nav-item" href="#" data-nav="UDP 工作台"><svg class="ico"><use href="#i-wifi"/></svg><span class="label">UDP 工作台</span></a>
+        <a class="nav-item" href="#" data-nav="MQTT 客户端"><svg class="ico"><use href="#i-wifi"/></svg><span class="label">MQTT 客户端</span></a>
+        <a class="nav-item" href="#" data-nav="MQTT 服务端"><svg class="ico"><use href="#i-server"/></svg><span class="label">MQTT 服务端</span></a>
+      </div>
+      <div class="group">
+        <div class="group-h"><span>协议调试</span><span class="num">02</span></div>
+        <a class="nav-item" href="#" data-nav="Modbus RTU 调试台"><svg class="ico"><use href="#i-wave"/></svg><span class="label">Modbus RTU</span></a>
+        <a class="nav-item active" href="#" aria-current="page" data-nav="Modbus TCP 调试台"><svg class="ico"><use href="#i-wave"/></svg><span class="label">Modbus TCP</span><span class="tag">LIVE</span></a>
+        <a class="nav-item" href="#" data-nav="寄存器监视"><svg class="ico"><use href="#i-chip"/></svg><span class="label">寄存器监视</span><span class="cnt">10</span></a>
+      </div>
+      <div class="group">
+        <div class="group-h"><span>自动化</span><span class="num">03</span></div>
+        <a class="nav-item" href="#" data-nav="自动化规则"><svg class="ico"><use href="#i-sliders"/></svg><span class="label">自动化规则</span><span class="tag warn">3 RUN</span></a>
+        <a class="nav-item" href="#" data-nav="脚本控制台"><svg class="ico"><use href="#i-terminal"/></svg><span class="label">脚本控制台</span></a>
+      </div>
+      <div class="group">
+        <div class="group-h"><span>共享能力</span><span class="num">04</span></div>
+        <a class="nav-item" href="#" data-nav="报文分析台"><svg class="ico"><use href="#i-activity"/></svg><span class="label">报文分析台</span><span class="cnt">1.2k</span></a>
+        <a class="nav-item" href="#" data-nav="数据工具"><svg class="ico"><use href="#i-book"/></svg><span class="label">数据工具</span></a>
+        <a class="nav-item" href="#" data-nav="网络诊断"><svg class="ico"><use href="#i-chart"/></svg><span class="label">网络诊断</span></a>
+      </div>
+    </nav>
+    <div class="side-foot">
+      <span class="path" title="C:\Users\Administrator\Desktop\ProtoLink\workspace">workspace / default</span>
+      <span class="led amber" title="本地文件写入正常"></span>
+    </div>
+  </aside>
+
+  <main class="body">
+    <section class="module">
+      <div class="module-main">
+        <div class="eyebrow"><b>协议调试</b><span class="dot"></span><span>Modbus TCP</span><span class="dot"></span><span>会话 TCP-C-01</span></div>
+        <h1>Modbus TCP 调试台</h1>
+        <p class="subtitle">请求组包、链路发送、解析与寄存器监视共用同一会话上下文；原始字节始终作为唯一事实源保留。</p>
+      </div>
+      <div class="module-side">
+        <div class="link-state" id="linkState"><span class="dot"></span><span class="state">已连接</span><span class="addr">192.168.1.10:502</span><span class="rtt">RTT 12 ms</span></div>
+        <div class="actions">
+          <button class="btn ghost" type="button" id="linkBtn">断开</button>
+          <button class="btn primary" type="button" id="sendBtn"><svg class="ico"><use href="#i-bolt"/></svg>发送请求</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="tabbar" role="tablist">
+      <button class="tab active" role="tab" data-tab="config"><span class="n">01</span>请求配置</button>
+      <button class="tab" role="tab" data-tab="parse"><span class="n">02</span>预览与解析<span class="badge">12 B</span></button>
+      <button class="tab" role="tab" data-tab="replay"><span class="n">03</span>回放与导出</button>
+      <span class="tab-spacer"></span>
+      <div class="tab-meta">
+        <span class="item"><span class="led"></span>轮询 1,000 ms</span>
+        <span class="item">单元 ID 1</span>
+        <span class="item">最近发送 14:32:18.220</span>
+      </div>
+    </div>
+
+    <div class="workarea">
+      <!-- ===== 面板 1：请求配置 ===== -->
+      <div class="col panel" data-panel="config">
+        <section class="card">
+          <div class="card-h"><span class="idx">01</span><span class="card-title">目标与从站</span><span class="right">配置已保存 <span class="ok-dot">●</span></span></div>
+          <div class="card-b">
+            <div class="form">
+              <div class="field span2"><label>目标会话 <span class="hint">TCP-C-01</span></label><div class="select">192.168.1.10:502 · 已连接<svg class="ico chev"><use href="#i-chev"/></svg></div></div>
+              <div class="field"><label>单元标识 <span class="hint">UNIT</span></label><div class="input">1</div></div>
+              <div class="field"><label>功能码</label><div class="select">03 · 读保持寄存器<svg class="ico chev"><use href="#i-chev"/></svg></div></div>
+              <div class="field"><label>起始地址 <span class="hint">0-based</span></label><div class="input">40001</div></div>
+              <div class="field"><label>寄存器数量</label><div class="input">10</div></div>
+              <div class="field"><label>轮询间隔</label><div class="input">1000<span class="unit">ms</span></div></div>
+              <div class="field"><label>响应超时</label><div class="input">800<span class="unit">ms</span></div></div>
+              <div class="field"><label>字节序</label><div class="select">ABCD · 大端<svg class="ico chev"><use href="#i-chev"/></svg></div></div>
+            </div>
+            <div class="form-foot">
+              <span class="note">失败重试 2 次 · 修改写入 workspace/profiles/modbus_tcp.json，并进入下一次轮询。</span>
+              <button class="btn" type="button" id="applyBtn">应用配置</button>
+              <button class="btn primary" type="button" id="pollBtn"><svg class="ico"><use href="#i-play"/></svg>开始轮询</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-h"><span class="idx">02</span><span class="card-title">请求帧预览</span><span class="right"><span>MBAP + PDU</span><span class="accent">12 B</span></div>
+          <div class="hex">
+            <div class="hex-ruler"><span style="width:52px">MBAP</span><span style="margin-left:auto">PDU · 6 B</span></div>
+            <div class="hex-row">
+              <div class="hex-g"><span class="byte">00</span><span class="byte">01</span></div>
+              <div class="hex-g"><span class="byte">00</span><span class="byte">00</span></div>
+              <div class="hex-g"><span class="byte">00</span><span class="byte">06</span></div>
+              <div class="hex-g"><span class="byte hi">01</span></div>
+              <div class="hex-g"><span class="byte hi">03</span></div>
+              <div class="hex-g"><span class="byte">00</span><span class="byte">00</span></div>
+              <div class="hex-g"><span class="byte">00</span><span class="byte">0A</span></div>
+            </div>
+            <div class="hex-labels"><span>事务 0x0001</span><span>协议 0x0000</span><span>长度 0x0006</span><span>单元 0x01</span><span>FC 0x03</span><span>起始 0x0000</span><span>数量 0x000A</span></div>
+            <div class="hex-tools">
+              <button class="icon-btn" type="button" data-copy><svg class="ico"><use href="#i-copy"/></svg>复制帧</button>
+              <button class="icon-btn" type="button"><svg class="ico"><use href="#i-play"/></svg>发送一次</button>
+              <button class="icon-btn" type="button"><svg class="ico"><use href="#i-wave"/></svg>写入抓包</button>
+              <span class="spacer"></span>
+              <span class="mono dim" style="font-size:9.5px">TCP 无 CRC · 事务自增</span>
+            </div>
+          </div>
+        </section>
+
+
+      </div>
+
+      <!-- ===== 面板 2：预览与解析 ===== -->
+      <div class="col panel" data-panel="parse" hidden>
+        <div class="panel-grid">
+          <section class="card">
+            <div class="card-h"><span class="idx">A</span><span class="card-title">字节视图 · 响应帧</span><span class="right"><span>FC 03</span><span class="ok-text">20 B</span></div>
+            <div class="dump" aria-label="十六进制字节视图">
+              <div class="dump-line"><span class="dump-off">0000</span><span class="dump-bytes">00 01 00 00 00 14 <span class="sel">01 03</span> 14 04 B0 00 FF 00 01 00 00 00 2A</span></div>
+              <div class="dump-line"><span class="dump-off">0010</span><span class="dump-bytes">FF FF 00 03 00 00 00 07 00 00 00 64 00 00 00 00</span></div>
+              <div class="dump-line"><span class="dump-off">0020</span><span class="dump-bytes dim">— 帧结束 · 事务 0x0001 · 单元 0x01 —</span></div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="card-h"><span class="idx">B</span><span class="card-title">解析树</span><span class="right">MBAP / PDU</span></div>
+            <div class="card-b" style="padding-top:6px">
+              <div class="parse-tree">
+                <div class="pt-row head"><span class="k">MBAP Header · 7 B</span><span class="v"></span></div>
+                <div class="pt-row"><span class="k">Transaction ID</span><span class="v">0x0001 · 1</span></div>
+                <div class="pt-row"><span class="k">Protocol ID</span><span class="v">0x0000 · Modbus</span></div>
+                <div class="pt-row"><span class="k">Length</span><span class="v">0x0014 · 20</span></div>
+                <div class="pt-row"><span class="k">Unit ID</span><span class="v">0x01 · 1</span></div>
+                <div class="pt-row head"><span class="k">PDU · 19 B</span><span class="v"></span></div>
+                <div class="pt-row"><span class="k">Function</span><span class="v">0x03 · Read Holding Registers</span></div>
+                <div class="pt-row"><span class="k">Byte Count</span><span class="v">0x14 · 20</span></div>
+                <div class="pt-row"><span class="k">Registers</span><span class="v">40001…40010 · 10 values</span></div>
+                <div class="pt-row"><span class="k">Integrity</span><span class="v">TCP 无 CRC · 长度闭合</span></div>
+              </div>
+              <div class="form-foot" style="margin-top:10px">
+                <span class="note">原始字节优先：解析失败时保留原始帧并记录 failure evidence。</span>
+                <button class="btn" type="button">复制解析 JSON</button>
+              </div>
+            </div>
+          </section>
+        </div>
+
+                <section class="card">
+          <div class="card-h"><span class="idx">03</span><span class="card-title">响应寄存器</span><span class="right"><span>第 128 次轮询</span><span>14:32:18.236</span></div>
+          <div class="reg-wrap">
+            <table>
+              <thead><tr><th>地址</th><th class="num">原始值</th><th class="num">HEX</th><th class="num">解码 UINT16</th><th class="num">变化</th><th>时间</th></tr></thead>
+              <tbody>
+                <tr><td class="addr">40001</td><td class="num mono-cell">1200</td><td class="num mono-cell">04 B0</td><td class="num">1200</td><td class="num up">▲ 12</td><td class="mono-cell dim">14:32:18.236</td></tr>
+                <tr><td class="addr">40002</td><td class="num mono-cell">255</td><td class="num mono-cell">00 FF</td><td class="num">255</td><td class="num flat">—</td><td class="mono-cell dim">14:32:18.236</td></tr>
+                <tr><td class="addr">40003</td><td class="num mono-cell">1</td><td class="num mono-cell">00 01</td><td class="num">1</td><td class="num flat">—</td><td class="mono-cell dim">14:32:18.236</td></tr>
+                <tr><td class="addr">40004</td><td class="num mono-cell">0</td><td class="num mono-cell">00 00</td><td class="num">0</td><td class="num flat">—</td><td class="mono-cell dim">14:32:18.236</td></tr>
+                <tr><td class="addr">40005</td><td class="num mono-cell">42</td><td class="num mono-cell">00 2A</td><td class="num">42</td><td class="num up">▲ 2</td><td class="mono-cell dim">14:32:18.236</td></tr>
+                <tr><td class="addr">40006</td><td class="num mono-cell">65535</td><td class="num mono-cell">FF FF</td><td class="num">65535</td><td class="num down">▼ 1</td><td class="mono-cell dim">14:32:18.236</td></tr>
+                <tr><td class="addr">40007</td><td class="num mono-cell">3</td><td class="num mono-cell">00 03</td><td class="num">3</td><td class="num flat">—</td><td class="mono-cell dim">14:32:18.236</td></tr>
+                <tr><td class="addr">40008</td><td class="num mono-cell">0</td><td class="num mono-cell">00 00</td><td class="num">0</td><td class="num flat">—</td><td class="mono-cell dim">14:32:18.236</td></tr>
+                <tr><td class="addr">40009</td><td class="num mono-cell">7</td><td class="num mono-cell">00 07</td><td class="num">7</td><td class="num flat">—</td><td class="mono-cell dim">14:32:18.236</td></tr>
+                <tr><td class="addr">40010</td><td class="num mono-cell">100</td><td class="num mono-cell">00 64</td><td class="num">100</td><td class="num up">▲ 5</td><td class="mono-cell dim">14:32:18.236</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 面板 3：回放与导出 ===== -->
+      <div class="col panel" data-panel="replay" hidden>
+        <section class="card">
+          <div class="card-h"><span class="idx">A</span><span class="card-title">回放计划</span><span class="right"><span>3 步</span><span>间隔 1,000 ms</span></div>
+          <table class="plan">
+            <thead><tr><th style="width:34px">启用</th><th>步骤</th><th>动作</th><th class="num">延迟</th><th>状态</th></tr></thead>
+            <tbody>
+              <tr><td><span class="sw on"></span></td><td class="mono-cell">01</td><td>读保持寄存器 40001 × 10</td><td class="num mono-cell">T+0</td><td class="ok-text">已完成</td></tr>
+              <tr><td><span class="sw on"></span></td><td class="mono-cell">02</td><td>读保持寄存器 40011 × 6</td><td class="num mono-cell">T+1000</td><td class="ok-text">已完成</td></tr>
+              <tr><td><span class="sw"></span></td><td class="mono-cell">03</td><td>写单寄存器 40002 = 255</td><td class="num mono-cell">T+2000</td><td class="dim">已跳过</td></tr>
+            </tbody>
+          </table>
+          <div class="form-foot" style="margin:10px 12px 12px">
+            <span class="note">回放计划与当前会话上下文绑定，切换会话后需重新确认目标。</span>
+            <button class="btn" type="button">装载计划</button>
+            <button class="btn primary" type="button"><svg class="ico"><use href="#i-play"/></svg>开始回放</button>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-h"><span class="idx">B</span><span class="card-title">导出</span><span class="right">保留原始字节</span></div>
+          <div class="card-b" style="padding-top:4px">
+            <div class="export-row"><span class="radio on"></span><span class="fmt">JSON</span><span class="desc">结构化帧 + 解析结果 + 会话元信息</span></div>
+            <div class="export-row"><span class="radio"></span><span class="fmt">CSV</span><span class="desc">按行导出时间、方向、摘要、原始字节</span></div>
+            <div class="export-row"><span class="radio"></span><span class="fmt">JSONL</span><span class="desc">append-only，可直接进入证据链</span></div>
+            <div class="export-row"><span class="radio"></span><span class="fmt">PCAP</span><span class="desc">当前版本不支持 · 保留为后续能力</span></div>
+            <div class="form-foot" style="margin-top:10px">
+              <span class="note">导出写入 workspace/exports，并保留 manifest。</span>
+              <button class="btn" type="button"><svg class="ico"><use href="#i-download"/></svg>导出本次会话</button>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- ===== 右侧上下文（常驻） ===== -->
+      <div class="col context">
+        <section class="card">
+          <div class="card-h"><span class="card-title">链路上下文</span><span class="right">SESSION</span></div>
+          <div class="card-b">
+            <div class="session-head"><span class="dot"></span><span class="id">TCP-C-01</span><span class="kind">TCP CLIENT</span></div>
+            <div class="link-grid">
+              <span class="k">本地端点</span><span class="v">192.168.1.100:53422</span>
+              <span class="k">远端端点</span><span class="v">192.168.1.10:502</span>
+              <span class="k">单元标识</span><span class="v">1</span>
+              <span class="k">往返延迟</span><span class="v ok">12 ms</span>
+              <span class="k">收发帧</span><span class="v">128 / 96</span>
+              <span class="k">收发字节</span><span class="v">1.6 KB / 2.1 KB</span>
+              <span class="k">异常响应</span><span class="v bad">1</span>
+              <span class="k">重连次数</span><span class="v">0</span>
+            </div>
+            <div class="spark">
+              <div class="spark-h"><span>RTT · 最近 60 s</span><span>min 9 / max 31</span></div>
+              <svg viewBox="0 0 240 30" preserveAspectRatio="none" aria-label="延迟趋势">
+                <path class="spark-line" d="M0 22 L12 19 L24 20 L36 14 L48 17 L60 12 L72 15 L84 10 L96 16 L108 13 L120 18 L132 11 L144 14 L156 9 L168 13 L180 16 L192 12 L204 15 L216 10 L228 12 L240 14" fill="none"/>
+                <path class="spark-fill" d="M0 22 L12 19 L24 20 L36 14 L48 17 L60 12 L72 15 L84 10 L96 16 L108 13 L120 18 L132 11 L144 14 L156 9 L168 13 L180 16 L192 12 L204 15 L216 10 L228 12 L240 14 L240 30 L0 30 Z"/>
+              </svg>
+            </div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-h"><span class="card-title">快速动作</span><span class="right">6</span></div>
+          <div class="card-b tight">
+            <div class="quick">
+              <button class="qbtn" type="button"><svg class="ico"><use href="#i-play"/></svg>读取保持寄存器</button>
+              <button class="qbtn" type="button"><svg class="ico"><use href="#i-bolt"/></svg>写入单寄存器</button>
+              <button class="qbtn" type="button"><svg class="ico"><use href="#i-chip"/></svg>打开寄存器监视</button>
+              <button class="qbtn" type="button"><svg class="ico"><use href="#i-download"/></svg>导出本次会话</button>
+            </div>
+          </div>
+        </section>
+        <section class="card">
+          <div class="card-h"><span class="card-title">事件流</span><span class="right">LIVE</span></div>
+          <div class="card-b" style="padding-top:4px;padding-bottom:4px">
+            <div class="events">
+              <div class="ev ok"><span class="t">14:31:52</span><span class="d"></span><span class="tx"><b>会话建立</b> · 192.168.1.10:502</span></div>
+              <div class="ev"><span class="t">14:32:08</span><span class="d"></span><span class="tx"><b>请求 #128</b> · 读 40001 × 10</span></div>
+              <div class="ev warn"><span class="t">14:32:11</span><span class="d"></span><span class="tx"><b>异常响应 02</b> · 非法数据地址</span></div>
+              <div class="ev ok"><span class="t">14:32:18</span><span class="d"></span><span class="tx"><b>轮询恢复</b> · 20 B / 12 ms</span></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- ===== 报文分析台 ===== -->
+    <section class="dock">
+      <div class="dock-h">
+        <div class="dock-title"><svg class="ico"><use href="#i-activity"/></svg>报文分析台<span class="count" id="pktCount">1,284 条 · 显示 11</span></div>
+        <div class="dock-tabs">
+          <button class="dtab active" type="button">分析</button>
+          <button class="dtab" type="button">构建</button>
+          <button class="dtab" type="button">重放</button>
+        </div>
+        <div class="right">
+          <span class="live"><span class="pulse"></span>实时</span>
+          <button class="icon-btn" type="button" id="pauseBtn"><svg class="ico"><use href="#i-pause"/></svg>暂停</button>
+          <button class="icon-btn" type="button">清空</button>
+          <button class="icon-btn" type="button"><svg class="ico"><use href="#i-download"/></svg>导出</button>
+        </div>
+      </div>
+      <div class="dock-filter">
+        <button class="chip active" type="button" data-filter="all">全部 <span class="n">11</span></button>
+        <button class="chip" type="button" data-filter="tx">TX <span class="n">5</span></button>
+        <button class="chip" type="button" data-filter="rx">RX <span class="n">6</span></button>
+        <button class="chip" type="button" data-filter="err">异常 <span class="n">1</span></button>
+        <button class="chip" type="button" data-filter="modbus">Modbus</button>
+        <div class="right"><span>自动滚动 开</span><span class="sep"></span><span>会话 TCP-C-01</span></div>
+      </div>
+      <div class="packets" id="packetScroll">
+        <table id="packetTable">
+          <thead><tr><th style="width:92px">时间</th><th style="width:46px">方向</th><th style="width:96px">会话</th><th style="width:100px">协议</th><th>摘要</th><th class="num" style="width:52px">长度</th><th>原始字节</th></tr></thead>
+          <tbody>
+            <tr data-kind="tx modbus"><td class="mono-cell">14:31:52.104</td><td><span class="dir tx"><span class="arrow">↑</span>TX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">请求 #127 · 读保持寄存器 40001 × 10</td><td class="num mono-cell">12</td><td class="raw">00 01 00 00 00 06 01 03 00 00 00 0A</td></tr>
+            <tr data-kind="rx modbus"><td class="mono-cell">14:31:52.118</td><td><span class="dir rx"><span class="arrow">↓</span>RX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">响应 #127 · 20 字节 · 10 寄存器</td><td class="num mono-cell">20</td><td class="raw">00 01 00 00 00 14 01 03 14 04 B0 00 FF …</td></tr>
+            <tr data-kind="tx modbus"><td class="mono-cell">14:31:53.106</td><td><span class="dir tx"><span class="arrow">↑</span>TX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">请求 #128 · 读保持寄存器 40001 × 10</td><td class="num mono-cell">12</td><td class="raw">00 02 00 00 00 06 01 03 00 00 00 0A</td></tr>
+            <tr data-kind="rx modbus"><td class="mono-cell">14:31:53.121</td><td><span class="dir rx"><span class="arrow">↓</span>RX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">响应 #128 · 20 字节 · 10 寄存器</td><td class="num mono-cell">20</td><td class="raw">00 02 00 00 00 14 01 03 14 04 B0 00 FF …</td></tr>
+            <tr data-kind="tx modbus"><td class="mono-cell">14:32:08.552</td><td><span class="dir tx"><span class="arrow">↑</span>TX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">写单寄存器 40002 = 255</td><td class="num mono-cell">12</td><td class="raw">00 03 00 00 00 06 01 06 00 01 00 FF</td></tr>
+            <tr data-kind="rx modbus"><td class="mono-cell">14:32:08.570</td><td><span class="dir rx"><span class="arrow">↓</span>RX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">写确认 #129 · 40002 = 255</td><td class="num mono-cell">12</td><td class="raw">00 03 00 00 00 06 01 06 00 01 00 FF</td></tr>
+            <tr data-kind="rx err modbus"><td class="mono-cell">14:32:11.903</td><td><span class="dir rx"><span class="arrow">↓</span>RX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum err">异常响应 · 非法数据地址<span class="badge-err">EX 02</span></td><td class="num mono-cell">9</td><td class="raw">00 04 00 00 00 03 01 83 02</td></tr>
+            <tr data-kind="tx modbus"><td class="mono-cell">14:32:12.004</td><td><span class="dir tx"><span class="arrow">↑</span>TX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">请求 #130 · 读保持寄存器 40003 × 3</td><td class="num mono-cell">12</td><td class="raw">00 05 00 00 00 06 01 03 00 02 00 03</td></tr>
+            <tr data-kind="rx modbus"><td class="mono-cell">14:32:12.018</td><td><span class="dir rx"><span class="arrow">↓</span>RX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">响应 #130 · 6 字节 · 3 寄存器</td><td class="num mono-cell">15</td><td class="raw">00 05 00 00 00 0D 01 03 06 00 01 00 00 00 2A</td></tr>
+            <tr data-kind="tx modbus"><td class="mono-cell">14:32:18.220</td><td><span class="dir tx"><span class="arrow">↑</span>TX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">请求 #131 · 读输入寄存器 30001 × 4</td><td class="num mono-cell">12</td><td class="raw">00 06 00 00 00 06 01 04 00 00 00 04</td></tr>
+            <tr data-kind="rx modbus"><td class="mono-cell">14:32:18.236</td><td><span class="dir rx"><span class="arrow">↓</span>RX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">响应 #131 · 8 字节 · 4 寄存器</td><td class="num mono-cell">17</td><td class="raw">00 06 00 00 00 0F 01 04 04 00 00 00 2A 00 03 …</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="statusbar">
+    <span class="path">工作区 C:\Users\Administrator\Desktop\ProtoLink\workspace</span>
+    <span class="sep"></span><span class="item">运行 02:14:36</span>
+    <div class="mid">
+      <span class="item"><span class="ok">●</span>日志写入正常</span>
+      <span class="item"><span class="warn">●</span>错误 1</span>
+      <span class="item">证据 0</span>
+      <span class="item">会话 3</span>
+      <span class="item">v0.2.5 · Windows</span>
+    </div>
+  </footer>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const toastEl = document.getElementById('toast');
+  let toastTimer;
+  function toast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(()=>toastEl.classList.remove('show'), 1800);
+  }
+
+  // 顶部 tab
+  $$('.tab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      $$('.tab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      const key = btn.dataset.tab;
+      $$('[data-panel]').forEach(p=>{ p.hidden = p.dataset.panel !== key; });
+    });
+  });
+  // 深链接：#parse / #replay 直接打开对应页签
+  const initialTab = location.hash.replace('#','');
+  const initialBtn = document.querySelector('.tab[data-tab="' + initialTab + '"]');
+  if (initialBtn) initialBtn.click();
+  // 分析台 tab（原型示范）
+  $$('.dtab').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      $$('.dtab').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      toast('原型演示：' + btn.textContent.trim() + ' 视图沿用同一报文数据源');
+    });
+  });
+  // 导航（原型不切换真实模块）
+  $$('.nav-item').forEach(a=>{
+    a.addEventListener('click', e=>{
+      e.preventDefault();
+      toast('原型仅演示 Modbus TCP 工作面 · ' + a.dataset.nav);
+    });
+  });
+  // 链路状态
+  let connected = true;
+  const linkBtn = document.getElementById('linkBtn');
+  linkBtn.addEventListener('click', ()=>{
+    connected = !connected;
+    linkBtn.textContent = connected ? '断开' : '连接';
+    const st = document.getElementById('linkState');
+    st.classList.toggle('off', !connected);
+    st.querySelector('.state').textContent = connected ? '已连接' : '已断开';
+    st.querySelector('.rtt').textContent = connected ? 'RTT 12 ms' : '—';
+  });
+  document.getElementById('sendBtn').addEventListener('click', ()=>toast('已发送请求 #132 · 12 B'));
+  document.getElementById('applyBtn').addEventListener('click', ()=>toast('配置已写入 workspace/profiles/modbus_tcp.json'));
+  const pollBtn = document.getElementById('pollBtn');
+  pollBtn.addEventListener('click', ()=>{
+    const on = pollBtn.dataset.on !== '1';
+    pollBtn.dataset.on = on ? '1' : '0';
+    pollBtn.innerHTML = on
+      ? '<svg class="ico"><use href="#i-pause"/></svg>停止轮询'
+      : '<svg class="ico"><use href="#i-play"/></svg>开始轮询';
+    toast(on ? '轮询已启动 · 1,000 ms' : '轮询已停止');
+  });
+  $$('[data-copy]').forEach(b=>b.addEventListener('click', ()=>{
+    const t = b.innerHTML;
+    b.innerHTML = '已复制';
+    setTimeout(()=>b.innerHTML = t, 1200);
+  }));
+
+  // 报文过滤
+  const rows = $$('#packetTable tbody tr');
+  $$('.chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      $$('.chip').forEach(c=>c.classList.remove('active'));
+      chip.classList.add('active');
+      const f = chip.dataset.filter;
+      rows.forEach(r=>{ r.style.display = (f === 'all' || r.dataset.kind.includes(f)) ? '' : 'none'; });
+    });
+  });
+
+  // 暂停 / 实时
+  let paused = false;
+  const pauseBtn = document.getElementById('pauseBtn');
+  pauseBtn.addEventListener('click', ()=>{
+    paused = !paused;
+    pauseBtn.innerHTML = paused
+      ? '<svg class="ico"><use href="#i-play"/></svg>继续'
+      : '<svg class="ico"><use href="#i-pause"/></svg>暂停';
+    document.querySelector('.live').style.opacity = paused ? '.4' : '1';
+  });
+  // 模拟实时行
+  const tbody = document.querySelector('#packetTable tbody');
+  const scroll = document.getElementById('packetScroll');
+  let seq = 132, rx = 1285;
+  setInterval(()=>{
+    if (paused) return;
+    const now = new Date();
+    const t = [String(now.getHours()).padStart(2,'0'), String(now.getMinutes()).padStart(2,'0'), String(now.getSeconds()).padStart(2,'0')].join(':') + '.' + String(now.getMilliseconds()).padStart(3,'0');
+    const isTx = seq % 2 === 0;
+    const tr = document.createElement('tr');
+    tr.dataset.kind = isTx ? 'tx modbus' : 'rx modbus';
+    tr.className = 'row-flash';
+    tr.innerHTML = isTx
+      ? `<td class="mono-cell">${t}</td><td><span class="dir tx"><span class="arrow">↑</span>TX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">请求 #${seq} · 读保持寄存器 40001 × 10</td><td class="num mono-cell">12</td><td class="raw">00 ${seq.toString(16).padStart(2,'0')} 00 00 00 06 01 03 00 00 00 0A</td>`
+      : `<td class="mono-cell">${t}</td><td><span class="dir rx"><span class="arrow">↓</span>RX</span></td><td class="mono-cell">TCP-C-01</td><td class="mono-cell">Modbus/TCP</td><td class="sum">响应 #${seq} · 20 字节 · 10 寄存器</td><td class="num mono-cell">20</td><td class="raw">00 ${seq.toString(16).padStart(2,'0')} 00 00 00 14 01 03 14 04 B0 00 FF …</td>`;
+    tbody.appendChild(tr);
+    if (!isTx) { seq++; rx++; }
+    else { seq++; }
+    while (tbody.children.length > 40) tbody.removeChild(tbody.firstElementChild);
+    const count = document.getElementById('pktCount');
+    count.textContent = rx.toLocaleString() + ' 条 · 显示 ' + tbody.children.length;
+    scroll.scrollTop = scroll.scrollHeight;
+  }, 4200);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+{
+  "generated_at": "2026-11-29T16:17:14",
+  "shots": [
+    {
+      "file": "states/state-empty-dark.png",
+      "page": "component",
+      "key": "empty_state",
+      "theme": "dark",
+      "state": "empty",
+      "size": "520x200",
+      "kind": "component-state",
+      "captured_at": "2026-11-29T16:17:14",
+      "evidence": "design/a-ultimate-v9/p7-production-shots/states/state-empty-dark.png",
+      "notes": "Shared EmptyState primitive; component-state, not a full-window shot."
+    },
+    {
+      "file": "states/state-waiting-dark.png",
+      "page": "component",
+      "key": "empty_state",
+      "theme": "dark",
+      "state": "waiting",
+      "size": "520x200",
+      "kind": "component-state",
+      "captured_at": "2026-11-29T16:17:14",
+      "evidence": "design/a-ultimate-v9/p7-production-shots/states/state-waiting-dark.png",
+      "notes": "Shared EmptyState primitive; component-state, not a full-window shot."
+    },
+    {
+      "file": "states/state-processing-dark.png",
+      "page": "component",
+      "key": "empty_state",
+      "theme": "dark",
+      "state": "processing",
+      "size": "520x200",
+      "kind": "component-state",
+      "captured_at": "2026-11-29T16:17:14",
+      "evidence": "design/a-ultimate-v9/p7-production-shots/states/state-processing-dark.png",
+      "notes": "Shared EmptyState primitive; component-state, not a full-window shot."
+    },
+    {
+      "file": "states/state-fault-dark.png",
+      "page": "component",
+      "key": "empty_state",
+      "theme": "dark",
+      "state": "fault",
+      "size": "520x200",
+      "kind": "component-state",
+      "captured_at": "2026-11-29T16:17:14",
+      "evidence": "design/a-ultimate-v9/p7-production-shots/states/state-fault-dark.png",
+      "notes": "Shared EmptyState primitive; component-state, not a full-window shot."
+    },
+    {
+      "file": "states/state-empty-light.png",
+      "page": "component",
+      "key": "empty_state",
+      "theme": "light",
+      "state": "empty",
+      "size": "520x200",
+      "kind": "component-state",
+      "captured_at": "2026-11-29T16:17:14",
+      "evidence": "design/a-ultimate-v9/p7-production-shots/states/state-empty-light.png",
+      "notes": "Shared EmptyState primitive; component-state, not a full-window shot."
+    },
+    {
+      "file": "states/state-waiting-light.png",
+      "page": "component",
+      "key": "empty_state",
+      "theme": "light",
+      "state": "waiting",
+      "size": "520x200",
+      "kind": "component-state",
+      "captured_at": "2026-11-29T16:17:14",
+      "evidence": "design/a-ultimate-v9/p7-production-shots/states/state-waiting-light.png",
+      "notes": "Shared EmptyState primitive; component-state, not a full-window shot."
+    },
+    {
+      "file": "states/state-processing-light.png",
+      "page": "component",
+      "key": "empty_state",
+      "theme": "light",
+      "state": "processing",
+      "size": "520x200",
+      "kind": "component-state",
+      "captured_at": "2026-11-29T16:17:14",
+      "evidence": "design/a-ultimate-v9/p7-production-shots/states/state-processing-light.png",
+      "notes": "Shared EmptyState primitive; component-state, not a full-window shot."
+    },
+    {
+      "file": "states/state-fault-light.png",
+      "page": "component",
+      "key": "empty_state",
+      "theme": "light",
+      "state": "fault",
+      "size": "520x200",
+      "kind": "component-state",
+      "captured_at": "2026-11-29T16:17:14",
+      "evidence": "design/a-ultimate-v9/p7-production-shots/states/state-fault-light.png",
+      "notes": "Shared EmptyState primitive; component-state, not a full-window shot."
+    }
+  ]
+}

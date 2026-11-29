@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="640" viewBox="0 0 1200 640">
+  <style>
+    .bg{fill:#090C0F}.card{fill:#10151A;stroke:#1D252D;stroke-width:1}
+    .head{fill:#0E1318;stroke:#1D252D;stroke-width:1}
+    .txt{fill:#E7EDF3;font-family:Segoe UI,Microsoft YaHei UI,sans-serif}
+    .muted{fill:#8D9AA7;font-family:Segoe UI,Microsoft YaHei UI,sans-serif}
+    .dim{fill:#6E7C89;font-family:Consolas,monospace}
+    .mono{fill:#B9C8D6;font-family:Consolas,monospace}
+    .green{fill:#57A982;font-family:Consolas,monospace}.warn{fill:#D7A05C;font-family:Consolas,monospace}
+    .red{fill:#D06D6D;font-family:Consolas,monospace}.blue{fill:#6FA7C7;font-family:Consolas,monospace}
+    .line{stroke:#2A343E;stroke-width:1;fill:none}
+    .arrow{stroke:#4A3A24;stroke-width:1;fill:none}
+  </style>
+  <rect class="bg" width="1200" height="640"/>
+  <text x="28" y="34" class="txt" font-size="18" font-weight="700">五状态是对象生命周期，不是页面皮肤</text>
+  <text x="28" y="55" class="muted" font-size="11">normal / empty / waiting / processing / fault · 状态变化必须同时更新状态胶囊、主操作、上下文、Dock 计数与文案。</text>
+
+  <g transform="translate(28,84)">
+    <rect width="1144" height="508" class="card"/>
+
+    <!-- normal -->
+    <rect x="42" y="48" width="240" height="124" class="head"/>
+    <text x="58" y="72" class="green" font-size="10">NORMAL</text>
+    <text x="58" y="96" class="txt" font-size="17" font-weight="650">对象健康</text>
+    <text x="58" y="118" class="muted" font-size="10">对象 / 最后成功 / 下一步</text>
+    <text x="58" y="140" class="mono" font-size="9">TCP-C-01 · RTT 12 ms</text>
+    <circle cx="252" cy="58" r="4" fill="#57A982"/>
+
+    <!-- empty -->
+    <rect x="452" y="48" width="240" height="124" class="head"/>
+    <text x="468" y="72" class="muted" font-size="10">EMPTY</text>
+    <text x="468" y="96" class="txt" font-size="17" font-weight="650">没有对象</text>
+    <text x="468" y="118" class="muted" font-size="10">为什么空 / 安全开始 / 不造假</text>
+    <text x="468" y="140" class="mono" font-size="9">NO ACTIVE OBJECT</text>
+    <circle cx="662" cy="58" r="4" fill="#6E7C89"/>
+
+    <!-- waiting -->
+    <rect x="862" y="48" width="240" height="124" class="head"/>
+    <text x="878" y="72" class="warn" font-size="10">WAITING</text>
+    <text x="878" y="96" class="txt" font-size="17" font-weight="650">等待外部 IO</text>
+    <text x="878" y="118" class="muted" font-size="10">等什么 / 多久 / 超时 / 取消</text>
+    <text x="878" y="140" class="mono" font-size="9">COM3 · 2.4 s / 8.0 s</text>
+    <circle cx="1072" cy="58" r="4" fill="#D7A05C"/>
+
+    <!-- processing -->
+    <rect x="247" y="270" width="240" height="124" class="head"/>
+    <text x="263" y="294" class="blue" font-size="10">PROCESSING</text>
+    <text x="263" y="318" class="txt" font-size="17" font-weight="650">本地任务</text>
+    <text x="263" y="340" class="muted" font-size="10">进度 / 阶段 / 部分结果 / 取消边界</text>
+    <text x="263" y="362" class="mono" font-size="9">860 / 1,284 · 62%</text>
+    <circle cx="457" cy="280" r="4" fill="#6FA7C7"/>
+
+    <!-- fault -->
+    <rect x="657" y="270" width="240" height="124" class="head"/>
+    <text x="673" y="294" class="red" font-size="10">FAULT</text>
+    <text x="673" y="318" class="txt" font-size="17" font-weight="650">对象故障</text>
+    <text x="673" y="340" class="muted" font-size="10">code / owner / boundary / evidence / recovery</text>
+    <text x="673" y="362" class="mono" font-size="9">MODBUS_EX_02 · remote-device</text>
+    <circle cx="867" cy="280" r="4" fill="#D06D6D"/>
+
+    <!-- transitions -->
+    <line x1="282" y1="170" x2="452" y2="220" class="arrow"/>
+    <text x="300" y="202" class="dim" font-size="9">无对象</text>
+    <line x1="692" y1="170" x2="620" y2="270" class="arrow"/>
+    <text x="700" y="202" class="dim" font-size="9">有对象，等待设备</text>
+    <line x1="355" y1="394" x2="250" y2="172" class="arrow"/>
+    <text x="240" y="414" class="dim" font-size="9">取消 / 完成</text>
+    <line x1="770" y1="394" x2="930" y2="172" class="arrow"/>
+    <text x="880" y="414" class="dim" font-size="9">修复 / 重试</text>
+    <line x1="500" y1="332" x2="650" y2="332" class="arrow"/>
+    <text x="526" y="322" class="dim" font-size="9">取消只丢派生索引</text>
+
+    <rect x="42" y="448" width="1060" height="34" class="head"/>
+    <text x="56" y="468" class="muted" font-size="10">统一状态信封：faultCode · owner · boundary · evidence · last success · recovery · next action</text>
+    <text x="56" y="500" class="dim" font-size="9">状态条只在原型中用于演示；生产 UI 由真实对象/任务驱动，不能用状态条冒充数据。</text>
+  </g>
+  <text x="28" y="620" class="dim" font-size="9">Reference: resources/page-specs.md · resources/copy-deck.md · screenshots/states/*</text>
+</svg>

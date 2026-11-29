@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="620" viewBox="0 0 1200 620">
+  <style>
+    .bg{fill:#090C0F}.card{fill:#10151A;stroke:#1D252D;stroke-width:1}
+    .node{fill:#0E1318;stroke:#2A343E;stroke-width:1}
+    .store{fill:#161D24;stroke:#4A3A24;stroke-width:1}
+    .txt{fill:#E7EDF3;font-family:Segoe UI,Microsoft YaHei UI,sans-serif}
+    .muted{fill:#8D9AA7;font-family:Segoe UI,Microsoft YaHei UI,sans-serif}
+    .dim{fill:#6E7C89;font-family:Consolas,monospace}
+    .mono{fill:#B9C8D6;font-family:Consolas,monospace}
+    .green{fill:#57A982;font-family:Consolas,monospace}.warn{fill:#D7A05C;font-family:Consolas,monospace}
+    .red{fill:#D06D6D;font-family:Consolas,monospace}.blue{fill:#6FA7C7;font-family:Consolas,monospace}
+    .arrow{stroke:#4A3A24;stroke-width:1;fill:none}
+  </style>
+  <rect class="bg" width="1200" height="620"/>
+  <text x="28" y="34" class="txt" font-size="18" font-weight="700">长数据管线 · 视图可以暂停，原始证据不可以丢</text>
+  <text x="28" y="55" class="muted" font-size="11">同一份原始字节驱动页面、Dock、导出与诊断；降采样只改变显示，不改证据。</text>
+
+  <!-- main flow -->
+  <g transform="translate(28,84)">
+    <rect width="1144" height="290" class="card"/>
+
+    <rect x="24" y="44" width="144" height="72" class="node"/>
+    <text x="38" y="68" class="dim" font-size="9">SOURCE</text><text x="38" y="90" class="txt" font-size="12" font-weight="600">TCP / Serial / UDP</text><text x="38" y="106" class="mono" font-size="9">raw bytes</text>
+
+    <rect x="208" y="44" width="144" height="72" class="node"/>
+    <text x="222" y="68" class="dim" font-size="9">CAPTURE</text><text x="222" y="90" class="txt" font-size="12" font-weight="600">FrameBuffer</text><text x="222" y="106" class="mono" font-size="9">batch 64 · 16 ms</text>
+
+    <rect x="392" y="34" width="168" height="92" class="store"/>
+    <text x="406" y="58" class="warn" font-size="9">EVIDENCE STORE</text><text x="406" y="80" class="txt" font-size="12" font-weight="600">24h / 500MB</text><text x="406" y="98" class="mono" font-size="9">raw + parse status</text><text x="406" y="112" class="mono" font-size="9">never dropped</text>
+
+    <rect x="600" y="44" width="144" height="72" class="node"/>
+    <text x="614" y="68" class="dim" font-size="9">VIEW MODEL</text><text x="614" y="90" class="txt" font-size="12" font-weight="600">ring buffer</text><text x="614" y="106" class="mono" font-size="9">50,000 live</text>
+
+    <rect x="784" y="34" width="168" height="92" class="node"/>
+    <text x="798" y="58" class="dim" font-size="9">VIEW</text><text x="798" y="80" class="txt" font-size="12" font-weight="600">8 rows / page</text><text x="798" y="98" class="mono" font-size="9">virtual table</text><text x="798" y="112" class="mono" font-size="9">pause view only</text>
+
+    <rect x="992" y="34" width="128" height="92" class="node"/>
+    <text x="1006" y="58" class="dim" font-size="9">EXPORT</text><text x="1006" y="80" class="txt" font-size="12" font-weight="600">JSONL / CSV</text><text x="1006" y="98" class="mono" font-size="9">streaming</text><text x="1006" y="112" class="mono" font-size="9">cancellable</text>
+
+    <line x1="168" y1="80" x2="200" y2="80" class="arrow"/><line x1="352" y1="80" x2="384" y2="80" class="arrow"/><line x1="560" y1="80" x2="592" y2="80" class="arrow"/><line x1="744" y1="80" x2="776" y2="80" class="arrow"/><line x1="952" y1="80" x2="984" y2="80" class="arrow"/>
+    <text x="238" y="76" class="dim" font-size="8">ingest</text><text x="418" y="76" class="dim" font-size="8">append</text><text x="612" y="76" class="dim" font-size="8">viewport</text><text x="800" y="76" class="dim" font-size="8">render</text><text x="982" y="76" class="dim" font-size="8">write</text>
+
+    <!-- controls -->
+    <rect x="24" y="166" width="220" height="92" class="store"/>
+    <text x="38" y="190" class="warn" font-size="9">PAUSE</text><text x="38" y="212" class="txt" font-size="12" font-weight="600">暂停视图</text><text x="38" y="230" class="muted" font-size="9">后台 +N 帧；采集继续</text><text x="38" y="246" class="mono" font-size="9">follow / return latest</text>
+
+    <rect x="270" y="166" width="220" height="92" class="store"/>
+    <text x="284" y="190" class="warn" font-size="9">DOWNSAMPLE</text><text x="284" y="212" class="txt" font-size="12" font-weight="600">1:10 显示</text><text x="284" y="230" class="muted" font-size="9">原始证据完整保留</text><text x="284" y="246" class="mono" font-size="9">MEM 84% warn</text>
+
+    <rect x="516" y="166" width="220" height="92" class="store"/>
+    <text x="530" y="190" class="warn" font-size="9">LOAD EARLIER</text><text x="530" y="212" class="txt" font-size="12" font-weight="600">更早 5,000</text><text x="530" y="230" class="muted" font-size="9">不跳滚动锚点</text><text x="530" y="246" class="mono" font-size="9">cancel safe</text>
+
+    <rect x="762" y="166" width="358" height="92" class="store"/>
+    <text x="776" y="190" class="red" font-size="9">NEVER</text><text x="776" y="212" class="txt" font-size="12" font-weight="600">静默丢弃 · 双写数据源 · 用解析替代原始</text><text x="776" y="230" class="muted" font-size="9">导出必须含 rawBytes / timestamp / sessionId / parseStatus / faultCode</text>
+    <text x="776" y="246" class="mono" font-size="9">failure = pause? no, capture continues</text>
+  </g>
+
+  <g transform="translate(28,398)">
+    <rect width="1144" height="132" class="card"/>
+    <text x="24" y="28" class="txt" font-size="12" font-weight="600">四类页面怎么用同一管线</text>
+    <text x="24" y="54" class="muted" font-size="10">request：请求帧 + 寄存器快照共用 raw；terminal：流只显示视口；matrix：点位/规则更新只触达可见行；inspector：全页 + Dock 共用同一模型。</text>
+    <text x="24" y="78" class="muted" font-size="10">任何页面切走都不应重建 FrameBuffer；任何“清空视图”都不删除证据。</text>
+    <rect x="24" y="94" width="1020" height="24" class="store"/>
+    <text x="36" y="110" class="mono" font-size="9">capture → evidence → view → pause / downsample / load-earlier / export · one source, many surfaces</text>
+  </g>
+  <text x="28" y="600" class="dim" font-size="9">Reference: design-tokens.json data.* · workflow P4-01…P4-06 · tests 388 passed baseline.</text>
+</svg>

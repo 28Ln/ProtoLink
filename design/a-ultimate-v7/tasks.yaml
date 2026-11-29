@@ -1,0 +1,494 @@
+schema: protolink-ui-workflow/v1
+project: ProtoLink
+baseline_version: "7.0"
+design_root: design/a-ultimate-v7
+production_root: .
+python_entry: protolink.app:main
+ui_framework: PySide6 6.8
+min_python: "3.11"
+target_os: Windows 10/11
+
+execution_contract:
+  rule: >
+    按 phase 顺序执行；同一 phase 内除 depends_on 外可并行。
+    每个任务只允许改 scope 内文件；改完必须跑 verify；失败则回到本任务修复，不进入下一任务。
+    设计母版只作为视觉/交互基线，生产实现必须复用现有 service 和 catalog，不重写业务。
+  forbidden:
+    - 用 v3 的 4 工作面替代 15 模块
+    - 新增数据洞察/计划预设独立页面
+    - 删除或重命名 catalog page id
+    - 在 panel 内硬编码颜色或第二套 QSS
+    - 用 QTableWidget 承载 50k 行
+    - 用固定像素写死整页高度
+    - 保留页面状态样张条、1–5 快捷键、状态样张设置
+    - 保留“原型示意 / 本轮原型 / 只演示交互 / MOCK / TEMP / DEBUG”可见字段
+  definition_of_done:
+    - 15 个模块均可从左侧导航进入
+    - 暗/亮双主题一致，切换不重置视图
+    - 所有可见业务标签为中文（白名单技术缩写除外）
+    - 串口/ TCP/ UDP/ MQTT 均有可用发送台
+    - 主数据区可折叠状态，长数据不冻结
+    - uv run pytest -q 通过
+    - 1440×900 与 1280×800 截图通过视觉验收
+
+phases:
+  - id: P0
+    name: 基线冻结
+  - id: P1
+    name: 设计系统与壳层
+  - id: P2
+    name: 页面迁移
+  - id: P3
+    name: 长数据/中文/动效
+  - id: P4
+    name: 验收与交付
+
+tasks:
+  - id: P0-01
+    phase: P0
+    title: 冻结生产基线并建立可回滚点
+    depends_on: []
+    scope:
+      - .
+    objective: >
+      在任何 UI 代码改动前记录 git 状态、当前测试结果和基线截图，确保后续每个任务都能回滚。
+    steps:
+      - 运行 git status --short，记录未提交文件清单。
+      - 运行 uv run pytest -q，记录通过/失败数；失败项单独建 blocker。
+      - 运行 uv run python -m compileall -q src，记录编译错误。
+      - 将基线截图存到 design/a-ultimate-v7/baseline-before/，不覆盖 v7 视觉图。
+    acceptance:
+      - 有 git 状态快照和测试结果快照。
+      - 未修改 src/ 下任何文件。
+    verify:
+      - "git status --short"
+      - "uv run pytest -q"
+      - "uv run python -m compileall -q src"
+    rollback: 无代码改动，无需回滚。
+
+  - id: P1-01
+    phase: P1
+    title: 接入 v7 token 与双主题 QSS
+    depends_on: [P0-01]
+    scope:
+      - src/protolink/ui/theme_qt.py
+      - src/protolink/ui/theme.py
+      - design/a-ultimate-v7/resources/tokens.json
+    objective: >
+      让生产 ThemeManager 输出与 v7 设计基线一致的暗/亮 QSS，并保留 PROTOLINK_LEGACY_STYLE 回退。
+    steps:
+      - 以 resources/tokens.json 的 dark/light 值替换 theme_qt.py 内旧 palette；保持 key 名不变。
+      - 把卡片、表格、输入、按钮、页签、Dock、状态栏的 QSS 选择器集中到 theme_qt.py。
+      - 增加 tabular-nums、focus ring、disabled、hover、selected 四类基础态。
+      - 运行 theme_qt.py --out 重新生成 resources/theme_dark.qss 和 theme_light.qss。
+    acceptance:
+      - 两套 QSS 均能生成且无重复选择器。
+      - 暗色 bg 为 #090C0F，亮色 bg 为 #F3F0E8。
+      - PROTOLINK_LEGACY_STYLE=1 仍可启动旧样式。
+    verify:
+      - "uv run python -m protolink.ui.theme_qt --out design/a-ultimate-v7/resources"
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py"
+    rollback: 还原 theme_qt.py / theme.py；旧 QSS 保留在 git。
+
+  - id: P1-02
+    phase: P1
+    title: 重排应用壳层与 15 模块导航
+    depends_on: [P1-01]
+    scope:
+      - src/protolink/ui/main_window.py
+      - src/protolink/catalog.py
+      - src/protolink/ui/widgets/
+    objective: >
+      建立 192px 侧栏 + 主区 1fr + 390px 上下文列的稳定网格；15 模块分组显示，不删除任何 page id。
+    steps:
+      - 用 QGridLayout 设置 44px 顶栏、192px 侧栏、主区、390px 上下文、24px 状态栏。
+      - 主区用 QSplitter 承载主数据列、右侧上下文、可折叠报文 Dock。
+      - 侧栏按 5 组显示 15 模块：工作台/传输链路/协议调试/自动化/共享能力。
+      - 导航项显示中文标题、2–4 字副标题、状态点；不显示英文 page id。
+      - 数据工具与网络诊断只做导航分组，不合并页面、不改 page id。
+      - 删除导航中“数据洞察/计划预设”入口；保留 catalog 15 项。
+    acceptance:
+      - 15 个导航项一一对应 catalog。
+      - 1280×800 下无横向滚动，侧栏不压缩主数据。
+      - 页面切换不重建 panel，不丢当前会话。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_catalog.py"
+      - "uv run protolink"
+    rollback: 还原 main_window.py / catalog.py。
+
+  - id: P1-03
+    phase: P1
+    title: 建立模块头、指标条、状态胶囊、折叠面板原语
+    depends_on: [P1-02]
+    scope:
+      - src/protolink/ui/widgets/
+      - src/protolink/ui/main_window.py
+    objective: >
+      提供可复用的页面原语，让 15 个 panel 不再各自画标题、指标和状态。
+    steps:
+      - 新增 ModuleHeader：Kicker/标题/副标题/会话胶囊/主次操作。
+      - 新增 MetricStrip：2–4 项，值用等宽数字，状态色只用于状态。
+      - 新增 StateChip：normal/empty/waiting/processing/fault 五态，文案中文。
+      - 新增 FoldPanel：摘要行 + 内容区 + 180ms 展开；默认最多展开 2 个。
+      - 所有原语暴露 set_data/update_state 方法，不直接读业务 service。
+    acceptance:
+      - 四个原语均有最小 demo 或测试。
+      - 不使用阴影、渐变、圆角 > 4px。
+      - 状态胶囊同时有文案和颜色，不仅靠颜色。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py"
+    rollback: 删除新增 widgets；panel 仍可回退旧标题。
+
+  - id: P2-01
+    phase: P2
+    title: 实现共享发送台 TxConsole
+    depends_on: [P1-03]
+    scope:
+      - src/protolink/ui/widgets/tx_console.py
+      - src/protolink/ui/widgets/__init__.py
+    objective: >
+      用同一个组件覆盖串口、TCP 客户端/服务端、UDP、MQTT 发布的发送需求，替换单按钮 composer。
+    steps:
+      - 实现 HEX / 文本 / 双栏三种输入；HEX 非法字符即时标红不发送。
+      - 实现编码 UTF-8、行尾 None/CR/LF/CRLF、校验 None/CRC16/CRC32。
+      - 实现定时开关、间隔、下一次时间、已发送次数、队列深度、独立停止按钮。
+      - 实现顺序发送：步骤表、延时、等待响应、失败策略、循环次数。
+      - 实现 A/B/C 预设与本机持久化；复制、发送、清空。
+      - 暴露 send_requested(bytes) 信号，不直接依赖链路对象。
+    acceptance:
+      - 组件可独立实例化并通过 QTest 发送固定字节。
+      - HEX 非法输入不会触发发送信号。
+      - 定时/序列可停止，停止后不再发信号。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py -k tx"
+    rollback: 删除 tx_console.py，各 panel 保留旧 composer。
+
+  - id: P2-02
+    phase: P2
+    title: 迁移串口工作台（功能密度基准）
+    depends_on: [P2-01]
+    scope:
+      - src/protolink/ui/serial_panel.py
+      - src/protolink/ui/widgets/tx_console.py
+    objective: >
+      把串口页做成真正的收发功能台：接收区主位、发送台完整、状态折叠、帧统计折叠。
+    steps:
+      - 主列上部 55–60% 为接收区，支持 HEX/STR/双栏、时间戳、自动滚动、暂停、查找、清屏、保存。
+      - 下方接 TxConsole，并保留 DTR/RTS、文件发送、定时发送、顺序发送、快捷预设。
+      - 右侧上下文改为折叠面板：链路、流量与缓冲、错误与重试、发送与定时、预设库、最近事件。
+      - 帧统计折叠到接收区底部：接收帧/发送帧/平均间隔/异常/字节/写缓冲/最近错误。
+      - 空态显示真实“还没有打开串口”，不显示假数据。
+    acceptance:
+      - 接收区在 1440×900 下高度不少于 300px。
+      - 隐藏状态条后主体不错位；1280×800 仍可用。
+      - 串口断开不删除接收缓冲。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py -k serial"
+      - "uv run protolink"
+    rollback: 还原 serial_panel.py；TxConsole 可保留但未使用。
+
+  - id: P2-03
+    phase: P2
+    title: 迁移 TCP 客户端、TCP 服务端、UDP 工作台
+    depends_on: [P2-01]
+    scope:
+      - src/protolink/ui/tcp_client_panel.py
+      - src/protolink/ui/tcp_server_panel.py
+      - src/protolink/ui/udp_panel.py
+    objective: >
+      统一传输链路页结构：指标条 + 主数据视图 + 右侧健康/事件 + 共享发送台。
+    steps:
+      - TCP 客户端：双向流、连接/断开、重连、发送台、RTT/缓冲/错误折叠。
+      - TCP 服务端：接入列表、广播、单播、背压/队列、拒绝原因、发送台。
+      - UDP：数据报表、来源端点、丢包/乱序、发送台、绑定/解绑。
+      - 三页统一使用 ModuleHeader + MetricStrip + StateChip + FoldPanel。
+      - 所有旧的单按钮 composer 替换为 TxConsole，不再保留“发送”单按钮。
+    acceptance:
+      - 三页都有 HEX/文本/双栏、定时、序列、预设。
+      - TCP 服务端可对选中客户端单播，也可广播。
+      - UDP 发送目标地址与绑定地址分离显示。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py -k \"tcp or udp\""
+      - "uv run protolink"
+    rollback: 逐页还原三个 panel。
+
+  - id: P2-04
+    phase: P2
+    title: 迁移 MQTT 客户端与服务端
+    depends_on: [P2-01]
+    scope:
+      - src/protolink/ui/mqtt_client_panel.py
+      - src/protolink/ui/mqtt_server_panel.py
+    objective: >
+      MQTT 页以消息流为主位，订阅/主题树/保留消息清晰，不用大卡片堆指标。
+    steps:
+      - 客户端：连接配置进会话弹框；消息流 8 行；订阅列表；发布用 TxConsole。
+      - 服务端：客户端列表、主题树、保留消息、QoS 积压、拒绝原因。
+      - 统一 QoS 0/1/2、TLS、Clean Session、Keepalive、Retain 的中文标签。
+      - 消息流支持暂停、筛选、复制 payload、查看原始 JSON。
+    acceptance:
+      - 客户端/服务端均有暗/亮截图。
+      - 发布台支持 HEX/文本、定时、预设。
+      - 原始 payload 不被中文映射改写。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py -k mqtt"
+      - "uv run protolink"
+    rollback: 逐页还原两个 panel。
+
+  - id: P2-05
+    phase: P2
+    title: 迁移 Modbus RTU、Modbus TCP、寄存器监视
+    depends_on: [P1-03]
+    scope:
+      - src/protolink/ui/modbus_rtu_panel.py
+      - src/protolink/ui/modbus_tcp_panel.py
+      - src/protolink/ui/register_monitor_panel.py
+    objective: >
+      协议页突出寄存器表、事务与帧完整性；寄存器监视突出点位、趋势、阈值。
+    steps:
+      - RTU：寄存器表 8 行、事务表、帧完整性、CRC/异常码、轮询设置。
+      - TCP：MBAP/PDU、事务 ID、Unit ID、链路状态、RTT。
+      - 寄存器监视：点位表、趋势图、阈值、采样间隔、暂停/恢复。
+      - 技术词保留 MBAP/PDU/CRC/Unit；标签用中文。
+    acceptance:
+      - 寄存器表数字右对齐、地址等宽。
+      - 异常码显示“异常 02”，原始帧保留 EX 02。
+      - 趋势图暂停不丢采样缓冲。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py -k modbus"
+      - "uv run protolink"
+    rollback: 逐页还原三个 panel。
+
+  - id: P2-06
+    phase: P2
+    title: 迁移自动化规则与脚本控制台
+    depends_on: [P1-03]
+    scope:
+      - src/protolink/ui/automation_rules_panel.py
+      - src/protolink/ui/script_console_panel.py
+    objective: >
+      规则页突出规则、运行、证据；脚本页突出代码、输出、运行状态。
+    steps:
+      - 规则：规则列表、启停、运行记录、最近异常、循环保护、证据导出。
+      - 脚本：代码编辑、运行/停止、标准输出/错误流、运行历史、超时。
+      - 两页右侧使用健康/事件折叠，不重复主列计数。
+      - 空态显示“还没有规则/脚本”，不显示示例代码。
+    acceptance:
+      - 规则启停有明确“运行中/已暂停/异常”状态。
+      - 脚本停止后进程不再写输出。
+      - 运行记录可导出 JSONL。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py -k \"automation or script\""
+      - "uv run protolink"
+    rollback: 逐页还原两个 panel。
+
+  - id: P2-07
+    phase: P2
+    title: 迁移报文分析台、数据工具、网络诊断
+    depends_on: [P1-03]
+    scope:
+      - src/protolink/ui/packet_console.py
+      - src/protolink/ui/data_tools_panel.py
+      - src/protolink/ui/network_tools_panel.py
+    objective: >
+      三个共享工具页统一为“输入/结果/证据”结构，不堆仪表盘。
+    steps:
+      - 报文：虚拟表 8 行、方向/协议/长度/摘要、原始字节、详情、筛选、暂停、加载更早。
+      - 数据工具：转换、校验、编码/解码、文件导入导出；结果与错误分区。
+      - 网络诊断：接口、DNS、TCP 探测、延迟；可达/失败明确。
+      - 三个页面都保留真实空态与错误态，不显示示例数据。
+    acceptance:
+      - 报文表滚动 50k 不冻结；加载更早不跳行。
+      - 数据工具错误显示输入位置与原因。
+      - 网络探测失败显示失败阶段，不只显示“失败”。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py -k \"packet or data_tools or network\""
+      - "uv run protolink"
+    rollback: 逐页还原三个 panel。
+
+  - id: P2-08
+    phase: P2
+    title: 迁移工作台总览与 15 模块矩阵
+    depends_on: [P1-02]
+    scope:
+      - src/protolink/ui/main_window.py
+      - src/protolink/ui/dashboard_panel.py
+    objective: >
+      工作台只做“进入工作”的入口：最近会话、活动异常、15 模块矩阵，不做第二套监控大盘。
+    steps:
+      - Hero 显示 15 模块 / 活动会话 / 待处理异常 / 接收速率四个真实指标。
+      - 15 模块矩阵按传输链路/协议调试/自动化/共享能力分组，卡片可点击进入。
+      - 右侧显示最近会话、当前活动、下一步建议；无数据时给真实空态。
+      - 移除重复的“页面状态样张”和调试切换。
+    acceptance:
+      - 15 模块卡片全部可点击进入对应 page id。
+      - 工作台不出现假数据或“原型示意”文案。
+      - 1280×800 矩阵不溢出。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py"
+      - "uv run protolink"
+    rollback: 还原 dashboard_panel.py / main_window.py。
+
+  - id: P3-01
+    phase: P3
+    title: 建立中文资源表并替换 15 页可见文案
+    depends_on: [P2-02, P2-03, P2-04, P2-05, P2-06, P2-07, P2-08]
+    scope:
+      - src/protolink/ui/text.py
+      - src/protolink/ui/*.py
+      - design/a-ultimate-v7/resources/zh-CN-terms.csv
+    objective: >
+      用集中字符串表替换页面标签、按钮、表头、状态、空态、错误提示；技术缩写按白名单保留。
+    steps:
+      - 以 zh-CN-terms.csv 建立唯一术语来源；禁止在 panel 内硬编码第二译法。
+      - 替换指标、表头、状态胶囊、按钮、提示、空态、错误、tooltip。
+      - 保留 HEX、TCP、UDP、MQTT、Modbus、RTU、CRC、QoS、TLS、MBAP、PDU 等。
+      - 扫描并删除“原型示意 / 本轮原型 / 只演示交互 / MOCK / TEMP / DEBUG”可见文本。
+    acceptance:
+      - 15 页可见裸英文仅白名单技术词。
+      - 异常/失败/预警三词语义不混用。
+      - 原始帧、JSON、代码编辑器内容不被翻译。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py"
+      - "uv run protolink"
+    rollback: 还原 text.py 与 panel 文案。
+
+  - id: P3-02
+    phase: P3
+    title: 长数据环形缓冲与虚拟表
+    depends_on: [P2-07]
+    scope:
+      - src/protolink/ui/models/
+      - src/protolink/ui/packet_console.py
+      - src/protolink/ui/serial_panel.py
+      - src/protolink/ui/register_monitor_panel.py
+    objective: >
+      任何长列表都不在 UI 层累积 widget；用 model/view + 环形缓冲保证 50k 帧/24h 长跑。
+    steps:
+      - 实现 RingBuffer：50,000 帧上限，保留计数/丢弃计数/错误证据。
+      - 实现 FrameTableModel：只暴露视口行，批量 5,000 条加载。
+      - 串口/报文/寄存器/事件流统一使用该模型；删除 QTableWidget 逐行插入。
+      - 超过 50k 显示 1:10 降采样标记；原始证据仍可导出。
+      - 24h 或 500MB 达上限时停止写入并提示，不静默丢。
+    acceptance:
+      - 50k 帧下滚动不冻结，内存增长 < 50MB/30min。
+      - 暂停 5 分钟恢复不丢帧。
+      - 降采样计数与原始计数一致。
+    verify:
+      - "uv run pytest -q tests/test_app.py -k \"ring or model\""
+      - "uv run python -m compileall -q src"
+    rollback: 保留旧模型文件，按需切回。
+
+  - id: P3-03
+    phase: P3
+    title: 动效、键盘、DPI 与减少动效
+    depends_on: [P1-03]
+    scope:
+      - src/protolink/ui/theme_qt.py
+      - src/protolink/ui/widgets/
+      - src/protolink/ui/main_window.py
+    objective: >
+      只保留少量有信息量的动效，并保证 100/125/150/200% DPI 与键盘可用。
+    steps:
+      - 页面切换 200ms 淡入 + 3px；折叠 180ms；Toast 200ms；主题 180ms。
+      - 单行高亮 450ms；状态点仅在线/运行中 1.8s 呼吸。
+      - 增加“减少动效”设置；prefers-reduced-motion 等价生效。
+      - 焦点环 1px accent；Tab 顺序固定；Esc 关闭最上层浮层。
+      - 125% 下侧栏 200px、上下文 340px；1280 仍无横向滚动。
+    acceptance:
+      - 减少动效后无位移动画，保留状态颜色。
+      - 200% DPI 下标题/表头/按钮不重叠。
+      - 键盘可完成：切页、暂停、关闭浮层、表格上下移动。
+    verify:
+      - "uv run python -m compileall -q src"
+      - "uv run pytest -q tests/test_app.py"
+      - "uv run protolink"
+    rollback: 关闭新增动画；保留静态布局。
+
+  - id: P4-01
+    phase: P4
+    title: 生成生产截图与视觉回归
+    depends_on: [P3-01, P3-02, P3-03]
+    scope:
+      - design/a-ultimate-v7/shots/
+      - design/a-ultimate-v7/UI-视觉总览.html
+      - design/a-ultimate-v7/capture-v7.js
+    objective: >
+      用生产 UI 重新生成 15 页暗/亮 + 浮层 + 1280 截图，和设计母版逐页对比。
+    steps:
+      - 启动生产 UI，按 page id 逐页截图；每页暗/亮各一张，1440×900。
+      - 补设置、会话配置、1280×800 窄屏。
+      - 运行 capture-v7.js 或 QTest 截图脚本；输出 manifest.json。
+      - 把生产截图放到 production-shots/，不覆盖设计 shots/。
+      - 更新 UI-视觉总览.html 引用生产截图并重新生成 contact sheet。
+    acceptance:
+      - 30 张页面图 + 4 张浮层/窄屏齐全。
+      - 每张 screenshot 有 page/theme/尺寸记录。
+      - 与设计母版差异有清单，无未解释差异。
+    verify:
+      - "node design/a-ultimate-v7/capture-v7.js"
+      - "uv run pytest -q tests/test_app.py"
+    rollback: 保留旧 shots，不覆盖。
+
+  - id: P4-02
+    phase: P4
+    title: 打包、启动与长跑回归
+    depends_on: [P4-01]
+    scope:
+      - pyproject.toml
+      - scripts/
+      - src/protolink/
+    objective: >
+      证明改造版可安装、可启动、可长跑，不只是截图好看。
+    steps:
+      - 运行 uv sync --extra ui --extra dev。
+      - 运行 uv run protolink，手动走 15 个模块与设置/会话浮层。
+      - 运行 30 分钟串口/报文长跑，记录内存、帧计数、UI 响应。
+      - 运行 pytest 全量；记录失败项与 flaky。
+      - 生成 Windows 打包命令或现有打包脚本的回归记录。
+    acceptance:
+      - 安装/启动/退出无 traceback。
+      - 30 分钟长跑 UI 不冻结，内存增长 < 50MB。
+      - 全量测试通过，或失败项有明确 blocker。
+    verify:
+      - "uv sync --extra ui --extra dev"
+      - "uv run pytest -q"
+      - "uv run protolink"
+    rollback: 打包失败不回滚 UI；记录版本与错误。
+
+  - id: P4-03
+    phase: P4
+    title: 交付设计包、改造记录与回滚说明
+    depends_on: [P4-02]
+    scope:
+      - design/a-ultimate-v7/README.md
+      - design/a-ultimate-v7/DESIGN_SPEC.md
+      - design/a-ultimate-v7/WORKFLOW.md
+      - design/a-ultimate-v7/tasks.yaml
+    objective: >
+      把设计母版、资源、生产截图、任务清单和验收结果整理成一份可交接的交付包。
+    steps:
+      - 更新 README：版本、入口、文件索引、如何打开、如何发布。
+      - 更新 DESIGN_SPEC：记录生产实现差异与取舍。
+      - 更新 WORKFLOW：记录实际执行顺序、失败项、回滚点。
+      - 附生产截图目录与 manifest；附最终 contact sheet。
+    acceptance:
+      - 新成员按 README 可在 10 分钟内打开原型与截图。
+      - 每个失败/放弃项有原因和替代方案。
+      - 交付包不包含临时脚本产物或旧版本截图。
+    verify:
+      - "Get-ChildItem design/a-ultimate-v7 -Recurse | Measure-Object"
+      - "git status --short"
+    rollback: 保留上一版交付包目录。

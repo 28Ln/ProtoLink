@@ -1,0 +1,94 @@
+english,chinese,scope,policy
+ACTIVE SESSIONS,活动会话,指标,全大写指标统一中文
+BUFFERED FRAMES,缓冲帧,指标,全大写指标统一中文
+OPEN INCIDENTS,待处理异常,指标,异常不要写成错误
+UPTIME,运行时长,指标,长跑显示 24h 内累计
+RX RATE,接收速率,指标,速率单位保留 /s
+TX RATE,发送速率,指标,速率单位保留 /s
+CRC / PARITY,CRC / 校验,指标,CRC 与校验位分开描述
+POLL SUCCESS,轮询成功率,指标,百分比保留一位小数
+RTT,往返时延,指标,技术缩写保留
+POINTS,点位,指标,Modbus 点位统一“点位”
+EXCEPTIONS,异常,指标,异常码保留 EX 02
+REGISTERS,寄存器,指标,不要写成“暂存器”
+MSG / MIN,消息/分钟,指标,斜杠可保留
+TOPICS,主题,指标,MQTT 主题
+QOS BACKLOG,QoS 积压,指标,QoS 大小写保留
+RECONNECT,重连,指标,不要写成“重新链接”
+CLIENTS,客户端,指标,连接数
+ACCEPTED,已接入,指标,监听器累计接入
+REFUSED,已拒绝,指标,拒绝原因单独展示
+QUEUE,队列,指标,积压队列
+ENDPOINTS,端点,指标,UDP 来源端点
+LOSS,丢包,指标,UDP 无连接语义
+INTERFACES,接口,指标,本机网卡
+REACHABLE,可达,指标,探测结果
+FAILED,失败,指标,不要和“异常”混用
+RULES,规则,指标,自动化规则
+RUN TODAY,今日运行,指标,自然日重置
+LOOP GUARD,循环保护,指标,防抖/防循环
+RUNS,运行次数,指标,累计运行
+SUCCESS,成功率,指标,脚本/规则运行
+AVG TIME,平均耗时,指标,毫秒/秒自动单位
+TIMEOUT,超时,指标,阈值单独显示
+HEALTH,健康,卡片,状态摘要
+NEXT,下一步,卡片,恢复建议
+POLICY,策略,卡片,取消/重试边界
+SESSION,会话,卡片,连接会话
+OPEN,已打开,状态,串口/监听器
+RUN,运行中,状态,规则/脚本
+PAUSE,已暂停,状态,规则/定时
+OFF,关闭,状态,开关
+IDLE,空闲,状态,顺序发送
+LIVE,实时,状态,视图/事件流
+OK,正常,状态,成功
+FAIL,失败,状态,失败
+ACTIVE,活动,状态,连接
+SYS,系统,方向,系统事件
+RX,接收,方向,接收方向
+TX,发送,方向,发送方向
+ERR,错误,方向,错误计数
+WARN,预警,状态,阈值预警
+LOCAL,本机,范围,非云端
+TCP CLIENT,TCP 客户端,协议,技术缩写保留
+TCP SERVER,TCP 服务端,协议,技术缩写保留
+MQTT BROKER,MQTT 服务端,协议,界面用“服务端”
+RTU MASTER,RTU 主站,协议,Modbus RTU
+REGISTER MONITOR,寄存器监视,协议,模块名
+UDP SOCKET,UDP 套接字,协议,技术术语
+STDOUT,标准输出,脚本,事件流
+CONNECTED,已连接,状态,连接状态
+KEEPALIVE,保活,连接,Keepalive 机制
+NAGLE,Nagle 算法,连接,技术名词保留
+LAST ERROR,最近错误,连接,错误摘要
+NONE,无,状态,空值
+FAILURES,失败次数,指标,自动化
+MANUAL,手动,状态,VPN/TUN
+REFUSED,已拒绝,状态,TCP 接入
+RETAINED,保留,状态,MQTT 保留消息
+MALFORMED,格式错误,状态,UDP/报文
+CLIENT ID,客户端 ID,字段,不要写成“客户编号”
+CLEAN SESSION,清理会话,字段,MQTT
+TRANSACTION,事务,字段,Modbus MBAP
+UNIT,单元,字段,Modbus Unit ID
+FUNCTION,功能码,字段,Modbus Function
+EXCEPTION,异常,字段,Modbus Exception
+TOTAL,总量,指标,缓冲/保留
+CURRENT,当前值,图表,趋势图
+TREND,趋势,图表,趋势图
+DRAIN,排空,指标,TCP 背压
+LONG RUN,长跑,状态,会话连续运行
+VIRTUAL WINDOW,虚拟窗口,表格,只渲染当前窗口
+DOWNSAMPLING,降采样,表格,视图聚合不丢原始帧
+RETAINED EVIDENCE,保留证据,数据,原始帧可导出
+LOAD EARLIER,加载更早,操作,批量加载 5,000 帧
+FRAME DETAIL,帧详情,右栏,单帧原始字节与事务
+DOUBLE SYNC,双向同步,发送,文本与 HEX 互转
+FINAL BYTES,最终字节,发送,发送前预览
+WRITE QUEUE,写队列,发送,等待写入的帧
+BACKPRESSURE,背压,链路,队列满时拒绝新增
+PAUSED VIEW,已暂停渲染,状态,后台仍采集
+BUFFER PRESSURE,缓冲压力,告警,超过 80% 提示降采样
+DROP COUNT,丢弃计数,指标,必须为 0 才视为不丢帧
+RETENTION,保留策略,设置,24h / 500MB
+WORKSPACE PROFILE,工作区配置,设置,profiles/serial_studio.json
