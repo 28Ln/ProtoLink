@@ -1,0 +1,3 @@
+﻿const { chromium } = require('C:/Users/Administrator/Desktop/Feiqiu/node_modules/playwright');
+const { pathToFileURL } = require('url');
+(async()=>{const b=await chromium.launch({headless:true,executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe'});const p=await b.newPage({viewport:{width:1600,height:1000},deviceScaleFactor:1.5});await p.goto(pathToFileURL('C:/Users/Administrator/Desktop/ProtoLink/design/a-ultimate-v7/UI-视觉总览.html').href,{waitUntil:'load'});await p.waitForTimeout(500);console.log(await p.title());await p.screenshot({path:'C:/Users/Administrator/Desktop/ProtoLink/design/a-ultimate-v7/shots/00-contact-sheet.png',fullPage:true});await b.close();})();
