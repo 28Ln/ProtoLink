@@ -27,15 +27,15 @@
 | # | 阶段 | 工作项 | 产出 | 状态 |
 |---|------|--------|------|------|
 | 0 | 前置 | 复核基线（分支/工作区/测试） | 本文件基线行 | ✅ 已完成 |
-| A1 | 封板 | 仓库体检（status/count-objects/体积/哈希去重） | `docs/seal/cleanup-ledger.md` | ⏳ |
-| A2 | 封板 | 去重 + 归档/删除调试产物，逐条记账 | `design/archive/`、cleanup-ledger | ⏳ |
-| A3 | 封板 | 旧截图 `.gitignore`，`git status` 干净 | `.gitignore` | ⏳ |
-| A4 | 封板 | 根目录只留产品文件，prompt 归 `docs/prompts/` | 根目录、`docs/prompts/` | ⏳ |
-| A5 | 封板 | 每次提交前 pytest + compileall | 全绿 | ⏳ |
-| B1 | 封板 | 三个单一入口 `STATUS`/`BLUEPRINT`/`LEDGER` | docs | ⏳ |
-| B2 | 封板 | 同步 README/CHANGELOG/TASKS/UI进度/progress/P3-P4QA/v9 文档 | 各文档 | ⏳ |
-| B3 | 封板 | 一致性自检（四处对得上） | 自检记录 | ⏳ |
-| B4 | 封板 | 收口 tag `v9-sealed-a` + push | tag、`SEAL-A-REPORT.md` | ⏳ |
+| A1 | 封板 | 仓库体检（status/count-objects/体积/哈希去重） | `docs/seal/cleanup-ledger.md` | ✅ 已完成 |
+| A2 | 封板 | 去重 + 归档/删除调试产物，逐条记账 | `design/archive/`、cleanup-ledger | ✅ 已完成 |
+| A3 | 封板 | 旧截图 `.gitignore`，`git status` 干净 | `.gitignore` | ✅ 已完成 |
+| A4 | 封板 | 根目录只留产品文件，prompt 归 `docs/prompts/` | 根目录、`docs/prompts/` | ✅ 已完成 |
+| A5 | 封板 | 每次提交前 pytest + compileall | 全绿 | ✅ 已完成 |
+| B1 | 封板 | 三个单一入口 `STATUS`/`BLUEPRINT`/`LEDGER` | docs | ✅ 已完成 |
+| B2 | 封板 | 同步 README/CHANGELOG/TASKS/UI进度/progress/P3-P4QA/v9 文档 | 各文档 | ✅ 已完成 |
+| B3 | 封板 | 一致性自检（四处对得上） | 自检记录 | ✅ 已完成 |
+| B4 | 封板 | 收口 tag `v9-sealed-a` + push | tag、`SEAL-A-REPORT.md` | ✅ 已完成 |
 | C1 | 审计 | 交叉矩阵 `CROSS-TEST-MATRIX.md` | audit | ⏳ |
 | C2 | 审计 | 14 条链路真跑 + 模拟台账 | 证据、`simulation-ledger.md` | ⏳ |
 | C3 | 审计 | 取证 manifest + EVIDENCE + 校验脚本 | `audit/forensic/`、`scripts/audit_forensic.py` | ⏳ |
@@ -67,13 +67,13 @@
 
 | 证据 | 路径 | 状态 |
 |------|------|------|
-| 仓库体检与清理台账 | `docs/seal/cleanup-ledger.md` | ⏳ |
-| 决策记录 | `docs/seal/DECISIONS.md` | ⏳ |
-| 阶段一报告 | `docs/seal/SEAL-A-REPORT.md` | ⏳ |
-| 续跑入口 | `docs/seal/RESUME.md` | ⏳ |
-| 状态单一入口 | `docs/STATUS.md` | ⏳ |
-| 蓝图单一入口 | `docs/BLUEPRINT.md` | ⏳ |
-| 模块台账 | `docs/seal/LEDGER.md` | ⏳ |
+| 仓库体检与清理台账 | `docs/seal/cleanup-ledger.md` | ✅ |
+| 决策记录 | `docs/seal/DECISIONS.md` | ✅ |
+| 阶段一报告 | `docs/seal/SEAL-A-REPORT.md` | ✅ |
+| 续跑入口 | `docs/seal/RESUME.md` | ✅ |
+| 状态单一入口 | `docs/STATUS.md` | ✅ |
+| 蓝图单一入口 | `docs/BLUEPRINT.md` | ✅ |
+| 模块台账 | `docs/seal/LEDGER.md` | ✅ |
 | 交叉测试矩阵 | `audit/CROSS-TEST-MATRIX.md` | ⏳ |
 | 取证清单 | `audit/forensic/manifest.json` + `EVIDENCE.md` | ⏳ |
 | 取证校验脚本 | `scripts/audit_forensic.py` | ⏳ |

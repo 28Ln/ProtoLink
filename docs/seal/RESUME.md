@@ -50,4 +50,6 @@
 
 ## 推送记录
 
-（封板轮结束重试一次后回填）
+- 2026-11-30：`git push origin main` → `032de55..adce551 main -> main`（成功，网络已恢复）。
+- 2026-11-30：`git push origin v9-sealed-a` → `[new tag] v9-sealed-a`（成功）。
+- 同步后 `git status -sb` = `## main...origin/main`（无 ahead/behind）。
