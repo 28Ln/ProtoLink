@@ -12,7 +12,7 @@
 | Python | 3.11–3.13（本机 3.13.18，`.venv`） |
 | UI | PySide6 6.8.3 |
 | 分支 | `main` |
-| 测试基线 | **464 passed, 0 failed, 0 skipped** |
+| 测试基线 | **468 passed, 0 failed, 0 skipped**（封板 `v9-sealed-a` 时为 464；审计轮 +4 回归测试） |
 | 测试命令 | `.\.venv\Scripts\python.exe -m pytest -q` |
 | 编译门禁 | `.\.venv\Scripts\python.exe -m compileall -q src` → OK |
 | 工作区 | 封板轮清理后干净（旧世代截图由 `.gitignore` 覆盖，不入库） |
@@ -21,12 +21,12 @@
 
 | 轨道 | 进度 | 口径 |
 |---|---|---|
-| 核心工程基线 | 已收敛 | `PL-012` 交付基线、`PL-013` 瘦身硬化已闭；测试 464 全绿 |
+| 核心工程基线 | 已收敛 | `PL-012` 交付基线、`PL-013` 瘦身硬化已闭；测试 468 全绿 |
 | 原生安装器 `PL-014` | 构建链就绪，签名未上 | scaffold / toolchain / MSI build / signature verify CLI 齐；正式签名发布 lane 未完成（依赖企业证书，非代码阻塞） |
 | 串口 v9 生产改造 | 18/18 | 17 已完成 + 1 模拟完成（P6-02 加速长跑，见 `simulation-ledger.md`） |
 | P7 统一 14 页改造 | 19/19 | 全产品 15 页均迁移到 A/B/C/D 母版 |
 | 全产品页面深度覆盖 | 15/15 | 15 个 catalog 模块全部有独立页面 |
-| 本轮封板 + 取证审计 | 进行中 | 见 `docs/seal/GOAL.md` 的 WBS 状态 |
+| 本轮封板 + 取证审计 | 阶段一 100%；阶段二主体完成 | 详见 `audit/AUDIT-REPORT.md`、`docs/seal/GOAL.md` |
 
 ## 3. 未完成事项（真实清单）
 
@@ -39,7 +39,7 @@
 | P1 | GUI 最后一轮视觉收口与产品化文案统一 | 进行中 |
 | P2 | P4-03「加载更早 5,000 条」 | **阻塞**：依赖原始证据落盘（见 `docs/P4-TABLE-QA.md`） |
 | P2 | HIL / 长稳回归能力 | 未开始；本机以模拟/soak 脚本替代 |
-| P2 | 演示脚本 `docs/DEMO-SCRIPT.md` | 未开始（本轮阶段二交付项） |
+| P2 | 演示脚本 `docs/DEMO-SCRIPT.md` | 已完成（含 `audit/demo/` 实跑截图） |
 
 ## 4. 阻塞
 

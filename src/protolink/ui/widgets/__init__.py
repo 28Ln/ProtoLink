@@ -1,6 +1,7 @@
 """Small, reusable UI primitives for the A shell."""
 
 from protolink.ui.widgets.module_header import FoldPanel, MetricStrip, ModuleHeader
+from protolink.ui.widgets.elided_label import ElidedLabel
 from protolink.ui.widgets.p7_primitives import (
     DetailPane,
     EmptyState,
@@ -17,6 +18,7 @@ from protolink.ui.widgets.tx_console import TxConsole
 
 __all__ = [
     "DetailPane",
+    "ElidedLabel",
     "EmptyState",
     "EvidenceStrip",
     "FoldPanel",

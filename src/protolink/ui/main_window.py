@@ -72,6 +72,7 @@ from protolink.ui.tcp_server_panel import TcpServerPanel
 from protolink.ui.temp_handoff_dialog import TempHandoffDialog
 from protolink.ui.udp_panel import UdpPanel
 from protolink.ui.widgets.help_drawer import HelpDrawer
+from protolink.ui.widgets.elided_label import ElidedLabel
 from protolink.ui.widgets.p7_primitives import (
     DetailPane,
     EmptyState,
@@ -789,7 +790,7 @@ class ProtoLinkMainWindow(QMainWindow):
         ws_eyebrow.setObjectName("WorkspaceEyebrow")
         ws_name = QLabel(self._format_workspace_name(self.workspace.root))
         ws_name.setObjectName("WorkspaceTitle")
-        ws_path = QLabel(self._format_sidebar_path(self.workspace.root, keep_segments=2))
+        ws_path = ElidedLabel(self._format_sidebar_path(self.workspace.root, keep_segments=2))
         ws_path.setObjectName("PathLabel")
         ws_path.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         ws_path.setToolTip(self._workspace_paths_tooltip())

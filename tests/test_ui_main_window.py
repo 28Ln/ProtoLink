@@ -6,6 +6,13 @@ from pathlib import Path
 import pytest
 
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
+if os.name == "nt" and "QT_QPA_FONTDIR" not in os.environ:
+    # match production/capture font dir so offscreen metrics match real Windows;
+    # without this, offscreen falls back to a wider font and layout width checks
+    # are measured against a font no real user sees.
+    _fonts = Path(os.environ.get("WINDIR", r"C:\Windows")) / "Fonts"
+    if _fonts.exists():
+        os.environ["QT_QPA_FONTDIR"] = str(_fonts)
 
 pytest.importorskip("PySide6.QtWidgets")
 
@@ -348,3 +355,44 @@ def _esc_event():
     from PySide6.QtCore import QEvent
 
     return QKeyEvent(QEvent.Type.KeyPress, Qt.Key.Key_Escape, Qt.KeyboardModifier.NoModifier)
+
+
+def _max_hoverflow(window) -> int:
+    """Worst horizontal overflow across visible QScrollAreas (real layout)."""
+    from PySide6.QtWidgets import QScrollArea
+
+    worst = 0
+    for sa in window.findChildren(QScrollArea):
+        if sa.isVisible() and sa.width() > 50 and sa.height() > 30:
+            hb = sa.horizontalScrollBar()
+            if hb is not None:
+                worst = max(worst, hb.maximum())
+    return worst
+
+
+@pytest.mark.parametrize("key", ["dashboard", "serial_studio"])
+@pytest.mark.parametrize("size", [(1440, 900), (1280, 800)])
+def test_context_rail_has_no_horizontal_overflow(qapp, tmp_path, key, size):
+    """Regression: dashboard/serial right rail must not clip at 1440 or 1280.
+
+    PathLabel (no elision) forced ~34px and FrameDetail nav buttons forced ~30px
+    horizontal overflow in the ContextScrollArea before the ElidedLabel +
+    tighter nav padding fixes. Serial is checked on its preset (状态) tab, which
+    holds the widest content.
+    """
+    context = bootstrap_app_context(tmp_path, persist_settings=False)
+    window = _build_window(context)
+    window.resize(*size)
+    window.show()
+    qapp.processEvents()
+    window._select_module_by_key(key)
+    qapp.processEvents()
+    if key == "serial_studio" and hasattr(window, "serial_rail_tabs"):
+        window.serial_rail_tabs.setCurrentIndex(0)
+        qapp.processEvents()
+    window.resize(*size)
+    window.resize(*size)  # force a re-layout pass
+    qapp.processEvents()
+    assert _max_hoverflow(window) <= 8, f"{key} @ {size} horizontally overflows"
+    context.serial_session_service.shutdown()
+    window.close()

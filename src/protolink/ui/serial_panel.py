@@ -602,6 +602,7 @@ class SerialStudioPanel(QWidget):
         self.rx_title.setObjectName("SectionTitle")
         self.rx_meta = QLabel("0 帧")
         self.rx_meta.setObjectName("MetaLabel")
+        self.rx_meta.setMinimumWidth(90)
         self.window_chip = WindowCountChip()
         self.sampling_chip = SamplingChip()
         layout.addWidget(self.rx_title)
@@ -657,7 +658,7 @@ class SerialStudioPanel(QWidget):
         self.find_input = QLineEdit()
         self.find_input.setObjectName("RxFind")
         self.find_input.setPlaceholderText("查找帧 / 内容")
-        self.find_input.setFixedWidth(96)
+        self.find_input.setFixedWidth(80)
         self.find_input.textChanged.connect(self._on_filter_changed)
         self.clear_button = QToolButton()
         self.clear_button.setObjectName("RxAction")
@@ -670,6 +671,7 @@ class SerialStudioPanel(QWidget):
         self.load_earlier_button = QToolButton()
         self.load_earlier_button.setObjectName("RxAction")
         self.load_earlier_button.setText("更早")
+        self.load_earlier_button.setFixedWidth(38)
         self.load_earlier_button.setToolTip("从 24h / 500MB 原始证据加载更早的 5,000 帧；不阻塞新帧")
         self.load_earlier_button.clicked.connect(self._load_earlier)
         for button in (
@@ -677,7 +679,6 @@ class SerialStudioPanel(QWidget):
             self.copy_button,
             self.clear_button,
             self.save_button,
-            self.load_earlier_button,
         ):
             button.setFixedWidth(44)
 
@@ -730,7 +731,8 @@ class SerialStudioPanel(QWidget):
         self.preset_combo.currentIndexChanged.connect(self._on_preset_selected)
         self.preset_name_input = QLineEdit()
         self.preset_name_input.setPlaceholderText("名称")
-        self.preset_name_input.setFixedWidth(96)
+        self.preset_name_input.setFixedWidth(72)
+        self.preset_name_input.setMinimumWidth(44)
         self.save_preset_button = QPushButton("保存")
         self.save_preset_button.setObjectName("PresetAction")
         self.save_preset_button.setFixedWidth(44)

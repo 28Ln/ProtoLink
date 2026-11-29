@@ -34,8 +34,8 @@ class StateView(QFrame):
         self._action.clicked.connect(self._on_action)
 
         layout = QVBoxLayout(self)
-        layout.setContentsMargins(18, 18, 18, 18)
-        layout.setSpacing(6)
+        layout.setContentsMargins(12, 6, 12, 6)
+        layout.setSpacing(3)
         layout.addWidget(self._mark)
         layout.addWidget(self._title)
         layout.addWidget(self._detail)

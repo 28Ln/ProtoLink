@@ -1207,7 +1207,7 @@ QToolButton#FrameDetailNav {{
     color: {p.muted};
     border: 1px solid {p.line};
     border-radius: 2px;
-    padding: 3px 8px;
+    padding: 3px 5px;
     font-size: 9.5px;
 }}
 QToolButton#FrameDetailNav:hover {{

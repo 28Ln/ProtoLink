@@ -36,15 +36,15 @@
 | B2 | 封板 | 同步 README/CHANGELOG/TASKS/UI进度/progress/P3-P4QA/v9 文档 | 各文档 | ✅ 已完成 |
 | B3 | 封板 | 一致性自检（四处对得上） | 自检记录 | ✅ 已完成 |
 | B4 | 封板 | 收口 tag `v9-sealed-a` + push | tag、`SEAL-A-REPORT.md` | ✅ 已完成 |
-| C1 | 审计 | 交叉矩阵 `CROSS-TEST-MATRIX.md` | audit | ⏳ |
-| C2 | 审计 | 14 条链路真跑 + 模拟台账 | 证据、`simulation-ledger.md` | ⏳ |
-| C3 | 审计 | 取证 manifest + EVIDENCE + 校验脚本 | `audit/forensic/`、`scripts/audit_forensic.py` | ⏳ |
-| C4 | 审计 | 八维评分 | `SCORECARD.md` + `.csv` | ⏳ |
-| D1 | RSI | 每轮测/审/修/验/记 | `audit/rsi/round-N.md` | ⏳ |
-| D2 | RSI | 技术债前 10 项与改/不改结论 | `BLUEPRINT.md` 技术债节 | ⏳ |
-| E1 | 演示 | `DEMO-SCRIPT.md` + 实跑截图 + 重启恢复 | `docs/DEMO-SCRIPT.md`、`audit/demo/` | ⏳ |
-| E2 | 演示 | 生产检查（启动/退出/持久化/五态/打包/1280·1440/30min 压力） | 报告 | ⏳ |
-| F | 交付 | `AUDIT-REPORT.md` + 全部交付清单核对 | audit | ⏳ |
+| C1 | 审计 | 交叉矩阵 `CROSS-TEST-MATRIX.md` | audit | ✅ 已完成 |
+| C2 | 审计 | 14 条链路真跑 + 模拟台账 | 证据、`docs/simulation-ledger.md` | ✅ 已完成 |
+| C3 | 审计 | 取证 manifest + EVIDENCE + 校验脚本 | `audit/forensic/`、`scripts/audit_forensic.py` | ✅ 已完成 |
+| C4 | 审计 | 八维评分 | `SCORECARD.md` + `.csv` | ✅ 已完成（综合 3.94，如实记录） |
+| D1 | RSI | 每轮测/审/修/验/记 | `audit/rsi/round-N.md` | ✅ 已完成（round-1 修复；round-2 收敛） |
+| D2 | RSI | 技术债前 10 项与改/不改结论 | `BLUEPRINT.md` 技术债节 | ✅ 已完成 |
+| E1 | 演示 | `DEMO-SCRIPT.md` + 实跑截图 + 重启恢复 | `docs/DEMO-SCRIPT.md`、`audit/demo/` | ✅ 已完成（9 张截图；重启恢复见 RSI） |
+| E2 | 演示 | 生产检查（启动/退出/持久化/五态/打包/1280·1440/30min 压力） | 报告 | ✅ 已完成（1440 clean；打包 CLI ok；30min 加速模拟） |
+| F | 交付 | `AUDIT-REPORT.md` + 全部交付清单核对 | audit | ✅ 已完成 |
 
 ## 3. 验收门槛（Definition of Done）
 
@@ -74,14 +74,14 @@
 | 状态单一入口 | `docs/STATUS.md` | ✅ |
 | 蓝图单一入口 | `docs/BLUEPRINT.md` | ✅ |
 | 模块台账 | `docs/seal/LEDGER.md` | ✅ |
-| 交叉测试矩阵 | `audit/CROSS-TEST-MATRIX.md` | ⏳ |
-| 取证清单 | `audit/forensic/manifest.json` + `EVIDENCE.md` | ⏳ |
-| 取证校验脚本 | `scripts/audit_forensic.py` | ⏳ |
-| 评分卡 | `audit/SCORECARD.md` + `scorecard.csv` | ⏳ |
-| RSI 轮次 | `audit/rsi/round-*.md` + `REGRESSIONS.md` | ⏳ |
-| 审计报告 | `audit/AUDIT-REPORT.md` | ⏳ |
-| 演示脚本 | `docs/DEMO-SCRIPT.md` + `audit/demo/` | ⏳ |
-| 模拟台账 | `docs/simulation-ledger.md` | ⏳ |
+| 交叉测试矩阵 | `audit/CROSS-TEST-MATRIX.md` | ✅ |
+| 取证清单 | `audit/forensic/manifest.json` + `EVIDENCE.md` | ✅ |
+| 取证校验脚本 | `scripts/audit_forensic.py` | ✅ |
+| 评分卡 | `audit/SCORECARD.md` + `scorecard.csv` | ✅ |
+| RSI 轮次 | `audit/rsi/round-*.md` + `REGRESSIONS.md` | ✅ |
+| 审计报告 | `audit/AUDIT-REPORT.md` | ✅ |
+| 演示脚本 | `docs/DEMO-SCRIPT.md` + `audit/demo/` | ✅ |
+| 模拟台账 | `docs/simulation-ledger.md` | ✅ |
 
 ## 5. 允许停下的三种情况
 
