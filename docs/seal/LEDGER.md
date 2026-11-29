@@ -1,0 +1,88 @@
+# ProtoLink 模块台账与证据索引 · Ledger
+
+> **单一模块台账入口。** 15 模块清单、八维评分归口、技术债摘要、证据索引都在本文件。
+> 数字口径引用 `docs/STATUS.md`；详细评分见 `audit/SCORECARD.md`；技术债全文见 `docs/BLUEPRINT.md` §5。
+> 最后更新：2026-11-30
+
+## 1. 15 个功能模块（源自 `src/protolink/catalog.py`）
+
+| # | key | 名称 | 领域 | 里程碑 | 页面组件 | 应用服务 |
+|---|-----|------|------|--------|----------|----------|
+| 1 | dashboard | 工作台总览 | 基础底座 | M0 | `main_window.py`（内组装） | `runtime.py` / `bootstrap.py` |
+| 2 | serial_studio | 串口工作台 | 传输链路 | M1 | `serial_panel.py` | `serial_service.py` |
+| 3 | modbus_rtu_lab | Modbus RTU 调试台 | 协议调试 | M2 | `modbus_rtu_panel.py` | `serial_service.py` + `modbus_rtu_parser.py` |
+| 4 | modbus_tcp_lab | Modbus TCP 调试台 | 协议调试 | M2 | `modbus_tcp_panel.py` | `tcp_client_service.py` + `modbus_tcp_parser.py` |
+| 5 | mqtt_client | MQTT 客户端 | 传输链路 | M1 | `mqtt_client_panel.py` | `mqtt_client_service.py` |
+| 6 | mqtt_server | MQTT 服务端 | 传输链路 | M1 | `mqtt_server_panel.py` | `mqtt_server_service.py` |
+| 7 | tcp_client | TCP 客户端 | 传输链路 | M1 | `tcp_client_panel.py` | `tcp_client_service.py` |
+| 8 | tcp_server | TCP 服务端 | 传输链路 | M1 | `tcp_server_panel.py` | `tcp_server_service.py` |
+| 9 | udp_lab | UDP 工作台 | 传输链路 | M1 | `udp_panel.py` | `udp_service.py` |
+| 10 | packet_inspector | 报文分析台 | 共享能力 | M2 | `packet_inspector_panel.py` | `packet_inspector.py` |
+| 11 | register_monitor | 寄存器监视 | 共享能力 | M2 | `register_monitor_panel.py` | `register_monitor_service.py` |
+| 12 | automation_rules | 自动化规则 | 自动化 | M3 | `automation_rules_panel.py` | `rule_engine_service.py` / `auto_response_runtime_service.py` |
+| 13 | script_console | 脚本控制台 | 自动化 | M3 | `script_console_panel.py` | `script_console_service.py` / `script_host_service.py` |
+| 14 | data_tools | 数据工具 | 共享能力 | M2 | `data_tools_panel.py` | `data_tools_service.py` |
+| 15 | network_tools | 网络诊断 | 运维诊断 | M4 | `network_tools_panel.py` | `network_tools_service.py` |
+
+> 全部 15 页已注册为独立页面；`packet_inspector` 由 `PacketInspectorPanel` 承载，不再回落 dashboard。
+
+## 2. 八维评分总览
+
+八维：功能完整 · 可用性与交互 · 稳定性与异常 · 性能与规模 · 设计还原 · 测试充分性 · 文档与可维护 · 交付与安装。
+评分细则、每分证据、gap 指向见 `audit/SCORECARD.md` 与 `audit/scorecard.csv`。
+
+| 阶段 | 状态 |
+|---|---|
+| 阶段一（封板） | 模块结构与测试/证据索引在此登记 |
+| 阶段二（审计） | 每模块八维评分回填到 `audit/SCORECARD.md` |
+
+## 3. 技术债（摘要，全文见 BLUEPRINT §5）
+
+- 大文件集中：`core/packaging.py`(2659) / `ui/theme_qt.py`(1828) / `app.py`(1736) / `ui/main_window.py`(1499) / `ui/serial_panel.py`(1333)。
+- 结论：本轮不改（超出 UI 布局/子菜单范围或改动风险高），记下轮。
+- 本轮审计重点：service 层异常吞噬、资源泄漏、线程安全（阶段二取证覆盖）。
+
+## 4. 证据索引（Evidence Index）
+
+### 4.1 测试证据
+
+| 证据 | 路径 | 说明 |
+|---|---|---|
+| 全量回归 | `tests/`（84 个测试文件） | 464 passed |
+| UI 页面单测 | `tests/test_ui_*.py` | 15 页 + 原语 + 状态 |
+| 工作流验收 | `tests/test_modbus_*_workflow_acceptance.py` | RTU/TCP 端到端 |
+| 传输回环 | `tests/test_*_transport.py`、`test_*_service.py` | serial/tcp/udp/mqtt |
+
+### 4.2 生产截图证据（Qt 离屏真实渲染，非 Chrome 设计稿）
+
+| 集合 | 路径 | 数量 |
+|---|---|---|
+| 串口 v9 生产截图 | `design/a-ultimate-v9/production-shots/` | 10（1440/1280 暗亮、配置、序列、文件、暂停、压力） |
+| 串口 v9 五态 | `design/a-ultimate-v9/p7-production-shots/states/` | 8（空/等待/处理/故障 × 暗亮） |
+| P7 14 页生产截图 | `design/a-ultimate-v9/p7-production-shots/` | 42（14 页 × 1440 暗/亮 + 1280 暗） |
+| 串口 v9 设计截图 | `design/a-ultimate-v9/shots/` | 11 |
+| P7 基线截图 | `design/a-ultimate-v9/p7-baseline/` | 42 |
+| P7 母版截图 | `design/a-ultimate-v9/p7-pages/shots/` | 12（设计稿，非生产） |
+
+### 4.3 文档证据
+
+| 入口 | 路径 |
+|---|---|
+| 状态 | `docs/STATUS.md` |
+| 蓝图 | `docs/BLUEPRINT.md` |
+| 台账 | `docs/seal/LEDGER.md`（本文件） |
+| 目标/WBS | `docs/seal/GOAL.md` |
+| 清理台账 | `docs/seal/cleanup-ledger.md` |
+| 模拟台账 | `docs/simulation-ledger.md` |
+
+### 4.4 阶段二证据（待生成）
+
+| 证据 | 路径 |
+|---|---|
+| 交叉矩阵 | `audit/CROSS-TEST-MATRIX.md` |
+| 取证清单 | `audit/forensic/manifest.json` + `EVIDENCE.md` |
+| 取证校验脚本 | `scripts/audit_forensic.py` |
+| 评分卡 | `audit/SCORECARD.md` + `audit/scorecard.csv` |
+| RSI 轮次 | `audit/rsi/round-*.md` |
+| 审计报告 | `audit/AUDIT-REPORT.md` |
+| 演示 | `docs/DEMO-SCRIPT.md` + `audit/demo/` |

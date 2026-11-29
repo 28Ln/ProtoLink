@@ -12,16 +12,17 @@ ProtoLink 的目标不是拼接多个调试工具，而是提供一套可长期�
 - 自动化规则、自动应答、脚本控制台、定时任务、通道桥接
 - 工作区、日志、导出、打包、安装与验证链路
 
-## 当前阶段基线（2026-04-16）
+## 当前阶段基线
 
-- `uv run python scripts/run_full_test_suite.py` -> `373 passed`
-- `uv run python scripts/run_targeted_regressions.py --suite all` -> passed
-- `uv run python scripts/verify_release_staging.py --name ci` -> passed
-- `python scripts/verify_dist_install.py --artifact-version 0.2.5` -> passed
-- 当前阶段版本：`0.2.5`
+> 版本、测试基线、进度、阻塞的**唯一真值**见 `docs/STATUS.md`。本 README 不复述易变数字。
+
+- 产品版本：`0.2.5`
+- 全量回归：`.\.venv\Scripts\python.exe -m pytest -q`
+- 编译门禁：`.\.venv\Scripts\python.exe -m compileall -q src`
 - Formal baseline freeze: `PL-012` completed
 - Delivery hardening baseline: `PL-013` completed
 - Current canonical mainline: `PL-014` Native Installer and Signing Path
+- v9 生产改造与 P7 14 页统一改造已完成；详见 `docs/STATUS.md` 与 `design/a-ultimate-v9/README.md`
 
 ## Native installer scaffold and CLI surface
 

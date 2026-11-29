@@ -1,6 +1,7 @@
 # P3 状态与浮层 QA
 
 > 2026-11-28。全部来自真实 Qt 离屏渲染，`QT_QPA_FONTDIR=C:\Windows\Fonts`，不是 HTML 原型截图。
+> **注**：本文为 P3 阶段 QA 快照；当前测试/进度真值以 `docs/STATUS.md` 为准。
 
 ## 五状态
 

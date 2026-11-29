@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased - 2026-11-30 (v9 封板轮)
+
+- v9 串口生产改造 18/18、P7 全 14 页统一改造 19/19，全产品 15/15 页面覆盖（详见 `docs/STATUS.md`）
+- 全量回归基线提升到 `464 passed`（`docs/STATUS.md` 为唯一真值）
+- 仓库卫生：去除重复 v6 HTML（与 v5 同哈希）、调试脚本归档到 `design/archive/`、prompt 归入 `docs/prompts/`、旧世代截图 `.gitignore`
+- 建立单一真值入口 `docs/STATUS.md`、`docs/BLUEPRINT.md`、`docs/seal/LEDGER.md`
+- 打封板 tag `v9-sealed-a`
+
 ## Unreleased - 2026-04-16
 
 - raised full pytest baseline to `356 passed`
