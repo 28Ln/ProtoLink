@@ -3,13 +3,11 @@ from __future__ import annotations
 from PySide6.QtWidgets import (
     QComboBox,
     QFrame,
-    QGridLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QPushButton,
     QSpinBox,
-    QTabWidget,
     QVBoxLayout,
     QWidget,
 )
@@ -17,10 +15,52 @@ from PySide6.QtWidgets import (
 from protolink.application.register_monitor_service import RegisterMonitorService, RegisterMonitorSnapshot
 from protolink.core.register_monitor import RegisterByteOrder, RegisterDataType
 from protolink.ui.text import READY_TEXT, register_byte_order_text, register_data_type_text
+from protolink.ui.widgets.p7_primitives import (
+    DetailPane,
+    EvidenceStrip,
+    FormDrawer,
+    LinkBar,
+    RecordTable,
+    WorkbenchPage,
+)
+
+
+class _RegisterContext(QWidget):
+    def __init__(self) -> None:
+        super().__init__()
+        self.setObjectName("RegisterMonitorContext")
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(8)
+
+        card = QFrame()
+        card.setObjectName("Panel")
+        cl = QVBoxLayout(card)
+        cl.setContentsMargins(12, 10, 12, 10)
+        cl.setSpacing(3)
+        title = QLabel("点位概览")
+        title.setObjectName("SectionTitle")
+        self.point_count = QLabel("点位 0")
+        self.point_count.setObjectName("ContextValue")
+        self.selected_label = QLabel("选中 —")
+        self.selected_label.setObjectName("ContextKey")
+        self.source_label = QLabel("来源 —")
+        self.source_label.setObjectName("ContextKey")
+        cl.addWidget(title)
+        cl.addWidget(self.point_count)
+        cl.addWidget(self.selected_label)
+        cl.addWidget(self.source_label)
+        layout.addWidget(card)
+
+        self.detail = DetailPane()
+        self.detail.title_label.setText("点位详情")
+        layout.addWidget(self.detail)
+        layout.addStretch(1)
 
 
 class RegisterMonitorPanel(QWidget):
-    _LABEL_COLUMN_MIN_WIDTH = 76
+    """C · 协议调试母版 for the register monitor: virtual register table first,
+    request assembly demoted to a toolbar + drawer, right rail byte-order detail."""
 
     def __init__(self, service: RegisterMonitorService) -> None:
         super().__init__()
@@ -31,168 +71,123 @@ class RegisterMonitorPanel(QWidget):
         self.refresh(self.service.snapshot)
 
     def _build_ui(self) -> None:
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(12)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
 
-        frame = QFrame()
-        frame.setObjectName("Panel")
-        frame_layout = QVBoxLayout(frame)
-        frame_layout.setContentsMargins(18, 18, 18, 18)
-        frame_layout.setSpacing(10)
+        self.page = WorkbenchPage()
+        self.page.set_side_visible(False)
+        self.page.header.set_page(
+            eyebrow="协议调试 · 寄存器监视",
+            title="寄存器监视",
+            subtitle="以寄存器表为主；点位定义降级为工具条与抽屉，原始值与解码值可对照。",
+        )
+        help_button = self.page.header.add_action("?", tooltip="打开帮助", callback=self._open_help)
+        help_button.setObjectName("HelpButton")
+        self.page.header.add_action("点位定义", tooltip="展开点位定义", callback=self._toggle_form)
 
-        header_layout = QHBoxLayout()
-        title = QLabel("寄存器监视")
-        title.setObjectName("SectionTitle")
-        self.status_label = QLabel()
-        self.status_label.setObjectName("MetaLabel")
-        self.status_label.setWordWrap(True)
-        header_layout.addWidget(title)
-        header_layout.addStretch(1)
-        frame_layout.addLayout(header_layout)
-        frame_layout.addWidget(self.status_label)
+        self.link_bar = LinkBar()
+        self.page.add_main(self.link_bar, 0)
 
+        # toolbar: current point + decode input
+        bar = QWidget()
+        bar_layout = QHBoxLayout(bar)
+        bar_layout.setContentsMargins(0, 0, 0, 0)
+        bar_layout.setSpacing(6)
         self.point_combo = QComboBox()
         self.point_combo.addItem("选择点位", None)
         self.point_combo.currentIndexChanged.connect(self._on_point_selected)
-
-        self.name_input = QLineEdit()
-        self.name_input.setPlaceholderText("点位名称")
-        self.address_input = QSpinBox()
-        self.address_input.setRange(0, 65535)
-
-        self.data_type_combo = QComboBox()
-        for data_type in RegisterDataType:
-            self.data_type_combo.addItem(register_data_type_text(data_type), data_type)
-
-        self.byte_order_combo = QComboBox()
-        for byte_order in RegisterByteOrder:
-            self.byte_order_combo.addItem(register_byte_order_text(byte_order), byte_order)
-
-        self.scale_input = QLineEdit("1.0")
-        self.offset_input = QLineEdit("0.0")
-        self.unit_input = QLineEdit()
-        self.unit_input.setPlaceholderText("单位")
-
-        self.upsert_button = QPushButton("保存点位")
-        self.upsert_button.clicked.connect(self._on_upsert_point)
-        self.delete_button = QPushButton("删除点位")
-        self.delete_button.clicked.connect(self._on_delete_point)
-
         self.register_words_input = QLineEdit()
         self.register_words_input.setPlaceholderText("寄存器字（例如 0x0000 0x3FC0）")
         self.register_words_input.textChanged.connect(self.service.set_register_words_text)
         self.decode_button = QPushButton("解码")
         self.decode_button.clicked.connect(self.service.decode_current_words)
+        self.delete_button = QPushButton("删除点位")
+        self.delete_button.clicked.connect(self._on_delete_point)
+        bar_layout.addWidget(QLabel("点位"))
+        bar_layout.addWidget(self.point_combo, 1)
+        bar_layout.addWidget(self.register_words_input, 1)
+        bar_layout.addWidget(self.decode_button)
+        bar_layout.addWidget(self.delete_button)
+        self.page.add_main(bar, 0)
 
+        # point definition drawer
+        self.form = FormDrawer()
+        self.form.set_title("点位定义", "名称 / 地址 / 类型 / 字节序 / 缩放 / 偏移 / 单位")
+        self.name_input = QLineEdit()
+        self.name_input.setPlaceholderText("点位名称")
+        self.address_input = QSpinBox()
+        self.address_input.setRange(0, 65535)
+        self.data_type_combo = QComboBox()
+        for data_type in RegisterDataType:
+            self.data_type_combo.addItem(register_data_type_text(data_type), data_type)
+        self.byte_order_combo = QComboBox()
+        for byte_order in RegisterByteOrder:
+            self.byte_order_combo.addItem(register_byte_order_text(byte_order), byte_order)
+        self.scale_input = QLineEdit("1.0")
+        self.offset_input = QLineEdit("0.0")
+        self.unit_input = QLineEdit()
+        self.unit_input.setPlaceholderText("单位")
+        self.upsert_button = QPushButton("保存点位")
+        self.upsert_button.clicked.connect(self._on_upsert_point)
+        self.form.add_field("name", "名称", self.name_input)
+        self.form.add_field("addr", "地址", self.address_input)
+        self.form.add_field("type", "类型", self.data_type_combo)
+        self.form.add_field("order", "字节序", self.byte_order_combo)
+        self.form.add_field("scale", "缩放", self.scale_input)
+        self.form.add_field("offset", "偏移", self.offset_input)
+        self.form.add_field("unit", "单位", self.unit_input)
+        self.form.add_field("save", "操作", self.upsert_button)
+        self.form.save_requested.connect(self._on_upsert_point)
+        self.form.cancel_requested.connect(lambda: self.form.setVisible(False))
+        self.form.setVisible(False)
+        self.page.add_main(self.form, 0)
+
+        # register table
+        table_title = QLabel("寄存器表")
+        table_title.setObjectName("SectionTitle")
+        self.page.add_main(table_title, 0)
+        self.records = RecordTable()
+        self.records.set_columns(
+            [
+                {"key": "addr", "label": "地址", "width": 80},
+                {"key": "name", "label": "名称", "width": 150},
+                {"key": "raw", "label": "原始值", "width": 130},
+                {"key": "decoded", "label": "解码值", "width": 130},
+                {"key": "unit", "label": "单位", "width": 60},
+                {"key": "status", "label": "状态", "width": 60},
+            ]
+        )
+        self.records.record_selected.connect(self._on_record_selected)
+        self.page.add_main(self.records, 1)
+
+        # decode result (compat label)
         self.decoded_value_label = QLabel("解码：-")
         self.decoded_value_label.setObjectName("MetaLabel")
+        self.page.add_main(self.decoded_value_label, 0)
+
+        self.evidence = EvidenceStrip()
+        self.page.set_evidence(self.evidence)
+
+        self.status_label = QLabel()
+        self.status_label.setObjectName("MetaLabel")
+        self.status_label.setWordWrap(True)
+        self.status_label.hide()
         self.error_label = QLabel()
         self.error_label.setObjectName("MetaLabel")
         self.error_label.setWordWrap(True)
+        self.error_label.hide()
 
-        self.content_tabs = QTabWidget()
-        self.content_tabs.setObjectName("RegisterMonitorTabs")
-        self.content_tabs.addTab(self._build_point_tab(), "点位配置")
-        self.content_tabs.addTab(self._build_decode_tab(), "解码预览")
+        self.context_widget = _RegisterContext()
+        outer.addWidget(self.page)
 
-        frame_layout.addWidget(self.content_tabs)
-        layout.addWidget(frame)
+    def _open_help(self) -> None:
+        window = self.window()
+        if hasattr(window, "toggle_help_drawer"):
+            window.toggle_help_drawer()
 
-    def _build_point_tab(self) -> QWidget:
-        tab = QWidget()
-        tab_layout = QVBoxLayout(tab)
-        tab_layout.setContentsMargins(0, 0, 0, 0)
-        tab_layout.setSpacing(12)
-
-        selection_frame, selection_layout = self._create_section(
-            "当前点位",
-            "先选择已有点位，或直接在下方填写新的点位定义。",
-        )
-        selection_grid = self._create_form_grid()
-        selection_grid.addWidget(QLabel("点位"), 0, 0)
-        selection_grid.addWidget(self.point_combo, 0, 1, 1, 2)
-        selection_grid.addWidget(self.delete_button, 0, 3)
-        selection_layout.addLayout(selection_grid)
-
-        definition_frame, definition_layout = self._create_section(
-            "点位定义",
-            "将寄存器地址、数据类型和换算参数拆开配置，避免中文标签在窄窗下互相挤压。",
-        )
-        definition_grid = self._create_form_grid()
-        definition_grid.addWidget(QLabel("名称"), 0, 0)
-        definition_grid.addWidget(self.name_input, 0, 1)
-        definition_grid.addWidget(QLabel("地址"), 0, 2)
-        definition_grid.addWidget(self.address_input, 0, 3)
-        definition_grid.addWidget(QLabel("类型"), 1, 0)
-        definition_grid.addWidget(self.data_type_combo, 1, 1)
-        definition_grid.addWidget(QLabel("字节序"), 1, 2)
-        definition_grid.addWidget(self.byte_order_combo, 1, 3)
-        definition_grid.addWidget(QLabel("缩放"), 2, 0)
-        definition_grid.addWidget(self.scale_input, 2, 1)
-        definition_grid.addWidget(QLabel("偏移"), 2, 2)
-        definition_grid.addWidget(self.offset_input, 2, 3)
-        definition_grid.addWidget(QLabel("单位"), 3, 0)
-        definition_grid.addWidget(self.unit_input, 3, 1, 1, 2)
-        definition_grid.addWidget(self.upsert_button, 3, 3)
-        definition_layout.addLayout(definition_grid)
-
-        tab_layout.addWidget(selection_frame)
-        tab_layout.addWidget(definition_frame)
-        tab_layout.addStretch(1)
-        return tab
-
-    def _build_decode_tab(self) -> QWidget:
-        tab = QWidget()
-        tab_layout = QVBoxLayout(tab)
-        tab_layout.setContentsMargins(0, 0, 0, 0)
-        tab_layout.setSpacing(12)
-
-        input_frame, input_layout = self._create_section(
-            "寄存器输入",
-            "将原始寄存器字按空格输入后再解码，适合快速比对现场返回值。",
-        )
-        input_grid = self._create_form_grid()
-        input_grid.addWidget(QLabel("寄存器"), 0, 0)
-        input_grid.addWidget(self.register_words_input, 0, 1, 1, 2)
-        input_grid.addWidget(self.decode_button, 0, 3)
-        input_layout.addLayout(input_grid)
-
-        result_frame, result_layout = self._create_section("解码结果")
-        result_layout.addWidget(self.decoded_value_label)
-        result_layout.addWidget(self.error_label)
-
-        tab_layout.addWidget(input_frame)
-        tab_layout.addWidget(result_frame)
-        tab_layout.addStretch(1)
-        return tab
-
-    def _create_form_grid(self) -> QGridLayout:
-        grid = QGridLayout()
-        grid.setHorizontalSpacing(10)
-        grid.setVerticalSpacing(8)
-        grid.setColumnMinimumWidth(0, self._LABEL_COLUMN_MIN_WIDTH)
-        grid.setColumnMinimumWidth(2, self._LABEL_COLUMN_MIN_WIDTH)
-        grid.setColumnStretch(1, 1)
-        grid.setColumnStretch(3, 1)
-        return grid
-
-    def _create_section(self, title_text: str, description: str | None = None) -> tuple[QFrame, QVBoxLayout]:
-        frame = QFrame()
-        frame.setObjectName("Panel")
-        layout = QVBoxLayout(frame)
-        layout.setContentsMargins(14, 14, 14, 14)
-        layout.setSpacing(8)
-
-        title = QLabel(title_text)
-        title.setObjectName("SectionTitle")
-        layout.addWidget(title)
-        if description:
-            description_label = QLabel(description)
-            description_label.setObjectName("MetaLabel")
-            description_label.setWordWrap(True)
-            layout.addWidget(description_label)
-        return frame, layout
+    def _toggle_form(self) -> None:
+        self.form.setVisible(not self.form.isVisible())
 
     def refresh(self, snapshot: RegisterMonitorSnapshot) -> None:
         self._syncing_controls = True
@@ -209,6 +204,87 @@ class RegisterMonitorPanel(QWidget):
         self.decoded_value_label.setText(f"解码：{snapshot.decoded_value or '-'}")
         self.error_label.setText(snapshot.last_error or READY_TEXT)
         self.delete_button.setEnabled(bool(snapshot.selected_point_name))
+        self._apply_state(snapshot)
+        self._render_table(snapshot)
+
+    def _apply_state(self, snapshot: RegisterMonitorSnapshot) -> None:
+        live = bool(snapshot.last_live_source)
+        self.link_bar.set_link(
+            "normal" if live else "empty",
+            snapshot.last_live_source or "未接收",
+            endpoint=f"{len(snapshot.point_names)} 点位",
+            params=snapshot.selected_point_name or "—",
+            metrics=snapshot.decoded_value or "—",
+        )
+        if not snapshot.point_names:
+            self.page.set_state(
+                "empty",
+                "还没有寄存器点位",
+                "打开点位定义保存一个点位，或在 Modbus 调试台发送请求后自动采集。",
+                primary_text="点位定义",
+                primary=self._toggle_form,
+                secondary_text="解码",
+                secondary=self.service.decode_current_words,
+            )
+        elif snapshot.last_error:
+            self.page.set_state(
+                "fault",
+                "解码或采集异常",
+                f"{snapshot.last_error} · 原始寄存器值保留。",
+                primary_text="重试解码",
+                primary=self.service.decode_current_words,
+                secondary_text="点位定义",
+                secondary=self._toggle_form,
+            )
+        else:
+            self.page.set_state("normal")
+        self.context_widget.point_count.setText(f"点位 {len(snapshot.point_names)}")
+        self.context_widget.selected_label.setText(f"选中 {snapshot.selected_point_name or '—'}")
+        self.context_widget.source_label.setText(f"来源 {snapshot.last_live_source or '—'}")
+
+    def _render_table(self, snapshot: RegisterMonitorSnapshot) -> None:
+        rows = []
+        for name in snapshot.point_names:
+            decoded = snapshot.decoded_value if name == snapshot.selected_point_name else "—"
+            rows.append(
+                {
+                    "addr": "—",
+                    "name": name,
+                    "raw": snapshot.register_words_text or "—",
+                    "decoded": decoded,
+                    "unit": "—",
+                    "status": "OK",
+                }
+            )
+        if rows:
+            self.records.set_rows(rows)
+        else:
+            self.records.set_empty(
+                True,
+                "暂无寄存器点位",
+                "在点位定义中保存一个点位，或发送一次请求后采集。",
+                action_text="点位定义",
+                action=self._toggle_form,
+            )
+        self.evidence.set_evidence(
+            total=len(snapshot.point_names),
+            rendered=len(rows),
+            retention="原始值 / 解码值对照保留 24h / 500MB",
+            note=snapshot.last_live_source or "",
+        )
+
+    def _on_record_selected(self, row: dict) -> None:
+        self.context_widget.detail.set_detail(
+            title="点位详情",
+            badge=row.get("name", ""),
+            raw=row.get("raw", ""),
+            pairs={
+                "地址": row.get("addr", ""),
+                "解码值": row.get("decoded", ""),
+                "字节序": self.byte_order_combo.currentText(),
+                "单位": row.get("unit", ""),
+            },
+        )
 
     def _on_point_selected(self) -> None:
         if self._syncing_controls:

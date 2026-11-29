@@ -146,20 +146,23 @@ def test_tcp_server_panel_can_save_and_load_presets(qapp: QApplication, tmp_path
     panel.close()
 
 
-def test_tcp_server_panel_uses_tabbed_layout_for_compact_workspace(qapp: QApplication, tmp_path) -> None:
+def test_tcp_server_panel_uses_b_master_layout(qapp: QApplication, tmp_path) -> None:
     context = bootstrap_app_context(tmp_path, persist_settings=False)
     panel = TcpServerPanel(context.tcp_server_service)
     panel.resize(1366, 768)
     panel.show()
     qapp.processEvents()
 
-    assert panel.status_label.wordWrap() is True
-    assert [panel.content_tabs.tabText(index) for index in range(panel.content_tabs.count())] == [
-        "监听配置",
-        "发送与目标",
-    ]
-    assert panel.minimumSizeHint().height() < 620
-    assert panel.content_tabs.height() > 420
+    from protolink.ui.widgets.p7_primitives import LinkBar, RecordTable, WorkbenchPage
+
+    assert isinstance(panel.page, WorkbenchPage)
+    assert isinstance(panel.link_bar, LinkBar)
+    assert isinstance(panel.client_table, RecordTable)
+    assert isinstance(panel.records, RecordTable)
+    assert hasattr(panel, "console")
+    assert not hasattr(panel, "content_tabs")
+    assert panel.page.side.isVisible() is False
+    assert panel.minimumSizeHint().height() < 780
 
     context.tcp_server_service.shutdown()
     panel.close()

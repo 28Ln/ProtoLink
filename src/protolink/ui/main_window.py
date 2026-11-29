@@ -3,6 +3,7 @@ from __future__ import annotations
 from collections import Counter
 
 from PySide6.QtCore import QEvent, QPoint, QTimer, Qt
+from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QPalette, QShortcut
 from PySide6.QtWidgets import (
     QDockWidget,
     QFrame,
@@ -12,15 +13,20 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QMainWindow,
+    QPushButton,
     QScrollArea,
     QSizePolicy,
     QSplitter,
     QStackedWidget,
+    QStatusBar,
+    QStyledItemDelegate,
+    QStyleOptionViewItem,
     QTabWidget,
     QTextEdit,
     QToolButton,
     QVBoxLayout,
     QWidget,
+    QApplication,
 )
 
 from protolink.application.auto_response_runtime_service import AutoResponseRuntimeService
@@ -49,6 +55,7 @@ from protolink.presentation import (
     display_module_status,
 )
 from protolink.ui.automation_rules_panel import AutomationRulesPanel
+from protolink.ui.command_palette import CommandPalette, PaletteCommand
 from protolink.ui.data_tools_panel import DataToolsPanel
 from protolink.ui.modbus_rtu_panel import ModbusRtuLabPanel
 from protolink.ui.modbus_tcp_panel import ModbusTcpLabPanel
@@ -56,17 +63,129 @@ from protolink.ui.mqtt_client_panel import MqttClientPanel
 from protolink.ui.mqtt_server_panel import MqttServerPanel
 from protolink.ui.network_tools_panel import NetworkToolsPanel
 from protolink.ui.packet_console import PacketConsoleWidget
+from protolink.ui.packet_inspector_panel import PacketInspectorPanel
 from protolink.ui.register_monitor_panel import RegisterMonitorPanel
 from protolink.ui.script_console_panel import ScriptConsolePanel
 from protolink.ui.serial_panel import SerialStudioPanel
 from protolink.ui.tcp_client_panel import TcpClientPanel
 from protolink.ui.tcp_server_panel import TcpServerPanel
+from protolink.ui.temp_handoff_dialog import TempHandoffDialog
 from protolink.ui.udp_panel import UdpPanel
+from protolink.ui.widgets.help_drawer import HelpDrawer
+from protolink.ui.widgets.p7_primitives import (
+    DetailPane,
+    EmptyState,
+    PageHeader,
+    RecordTable,
+    WorkbenchPage,
+)
+from protolink.ui.widgets.state_chip import StateChip
+from protolink.ui.widgets.toast import Toast
 
 
 WINDOW_EDGE_MARGIN = 6
-CONTENT_SPLITTER_DETAIL_WIDTH = 200
-PACKET_DOCK_TARGET_HEIGHT = 150
+CONTENT_SPLITTER_DETAIL_WIDTH = 390
+PACKET_DOCK_TARGET_HEIGHT = 208
+PACKET_DOCK_COMPACT_HEIGHT = 34
+
+# Pages that render their own PageHeader and therefore hide the global hero
+# (DESIGN_SPEC §3.1 in the P7 brief: one page head, no double title).
+P7_HEADER_PAGES: set[str] = {
+    "dashboard",
+    "tcp_client",
+    "tcp_server",
+    "udp_lab",
+    "mqtt_client",
+    "mqtt_server",
+    "modbus_rtu_lab",
+    "modbus_tcp_lab",
+    "register_monitor",
+    "automation_rules",
+    "script_console",
+    "packet_inspector",
+    "data_tools",
+    "network_tools",
+}
+
+NAV_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("工作台", ("dashboard",)),
+    (
+        "传输链路",
+        (
+            "serial_studio",
+            "tcp_client",
+            "tcp_server",
+            "udp_lab",
+            "mqtt_client",
+            "mqtt_server",
+        ),
+    ),
+    ("协议调试", ("modbus_rtu_lab", "modbus_tcp_lab", "register_monitor")),
+    ("自动化", ("automation_rules", "script_console")),
+    ("共享能力", ("packet_inspector", "data_tools", "network_tools")),
+)
+NAV_GROUP_BY_KEY = {
+    module_key: group_name
+    for group_name, module_keys in NAV_GROUPS
+    for module_key in module_keys
+}
+NAV_FIRST_BY_GROUP = {
+    module_keys[0]: group_name
+    for group_name, module_keys in NAV_GROUPS
+    if module_keys
+}
+NAV_ORDER = tuple(
+    module_key
+    for _group_name, module_keys in NAV_GROUPS
+    for module_key in module_keys
+)
+
+
+class ModuleNavDelegate(QStyledItemDelegate):
+    """Draw group eyebrows without adding non-module rows.
+
+    The 15 module rows must stay index-compatible with ``self.modules`` so
+    existing selection and acceptance tests remain valid. Group headings are
+    painted into the first row of each group instead of becoming list items.
+    """
+
+    def __init__(self, parent=None) -> None:  # noqa: ANN001
+        super().__init__(parent)
+        self._group_labels = NAV_FIRST_BY_GROUP
+
+    def sizeHint(self, option: QStyleOptionViewItem, index) -> object:  # noqa: N802
+        size = super().sizeHint(option, index)
+        if index.data(Qt.ItemDataRole.UserRole) in self._group_labels:
+            size.setHeight(size.height() + 19)
+        return size
+
+    def paint(self, painter: QPainter, option: QStyleOptionViewItem, index) -> None:  # noqa: N802
+        module_key = index.data(Qt.ItemDataRole.UserRole)
+        group_name = self._group_labels.get(module_key)
+        if group_name:
+            painter.save()
+            header = option.rect.adjusted(11, 2, -8, -(option.rect.height() - 18))
+            font = QFont(option.font)
+            font.setPixelSize(9)
+            font.setBold(True)
+            painter.setFont(font)
+            painter.setPen(option.palette.color(QPalette.ColorRole.Mid))
+            painter.drawText(header, int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), group_name)
+            painter.restore()
+            option = QStyleOptionViewItem(option)
+            option.rect = option.rect.adjusted(0, 19, 0, 0)
+        super().paint(painter, option, index)
+
+
+def order_modules_for_nav(modules: list[FeatureModule]) -> list[FeatureModule]:
+    """Stable v7 navigation order while keeping catalog keys untouched."""
+    by_key = {module.key: module for module in modules}
+    ordered = [by_key[key] for key in NAV_ORDER if key in by_key]
+    seen = {module.key for module in ordered}
+    ordered.extend(module for module in modules if module.key not in seen)
+    return ordered
+
+
 
 
 class WindowTitleBar(QFrame):
@@ -75,27 +194,51 @@ class WindowTitleBar(QFrame):
         self._window = window
         self.setObjectName("TitleBar")
 
+        self.setFixedHeight(44)
         layout = QHBoxLayout(self)
-        layout.setContentsMargins(16, 12, 12, 12)
-        layout.setSpacing(10)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(0)
 
-        brand_layout = QVBoxLayout()
-        brand_layout.setContentsMargins(0, 0, 0, 0)
-        brand_layout.setSpacing(2)
+        brand_layout = QHBoxLayout()
+        brand_layout.setContentsMargins(14, 0, 0, 0)
+        brand_layout.setSpacing(8)
 
         self.title_label = QLabel("ProtoLink")
         self.title_label.setObjectName("TitleBarTitle")
-        self.subtitle_label = QLabel(APPLICATION_SUBTITLE)
+        self.subtitle_label = QLabel("LOCAL WORKBENCH")
         self.subtitle_label.setObjectName("TitleBarSubtitle")
         self.context_label = QLabel()
         self.context_label.setObjectName("TitleBarContext")
         self.context_label.setVisible(False)
+        self.context_label.setMaximumWidth(260)
 
         brand_layout.addWidget(self.title_label)
         brand_layout.addWidget(self.subtitle_label)
+        brand_layout.addWidget(self.context_label)
+        brand_layout.addStretch(1)
 
         layout.addLayout(brand_layout, 1)
-        layout.addWidget(self.context_label)
+
+        self.link_status = QLabel("LINK —")
+        self.link_status.setObjectName("TopStatus")
+        self.mem_status = QLabel("MEM —")
+        self.mem_status.setObjectName("TopStatusWarn")
+        self.theme_dark_button = self._build_theme_button("暗", "dark")
+        self.theme_light_button = self._build_theme_button("亮", "light")
+        self.theme_dark_button.setChecked(True)
+
+        layout.addWidget(self.link_status)
+        layout.addWidget(self.mem_status)
+        layout.addWidget(self.theme_dark_button)
+        layout.addWidget(self.theme_light_button)
+
+        self.motion_button = QToolButton(self)
+        self.motion_button.setObjectName("ThemeToggle")
+        self.motion_button.setCheckable(True)
+        self.motion_button.setToolTip("减少动效：关闭页面/折叠/提示/行高亮/状态点动画，保留状态色")
+        self._sync_motion_button()
+        self.motion_button.toggled.connect(self._on_motion_toggled)
+        layout.addWidget(self.motion_button)
 
         self.minimize_button = self._build_button("-", "最小化窗口", self._window.showMinimized)
         self.maximize_button = self._build_button("□", "最大化窗口", self._window.toggle_maximized)
@@ -104,6 +247,39 @@ class WindowTitleBar(QFrame):
         layout.addWidget(self.minimize_button)
         layout.addWidget(self.maximize_button)
         layout.addWidget(self.close_button)
+
+        self._sync_theme_buttons()
+
+    def _build_theme_button(self, text: str, theme: str) -> QToolButton:
+        button = QToolButton(self)
+        button.setText(text)
+        button.setToolTip(f"切换 {theme} 主题")
+        button.setCursor(Qt.CursorShape.PointingHandCursor)
+        button.setObjectName("ThemeToggle")
+        button.setCheckable(True)
+        button.setAutoExclusive(True)
+        button.clicked.connect(lambda: self._window.set_theme(theme))
+        return button
+
+    def _sync_theme_buttons(self) -> None:
+        app = QApplication.instance()
+        manager = getattr(app, "_protolink_theme_manager", None) if app is not None else None
+        current = manager.theme if manager is not None else "dark"
+        self.theme_dark_button.setChecked(current == "dark")
+        self.theme_light_button.setChecked(current == "light")
+
+    def _sync_motion_button(self) -> None:
+        from protolink.ui.motion import is_reduced_motion
+
+        reduced = is_reduced_motion()
+        self.motion_button.blockSignals(True)
+        self.motion_button.setChecked(reduced)
+        self.motion_button.setText("动效 关" if reduced else "动效 开")
+        self.motion_button.blockSignals(False)
+
+    def _on_motion_toggled(self, reduced: bool) -> None:
+        self.motion_button.setText("动效 关" if reduced else "动效 开")
+        self._window.set_reduced_motion(reduced)
 
     def _build_button(
         self,
@@ -118,7 +294,7 @@ class WindowTitleBar(QFrame):
         button.setToolTip(tooltip)
         button.setCursor(Qt.CursorShape.PointingHandCursor)
         button.setObjectName("WindowCloseButton" if close_button else "WindowButton")
-        button.setFixedSize(38, 30)
+        button.setFixedSize(32, 44)
         button.clicked.connect(callback)
         return button
 
@@ -190,8 +366,9 @@ class ProtoLinkMainWindow(QMainWindow):
         self.script_console_service = script_console_service
         self.timed_task_service = timed_task_service
         self.channel_bridge_runtime_service = channel_bridge_runtime_service
-        self.modules = build_module_catalog()
+        self.modules = order_modules_for_nav(build_module_catalog())
         self._panel_pages: dict[str, QWidget] = {}
+        self._module_context_pages: dict[str, QWidget] = {}
         self._initial_layout_applied = False
         self._module_context_visible = True
         self._module_context_auto_collapsed = False
@@ -213,6 +390,39 @@ class ProtoLinkMainWindow(QMainWindow):
         )
         self.setMouseTracking(True)
 
+    def set_theme(self, theme: str) -> None:
+        app = QApplication.instance()
+        if app is None:
+            return
+        manager = getattr(app, "_protolink_theme_manager", None)
+        if manager is None:
+            from protolink.ui.theme_qt import ThemeManager
+
+            manager = ThemeManager(app, theme=theme, persist=False)
+            manager.apply()
+            app._protolink_theme_manager = manager
+        else:
+            manager.apply(theme)
+        self.title_bar._sync_theme_buttons()
+        if hasattr(self, "toast"):
+            self.toast.show_message(f"已切换到{'亮色' if theme == 'light' else '暗色'}主题", tone="ok")
+
+    def set_reduced_motion(self, reduced: bool) -> None:
+        """Toggle reduced motion, persist it, and refresh the title-bar toggle."""
+        from protolink.ui.motion import set_reduced_motion
+
+        set_reduced_motion(reduced)
+        try:
+            from PySide6.QtCore import QSettings
+
+            QSettings("ProtoLink", "ProtoLink").setValue("ui/reduced_motion", bool(reduced))
+        except Exception:
+            pass
+        if hasattr(self, "title_bar"):
+            self.title_bar._sync_motion_button()
+        if hasattr(self, "toast"):
+            self.toast.show_message("已开启减少动效" if reduced else "已关闭减少动效（恢复动效）", tone="ok")
+
     def _build_ui(self) -> None:
         root = QWidget()
         root_layout = QVBoxLayout(root)
@@ -230,8 +440,8 @@ class ProtoLinkMainWindow(QMainWindow):
 
         body = QWidget()
         body_layout = QHBoxLayout(body)
-        body_layout.setContentsMargins(14, 14, 14, 14)
-        body_layout.setSpacing(14)
+        body_layout.setContentsMargins(8, 8, 8, 8)
+        body_layout.setSpacing(8)
 
         sidebar = self._build_sidebar()
         content = self._build_content_area()
@@ -244,17 +454,23 @@ class ProtoLinkMainWindow(QMainWindow):
 
         self.setCentralWidget(root)
         self._build_packet_console_dock()
+        self._build_help_drawer()
+        self._build_status_bar()
+        self.toast = Toast(self)
+        self.command_palette = CommandPalette(self, self._palette_commands)
+        self.command_shortcut = QShortcut(QKeySequence("Ctrl+K"), self)
+        self.command_shortcut.activated.connect(self.show_command_palette)
         self.title_bar.sync_window_state(self.isMaximized())
 
     def _build_sidebar(self) -> QWidget:
         sidebar = QFrame()
         sidebar.setObjectName("Sidebar")
-        sidebar.setMinimumWidth(240)
-        sidebar.setMaximumWidth(280)
+        sidebar.setFixedWidth(self._sidebar_width())
+        self._sidebar = sidebar
 
         sidebar_layout = QVBoxLayout(sidebar)
-        sidebar_layout.setContentsMargins(16, 16, 16, 16)
-        sidebar_layout.setSpacing(10)
+        sidebar_layout.setContentsMargins(10, 10, 10, 10)
+        sidebar_layout.setSpacing(6)
 
         title = QLabel("快速导航")
         title.setObjectName("SectionTitle")
@@ -302,6 +518,7 @@ class ProtoLinkMainWindow(QMainWindow):
 
         self.module_list = QListWidget()
         self.module_list.setObjectName("ModuleList")
+        self.module_list.setItemDelegate(ModuleNavDelegate(self.module_list))
         self.module_list.currentRowChanged.connect(self._on_module_changed)
 
         sidebar_layout.addWidget(title)
@@ -315,25 +532,45 @@ class ProtoLinkMainWindow(QMainWindow):
         content = QWidget()
         content_layout = QVBoxLayout(content)
         content_layout.setContentsMargins(0, 0, 0, 0)
-        content_layout.setSpacing(10)
+        content_layout.setSpacing(8)
 
         hero = QFrame()
         hero.setObjectName("Hero")
+        hero.setFixedHeight(74)
+        self.hero = hero
         hero_layout = QHBoxLayout(hero)
-        hero_layout.setContentsMargins(12, 10, 12, 10)
-        hero_layout.setSpacing(12)
+        hero_layout.setContentsMargins(12, 8, 12, 8)
+        hero_layout.setSpacing(10)
 
         hero_copy = QVBoxLayout()
         hero_copy.setContentsMargins(0, 0, 0, 0)
         hero_copy.setSpacing(2)
 
+        hero_title_row = QHBoxLayout()
+        hero_title_row.setContentsMargins(0, 0, 0, 0)
+        hero_title_row.setSpacing(8)
         hero_title = QLabel("连接、调试与分析")
         hero_title.setObjectName("HeroTitle")
+        hero_state = StateChip("LOCAL", "normal")
+        hero_state.setToolTip("本地工作区；无账号、无云同步")
+        self.hero_title_label = hero_title
+        self.hero_state = hero_state
+        hero_title_row.addWidget(hero_title)
+        hero_title_row.addWidget(hero_state)
+        self.help_button = QToolButton()
+        self.help_button.setObjectName("HelpButton")
+        self.help_button.setText("?")
+        self.help_button.setToolTip("打开帮助：状态、长数据、快捷键与安全边界")
+        self.help_button.clicked.connect(self.toggle_help_drawer)
+        hero_title_row.addWidget(self.help_button)
+        hero_title_row.addStretch(1)
+
         hero_subtitle = QLabel("在同一桌面工作区内完成连接配置、协议验证、数据记录与自动化处理。")
         hero_subtitle.setObjectName("HeroSubtitle")
         hero_subtitle.setWordWrap(True)
+        self.hero_subtitle_label = hero_subtitle
 
-        hero_copy.addWidget(hero_title)
+        hero_copy.addLayout(hero_title_row)
         hero_copy.addWidget(hero_subtitle)
 
         hero_layout.addLayout(hero_copy, 1)
@@ -342,7 +579,7 @@ class ProtoLinkMainWindow(QMainWindow):
         panel_surface = QFrame()
         panel_surface.setObjectName("Panel")
         panel_layout = QVBoxLayout(panel_surface)
-        panel_layout.setContentsMargins(14, 14, 14, 14)
+        panel_layout.setContentsMargins(12, 12, 12, 12)
         panel_layout.setSpacing(0)
 
         self.panel_stack = QStackedWidget()
@@ -352,10 +589,10 @@ class ProtoLinkMainWindow(QMainWindow):
 
         context_surface = QFrame()
         context_surface.setObjectName("Panel")
-        context_surface.setMinimumWidth(190)
-        context_surface.setMaximumWidth(280)
+        context_surface.setMinimumWidth(340)
+        context_surface.setMaximumWidth(430)
         context_layout = QVBoxLayout(context_surface)
-        context_layout.setContentsMargins(14, 14, 14, 14)
+        context_layout.setContentsMargins(12, 12, 12, 12)
         context_layout.setSpacing(8)
 
         section_header = QHBoxLayout()
@@ -403,7 +640,10 @@ class ProtoLinkMainWindow(QMainWindow):
 
         context_layout.addLayout(section_header)
         context_layout.addWidget(self.meta_label)
-        context_layout.addWidget(self.module_context_tabs, 1)
+        self.module_context_stack = QStackedWidget()
+        self.module_context_stack.setObjectName("ModuleContextStack")
+        self.module_context_stack.addWidget(self.module_context_tabs)
+        context_layout.addWidget(self.module_context_stack, 1)
 
         self.content_splitter = QSplitter(Qt.Orientation.Horizontal)
         self.content_splitter.setObjectName("MainContentSplitter")
@@ -421,88 +661,303 @@ class ProtoLinkMainWindow(QMainWindow):
         return content
 
     def _build_dashboard_panel(self) -> QWidget:
-        dashboard = QFrame()
-        dashboard.setObjectName("Panel")
-        layout = QVBoxLayout(dashboard)
-        layout.setContentsMargins(16, 16, 16, 16)
-        layout.setSpacing(10)
+        """A · 总览母版: metrics → recent sessions → module health → 24h throughput.
 
-        title = QLabel("选择模块开始")
-        title.setObjectName("SectionTitle")
+        Right rail (context_widget): quick actions / runtime state / evidence.
+        Uses live inspector data; empty when no sessions have been recorded.
+        """
+        page = WorkbenchPage()
+        page.set_side_visible(False)  # host owns the rail
+        page.header.set_page(
+            eyebrow="工作台总览",
+            title="连接、调试与分析",
+            subtitle="一屏判断工作区、连接、异常与下一步。",
+        )
+        page.header.set_state("normal", "本地就绪")
+        help_button = page.header.add_action(
+            "?", tooltip="打开帮助：状态、长数据、快捷键与安全边界", callback=self.toggle_help_drawer
+        )
+        help_button.setObjectName("HelpButton")
+        page.header.add_action("刷新", tooltip="刷新最近会话与模块健康", callback=self._refresh_dashboard)
+        self.dashboard_page = page
 
-        overview = QLabel("从左侧切换模块即可进入连接、调试和分析流程；底部分析台会承接当前会话的原始数据。")
-        overview.setObjectName("MetaLabel")
-        overview.setWordWrap(True)
+        # 4 metric cards -------------------------------------------------------
+        self.dashboard_metric_row = QFrame()
+        self.dashboard_metric_row.setObjectName("MetricStrip")
+        metric_layout = QHBoxLayout(self.dashboard_metric_row)
+        metric_layout.setContentsMargins(0, 0, 0, 0)
+        metric_layout.setSpacing(8)
+        self._dashboard_metrics: dict[str, QLabel] = {}
+        for key, label in (
+            ("sessions", "活跃会话"),
+            ("frames", "今日帧"),
+            ("errors", "异常"),
+            ("integrity", "证据完整度"),
+        ):
+            cell = QFrame()
+            cell.setObjectName("MetricCell")
+            cell.setProperty("state", "normal")
+            cl = QVBoxLayout(cell)
+            cl.setContentsMargins(10, 7, 10, 7)
+            cl.setSpacing(1)
+            name = QLabel(label)
+            name.setObjectName("MetricStripLabel")
+            value = QLabel("0")
+            value.setObjectName("MetricStripValue")
+            unit = QLabel("")
+            unit.setObjectName("MetricStripUnit")
+            value_row = QHBoxLayout()
+            value_row.setContentsMargins(0, 0, 0, 0)
+            value_row.setSpacing(3)
+            value_row.addWidget(value)
+            value_row.addWidget(unit)
+            value_row.addStretch(1)
+            cl.addWidget(name)
+            cl.addLayout(value_row)
+            metric_layout.addWidget(cell, 1)
+            self._dashboard_metrics[key] = value
+            setattr(self, f"_metric_cell_{key}", cell)
+        page.add_main(self.dashboard_metric_row, 0)
 
-        directory_card = QFrame()
-        directory_card.setObjectName("WorkspaceCard")
-        directory_layout = QVBoxLayout(directory_card)
-        directory_layout.setContentsMargins(12, 12, 12, 12)
-        directory_layout.setSpacing(4)
+        # recent sessions (1fr) -----------------------------------------------
+        recent_title = QLabel("最近会话")
+        recent_title.setObjectName("SectionTitle")
+        page.add_main(recent_title, 0)
+        self.dashboard_sessions = RecordTable()
+        self.dashboard_sessions.set_columns(
+            [
+                {"key": "target", "label": "会话 / 目标"},
+                {"key": "state", "label": "状态", "width": 80},
+                {"key": "time", "label": "最近时间", "width": 92},
+                {"key": "frames", "label": "帧数", "width": 64},
+            ]
+        )
+        self.dashboard_sessions.record_selected.connect(self._on_dashboard_session_selected)
+        page.add_main(self.dashboard_sessions, 1)
 
-        directory_eyebrow = QLabel("当前项目")
-        directory_eyebrow.setObjectName("WorkspaceEyebrow")
-        directory_name = QLabel(self._format_workspace_name(self.workspace.root))
-        directory_name.setObjectName("WorkspaceTitle")
-        directories = QLabel(f"项目位置：{self._format_sidebar_path(self.workspace.root, keep_segments=3)}")
-        directories.setObjectName("PathLabel")
-        directories.setWordWrap(False)
-        directories.setMinimumHeight(36)
-        directories.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Minimum)
-        directories.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        directories.setToolTip(self._workspace_paths_tooltip())
-        directory_hint = QLabel("日志、抓包与导出目录会随操作自动归档；悬停可查看完整路径。")
-        directory_hint.setObjectName("MetaLabel")
-        directory_hint.setWordWrap(True)
+        # module health matrix ------------------------------------------------
+        health_title = QLabel("模块健康")
+        health_title.setObjectName("SectionTitle")
+        page.add_main(health_title, 0)
+        self.dashboard_health = QFrame()
+        self.dashboard_health.setObjectName("Panel")
+        self._health_grid = QGridLayout(self.dashboard_health)
+        self._health_grid.setContentsMargins(10, 8, 10, 8)
+        self._health_grid.setHorizontalSpacing(10)
+        self._health_grid.setVerticalSpacing(4)
+        page.add_main(self.dashboard_health, 0)
 
-        directory_layout.addWidget(directory_eyebrow)
-        directory_layout.addWidget(directory_name)
-        directory_layout.addWidget(directories)
-        directory_layout.addWidget(directory_hint)
+        # 24h throughput placeholder -----------------------------------------
+        self.dashboard_throughput = QLabel("近 24h 吞吐趋势 · 采样：按分钟聚合 · 峰值 —")
+        self.dashboard_throughput.setObjectName("MetaLabel")
+        self.dashboard_throughput.setWordWrap(True)
+        page.add_main(self.dashboard_throughput, 0)
 
-        checklist = QTextEdit()
-        checklist.setReadOnly(True)
-        checklist.setPlainText(
-            "\n".join(
-                (
-                    "1. 先在左侧选择需要的模块，再进入对应的连接或调试流程。",
-                    "2. 设备通信产生的数据会自动汇入底部报文台，便于筛选、解析和回放。",
-                    "3. 右侧概览区提供当前模块的能力说明与关键步骤，可按需隐藏以释放空间。",
-                    "4. 需要更专注的工作区时，可先隐藏右侧概览，再按需展开底部分析台。",
-                )
+        # right rail context --------------------------------------------------
+        self.dashboard_context = QWidget()
+        self.dashboard_context.setObjectName("DashboardContext")
+        ctx_layout = QVBoxLayout(self.dashboard_context)
+        ctx_layout.setContentsMargins(0, 0, 0, 0)
+        ctx_layout.setSpacing(8)
+
+        quick = QFrame()
+        quick.setObjectName("WorkspaceCard")
+        quick_layout = QVBoxLayout(quick)
+        quick_layout.setContentsMargins(12, 10, 12, 10)
+        quick_layout.setSpacing(6)
+        quick_title = QLabel("快捷动作")
+        quick_title.setObjectName("SectionTitle")
+        quick_layout.addWidget(quick_title)
+        for text, key in (
+            ("新建会话", "serial_studio"),
+            ("解析一帧", "packet_inspector"),
+            ("运行脚本", "script_console"),
+            ("网络诊断", "network_tools"),
+        ):
+            button = QPushButton(text)
+            button.setObjectName("ModuleAction")
+            button.clicked.connect(lambda _c=False, k=key: self._select_module_by_key(k))
+            quick_layout.addWidget(button)
+        ctx_layout.addWidget(quick)
+
+        state_card = QFrame()
+        state_card.setObjectName("Panel")
+        state_layout = QVBoxLayout(state_card)
+        state_layout.setContentsMargins(12, 10, 12, 10)
+        state_layout.setSpacing(4)
+        ws_eyebrow = QLabel("当前项目")
+        ws_eyebrow.setObjectName("WorkspaceEyebrow")
+        ws_name = QLabel(self._format_workspace_name(self.workspace.root))
+        ws_name.setObjectName("WorkspaceTitle")
+        ws_path = QLabel(self._format_sidebar_path(self.workspace.root, keep_segments=2))
+        ws_path.setObjectName("PathLabel")
+        ws_path.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        ws_path.setToolTip(self._workspace_paths_tooltip())
+        self.dashboard_runtime = QLabel("本地优先 · 无账号 · 无云同步")
+        self.dashboard_runtime.setObjectName("MetaLabel")
+        self.dashboard_runtime.setWordWrap(True)
+        state_layout.addWidget(ws_eyebrow)
+        state_layout.addWidget(ws_name)
+        state_layout.addWidget(ws_path)
+        state_layout.addWidget(self.dashboard_runtime)
+        ctx_layout.addWidget(state_card)
+
+        evidence_card = QFrame()
+        evidence_card.setObjectName("Panel")
+        ev_layout = QVBoxLayout(evidence_card)
+        ev_layout.setContentsMargins(12, 10, 12, 10)
+        ev_layout.setSpacing(3)
+        ev_title = QLabel("证据保留")
+        ev_title.setObjectName("SectionTitle")
+        self.dashboard_evidence = QLabel("原始字节保留 24h / 500MB；底部报文台可筛选、解析、回放。")
+        self.dashboard_evidence.setObjectName("MetaLabel")
+        self.dashboard_evidence.setWordWrap(True)
+        ev_layout.addWidget(ev_title)
+        ev_layout.addWidget(self.dashboard_evidence)
+        ctx_layout.addWidget(evidence_card)
+        ctx_layout.addStretch(1)
+
+        page.context_widget = self.dashboard_context
+        self._refresh_dashboard()
+        return page
+
+    def _refresh_dashboard(self) -> None:
+        if not hasattr(self, "dashboard_sessions"):
+            return
+        rows = self.inspector.all_rows()
+        levels = self.inspector.counts_by_level()
+        from protolink.core.logging import LogLevel
+
+        errors = levels.get(LogLevel.ERROR, 0) + levels.get(LogLevel.WARNING, 0)
+        sessions = self.inspector.available_session_ids()
+        self._dashboard_metrics["sessions"].setText(f"{len(sessions):,}")
+        self._dashboard_metrics["frames"].setText(f"{len(rows):,}")
+        self._dashboard_metrics["errors"].setText(f"{errors:,}")
+        self._dashboard_metrics["integrity"].setText("100%" if rows else "—")
+        self._metric_cell_errors.setProperty("state", "fault" if errors else "normal")
+        for key in ("sessions", "frames", "errors", "integrity"):
+            cell = getattr(self, f"_metric_cell_{key}")
+            style = cell.style()
+            if style is not None:
+                style.unpolish(cell)
+                style.polish(cell)
+
+        # recent sessions from real inspector rows (last 6 sessions)
+        recent = []
+        seen_sessions = set()
+        for row in reversed(rows[-400:]):
+            sid = row.session_id or "本地会话"
+            if sid in seen_sessions:
+                continue
+            seen_sessions.add(sid)
+            recent.append(
+                {
+                    "target": f"{sid[:8] if row.session_id else '本地'} · {row.category}",
+                    "state": "异常" if row.level == LogLevel.ERROR else "正常",
+                    "time": row.timestamp.strftime("%H:%M:%S"),
+                    "frames": str(len([r for r in rows if (r.session_id or '本地会话') == sid])),
+                }
             )
+            if len(recent) >= 6:
+                break
+        if recent:
+            self.dashboard_sessions.set_rows(recent)
+        else:
+            self.dashboard_sessions.set_empty(
+                True,
+                "还没有会话记录",
+                "在左侧选择模块并开始一次连接，最近的会话会出现在这里。",
+                action_text="新建会话",
+                action=lambda: self._select_module_by_key("serial_studio"),
+            )
+
+        # module health grouped by catalog area, status from module.status
+        while self._health_grid.count():
+            item = self._health_grid.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
+        area_groups: dict[str, list] = {}
+        for module in self.modules:
+            if module.key == "dashboard":
+                continue
+            area = display_module_area(module.area)
+            area_groups.setdefault(area, []).append(module)
+        row = 0
+        for area, mods in area_groups.items():
+            area_label = QLabel(area)
+            area_label.setObjectName("ContextKey")
+            self._health_grid.addWidget(area_label, row, 0)
+            names = "　".join(f"{m.name}" for m in mods)
+            values = QLabel(f"{len(mods)} 项 · {display_module_status(mods[0].status)}")
+            values.setObjectName("ContextValue")
+            self._health_grid.addWidget(values, row, 1)
+            self._health_grid.setColumnStretch(1, 1)
+            row += 1
+        self.dashboard_runtime.setText(
+            f"本地优先 · 无账号 · 无云同步\n会话 {len(sessions)} · 帧 {len(rows):,} · 异常 {errors}"
         )
 
-        layout.addWidget(title)
-        layout.addWidget(overview)
-        layout.addWidget(directory_card)
-        layout.addWidget(checklist, 1)
-        return dashboard
+    def _on_dashboard_session_selected(self, _row: dict) -> None:
+        # jump to the packet inspector evidence for the chosen session
+        self._select_module_by_key("packet_inspector")
 
     def _build_module_panels(self) -> None:
         self.dashboard_panel = self._build_dashboard_panel()
-        self._register_panel_page("dashboard", self.dashboard_panel)
+        self._register_panel_page(
+            "dashboard",
+            self.dashboard_panel,
+            context_widget=self.dashboard_panel.context_widget,
+        )
 
         self.serial_panel = SerialStudioPanel(self.serial_service)
-        self._register_panel_page("serial_studio", self._wrap_panel(self.serial_panel))
+        self._register_panel_page(
+            "serial_studio",
+            self.serial_panel,
+            context_widget=self._build_serial_context_surface(),
+        )
 
         self.mqtt_client_panel = MqttClientPanel(self.mqtt_client_service)
-        self._register_panel_page("mqtt_client", self._wrap_panel(self.mqtt_client_panel))
+        self._register_panel_page(
+            "mqtt_client",
+            self._wrap_panel(self.mqtt_client_panel),
+            context_widget=self.mqtt_client_panel.context_widget,
+        )
 
         self.mqtt_server_panel = MqttServerPanel(self.mqtt_server_service)
-        self._register_panel_page("mqtt_server", self._wrap_panel(self.mqtt_server_panel))
+        self._register_panel_page(
+            "mqtt_server",
+            self._wrap_panel(self.mqtt_server_panel),
+            context_widget=self.mqtt_server_panel.context_widget,
+        )
 
         self.tcp_client_panel = TcpClientPanel(self.tcp_client_service)
-        self._register_panel_page("tcp_client", self._wrap_panel(self.tcp_client_panel))
+        self._register_panel_page(
+            "tcp_client",
+            self._wrap_panel(self.tcp_client_panel),
+            context_widget=self.tcp_client_panel.context_widget,
+        )
 
         self.tcp_server_panel = TcpServerPanel(self.tcp_server_service)
-        self._register_panel_page("tcp_server", self._wrap_panel(self.tcp_server_panel))
+        self._register_panel_page(
+            "tcp_server",
+            self._wrap_panel(self.tcp_server_panel),
+            context_widget=self.tcp_server_panel.context_widget,
+        )
 
         self.udp_panel = UdpPanel(self.udp_service)
-        self._register_panel_page("udp_lab", self._wrap_panel(self.udp_panel))
+        self._register_panel_page(
+            "udp_lab",
+            self._wrap_panel(self.udp_panel),
+            context_widget=self.udp_panel.context_widget,
+        )
 
         self.register_monitor_panel = RegisterMonitorPanel(self.register_monitor_service)
-        self._register_panel_page("register_monitor", self._wrap_panel(self.register_monitor_panel))
+        self._register_panel_page(
+            "register_monitor",
+            self._wrap_panel(self.register_monitor_panel),
+            context_widget=self.register_monitor_panel.context_widget,
+        )
 
         self.modbus_rtu_panel = ModbusRtuLabPanel(
             self.serial_service,
@@ -511,7 +966,11 @@ class ProtoLinkMainWindow(QMainWindow):
             replay_service=self.packet_replay_service,
             workspace=self.workspace,
         )
-        self._register_panel_page("modbus_rtu_lab", self._wrap_panel(self.modbus_rtu_panel))
+        self._register_panel_page(
+            "modbus_rtu_lab",
+            self._wrap_panel(self.modbus_rtu_panel),
+            context_widget=self.modbus_rtu_panel.context_widget,
+        )
 
         self.modbus_tcp_panel = ModbusTcpLabPanel(
             self.tcp_client_service,
@@ -520,7 +979,11 @@ class ProtoLinkMainWindow(QMainWindow):
             replay_service=self.packet_replay_service,
             workspace=self.workspace,
         )
-        self._register_panel_page("modbus_tcp_lab", self._wrap_panel(self.modbus_tcp_panel))
+        self._register_panel_page(
+            "modbus_tcp_lab",
+            self._wrap_panel(self.modbus_tcp_panel),
+            context_widget=self.modbus_tcp_panel.context_widget,
+        )
 
         self.automation_rules_panel = AutomationRulesPanel(
             self.rule_engine_service,
@@ -528,21 +991,109 @@ class ProtoLinkMainWindow(QMainWindow):
             timed_task_service=self.timed_task_service,
             channel_bridge_service=self.channel_bridge_runtime_service,
         )
-        self._register_panel_page("automation_rules", self._wrap_panel(self.automation_rules_panel))
+        self._register_panel_page(
+            "automation_rules",
+            self._wrap_panel(self.automation_rules_panel),
+            context_widget=self.automation_rules_panel.context_widget,
+        )
 
         self.data_tools_panel = DataToolsPanel(self.data_tools_service)
-        self._register_panel_page("data_tools", self._wrap_panel(self.data_tools_panel))
+        self._register_panel_page(
+            "data_tools",
+            self._wrap_panel(self.data_tools_panel),
+            context_widget=self.data_tools_panel.context_widget,
+        )
+
+        # packet_inspector: first-class page (no longer falls back to dashboard)
+        self.packet_inspector_panel = PacketInspectorPanel(
+            self.inspector,
+            replay_service=self.packet_replay_service,
+            workspace=self.workspace,
+        )
+        self._register_panel_page(
+            "packet_inspector",
+            self._wrap_panel(self.packet_inspector_panel),
+            context_widget=self.packet_inspector_panel.context_widget,
+        )
 
         self.network_tools_panel = NetworkToolsPanel(self.network_tools_service)
-        self._register_panel_page("network_tools", self._wrap_panel(self.network_tools_panel))
+        self._register_panel_page(
+            "network_tools",
+            self._wrap_panel(self.network_tools_panel),
+            context_widget=self.network_tools_panel.context_widget,
+        )
 
         self.script_console_panel = ScriptConsolePanel(self.script_console_service) if self.script_console_service else None
         if self.script_console_panel is not None:
-            self._register_panel_page("script_console", self._wrap_panel(self.script_console_panel))
+            self._register_panel_page(
+                "script_console",
+                self._wrap_panel(self.script_console_panel),
+                context_widget=self.script_console_panel.context_widget,
+            )
 
-    def _register_panel_page(self, module_name: str, widget: QWidget) -> None:
+    def _register_panel_page(
+        self,
+        module_name: str,
+        widget: QWidget,
+        *,
+        context_widget: QWidget | None = None,
+    ) -> None:
         self.panel_stack.addWidget(widget)
         self._panel_pages[module_name] = widget
+        if context_widget is not None:
+            wrapped = self._wrap_context(context_widget)
+            self._module_context_pages[module_name] = wrapped
+            self.module_context_stack.addWidget(wrapped)
+
+    def _wrap_context(self, context_widget: QWidget) -> QWidget:
+        scroll = QScrollArea()
+        scroll.setWidgetResizable(True)
+        scroll.setFrameShape(QFrame.Shape.NoFrame)
+        scroll.setObjectName("ContextScrollArea")
+        scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        scroll.setWidget(context_widget)
+        return scroll
+
+    def _build_serial_context_surface(self) -> QWidget:
+        """Serial rail: 状态 / 帧详情 tabs, default 帧详情 (DESIGN_SPEC §4.4)."""
+        panel = self.serial_panel.context_widget
+        surface = QWidget()
+        layout = QVBoxLayout(surface)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(6)
+
+        tabs = QTabWidget()
+        tabs.setObjectName("SerialRailTabs")
+        tabs.setDocumentMode(True)
+
+        status_page = QWidget()
+        status_layout = QVBoxLayout(status_page)
+        status_layout.setContentsMargins(0, 2, 0, 0)
+        status_layout.setSpacing(0)
+        status_scroll = QScrollArea()
+        status_scroll.setWidgetResizable(True)
+        status_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        status_scroll.setObjectName("ContextScrollArea")
+        status_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
+        status_scroll.setWidget(panel)
+        status_layout.addWidget(status_scroll, 1)
+
+        frame_page = QWidget()
+        frame_layout = QVBoxLayout(frame_page)
+        frame_layout.setContentsMargins(0, 2, 0, 0)
+        frame_layout.setSpacing(0)
+        frame_layout.addWidget(panel.frame_detail, 1)
+
+        tabs.addTab(status_page, "状态")
+        tabs.addTab(frame_page, "帧详情")
+        # frame detail is the default right-rail tab
+        tabs.setCurrentIndex(1)
+
+        layout.addWidget(tabs, 1)
+        self.serial_rail_tabs = tabs
+        self.serial_status_page = status_page
+        self.serial_frame_page = frame_page
+        return surface
 
     def _wrap_panel(self, panel: QWidget) -> QWidget:
         scroll = QScrollArea()
@@ -588,12 +1139,75 @@ class ProtoLinkMainWindow(QMainWindow):
 
     def _render_module(self, module: FeatureModule) -> None:
         module_title = module.name
-        self.name_label.setText(module_title)
+        custom_context = self._module_context_pages.get(module.key)
+        self.name_label.setText("运行状态" if custom_context is not None else module_title)
         self.meta_label.setText(f"{display_module_area(module.area)} · {display_module_status(module.status)}")
         self.summary_text.setPlainText(module.summary)
         self.acceptance_text.setPlainText("\n".join(f"• {item}" for item in module.acceptance))
         self.panel_stack.setCurrentWidget(self._panel_pages.get(module.key, self.dashboard_panel))
+        self.module_context_stack.setCurrentWidget(custom_context or self.module_context_tabs)
         self.title_bar.set_context_text(None if module.key == "dashboard" else module_title)
+        if module.key == "dashboard":
+            self.hero_title_label.setText("连接、调试与分析")
+            self.hero_subtitle_label.setText("在同一桌面工作区内完成连接配置、协议验证、数据记录与自动化处理。")
+        else:
+            self.hero_title_label.setText(module_title)
+            self.hero_subtitle_label.setText(module.summary)
+        self.hero_state.setText("LOCAL" if module.key == "dashboard" else display_module_status(module.status))
+        # P7 pages carry their own PageHeader; hide the global hero to avoid a
+        # double title. Unmigrated pages keep the hero (behaviour unchanged).
+        if hasattr(self, "hero"):
+            self.hero.setVisible(module.key not in P7_HEADER_PAGES)
+        self._current_module_key = module.key
+        self._apply_compact_rail(module.key == "serial_studio" or module.key in P7_HEADER_PAGES)
+
+    def _apply_compact_rail(self, active: bool) -> None:
+        """Compact rail (300/278) for P7 pages; 34px Dock only for evidence pages.
+
+        P7 pages narrow the context rail to 300/278 (matching the serial page),
+        but the bottom packet console stays full (132px) except on pages that
+        already surface the same evidence inline (serial, packet_inspector).
+        """
+        if not hasattr(self, "packet_console") or not hasattr(self, "module_context_surface"):
+            return
+        compact = self.width() < 1366
+        if active:
+            rail = 278 if compact else 300
+            self.module_context_surface.setMinimumWidth(rail)
+            self.module_context_surface.setMaximumWidth(rail)
+        else:
+            self.module_context_surface.setMinimumWidth(340)
+            self.module_context_surface.setMaximumWidth(430)
+
+        compact_dock = active and getattr(self, "_current_module_key", None) in {
+            "serial_studio",
+            "packet_inspector",
+        }
+        if compact_dock:
+            if getattr(self, "_current_module_key", None) == "serial_studio" and hasattr(self, "serial_panel"):
+                self.serial_panel.set_console_height(198 if compact else 224)
+            self.packet_console.setVisible(False)
+            self.packet_console_dock.setMinimumHeight(PACKET_DOCK_COMPACT_HEIGHT)
+            self.packet_console_dock.setMaximumHeight(PACKET_DOCK_COMPACT_HEIGHT)
+            self.resizeDocks(
+                [self.packet_console_dock], [PACKET_DOCK_COMPACT_HEIGHT], Qt.Orientation.Vertical
+            )
+            self.packet_console_dock.setWindowTitle(self._compact_dock_title())
+        else:
+            self.packet_console.setVisible(True)
+            self.packet_console_dock.setMinimumHeight(132)
+            self.packet_console_dock.setMaximumHeight(16777215)
+            self.packet_console_dock.setWindowTitle("报文分析台")
+
+    def _compact_dock_title(self) -> str:
+        count = 0
+        if getattr(self, "_current_module_key", None) == "serial_studio" and hasattr(self, "serial_panel"):
+            count = self.serial_panel.receive_view.record_count()
+        return f"报文分析台 · {count} 条 · 分析摘要"
+
+    # Backwards-compatible alias (serial page used _apply_serial_rail).
+    def _apply_serial_rail(self, active: bool) -> None:
+        self._apply_compact_rail(active)
 
     def _build_packet_console_dock(self) -> None:
         self.packet_console = PacketConsoleWidget(
@@ -616,21 +1230,133 @@ class ProtoLinkMainWindow(QMainWindow):
         self.packet_console_dock.setWidget(self.packet_console)
         self.addDockWidget(Qt.DockWidgetArea.BottomDockWidgetArea, self.packet_console_dock)
 
+    def _build_help_drawer(self) -> None:
+        self.help_drawer = HelpDrawer(self)
+        self.addDockWidget(Qt.DockWidgetArea.RightDockWidgetArea, self.help_drawer)
+        self.help_drawer.hide()
+
+    def toggle_help_drawer(self) -> None:
+        self.help_drawer.setVisible(not self.help_drawer.isVisible())
+
+    def show_command_palette(self) -> None:
+        self.command_palette.open_near_parent()
+
+    def _palette_commands(self) -> list[PaletteCommand]:
+        commands = [
+            PaletteCommand(
+                "切换亮/暗主题",
+                "当前主题：" + self._current_theme_label(),
+                "theme 主题 dark light 亮 暗",
+                self._toggle_theme,
+            ),
+            PaletteCommand(
+                "打开帮助",
+                "状态、长数据、快捷键与安全边界",
+                "help 帮助 快捷键 ?",
+                self.toggle_help_drawer,
+            ),
+            PaletteCommand(
+                "切换减少动效",
+                "减少动效：关闭动画，保留状态色",
+                "motion 动效 reduced 减少",
+                self._toggle_reduced_motion,
+            ),
+            PaletteCommand(
+                "生成临时交接包",
+                "本机、脱敏、24h 失效；凭据不进入包",
+                "handoff 交接 export 导出",
+                self._open_temp_handoff,
+            ),
+        ]
+        for module in self.modules:
+            commands.append(
+                PaletteCommand(
+                    f"转到：{module.name}",
+                    f"{display_module_area(module.area)} · {display_module_status(module.status)}",
+                    f"module 模块 {module.key} {module.name}",
+                    lambda key=module.key: self._select_module_by_key(key),
+                )
+            )
+        return commands
+
+    def _current_theme_label(self) -> str:
+        app = QApplication.instance()
+        manager = getattr(app, "_protolink_theme_manager", None) if app is not None else None
+        return "亮色" if getattr(manager, "theme", "dark") == "light" else "暗色"
+
+    def _toggle_theme(self) -> None:
+        self.set_theme("light" if self._current_theme_label() == "暗色" else "dark")
+
+    def _toggle_reduced_motion(self) -> None:
+        from protolink.ui.motion import is_reduced_motion
+
+        self.set_reduced_motion(not is_reduced_motion())
+
+    def _select_module_by_key(self, key: str) -> None:
+        for index, module in enumerate(self.modules):
+            if module.key == key:
+                self.module_list.setCurrentRow(index)
+                return
+
+    def _open_temp_handoff(self) -> None:
+        dialog = TempHandoffDialog(
+            self.workspace,
+            self.inspector,
+            module_names=tuple(module.name for module in self.modules if module.key != "dashboard"),
+            parent=self,
+        )
+        dialog.exec()
+
+    def keyPressEvent(self, event) -> None:  # type: ignore[override]
+        if event.key() == Qt.Key.Key_Escape:
+            closed = False
+            if hasattr(self, "help_drawer") and self.help_drawer.isVisible():
+                self.help_drawer.hide()
+                closed = True
+            if hasattr(self, "toast") and self.toast.isVisible():
+                self.toast.dismiss()
+                closed = True
+            if closed:
+                event.accept()
+                return
+        super().keyPressEvent(event)
+
+    def _build_status_bar(self) -> None:
+        status = QStatusBar()
+        status.setObjectName("StatusBar")
+        status.setSizeGripEnabled(False)
+        status.setFixedHeight(24)
+
+        self.status_path = QLabel(f"workspace / {self._format_workspace_name(self.workspace.root)}")
+        self.status_path.setObjectName("StatusPath")
+        self.status_state = QLabel("就绪 · 本地优先 · 原始字节保留")
+        self.status_state.setObjectName("StatusState")
+        self.status_right = QLabel("MEM — · 会话 0 · v0.2.5")
+        self.status_right.setObjectName("StatusRight")
+
+        status.addWidget(self.status_path)
+        status.addWidget(self.status_state, 1)
+        status.addPermanentWidget(self.status_right)
+        self.setStatusBar(status)
+
     def _apply_initial_workspace_layout(self) -> None:
         if self._initial_layout_applied:
             return
 
         self._initial_layout_applied = True
         splitter_width = max(self.content_splitter.width(), 960)
-        detail_width = min(CONTENT_SPLITTER_DETAIL_WIDTH, max(200, splitter_width // 7))
+        detail_width = min(CONTENT_SPLITTER_DETAIL_WIDTH, max(340, splitter_width // 3))
         self.content_splitter.setSizes([splitter_width - detail_width, detail_width])
+        target_dock_height = PACKET_DOCK_TARGET_HEIGHT if self.width() >= 1366 else PACKET_DOCK_TARGET_HEIGHT + 8
         self.resizeDocks(
             [self.packet_console_dock],
-            [max(132, min(PACKET_DOCK_TARGET_HEIGHT, int(self.height() * 0.22)))],
+            [max(132, min(target_dock_height, int(self.height() * 0.28)))],
             Qt.Orientation.Vertical,
         )
-        if self.width() <= 1366 and self._module_context_visible:
+        if self.width() < 1280 and self._module_context_visible:
             self._set_module_context_visible(False, manual=False)
+        if getattr(self, "_current_module_key", None) in (P7_HEADER_PAGES | {"serial_studio"}):
+            self._apply_compact_rail(True)
 
     def showEvent(self, event) -> None:  # noqa: N802
         super().showEvent(event)
@@ -653,8 +1379,10 @@ class ProtoLinkMainWindow(QMainWindow):
         super().resizeEvent(event)
         if not self._initial_layout_applied:
             return
-        if self.width() > 1366 and self._module_context_auto_collapsed and not self._module_context_visible:
+        if self.width() >= 1280 and self._module_context_auto_collapsed and not self._module_context_visible:
             self._set_module_context_visible(True, manual=False)
+        if getattr(self, "_current_module_key", None) in (P7_HEADER_PAGES | {"serial_studio"}):
+            self._apply_compact_rail(True)
 
     def mousePressEvent(self, event) -> None:  # noqa: N802
         if event.button() == Qt.MouseButton.LeftButton:
@@ -733,12 +1461,22 @@ class ProtoLinkMainWindow(QMainWindow):
         restore_sizes = self._last_context_splitter_sizes
         if restore_sizes is None or len(restore_sizes) != 2:
             splitter_width = max(self.content_splitter.width(), 960)
-            detail_width = min(CONTENT_SPLITTER_DETAIL_WIDTH, max(200, splitter_width // 7))
+            detail_width = min(CONTENT_SPLITTER_DETAIL_WIDTH, max(340, splitter_width // 3))
             restore_sizes = [splitter_width - detail_width, detail_width]
         self.content_splitter.setSizes(restore_sizes)
         self.context_toggle_button.setText("隐藏")
         self._module_context_visible = True
         self._module_context_auto_collapsed = False
+
+    def _sidebar_width(self) -> int:
+        """DPI-aware nav width: 192 at 100%+, 200 at 125% on narrow windows."""
+        try:
+            ratio = self.screen().devicePixelRatio() if self.screen() is not None else 1.0
+        except Exception:
+            ratio = 1.0
+        if ratio >= 1.2 and self.width() < 1366:
+            return 200
+        return 192
 
     def _format_workspace_name(self, path) -> str:
         return path.name or str(path)

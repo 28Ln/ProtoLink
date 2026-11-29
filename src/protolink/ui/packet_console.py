@@ -2,20 +2,21 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from PySide6.QtCore import Qt
+from PySide6.QtCore import Qt, QTimer
 from PySide6.QtWidgets import (
     QComboBox,
     QFrame,
     QGridLayout,
     QHBoxLayout,
+    QHeaderView,
     QLabel,
     QLineEdit,
-    QListWidget,
-    QListWidgetItem,
     QPushButton,
     QSizePolicy,
     QSplitter,
+    QStackedWidget,
     QTabWidget,
+    QTableView,
     QTextEdit,
     QToolButton,
     QVBoxLayout,
@@ -34,7 +35,18 @@ from protolink.core.packet_replay import (
 from protolink.core.raw_packet_composer import RawPacketComposerState, RawPacketInputMode, RawPacketLineEnding
 from protolink.core.transport import TransportKind
 from protolink.core.workspace import WorkspaceLayout
+from protolink.ui.models.packet_filter_proxy import PacketFilterProxy
+from protolink.ui.models.packet_table_model import PacketTableModel
 from protolink.ui.text import line_ending_text, log_level_text, raw_input_mode_text, transport_kind_text
+from protolink.ui.widgets.state_view import StateView
+
+
+class PacketEntryTable(QTableView):
+    """Virtual table with a compatibility count() used by older UI tests."""
+
+    def count(self) -> int:
+        model = self.model()
+        return model.rowCount() if model is not None else 0
 
 
 class PacketConsoleWidget(QWidget):
@@ -52,8 +64,16 @@ class PacketConsoleWidget(QWidget):
         self.composer = RawPacketComposerState()
         self._syncing_controls = False
         self._syncing_composer = False
+        self._syncing_selection = False
+        self._view_paused = False
+        self._pending_count = 0
+        self._follow_latest = True
+        self._refresh_timer = QTimer(self)
+        self._refresh_timer.setSingleShot(True)
+        self._refresh_timer.setInterval(16)
+        self._refresh_timer.timeout.connect(self.refresh)
         self._build_ui()
-        self.inspector.subscribe(self.refresh)
+        self.inspector.subscribe(self._on_inspector_changed)
         self.composer.subscribe(lambda _snapshot: self._refresh_composer())
         if self.replay_service is not None:
             self.replay_service.subscribe(self._on_replay_snapshot)
@@ -155,18 +175,75 @@ class PacketConsoleWidget(QWidget):
         summary_row.setContentsMargins(0, 0, 0, 0)
         summary_row.setSpacing(8)
         summary_row.addWidget(self.entry_summary, 1)
+        self.pause_button = QToolButton()
+        self.pause_button.setObjectName("PauseToggle")
+        self.pause_button.setText("暂停")
+        self.pause_button.setCheckable(True)
+        self.pause_button.setToolTip("暂停视图刷新；后台采集继续，回到最新时合并增量。")
+        self.pause_button.toggled.connect(self._on_pause_toggled)
+        summary_row.addWidget(self.pause_button)
         summary_row.addWidget(self.filter_toggle_button)
         self.filter_panel = QWidget()
         self.filter_panel.setVisible(False)
         self.filter_panel.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Maximum)
         self.filter_panel.setLayout(controls_layout)
 
-        self.entry_list = QListWidget()
-        self.entry_list.currentItemChanged.connect(self._on_selection_changed)
+        self.pause_banner = QFrame()
+        self.pause_banner.setObjectName("PauseBanner")
+        pause_layout = QHBoxLayout(self.pause_banner)
+        pause_layout.setContentsMargins(10, 6, 8, 6)
+        pause_layout.setSpacing(8)
+        self.pause_text = QLabel()
+        self.pause_text.setObjectName("PauseText")
+        pause_layout.addWidget(self.pause_text, 1)
+        self.resume_button = QPushButton("回到最新")
+        self.resume_button.setObjectName("PrimaryButton")
+        self.resume_button.clicked.connect(self._resume_view)
+        pause_layout.addWidget(self.resume_button)
+        self.pause_banner.setVisible(False)
+
+        self.entry_model = PacketTableModel(self.inspector)
+        self.entry_proxy = PacketFilterProxy()
+        self.entry_proxy.setSourceModel(self.entry_model)
+        self.entry_list = PacketEntryTable()
+        self.entry_list.setObjectName("PacketEntryTable")
+        self.entry_list.setModel(self.entry_proxy)
+        # The inspector already appends in timestamp order; an automatic proxy
+        # sort would re-sort 50k rows on every filter rebuild. Column sort can
+        # be added later as an explicit action without entering the hot path.
+        self.entry_list.setSortingEnabled(False)
+        self.entry_list.setSelectionBehavior(QTableView.SelectionBehavior.SelectRows)
+        self.entry_list.setSelectionMode(QTableView.SelectionMode.SingleSelection)
+        self.entry_list.setShowGrid(False)
+        self.entry_list.setWordWrap(False)
+        self.entry_list.setTextElideMode(Qt.TextElideMode.ElideRight)
+        self.entry_list.verticalHeader().setVisible(False)
+        self.entry_list.verticalHeader().setDefaultSectionSize(26)
+        header = self.entry_list.horizontalHeader()
+        # ResizeToContents asks the model for every row and turns a 50k-row
+        # virtual table into a full scan on each layout. Fixed utility columns
+        # plus one stretched message column keep rendering O(viewport).
+        header.setSectionResizeMode(QHeaderView.ResizeMode.Fixed)
+        header.setSectionResizeMode(4, QHeaderView.ResizeMode.Stretch)
+        self.entry_list.setColumnWidth(0, 78)
+        self.entry_list.setColumnWidth(1, 52)
+        self.entry_list.setColumnWidth(2, 78)
+        self.entry_list.setColumnWidth(3, 142)
+        self.entry_list.setColumnWidth(5, 64)
+        self.entry_list.selectionModel().currentRowChanged.connect(self._on_table_selection_changed)
         self.entry_list.setMinimumWidth(260)
         self.entry_list.setMinimumHeight(160)
         self.entry_list.setSizePolicy(QSizePolicy.Policy.Expanding, QSizePolicy.Policy.Expanding)
-        self.entry_list.setUniformItemSizes(True)
+
+        self.entry_state = StateView(
+            kind="empty",
+            title="分析台为空",
+            detail="连接任一链路后，原始帧会自动记录到本机工作区；暂停视图不会暂停采集。",
+        )
+        self.entry_stack = QStackedWidget()
+        self.entry_stack.setObjectName("PacketEntryStack")
+        self.entry_stack.addWidget(self.entry_list)
+        self.entry_stack.addWidget(self.entry_state)
 
         self.payload_text = self._create_readonly_text_panel("选择日志条目后查看载荷。")
         self.metadata_text = self._create_readonly_text_panel("选择日志条目后查看元数据。")
@@ -183,14 +260,15 @@ class PacketConsoleWidget(QWidget):
         self.inspector_splitter = QSplitter(Qt.Orientation.Horizontal)
         self.inspector_splitter.setObjectName("PacketConsoleInspectorSplitter")
         self.inspector_splitter.setChildrenCollapsible(False)
-        self.inspector_splitter.addWidget(self.entry_list)
+        self.inspector_splitter.addWidget(self.entry_stack)
         self.inspector_splitter.addWidget(self.entry_detail_tabs)
-        self.inspector_splitter.setStretchFactor(0, 3)
+        self.inspector_splitter.setStretchFactor(0, 4)
         self.inspector_splitter.setStretchFactor(1, 5)
-        self.inspector_splitter.setSizes([380, 520])
+        self.inspector_splitter.setSizes([560, 440])
 
         layout.addLayout(summary_row)
         layout.addWidget(self.filter_panel)
+        layout.addWidget(self.pause_banner)
         layout.addWidget(self.inspector_splitter, 1)
         return page
 
@@ -345,18 +423,68 @@ class PacketConsoleWidget(QWidget):
         layout.addWidget(widget, 1)
         return container
 
+    def _on_inspector_changed(self) -> None:
+        if self._view_paused:
+            self._pending_count += 1
+            self._update_pause_text()
+            return
+        if not self.isVisible() or self.entry_model.rowCount() == 0:
+            self.refresh()
+            return
+        # Coalesce repaints while frames stream in. The data source and model still
+        # receive every append; the visible table repaints at most once per 16 ms.
+        self.entry_list.setUpdatesEnabled(False)
+        if not self._refresh_timer.isActive():
+            self._refresh_timer.start()
+
+    def _on_pause_toggled(self, paused: bool) -> None:
+        if paused:
+            self._view_paused = True
+            self._pending_count = 0
+            self.pause_button.setText("继续")
+            self.pause_banner.setVisible(True)
+            self._update_pause_text()
+            return
+        self._resume_view()
+
+    def _resume_view(self) -> None:
+        self._view_paused = False
+        self._pending_count = 0
+        self._follow_latest = True
+        if self.pause_button.isChecked():
+            self.pause_button.blockSignals(True)
+            self.pause_button.setChecked(False)
+            self.pause_button.blockSignals(False)
+        self.pause_button.setText("暂停")
+        self.pause_banner.setVisible(False)
+        self.entry_model.reload()
+        self.refresh()
+        self.entry_list.scrollToBottom()
+
+    def _update_pause_text(self) -> None:
+        self.pause_text.setText(
+            f"视图已暂停 · 停在原位置 · 后台累计 +{self._pending_count} 条 · 采集未停止"
+        )
+
     def refresh(self) -> None:
-        rows = self.inspector.rows()
+        if self._refresh_timer.isActive():
+            self._refresh_timer.stop()
+        if not self.entry_list.updatesEnabled():
+            self.entry_list.setUpdatesEnabled(True)
         counts = self.inspector.counts_by_level()
         sessions = self.inspector.available_session_ids()
 
         self._sync_view_mode_control()
         self._sync_filter_controls(sessions)
+        self.entry_model.refresh()
+        self.entry_proxy.set_inspector_filter(self.inspector.filter)
+        visible_count = self.entry_proxy.rowCount()
+        total_count = len(self.inspector)
 
         self.entry_summary.setText(
             " · ".join(
                 (
-                    f"可见 {len(rows)}/{len(self.inspector)}",
+                    f"可见 {visible_count}/{total_count}",
                     f"会话 {len(sessions)}",
                     f"警告 {counts.get(LogLevel.WARNING, 0)}",
                     f"错误 {counts.get(LogLevel.ERROR, 0)}",
@@ -364,31 +492,40 @@ class PacketConsoleWidget(QWidget):
             )
         )
 
-        self.entry_list.blockSignals(True)
-        self.entry_list.clear()
+        if visible_count == 0:
+            if total_count == 0:
+                self.entry_state.set_state(
+                    "empty",
+                    "分析台为空",
+                    "连接任一链路后，原始帧会自动记录到本机工作区；暂停视图不会暂停采集。",
+                )
+            else:
+                self.entry_state.set_state(
+                    "empty",
+                    "当前筛选没有匹配条目",
+                    f"已保留 {total_count} 条原始记录；筛选条件隐藏了全部结果，清空筛选即可恢复。",
+                    action_text="清空筛选" if self.inspector.filter_is_active() else None,
+                    action=self._on_clear_filters if self.inspector.filter_is_active() else None,
+                )
+            self.entry_stack.setCurrentWidget(self.entry_state)
+        else:
+            self.entry_stack.setCurrentWidget(self.entry_list)
+
         selected_id = self.inspector.selected_entry_id
+        proxy_row = self.entry_proxy.proxy_row_for_entry(selected_id) if selected_id else -1
+        if proxy_row < 0 and self.entry_proxy.rowCount() > 0:
+            proxy_row = self.entry_proxy.rowCount() - 1
+        self._syncing_selection = True
+        try:
+            if proxy_row >= 0:
+                self.entry_list.selectRow(proxy_row)
+            else:
+                self.entry_list.clearSelection()
+        finally:
+            self._syncing_selection = False
 
-        selected_row = None
-        for row in rows:
-            session_label = row.session_id[:8] if row.session_id else "-"
-            text = (
-                f"{row.timestamp.strftime('%H:%M:%S')}  "
-                f"{log_level_text(row.level)}  "
-                f"{session_label}  "
-                f"{row.category}  {row.message}"
-            )
-            item = QListWidgetItem(text)
-            item.setData(Qt.ItemDataRole.UserRole, row.entry_id)
-            item.setToolTip(text)
-            self.entry_list.addItem(item)
-            if row.entry_id == selected_id:
-                selected_row = item
-
-        if selected_row is not None:
-            self.entry_list.setCurrentItem(selected_row)
-        elif self.entry_list.count() > 0:
-            self.entry_list.setCurrentRow(self.entry_list.count() - 1)
-        self.entry_list.blockSignals(False)
+        if self._follow_latest and proxy_row >= 0:
+            self.entry_list.scrollToBottom()
 
         self.payload_text.setPlainText(self.inspector.selected_payload_text())
         self.metadata_text.setPlainText(self.inspector.selected_metadata_text())
@@ -405,6 +542,8 @@ class PacketConsoleWidget(QWidget):
     def _on_filters_changed(self) -> None:
         if self._syncing_controls:
             return
+        if self._view_paused:
+            self._resume_view()
 
         self.inspector.set_filter(
             PacketInspectorFilter(
@@ -419,9 +558,15 @@ class PacketConsoleWidget(QWidget):
         self.inspector.clear_filter()
         self.filter_toggle_button.setChecked(False)
 
-    def _on_selection_changed(self, current: QListWidgetItem | None) -> None:
-        entry_id = current.data(Qt.ItemDataRole.UserRole) if current is not None else None
-        self.inspector.select(entry_id)
+    def _on_table_selection_changed(self, current, _previous) -> None:
+        if self._syncing_selection or not current.isValid():
+            return
+        row = self.entry_proxy.row_at_proxy(current.row())
+        if row is None or row.entry_id == self.inspector.selected_entry_id:
+            return
+        latest = self.inspector.latest_entry()
+        self._follow_latest = latest is not None and row.entry_id == latest.entry_id
+        self.inspector.select(row.entry_id)
 
     def _on_composer_mode_changed(self) -> None:
         if self._syncing_composer:

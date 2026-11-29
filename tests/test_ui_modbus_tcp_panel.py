@@ -100,12 +100,13 @@ def test_modbus_tcp_panel_can_preview_and_send_request(qapp: QApplication) -> No
     register_monitor = RegisterMonitorService()
     inspector = PacketInspectorState()
     panel = ModbusTcpLabPanel(tcp_service, register_monitor, inspector)  # type: ignore[arg-type]
-    assert panel.content_tabs.count() == 3
-    assert [panel.content_tabs.tabText(index) for index in range(panel.content_tabs.count())] == [
-        "请求配置",
-        "预览与解析",
-        "回放与导出",
-    ]
+    # C master: FormDrawer request assembly + register table; no old 3-tab collage
+    from protolink.ui.widgets.p7_primitives import FormDrawer, RecordTable, WorkbenchPage
+
+    assert isinstance(panel.page, WorkbenchPage)
+    assert isinstance(panel.request_drawer, FormDrawer)
+    assert isinstance(panel.response_table, RecordTable)
+    assert not hasattr(panel, "content_tabs")
     assert panel.preview_splitter.count() == 2
     assert panel.status_label.wordWrap() is True
     assert panel.error_label.text() == READY_TEXT

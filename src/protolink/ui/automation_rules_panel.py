@@ -7,6 +7,7 @@ from PySide6.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QLineEdit,
+    QListWidget,
     QPushButton,
     QSpinBox,
     QTabWidget,
@@ -25,6 +26,7 @@ from protolink.core.device_scan import DeviceScanConfig, DeviceScanTransportKind
 from protolink.core.rule_engine import AutomationAction, AutomationActionKind, AutomationRule
 from protolink.core.transport import TransportKind
 from protolink.ui.text import READY_TEXT
+from protolink.ui.widgets.p7_primitives import DetailPane, WorkbenchPage
 
 
 class AutomationRulesPanel(QWidget):
@@ -57,53 +59,56 @@ class AutomationRulesPanel(QWidget):
         self.refresh(self.service.snapshot)
 
     def _build_ui(self) -> None:
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(12)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
 
-        frame = QFrame()
-        frame.setObjectName("Panel")
-        frame_layout = QVBoxLayout(frame)
-        frame_layout.setContentsMargins(18, 18, 18, 18)
-        frame_layout.setSpacing(10)
+        self.page = WorkbenchPage()
+        self.page.set_side_visible(False)
+        self.page.header.set_page(
+            eyebrow="工具 · 自动化规则",
+            title="自动化规则",
+            subtitle="左侧规则列表 → 中间编辑器 → 右侧运行日志；受控自动化，仅在明确停止/禁用边界内开放。",
+        )
+        help_button = self.page.header.add_action("?", tooltip="打开帮助", callback=self._open_help)
+        help_button.setObjectName("HelpButton")
 
-        header = QHBoxLayout()
-        title = QLabel("自动化规则")
-        title.setObjectName("SectionTitle")
+        # status strip (compat labels)
         self.status_label = QLabel()
         self.status_label.setObjectName("MetaLabel")
         self.status_label.setWordWrap(True)
         self.profile_path_label = QLabel()
         self.profile_path_label.setObjectName("MetaLabel")
         self.profile_path_label.setWordWrap(True)
-        header.addWidget(title)
-        header.addStretch(1)
-        self.notice_label = QLabel(
-            "受控自动化，仅在明确的停止/禁用边界内开放，避免未授权扩展。"
-        )
+        self.notice_label = QLabel("受控自动化，仅在明确的停止/禁用边界内开放，避免未授权扩展。")
         self.notice_label.setObjectName("MetaLabel")
         self.notice_label.setWordWrap(True)
+        status_strip = QWidget()
+        status_layout = QVBoxLayout(status_strip)
+        status_layout.setContentsMargins(0, 0, 0, 0)
+        status_layout.setSpacing(2)
+        status_layout.addWidget(self.status_label)
+        status_layout.addWidget(self.profile_path_label)
+        status_layout.addWidget(self.notice_label)
+        self.page.add_main(status_strip, 0)
 
+        # ---- widgets used by the editor (unchanged structure) -------------
         self.rule_combo = QComboBox()
         self.rule_combo.addItem("选择规则", None)
         self.rule_combo.currentIndexChanged.connect(self._on_rule_selected)
-
         self.name_input = QLineEdit()
         self.name_input.setPlaceholderText("规则名称")
-
         self.action_combo = QComboBox()
         self.action_combo.addItem("执行回放计划", AutomationActionKind.RUN_REPLAY_PLAN)
         self.action_combo.addItem("启用自动响应", AutomationActionKind.SET_AUTO_RESPONSE_ENABLED)
         self.action_combo.addItem("禁用自动响应", AutomationActionKind.SET_AUTO_RESPONSE_ENABLED)
         self.action_combo.addItem("准备设备扫描", AutomationActionKind.PREPARE_DEVICE_SCAN)
         self.action_combo.currentIndexChanged.connect(self._refresh_action_specific_controls)
-
         self.replay_path_input = QLineEdit()
         self.replay_path_input.setPlaceholderText("回放计划路径")
         self.replay_target_combo = QComboBox()
         for kind in (TransportKind.SERIAL, TransportKind.TCP_CLIENT, TransportKind.TCP_SERVER, TransportKind.UDP):
             self.replay_target_combo.addItem(kind.value, kind)
-
         self.scan_transport_combo = QComboBox()
         for kind in DeviceScanTransportKind:
             self.scan_transport_combo.addItem(kind.value, kind)
@@ -115,7 +120,6 @@ class AutomationRulesPanel(QWidget):
         self.scan_unit_end = QSpinBox()
         self.scan_unit_end.setRange(0, 247)
         self.scan_unit_end.setValue(16)
-
         self.save_button = QPushButton("保存规则")
         self.save_button.clicked.connect(self._on_save_rule)
         self.run_button = QPushButton("运行规则")
@@ -126,30 +130,94 @@ class AutomationRulesPanel(QWidget):
         self.clear_jobs_button.clicked.connect(self.service.clear_prepared_device_scan_jobs)
         self.reload_button = QPushButton("重新加载规则")
         self.reload_button.clicked.connect(self.service.reload_rules)
-
         self.error_label = QLabel()
         self.error_label.setObjectName("MetaLabel")
         self.error_label.setWordWrap(True)
 
-        frame_layout.addLayout(header)
-        frame_layout.addWidget(self.status_label)
-        frame_layout.addWidget(self.profile_path_label)
-        frame_layout.addWidget(self.notice_label)
         self.content_tabs = QTabWidget()
         self.content_tabs.setObjectName("AutomationRulesTabs")
         self.content_tabs.addTab(self._build_rule_editor_tab(), "规则编辑")
         if any(
             service is not None
-            for service in (
-                self.auto_response_service,
-                self.timed_task_service,
-                self.channel_bridge_service,
-            )
+            for service in (self.auto_response_service, self.timed_task_service, self.channel_bridge_service)
         ):
             self.content_tabs.addTab(self._build_runtime_safety_frame(), "运行安全")
-        frame_layout.addWidget(self.content_tabs)
-        layout.addWidget(frame)
+
+        # ---- D layout: left rule list + center editor ---------------------
+        body = QWidget()
+        body_layout = QHBoxLayout(body)
+        body_layout.setContentsMargins(0, 0, 0, 0)
+        body_layout.setSpacing(10)
+
+        left = QFrame()
+        left.setObjectName("Panel")
+        left.setFixedWidth(190)
+        left_layout = QVBoxLayout(left)
+        left_layout.setContentsMargins(10, 8, 10, 8)
+        left_layout.setSpacing(4)
+        left_title = QLabel("规则列表")
+        left_title.setObjectName("SectionTitle")
+        # Keep the module name as a section title inside the page body too, so
+        # page-level chrome (and the owner-consistency contract) stays explicit.
+        module_title = QLabel("自动化规则")
+        module_title.setObjectName("SectionTitle")
+        self.rule_list = QListWidget()
+        self.rule_list.setObjectName("AutomationRuleList")
+        self.rule_list.itemClicked.connect(self._on_rule_list_clicked)
+        left_layout.addWidget(module_title)
+        left_layout.addWidget(left_title)
+        left_layout.addWidget(self.rule_list, 1)
+
+        center = QWidget()
+        center_layout = QVBoxLayout(center)
+        center_layout.setContentsMargins(0, 0, 0, 0)
+        center_layout.setSpacing(6)
+        center_layout.addWidget(self.content_tabs, 1)
+        center_layout.addWidget(self.error_label)
+
+        body_layout.addWidget(left, 0)
+        body_layout.addWidget(center, 1)
+        self.page.add_main(body, 1)
+
+        # ---- right rail: run log / recent hits ---------------------------
+        self.automation_context = QWidget()
+        self.automation_context.setObjectName("AutomationContext")
+        ctx_layout = QVBoxLayout(self.automation_context)
+        ctx_layout.setContentsMargins(0, 0, 0, 0)
+        ctx_layout.setSpacing(8)
+        self.run_log_detail = DetailPane()
+        self.run_log_detail.title_label.setText("运行日志")
+        ctx_layout.addWidget(self.run_log_detail)
+
+        card = QFrame()
+        card.setObjectName("Panel")
+        cl = QVBoxLayout(card)
+        cl.setContentsMargins(12, 10, 12, 10)
+        cl.setSpacing(3)
+        ct = QLabel("运行状态")
+        ct.setObjectName("SectionTitle")
+        self.runtime_summary = QLabel("—")
+        self.runtime_summary.setObjectName("MetaLabel")
+        self.runtime_summary.setWordWrap(True)
+        cl.addWidget(ct)
+        cl.addWidget(self.runtime_summary)
+        ctx_layout.addWidget(card)
+        ctx_layout.addStretch(1)
+
+        self.context_widget = self.automation_context
+        outer.addWidget(self.page)
         self._refresh_action_specific_controls()
+
+    def _open_help(self) -> None:
+        window = self.window()
+        if hasattr(window, "toggle_help_drawer"):
+            window.toggle_help_drawer()
+
+    def _on_rule_list_clicked(self, item) -> None:
+        name = item.text()
+        index = self.rule_combo.findData(name)
+        if index >= 0:
+            self.rule_combo.setCurrentIndex(index)
 
     def _build_rule_editor_tab(self) -> QWidget:
         tab = QWidget()
@@ -325,6 +393,44 @@ class AutomationRulesPanel(QWidget):
         self.profile_path_label.setText(f"配置文件: {profile_path}" if profile_path is not None else "配置文件: 内存中")
         self.error_label.setText(snapshot.last_error or READY_TEXT)
         self._refresh_primary_actions(snapshot)
+        # left rule list + right rail run log
+        self.rule_list.clear()
+        for name in snapshot.rule_names:
+            self.rule_list.addItem(name)
+        self.runtime_summary.setText(
+            f"规则 {len(snapshot.rule_names)} · 运行 {snapshot.execution_count} 次\n"
+            f"扫描任务 {snapshot.prepared_device_scan_job_count}"
+        )
+        last = snapshot.last_run_rule_name or "—"
+        self.run_log_detail.set_detail(
+            title="最近运行",
+            badge=last,
+            raw="",
+            pairs={"最近规则": last, "执行次数": str(snapshot.execution_count), "错误": snapshot.last_error or "无"},
+        )
+        # page state (D: empty / normal / fault)
+        if not snapshot.rule_names:
+            self.page.set_state(
+                "empty",
+                "还没有自动化规则",
+                "在中间编辑器填写名称与动作后保存；运行日志会显示在右栏。",
+                primary_text="规则编辑",
+                primary=lambda: self.content_tabs.setCurrentIndex(0),
+                secondary_text="重新加载",
+                secondary=self.service.reload_rules,
+            )
+        elif snapshot.last_error:
+            self.page.set_state(
+                "fault",
+                "规则执行异常",
+                f"{snapshot.last_error} · 已保存规则与日志保留。",
+                primary_text="重新加载",
+                primary=self.service.reload_rules,
+                secondary_text="规则编辑",
+                secondary=lambda: self.content_tabs.setCurrentIndex(0),
+            )
+        else:
+            self.page.set_state("normal")
 
     def _refresh_auto_response_status(self, snapshot: AutoResponseRuntimeSnapshot) -> None:
         self.auto_response_status_label.setText(

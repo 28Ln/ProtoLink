@@ -132,7 +132,20 @@ def test_owner_surfaces_share_primary_chrome_status_and_boundary_guidance(
             ]
 
             assert visible_owner_surfaces == [spec.module_name]
-            assert window.name_label.text() == spec.module_name
+            # P7 pages with a custom right rail show 运行状态 in the rail header;
+            # the module name is carried by the page's own PageHeader.
+            from protolink.ui.main_window import P7_HEADER_PAGES
+
+            _P7_BY_PANEL = {
+                "automation_rules_panel": "automation_rules",
+                "script_console_panel": "script_console",
+                "data_tools_panel": "data_tools",
+                "network_tools_panel": "network_tools",
+            }
+            if _P7_BY_PANEL.get(spec.panel_attr) in P7_HEADER_PAGES:
+                assert window.name_label.text() == "运行状态"
+            else:
+                assert window.name_label.text() == spec.module_name
             assert spec.module_name in _section_titles(panel)
             assert any(frame.objectName() == "Panel" for frame in panel.findChildren(QFrame))
             assert panel.status_label.objectName() == "MetaLabel"

@@ -96,20 +96,25 @@ def test_tcp_client_panel_can_save_and_load_preset(qapp: QApplication, tmp_path)
     panel.close()
 
 
-def test_tcp_client_panel_uses_tabbed_layout_for_compact_workspace(qapp: QApplication, tmp_path) -> None:
+def test_tcp_client_panel_uses_b_master_layout(qapp: QApplication, tmp_path) -> None:
     context = bootstrap_app_context(tmp_path, persist_settings=False)
     panel = TcpClientPanel(context.tcp_client_service)
     panel.resize(1366, 768)
     panel.show()
     qapp.processEvents()
 
-    assert panel.status_label.wordWrap() is True
-    assert [panel.content_tabs.tabText(index) for index in range(panel.content_tabs.count())] == [
-        "连接配置",
-        "发送与预设",
-    ]
-    assert panel.minimumSizeHint().height() < 600
-    assert panel.content_tabs.height() > 420
+    # B master: WorkbenchPage + LinkBar + RecordTable + send console, no old tabs
+    from protolink.ui.widgets.p7_primitives import LinkBar, RecordTable, WorkbenchPage
+
+    assert isinstance(panel.page, WorkbenchPage)
+    assert isinstance(panel.link_bar, LinkBar)
+    assert isinstance(panel.records, RecordTable)
+    assert hasattr(panel, "console")
+    assert not hasattr(panel, "content_tabs")  # old tab collage is gone
+    # right rail is owned by the host, so the built-in side column is hidden
+    assert panel.page.side.isVisible() is False
+    assert panel.context_widget is not None
+    assert panel.minimumSizeHint().height() < 700
 
     context.tcp_client_service.shutdown()
     panel.close()

@@ -1,16 +1,15 @@
 from __future__ import annotations
 
+from datetime import datetime
+
 from PySide6.QtWidgets import (
     QComboBox,
     QFrame,
-    QGridLayout,
     QHBoxLayout,
     QLabel,
     QLineEdit,
     QPushButton,
     QSpinBox,
-    QTabWidget,
-    QTextEdit,
     QVBoxLayout,
     QWidget,
 )
@@ -22,195 +21,248 @@ from protolink.application.mqtt_server_service import (
 )
 from protolink.core.transport import ConnectionState
 from protolink.ui.text import CURRENT_DRAFT_TEXT, READY_TEXT, connection_state_text
+from protolink.ui.widgets.p7_primitives import (
+    DetailPane,
+    EvidenceStrip,
+    FormDrawer,
+    LinkBar,
+    RecordTable,
+    WorkbenchPage,
+)
+from protolink.ui.widgets.tx_console import TxConsole
+
+
+class _MqttServerContext(QWidget):
+    def __init__(self) -> None:
+        super().__init__()
+        self.setObjectName("MqttServerContext")
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(8)
+
+        card = QFrame()
+        card.setObjectName("Panel")
+        cl = QVBoxLayout(card)
+        cl.setContentsMargins(12, 10, 12, 10)
+        cl.setSpacing(3)
+        title = QLabel("Broker 状态")
+        title.setObjectName("SectionTitle")
+        self.broker_state = QLabel("未启动")
+        self.broker_state.setObjectName("ContextValue")
+        self.broker_endpoint = QLabel("—")
+        self.broker_endpoint.setObjectName("ContextKey")
+        self.publish_topic = QLabel("发布主题 —")
+        self.publish_topic.setObjectName("ContextKey")
+        cl.addWidget(title)
+        cl.addWidget(self.broker_state)
+        cl.addWidget(self.broker_endpoint)
+        cl.addWidget(self.publish_topic)
+        layout.addWidget(card)
+
+        events_card = QFrame()
+        events_card.setObjectName("Panel")
+        el = QVBoxLayout(events_card)
+        el.setContentsMargins(12, 10, 12, 10)
+        el.setSpacing(3)
+        et = QLabel("最近事件")
+        et.setObjectName("SectionTitle")
+        self.events_label = QLabel("还没有事件。")
+        self.events_label.setObjectName("ContextEventList")
+        self.events_label.setWordWrap(True)
+        el.addWidget(et)
+        el.addWidget(self.events_label)
+        layout.addWidget(events_card)
+
+        self.detail = DetailPane()
+        self.detail.title_label.setText("选中消息")
+        layout.addWidget(self.detail)
+        layout.addStretch(1)
 
 
 class MqttServerPanel(QWidget):
-    _LABEL_COLUMN_MIN_WIDTH = 88
-    _EDITOR_MIN_HEIGHT = 170
+    """B · 传输母版 for MQTT server (Broker): link bar, message stream, publish
+    console, right rail broker/authentication detail."""
 
     def __init__(self, service: MqttServerSessionService) -> None:
         super().__init__()
         self.service = service
         self._syncing_controls = False
+        self._events: list[str] = []
+        self._tx_frames = 0
+        self._rx_frames = 0
+        self._rows: list[dict] = []
         self._build_ui()
         self.service.subscribe(self.refresh)
+        self._message_unsub = self.service.subscribe_messages(self._on_message)
         self.refresh(self.service.snapshot)
 
     def _build_ui(self) -> None:
-        layout = QVBoxLayout(self)
-        layout.setContentsMargins(0, 0, 0, 0)
-        layout.setSpacing(12)
+        outer = QVBoxLayout(self)
+        outer.setContentsMargins(0, 0, 0, 0)
+        outer.setSpacing(0)
 
-        frame = QFrame()
-        frame.setObjectName("Panel")
-        frame_layout = QVBoxLayout(frame)
-        frame_layout.setContentsMargins(18, 18, 18, 18)
-        frame_layout.setSpacing(10)
+        self.page = WorkbenchPage()
+        self.page.set_side_visible(False)
+        self.page.header.set_page(
+            eyebrow="传输链路 · MQTT 服务端",
+            title="MQTT 服务端",
+            subtitle="监听状态常驻；消息流与发布台同屏，认证与证据在右栏。",
+        )
+        help_button = self.page.header.add_action("?", tooltip="打开帮助", callback=self._open_help)
+        help_button.setObjectName("HelpButton")
+        self.listen_action = self.page.header.add_action(
+            "启动 Broker", primary=True, tooltip="启动监听", callback=self.service.open_session
+        )
+        self.page.header.add_action("配置", tooltip="监听与发布参数", callback=self._toggle_form)
 
-        header_layout = QHBoxLayout()
-        title = QLabel("MQTT 服务端")
-        title.setObjectName("SectionTitle")
-        self.status_label = QLabel()
-        self.status_label.setObjectName("MetaLabel")
-        self.status_label.setWordWrap(True)
-        header_layout.addWidget(title)
-        header_layout.addStretch(1)
-        frame_layout.addLayout(header_layout)
-        frame_layout.addWidget(self.status_label)
+        self.link_bar = LinkBar()
+        self.page.add_main(self.link_bar, 0)
 
+        self.form = FormDrawer()
+        self.form.set_title("监听与发布", "主机 / 端口 / 发布主题 / 编码 / 预设")
         self.host_input = QLineEdit()
         self.host_input.setPlaceholderText("127.0.0.1")
         self.host_input.textChanged.connect(self._on_host_changed)
-
         self.port_input = QSpinBox()
         self.port_input.setRange(1, 65535)
         self.port_input.valueChanged.connect(self._on_port_changed)
-
         self.publish_topic_input = QLineEdit()
         self.publish_topic_input.setPlaceholderText("主题/分区")
         self.publish_topic_input.textChanged.connect(self._on_publish_topic_changed)
-
         self.mode_combo = QComboBox()
         self.mode_combo.addItem("十六进制（HEX）", MqttServerSendEncoding.HEX.value)
         self.mode_combo.addItem("ASCII 文本", MqttServerSendEncoding.ASCII.value)
         self.mode_combo.addItem("UTF-8 文本", MqttServerSendEncoding.UTF8.value)
         self.mode_combo.currentIndexChanged.connect(self._on_mode_changed)
-
         self.preset_combo = QComboBox()
         self.preset_combo.addItem(CURRENT_DRAFT_TEXT, None)
         self.preset_combo.currentIndexChanged.connect(self._on_preset_selected)
-
         self.preset_name_input = QLineEdit()
         self.preset_name_input.setPlaceholderText("预设名称")
-
-        self.open_button = QPushButton("开启")
+        self.open_button = QPushButton("启动 Broker")
         self.open_button.clicked.connect(self.service.open_session)
-        self.close_button = QPushButton("断开")
+        self.close_button = QPushButton("停止")
         self.close_button.clicked.connect(self.service.close_session)
-        self.send_button = QPushButton("发布")
-        self.send_button.clicked.connect(self.service.send_current_payload)
         self.save_preset_button = QPushButton("保存预设")
         self.save_preset_button.clicked.connect(self._on_save_preset)
         self.delete_preset_button = QPushButton("删除预设")
         self.delete_preset_button.clicked.connect(self._on_delete_preset)
+        self.form.add_field("host", "主机", self.host_input, hint="监听地址")
+        self.form.add_field("port", "端口", self.port_input)
+        self.form.add_field("publish_topic", "发布主题", self.publish_topic_input)
+        self.form.add_field("mode", "编码", self.mode_combo)
+        self.form.add_field("preset", "预设", self.preset_combo)
+        self.form.add_field("preset_name", "预设名称", self.preset_name_input)
+        self.form.save_requested.connect(self.service.open_session)
+        self.form.cancel_requested.connect(lambda: self.form.setVisible(False))
+        self.form.setVisible(False)
+        self.page.add_main(self.form, 0)
 
-        self.send_text = QTextEdit()
-        self.send_text.setMinimumHeight(self._EDITOR_MIN_HEIGHT)
-        self.send_text.setPlaceholderText("十六进制：01 03 00 01\nASCII：READY\nUTF-8：hello 世界")
-        self.send_text.textChanged.connect(self._on_send_text_changed)
+        stream_title = QLabel("消息流")
+        stream_title.setObjectName("SectionTitle")
+        self.page.add_main(stream_title, 0)
+        self.records = RecordTable()
+        self.records.set_columns(
+            [
+                {"key": "time", "label": "时间", "width": 92},
+                {"key": "dir", "label": "向", "width": 40},
+                {"key": "topic", "label": "主题", "width": 150},
+                {"key": "summary", "label": "摘要 / 原始字节"},
+            ]
+        )
+        self.records.record_selected.connect(self._on_record_selected)
+        self.page.add_main(self.records, 1)
 
+        self.console = TxConsole()
+        self.console.sendRequested.connect(self._on_console_send)
+        self.console.text_editor.textChanged.connect(lambda: self._on_send_text_changed())
+        self.console.hex_editor.textChanged.connect(lambda: self._on_send_text_changed())
+        self.console.setFixedHeight(170)
+        self.send_button = self.console.send_button  # compat alias
+        self.send_button.setText("发布")
+        self.send_text = self.console.text_editor  # compat alias
+        self.page.add_main(self.console, 0)
+
+        self.evidence = EvidenceStrip()
+        self.page.set_evidence(self.evidence)
+
+        self.status_label = QLabel()
+        self.status_label.setObjectName("MetaLabel")
+        self.status_label.setWordWrap(True)
+        self.status_label.hide()
         self.error_label = QLabel()
         self.error_label.setObjectName("MetaLabel")
-        self.error_label.setWordWrap(True)
+        self.error_label.hide()
 
-        self.content_tabs = QTabWidget()
-        self.content_tabs.setObjectName("MqttServerTabs")
-        self.content_tabs.addTab(self._build_listen_tab(), "监听配置")
-        self.content_tabs.addTab(self._build_publish_tab(), "发布与负载")
+        self.context_widget = _MqttServerContext()
+        outer.addWidget(self.page)
 
-        frame_layout.addWidget(self.content_tabs, 1)
-        frame_layout.addWidget(self.error_label)
-        layout.addWidget(frame)
+    def _open_help(self) -> None:
+        window = self.window()
+        if hasattr(window, "toggle_help_drawer"):
+            window.toggle_help_drawer()
 
-    def _build_listen_tab(self) -> QWidget:
-        tab = QWidget()
-        tab_layout = QVBoxLayout(tab)
-        tab_layout.setContentsMargins(0, 0, 0, 0)
-        tab_layout.setSpacing(12)
+    def _toggle_form(self) -> None:
+        self.form.setVisible(not self.form.isVisible())
 
-        listen_frame, listen_layout = self._create_section(
-            "监听参数",
-            "把主机和端口与发布负载拆开，避免服务端监听配置和报文编辑同时压缩。",
+    def _apply_state(self, snapshot: MqttServerSessionSnapshot) -> None:
+        state = snapshot.connection_state
+        if state == ConnectionState.CONNECTED:
+            page_state, link_state, link_text = "normal", "normal", "运行中"
+        elif state in {ConnectionState.CONNECTING, ConnectionState.STOPPING}:
+            page_state, link_state, link_text = "waiting", "waiting", "启动中"
+        elif state == ConnectionState.ERROR:
+            page_state, link_state, link_text = "fault", "fault", "Broker 异常"
+        else:
+            page_state, link_state, link_text = "empty", "empty", "未启动"
+
+        self.link_bar.set_link(
+            link_state,
+            link_text,
+            endpoint=f"{snapshot.host}:{snapshot.port}",
+            params=f"主题 {snapshot.publish_topic or '-'}",
+            metrics=f"TX {self._tx_frames:,} · RX {self._rx_frames:,}",
         )
-        listen_grid = self._create_form_grid()
-        listen_grid.addWidget(QLabel("主机"), 0, 0)
-        listen_grid.addWidget(self.host_input, 0, 1)
-        listen_grid.addWidget(QLabel("端口"), 0, 2)
-        listen_grid.addWidget(self.port_input, 0, 3)
-        listen_layout.addLayout(listen_grid)
-
-        preset_frame, preset_layout = self._create_section(
-            "预设管理",
-            "监听地址和发布参数一起持久化，方便复用 broker 现场配置。",
+        self.link_bar.set_action(
+            "停止" if state == ConnectionState.CONNECTED else "启动",
+            self.service.close_session if state == ConnectionState.CONNECTED else self.service.open_session,
         )
-        preset_grid = self._create_form_grid()
-        preset_grid.addWidget(QLabel("预设"), 0, 0)
-        preset_grid.addWidget(self.preset_combo, 0, 1)
-        preset_grid.addWidget(QLabel("名称"), 0, 2)
-        preset_grid.addWidget(self.preset_name_input, 0, 3)
-        preset_actions = QHBoxLayout()
-        preset_actions.setSpacing(8)
-        preset_actions.addWidget(self.save_preset_button)
-        preset_actions.addWidget(self.delete_preset_button)
-        preset_actions.addStretch(1)
-        preset_layout.addLayout(preset_grid)
-        preset_layout.addLayout(preset_actions)
+        self.page.header.set_state(page_state, link_text)
 
-        session_frame, session_layout = self._create_section(
-            "会话控制",
-            "监听成功后再切到发布页处理消息负载。",
+        if page_state == "empty":
+            self.page.set_state(
+                "empty",
+                "还没有启动 Broker",
+                "设置监听地址与端口后启动；外部客户端连接并订阅后即可接收消息。",
+                primary_text="启动 Broker",
+                primary=self.service.open_session,
+                secondary_text="监听配置",
+                secondary=self._toggle_form,
+            )
+        elif page_state == "fault":
+            self.page.set_state(
+                "fault",
+                "Broker 异常",
+                f"{snapshot.last_error or '端口可能被占用'} · 可重试或改选端口。",
+                primary_text="重试",
+                primary=self.service.open_session,
+                secondary_text="复制证据",
+                secondary=lambda: self._copy_evidence(snapshot),
+            )
+        elif page_state == "waiting":
+            self.page.set_state("waiting", "正在启动 Broker", "等待端口绑定与认证就绪。")
+        else:
+            self.page.set_state("normal")
+
+        self.context_widget.broker_state.setText(link_text)
+        self.context_widget.broker_endpoint.setText(f"{snapshot.host}:{snapshot.port}")
+        self.context_widget.publish_topic.setText(f"发布主题 {snapshot.publish_topic or '-'}")
+        self.evidence.set_evidence(
+            total=len(self._rows),
+            rendered=len(self._rows),
+            retention="原始字节保留 24h / 500MB",
+            errors=1 if state == ConnectionState.ERROR else 0,
         )
-        session_buttons = QHBoxLayout()
-        session_buttons.setSpacing(8)
-        session_buttons.addWidget(self.open_button)
-        session_buttons.addWidget(self.close_button)
-        session_buttons.addStretch(1)
-        session_layout.addLayout(session_buttons)
-
-        tab_layout.addWidget(listen_frame)
-        tab_layout.addWidget(preset_frame)
-        tab_layout.addWidget(session_frame)
-        tab_layout.addStretch(1)
-        return tab
-
-    def _build_publish_tab(self) -> QWidget:
-        tab = QWidget()
-        tab_layout = QVBoxLayout(tab)
-        tab_layout.setContentsMargins(0, 0, 0, 0)
-        tab_layout.setSpacing(12)
-
-        publish_frame, publish_layout = self._create_section(
-            "发布参数",
-            "主题、编码和实际负载集中展示，减少一页内横向字段数量。",
-        )
-        publish_grid = self._create_form_grid()
-        publish_grid.addWidget(QLabel("发布主题"), 0, 0)
-        publish_grid.addWidget(self.publish_topic_input, 0, 1, 1, 3)
-        publish_grid.addWidget(QLabel("发送模式"), 1, 0)
-        publish_grid.addWidget(self.mode_combo, 1, 1)
-        publish_grid.addWidget(self.send_button, 1, 3)
-        publish_layout.addLayout(publish_grid)
-        publish_layout.addWidget(self.send_text, 1)
-
-        tab_layout.addWidget(publish_frame, 1)
-        return tab
-
-    def _create_form_grid(self) -> QGridLayout:
-        grid = QGridLayout()
-        grid.setHorizontalSpacing(10)
-        grid.setVerticalSpacing(8)
-        grid.setColumnMinimumWidth(0, self._LABEL_COLUMN_MIN_WIDTH)
-        grid.setColumnMinimumWidth(2, self._LABEL_COLUMN_MIN_WIDTH)
-        grid.setColumnStretch(1, 1)
-        grid.setColumnStretch(3, 1)
-        return grid
-
-    def _create_section(self, title_text: str, description: str | None = None) -> tuple[QFrame, QVBoxLayout]:
-        frame = QFrame()
-        frame.setObjectName("Panel")
-        layout = QVBoxLayout(frame)
-        layout.setContentsMargins(14, 14, 14, 14)
-        layout.setSpacing(8)
-
-        title = QLabel(title_text)
-        title.setObjectName("SectionTitle")
-        layout.addWidget(title)
-        if description:
-            description_label = QLabel(description)
-            description_label.setObjectName("MetaLabel")
-            description_label.setWordWrap(True)
-            layout.addWidget(description_label)
-        return frame, layout
 
     def refresh(self, snapshot: MqttServerSessionSnapshot) -> None:
         self._syncing_controls = True
@@ -220,7 +272,6 @@ class MqttServerPanel(QWidget):
             self._set_text(self.publish_topic_input, snapshot.publish_topic)
             self._set_combo_to_data(self.mode_combo, snapshot.send_mode.value)
             self._rebuild_presets(snapshot)
-            self._set_plain_text(self.send_text, snapshot.send_text)
             self._set_text(self.preset_name_input, snapshot.selected_preset_name or "")
         finally:
             self._syncing_controls = False
@@ -230,7 +281,7 @@ class MqttServerPanel(QWidget):
         preset_label = snapshot.selected_preset_name or CURRENT_DRAFT_TEXT
         self.status_label.setText(
             f"状态：{state_label}    会话：{session_label}\n"
-            f"监听：{snapshot.host}:{snapshot.port}    发布：{snapshot.publish_topic or '-'}\n"
+            f"监听：{snapshot.host}:{snapshot.port}    发布主题：{snapshot.publish_topic or '-'}\n"
             f"预设：{preset_label}"
         )
         self.error_label.setText(snapshot.last_error or READY_TEXT)
@@ -239,11 +290,90 @@ class MqttServerPanel(QWidget):
         is_busy = snapshot.connection_state == ConnectionState.CONNECTING
         self.open_button.setEnabled(bool(snapshot.host) and not is_connected and not is_busy)
         self.close_button.setEnabled(
-            snapshot.connection_state
-            in {ConnectionState.CONNECTED, ConnectionState.CONNECTING, ConnectionState.ERROR}
+            snapshot.connection_state in {ConnectionState.CONNECTED, ConnectionState.CONNECTING, ConnectionState.ERROR}
         )
-        self.send_button.setEnabled(is_connected and bool(snapshot.publish_topic))
+        self.console.send_button.setEnabled(is_connected)
+        self.listen_action.setEnabled(bool(snapshot.host) and not is_connected and not is_busy)
         self.delete_preset_button.setEnabled(bool(snapshot.selected_preset_name))
+        self._apply_state(snapshot)
+        self._sync_console_from_snapshot(snapshot)
+
+    def _sync_console_from_snapshot(self, snapshot: MqttServerSessionSnapshot) -> None:
+        self._syncing_controls = True
+        try:
+            mode = snapshot.send_mode
+            console = self.console
+            if mode == MqttServerSendEncoding.HEX:
+                console.set_mode("hex")
+                if console.hex_editor.toPlainText() != snapshot.send_text:
+                    console.hex_editor.setPlainText(snapshot.send_text)
+            else:
+                console.set_mode("text")
+                enc = "ascii" if mode == MqttServerSendEncoding.ASCII else "utf-8"
+                idx = console.encoding_combo.findData(enc)
+                if idx >= 0:
+                    console.encoding_combo.setCurrentIndex(idx)
+                if console.text_editor.toPlainText() != snapshot.send_text:
+                    console.text_editor.setPlainText(snapshot.send_text)
+        finally:
+            self._syncing_controls = False
+
+    def _on_message(self, message) -> None:
+        from protolink.core.transport import MessageDirection
+
+        inbound = message.direction == MessageDirection.INBOUND
+        if inbound:
+            self._rx_frames += 1
+        else:
+            self._tx_frames += 1
+        payload = message.payload or b""
+        hex_text = " ".join(f"{b:02X}" for b in payload)
+        topic = (message.metadata or {}).get("topic", "—")
+        self._rows.append(
+            {
+                "time": message.timestamp.astimezone().strftime("%H:%M:%S.%f")[:-3],
+                "dir": "↓ RX" if inbound else "↑ TX",
+                "topic": topic,
+                "summary": hex_text,
+                "raw": hex_text,
+            }
+        )
+        self._rows = self._rows[-2000:]
+        self.records.set_rows(self._rows)
+        self.evidence.set_evidence(total=len(self._rows), rendered=len(self._rows), retention="原始字节保留 24h / 500MB")
+        self._push_event(("↓ RX" if inbound else "↑ TX") + f" {len(payload)} B")
+
+    def _push_event(self, text: str) -> None:
+        stamp = datetime.now().strftime("%H:%M:%S")
+        self._events.insert(0, f"{stamp}  {text}")
+        self._events = self._events[:6]
+        self.context_widget.events_label.setText("\n".join(self._events) or "还没有事件。")
+
+    def _on_record_selected(self, row: dict) -> None:
+        self.context_widget.detail.set_detail(
+            title="选中消息",
+            badge=row.get("topic", ""),
+            raw=row.get("raw", ""),
+            pairs={"方向": row.get("dir", ""), "主题": row.get("topic", ""), "时间": row.get("time", "")},
+        )
+
+    def _copy_evidence(self, snapshot: MqttServerSessionSnapshot) -> None:
+        from PySide6.QtGui import QGuiApplication
+
+        QGuiApplication.clipboard().setText(
+            f"{snapshot.host}:{snapshot.port} state={snapshot.connection_state.value} err={snapshot.last_error or '—'}"
+        )
+
+    def _on_send_text_changed(self) -> None:
+        if self._syncing_controls:
+            return
+        console = self.console
+        text = console.text_editor.toPlainText() if console.mode == "text" else console.hex_editor.toPlainText()
+        if self.service.snapshot.send_text != text:
+            self.service.set_send_text(text)
+
+    def _on_console_send(self, payload: bytes) -> None:
+        self.service.send_current_payload()
 
     def _on_host_changed(self, text: str) -> None:
         if not self._syncing_controls:
@@ -263,10 +393,7 @@ class MqttServerPanel(QWidget):
         mode = self.mode_combo.currentData()
         if mode is not None:
             self.service.set_send_mode(MqttServerSendEncoding(str(mode)))
-
-    def _on_send_text_changed(self) -> None:
-        if not self._syncing_controls:
-            self.service.set_send_text(self.send_text.toPlainText())
+            self._sync_console_from_snapshot(self.service.snapshot)
 
     def _on_preset_selected(self) -> None:
         if self._syncing_controls:
@@ -299,13 +426,6 @@ class MqttServerPanel(QWidget):
             widget.blockSignals(True)
             widget.setCurrentIndex(index)
             widget.blockSignals(False)
-
-    def _set_plain_text(self, widget: QTextEdit, text: str) -> None:
-        if widget.toPlainText() == text:
-            return
-        widget.blockSignals(True)
-        widget.setPlainText(text)
-        widget.blockSignals(False)
 
     def _rebuild_presets(self, snapshot: MqttServerSessionSnapshot) -> None:
         current_data = [self.preset_combo.itemData(index) for index in range(self.preset_combo.count())]

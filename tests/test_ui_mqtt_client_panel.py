@@ -102,22 +102,23 @@ def test_mqtt_client_panel_can_save_and_load_preset(qapp: QApplication, tmp_path
     panel.close()
 
 
-def test_mqtt_client_panel_uses_tabbed_layout_for_compact_workspace(qapp: QApplication, tmp_path) -> None:
+def test_mqtt_client_panel_uses_b_master_layout(qapp: QApplication, tmp_path) -> None:
     context = bootstrap_app_context(tmp_path, persist_settings=False)
     panel = MqttClientPanel(context.mqtt_client_service)
     panel.resize(1366, 768)
     panel.show()
     qapp.processEvents()
 
-    assert panel.status_label.wordWrap() is True
-    assert panel.subscribed_topics_label.wordWrap() is True
-    assert [panel.content_tabs.tabText(index) for index in range(panel.content_tabs.count())] == [
-        "连接配置",
-        "主题订阅",
-        "负载与预设",
-    ]
-    assert panel.minimumSizeHint().height() < 620
-    assert panel.content_tabs.height() > 420
+    from protolink.ui.widgets.p7_primitives import LinkBar, RecordTable, WorkbenchPage
+
+    assert isinstance(panel.page, WorkbenchPage)
+    assert isinstance(panel.link_bar, LinkBar)
+    assert isinstance(panel.records, RecordTable)
+    assert hasattr(panel.topic_list, "count")
+    assert hasattr(panel, "console")
+    assert not hasattr(panel, "content_tabs")
+    assert panel.page.side.isVisible() is False
+    assert panel.minimumSizeHint().height() < 800
 
     context.mqtt_client_service.shutdown()
     panel.close()

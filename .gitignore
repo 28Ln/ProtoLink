@@ -23,3 +23,10 @@ audit_tmp*.zip
 .audit-tmp*.json
 .audit-tmp*.zip
 $archive
+
+# design render caches, browser profiles and packaged bundles
+design/**/edge-*/
+design/**/P7-render*.html
+design/**/*.zip
+design/**/node_modules/
+design/**/*.tmp

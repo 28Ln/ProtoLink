@@ -260,6 +260,33 @@ def test_packet_console_can_build_replay_plan_from_visible_rows(qapp: QApplicati
     widget.close()
 
 
+def test_packet_console_pauses_view_without_pausing_capture(qapp: QApplication) -> None:
+    inspector = PacketInspectorState()
+    widget = PacketConsoleWidget(inspector)
+    widget.show()
+    qapp.processEvents()
+    for index in range(5):
+        inspector.append(create_log_entry(level=LogLevel.INFO, category="transport.message", message=f"a{index}"))
+    widget.refresh()
+    assert widget.entry_list.count() == 5
+
+    widget.pause_button.click()
+    for index in range(3):
+        inspector.append(create_log_entry(level=LogLevel.INFO, category="transport.message", message=f"b{index}"))
+
+    assert widget.pause_banner.isVisible() is True
+    assert widget.entry_list.count() == 5
+    assert "后台累计 +3" in widget.pause_text.text()
+    assert len(inspector) == 8
+
+    widget.resume_button.click()
+    qapp.processEvents()
+    assert widget.pause_banner.isVisible() is False
+    assert widget.entry_list.count() == 8
+    assert inspector.selected_entry_id == inspector.latest_entry().entry_id
+    widget.close()
+
+
 def test_packet_console_uses_tabbed_dock_friendly_layout(qapp: QApplication) -> None:
     widget = PacketConsoleWidget(PacketInspectorState())
     widget.show()
@@ -304,3 +331,48 @@ def test_packet_console_summary_is_quiet_and_compact(qapp: QApplication) -> None
     assert "信息" not in widget.entry_summary.text()
     assert widget.composer_error.isVisible() is False
     widget.close()
+
+
+def test_packet_inspector_has_independent_page(qapp: QApplication, tmp_path: Path) -> None:
+    from protolink.core.bootstrap import bootstrap_app_context
+    from protolink.ui.main_window import ProtoLinkMainWindow
+    from protolink.ui.packet_inspector_panel import PacketInspectorPanel
+
+    context = bootstrap_app_context(tmp_path, persist_settings=False)
+    window = ProtoLinkMainWindow(
+        workspace=context.workspace,
+        inspector=context.packet_inspector,
+        data_tools_service=context.data_tools_service,
+        network_tools_service=context.network_tools_service,
+        serial_service=context.serial_session_service,
+        mqtt_client_service=context.mqtt_client_service,
+        mqtt_server_service=context.mqtt_server_service,
+        tcp_client_service=context.tcp_client_service,
+        tcp_server_service=context.tcp_server_service,
+        udp_service=context.udp_service,
+        packet_replay_service=context.packet_replay_service,
+        register_monitor_service=context.register_monitor_service,
+        rule_engine_service=context.rule_engine_service,
+        auto_response_runtime_service=context.auto_response_runtime_service,
+        script_console_service=context.script_console_service,
+        timed_task_service=context.timed_task_service,
+        channel_bridge_runtime_service=context.channel_bridge_runtime_service,
+    )
+    window.show()
+    qapp.processEvents()
+
+    # packet_inspector now has its own page and no longer falls back to dashboard
+    assert window._panel_pages["packet_inspector"] is not window.dashboard_panel
+    assert isinstance(window.packet_inspector_panel, PacketInspectorPanel)
+    # it reuses the single PacketConsoleWidget model (no second packet model)
+    assert window.packet_inspector_panel.console.inspector is context.packet_inspector
+
+    index = next(i for i, m in enumerate(window.modules) if m.key == "packet_inspector")
+    window.module_list.setCurrentRow(index)
+    qapp.processEvents()
+    assert window.packet_inspector_panel.isVisible() is True
+    # the page compacts the bottom Dock (same evidence, not duplicated)
+    assert window.packet_console_dock.maximumHeight() == 34
+
+    context.serial_session_service.shutdown()
+    window.close()

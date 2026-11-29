@@ -83,18 +83,17 @@ def test_register_monitor_panel_reflects_live_modbus_source(qapp: QApplication, 
     panel.close()
 
 
-def test_register_monitor_panel_splits_point_and_decode_flows_into_tabs(qapp: QApplication, tmp_path) -> None:
+def test_register_monitor_panel_uses_c_master_layout(qapp: QApplication, tmp_path) -> None:
     context = bootstrap_app_context(tmp_path, persist_settings=False)
     panel = RegisterMonitorPanel(context.register_monitor_service)
 
-    assert panel.status_label.wordWrap() is True
-    assert panel.content_tabs.count() == 2
-    assert [panel.content_tabs.tabText(index) for index in range(panel.content_tabs.count())] == [
-        "点位配置",
-        "解码预览",
-    ]
+    from protolink.ui.widgets.p7_primitives import RecordTable, WorkbenchPage
 
-    panel.content_tabs.setCurrentIndex(1)
-    qapp.processEvents()
-    assert panel.content_tabs.currentIndex() == 1
+    assert isinstance(panel.page, WorkbenchPage)
+    assert isinstance(panel.records, RecordTable)
+    assert not hasattr(panel, "content_tabs")
+    assert panel.page.side.isVisible() is False
+    assert panel.status_label.wordWrap() is True
+    assert panel.minimumSizeHint().height() < 800
+
     panel.close()
