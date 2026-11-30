@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ProtoLink · Set A 1:1 原型</title>
+<style>
+:root{
+  --bg:#0c1116; --panel:#131a21; --panel2:#0f151b; --line:#24303b; --text:#dde6ef;
+  --muted:#8b9aab; --dim:#5f6f80; --gold:#e0a33e; --gold2:#f0bd6a; --green:#3ecf8e;
+  --red:#e05c5c; --blue:#5aa9e6; --violet:#9d8cf0; --radius:8px;
+}
+body.light{
+  --bg:#f2efe7; --panel:#fbf9f3; --panel2:#f6f3ea; --line:#d9d2c2; --text:#1e262e;
+  --muted:#6b746f; --dim:#98a09a; --gold:#b4781c; --gold2:#c98f2e; --green:#1f8a5b;
+  --red:#b83b3b; --blue:#2f6f9f; --violet:#6b5ac4;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
+.app{display:grid;grid-template-columns:200px minmax(0,1fr);height:100vh}
+body.size-1280 .app{grid-template-columns:182px minmax(0,1fr)}
+/* nav */
+.nav{background:var(--panel2);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.brand{display:flex;align-items:center;gap:8px;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
+.brand .mark{width:26px;height:26px;border:1px solid var(--gold);border-radius:6px;display:grid;place-items:center;color:var(--gold);font-weight:700;font-size:12px}
+.brand b{font-size:14px;letter-spacing:.4px}
+.brand span{display:block;color:var(--dim);font-size:9px;letter-spacing:.8px}
+.ws{padding:10px 14px;border-bottom:1px solid var(--line)}
+.ws .k{color:var(--muted);font-size:10px;margin-bottom:4px}
+.ws .v{font-size:12px}
+.ws .path{color:var(--dim);font-size:10px;word-break:break-all;margin-top:3px}
+.navlist{flex:1;overflow:auto;padding:8px 8px 12px}
+.group{margin:10px 0 4px;padding:0 6px;color:var(--dim);font-size:9.5px;letter-spacing:.9px}
+.nav-item{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:6px;color:var(--text);font-size:12px;text-decoration:none;border-left:2px solid transparent}
+.nav-item .ic{width:14px;text-align:center;color:var(--muted);font-size:11px}
+.nav-item .cnt{margin-left:auto;color:var(--dim);font-size:9.5px}
+.nav-item:hover{background:rgba(224,163,62,.08)}
+.nav-item.active{background:rgba(224,163,62,.12);border-left-color:var(--gold);color:var(--gold2)}
+/* shell */
+.shell{display:flex;flex-direction:column;min-width:0;min-height:0}
+.topbar{height:38px;border-bottom:1px solid var(--line);background:var(--panel2);display:flex;align-items:center;gap:10px;padding:0 12px;flex:none}
+.crumb{color:var(--muted);font-size:11px}
+.crumb b{color:var(--text);font-weight:600}
+.topspacer{flex:1}
+.pill{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:20px;padding:3px 10px;color:var(--muted);font-size:10.5px;background:var(--panel)}
+.pill .dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.iconbtn{width:26px;height:24px;border:1px solid var(--line);border-radius:5px;color:var(--muted);display:grid;place-items:center;font-size:11px}
+.iconbtn:hover{color:var(--gold);border-color:var(--gold)}
+.pagehead{display:flex;align-items:center;gap:16px;padding:12px 16px 10px;flex:none}
+.pagehead .eyebrow{color:var(--gold);font-size:9.5px;letter-spacing:1.1px;margin-bottom:2px}
+.pagehead h1{font-size:21px;margin:0;font-weight:600;letter-spacing:.2px}
+.pagehead .sub{color:var(--muted);font-size:11px;margin-top:2px}
+.pagehead .right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:20px;padding:2px 9px;font-size:10.5px;color:var(--muted)}
+.chip.ok{color:var(--green);border-color:rgba(62,207,142,.4)}
+.chip.warn{color:var(--gold);border-color:rgba(224,163,62,.4)}
+.btn{border:1px solid var(--line);border-radius:6px;padding:5px 11px;font-size:11.5px;color:var(--text);background:var(--panel)}
+.btn:hover{border-color:var(--gold);color:var(--gold2)}
+.btn.primary{background:var(--gold);border-color:var(--gold);color:#1a1408;font-weight:600}
+.btn.primary:hover{background:var(--gold2)}
+.btn.ghost{background:transparent}
+.tabs{display:flex;gap:2px;padding:0 16px;border-bottom:1px solid var(--line);flex:none}
+.tab{padding:7px 12px;font-size:11.5px;color:var(--muted);border-bottom:2px solid transparent}
+.tab.active{color:var(--gold2);border-bottom-color:var(--gold)}
+.tab .n{color:var(--dim);font-size:9.5px;margin-left:4px}
+.linkbar{height:30px;display:flex;align-items:center;gap:10px;padding:0 16px;border-bottom:1px solid var(--line);background:var(--panel2);font-size:10.5px;color:var(--muted);flex:none}
+.linkbar .state{color:var(--green)}
+.linkbar .sep{color:var(--line)}
+.linkbar .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+.content{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:10px;padding:10px 12px 8px}
+body.size-1280 .content{grid-template-columns:minmax(0,1fr) 278px;padding:8px 10px 6px;gap:8px}
+.main{min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.main>.card.fill{flex:1;min-height:0}
+.main>.card.fill .card-b{flex:1;min-height:0;display:flex;flex-direction:column}
+.main>.card.fill .editor{flex:1;min-height:0}
+.main>.card.fill .io{flex:1;min-height:0}
+.main>.card.fill .io textarea{height:100%;min-height:90px}
+.rail{min-width:0;min-height:0;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);min-width:0;display:flex;flex-direction:column}
+.card-h{display:flex;align-items:center;gap:8px;padding:7px 10px;border-bottom:1px solid var(--line);font-size:11px;color:var(--muted);flex:none}
+.card-h b{color:var(--text);font-weight:600;font-size:11.5px}
+.card-h .right{margin-left:auto;display:flex;gap:6px;align-items:center}
+.card-b{padding:8px 10px;min-width:0}
+.card-b.flush{padding:0}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.metric{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:9px 10px}
+.metric .k{color:var(--muted);font-size:10px}
+.metric .v{font-size:19px;font-weight:600;letter-spacing:.3px;margin-top:2px}
+.metric .v small{font-size:10px;color:var(--dim);font-weight:400;margin-left:3px}
+.metric .note{color:var(--dim);font-size:9.5px;margin-top:2px}
+table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+th{color:var(--dim);font-weight:500;text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);font-size:10px;white-space:nowrap}
+td{padding:4px 8px;border-bottom:1px solid rgba(36,48,59,.55);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.light td{border-bottom-color:rgba(217,210,194,.7)}
+tr.sel td{background:rgba(224,163,62,.1)}
+tr:hover td{background:rgba(224,163,62,.05)}
+td.mono,.mono{font-family:"Cascadia Mono","Consolas",monospace;font-size:10.5px}
+td .tag{display:inline-block;border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:9px;color:var(--muted)}
+td .tag.ok{color:var(--green);border-color:rgba(62,207,142,.35)}
+td .tag.err{color:var(--red);border-color:rgba(224,92,92,.35)}
+td .tag.warn{color:var(--gold);border-color:rgba(224,163,62,.35)}
+.tbl-wrap{overflow:hidden}
+.tbl-wrap.scroll{max-height:260px;overflow:auto}
+/* send console */
+.send{border-top:1px solid var(--line);padding:8px 10px;display:flex;flex-direction:column;gap:7px}
+.send-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.seg{display:flex;border:1px solid var(--line);border-radius:5px;overflow:hidden}
+.seg button{padding:3px 9px;font-size:10.5px;color:var(--muted)}
+.seg button.on{background:rgba(224,163,62,.15);color:var(--gold2)}
+.field{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:10.5px}
+.field select,.field input{background:var(--panel2);border:1px solid var(--line);border-radius:5px;color:var(--text);font:inherit;font-size:10.5px;padding:3px 6px;outline:none}
+.send-box{display:flex;gap:7px}
+.send-box textarea{flex:1;min-height:52px;resize:none;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--text);font:11px/1.55 "Cascadia Mono","Consolas",monospace;padding:7px 8px;outline:none}
+.send-box textarea:focus{border-color:var(--gold)}
+.send-side{display:flex;flex-direction:column;gap:5px;justify-content:flex-end}
+.send-meta{display:flex;align-items:center;gap:8px;color:var(--dim);font-size:10px}
+.send-meta .right{margin-left:auto;display:flex;gap:6px}
+/* rail */
+.rail .card-b{font-size:11px}
+.kv{display:grid;grid-template-columns:78px minmax(0,1fr);gap:4px 8px;font-size:10.5px}
+.kv dt{color:var(--dim)}
+.kv dd{margin:0;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list{display:flex;flex-direction:column;gap:6px}
+.li{display:flex;gap:7px;align-items:flex-start;font-size:10.5px}
+.li .t{color:var(--dim);font-size:9.5px;flex:none;width:48px}
+.li .x{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.frame{border:1px solid var(--line);border-radius:6px;padding:7px;background:var(--panel2);font-family:"Cascadia Mono","Consolas",monospace;font-size:10.5px;line-height:1.7;word-break:break-all}
+.frame .hl{color:var(--gold2)}
+.frame .err{color:var(--red)}
+.actions3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.actions3 button{border:1px solid var(--line);border-radius:6px;padding:8px 4px;font-size:10.5px;color:var(--muted);background:var(--panel2)}
+.actions3 button:hover{border-color:var(--gold);color:var(--gold2)}
+.evidence{height:26px;display:flex;align-items:center;gap:10px;padding:0 16px;border-top:1px solid var(--line);background:var(--panel2);color:var(--dim);font-size:10px;flex:none}
+.evidence .right{margin-left:auto;display:flex;gap:10px}
+.dock{height:32px;display:flex;align-items:center;gap:10px;padding:0 14px;border-top:1px solid var(--line);background:var(--panel2);color:var(--muted);font-size:10.5px;flex:none}
+.dock b{color:var(--text);font-weight:600}
+.dock .right{margin-left:auto;display:flex;gap:8px;align-items:center}
+/* empty / skeleton / fault */
+.empty{display:flex;flex-direction:column;gap:6px;align-items:flex-start;padding:22px 16px;border:1px dashed var(--line);border-radius:6px;margin:8px;background:var(--panel2)}
+.empty .e{color:var(--dim);font-size:9px;letter-spacing:1.2px}
+.empty h3{margin:0;font-size:14px}
+.empty p{margin:0;color:var(--muted);font-size:10.5px;max-width:520px}
+.skel{height:11px;border-radius:4px;background:linear-gradient(90deg,var(--line),rgba(224,163,62,.18),var(--line));background-size:200% 100%;animation:sk 1.2s linear infinite;margin:8px}
+@keyframes sk{from{background-position:200% 0}to{background-position:-200% 0}}
+.fault{border:1px solid rgba(224,92,92,.4);background:rgba(224,92,92,.07);border-radius:6px;padding:10px 12px;margin:8px}
+.fault .code{color:var(--red);font-size:10px;letter-spacing:1px}
+.fault h3{margin:3px 0;font-size:13px}
+.fault p{margin:0 0 8px;color:var(--muted);font-size:10.5px}
+.fault .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+.fault .grid div{background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:5px 7px;font-size:10px}
+.fault .grid b{display:block;color:var(--dim);font-weight:400;font-size:9px}
+.wait{display:flex;gap:12px;align-items:flex-start;padding:24px 18px;border:1px dashed var(--line);border-radius:6px;margin:8px;background:var(--panel2)}
+.wait .spinner{width:22px;height:22px;border:2px solid var(--line);border-top-color:var(--gold);border-radius:50%;animation:spin 1s linear infinite;flex:none;margin-top:2px}
+.wait h3{margin:0 0 3px;font-size:14px}
+.wait p{margin:0 0 9px;color:var(--muted);font-size:10.5px;max-width:520px}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* modal */
+.modal-root{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(4,7,10,.62);z-index:50}
+.modal-root.on{display:flex}
+.modal{width:min(560px,92vw);max-height:84vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.modal-h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.modal-h b{font-size:13px}
+.modal-h .x{margin-left:auto;color:var(--muted)}
+.modal-b{padding:14px}
+.form{display:grid;grid-template-columns:96px minmax(0,1fr);gap:9px 10px;align-items:center;font-size:11px}
+.form label{color:var(--muted)}
+.form input,.form select{background:var(--panel2);border:1px solid var(--line);border-radius:5px;color:var(--text);-webkit-text-fill-color:var(--text);font:inherit;font-size:11px;padding:5px 7px;outline:none}
+.form option{background:var(--panel2);color:var(--text)}
+.modal input,.modal select{color:var(--text)!important;-webkit-text-fill-color:var(--text)!important}
+.form input:focus,.form select:focus{border-color:var(--gold)}
+.modal-f{display:flex;justify-content:flex-end;gap:7px;padding:10px 14px;border-top:1px solid var(--line)}
+.cmd-list{max-height:320px;overflow:auto;margin-top:8px}
+.cmd{display:flex;gap:8px;align-items:center;padding:6px 8px;border-radius:5px;font-size:11.5px}
+.cmd:hover,.cmd.sel{background:rgba(224,163,62,.12)}
+.cmd .k{margin-left:auto;color:var(--dim);font-size:9.5px}
+.help{position:fixed;top:0;right:0;bottom:0;width:340px;background:var(--panel);border-left:1px solid var(--line);z-index:40;transform:translateX(102%);transition:.2s;display:flex;flex-direction:column}
+.help.on{transform:none}
+.help-h{display:flex;align-items:center;padding:12px 14px;border-bottom:1px solid var(--line)}
+.help-h b{font-size:12.5px}.help-h button{margin-left:auto;color:var(--muted)}
+.help-b{padding:12px 14px;overflow:auto;font-size:11px;color:var(--muted);line-height:1.8}
+.help-b kbd{background:var(--panel2);border:1px solid var(--line);border-radius:3px;padding:0 4px;font-size:9.5px;color:var(--text)}
+.popover{position:fixed;z-index:70;display:none;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:8px;box-shadow:0 14px 40px rgba(0,0,0,.5);padding:5px}
+.popover.on{display:block}
+.popover button{display:flex;width:100%;align-items:center;gap:8px;padding:6px 8px;border-radius:5px;font-size:11px;color:var(--text);text-align:left}
+.popover button:hover{background:rgba(224,163,62,.14)}
+.popover .pk{margin-left:auto;color:var(--dim);font-size:9px}
+/* dashboard */
+.dash-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:8px}
+.sessions{display:flex;flex-direction:column}
+.srow{display:grid;grid-template-columns:1fr 1.2fr .6fr .7fr .5fr;gap:8px;padding:6px 10px;border-bottom:1px solid rgba(36,48,59,.55);font-size:10.5px;align-items:center}
+.srow .nm{color:var(--text)}
+.srow .goal{color:var(--muted);font-size:9.5px}
+.srow .st{color:var(--green);font-size:9.5px}
+.srow .st.warn{color:var(--gold)}
+.spark{height:64px;display:flex;align-items:flex-end;gap:3px;padding:6px 10px}
+.spark i{flex:1;background:rgba(224,163,62,.35);border-top:1px solid var(--gold);min-height:4px}
+.hlth{display:flex;flex-direction:column;gap:5px;padding:7px 10px}
+.hlth .h{display:flex;align-items:center;gap:7px;font-size:10.5px}
+.hlth .bar{flex:1;height:5px;background:var(--panel2);border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.hlth .bar i{display:block;height:100%;background:var(--green)}
+/* tools */
+.toolcards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tool{border:1px solid var(--line);border-radius:7px;padding:10px;background:var(--panel2);font-size:10.5px}
+.tool b{display:block;font-size:11.5px;margin-bottom:2px}
+.tool p{margin:0;color:var(--muted);font-size:10px}
+.io{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.io textarea{width:100%;min-height:110px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--text);font:10.5px/1.6 "Cascadia Mono","Consolas",monospace;padding:7px;outline:none}
+/* script */
+.editor{display:grid;grid-template-columns:1fr 1fr;gap:8px;min-height:260px}
+.editor textarea{width:100%;height:100%;min-height:230px;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--text);font:10.5px/1.65 "Cascadia Mono","Consolas",monospace;padding:9px;outline:none;resize:none}
+/* inspector */
+.inspector{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.9fr);grid-template-rows:minmax(0,1fr);gap:8px}
+.main>.inspector{flex:1;min-height:0;height:100%}
+.inspector .leftcol{display:flex;flex-direction:column;gap:8px;min-width:0;height:100%}
+.inspector .leftcol>.card:last-child{flex:1;min-height:0}
+.hexdump{font:10.5px/1.85 "Cascadia Mono","Consolas",monospace;color:var(--muted);padding:8px 10px;overflow:auto;flex:1}
+.hexdump .off{color:var(--dim);margin-right:10px}
+.hexdump .asc{color:var(--green);margin-left:14px}
+.tree{font-size:10.5px;line-height:1.8}
+.tree .n{padding-left:10px;color:var(--muted)}
+.tree .n b{color:var(--text);font-weight:500}
+/* responsive */
+body.size-1280 th.opt,body.size-1280 td.opt{display:none}
+body.size-1280 .pagehead h1{font-size:19px}
+body.size-1280 .metrics{grid-template-columns:repeat(2,1fr)}
+body.size-1280 .dash-grid{grid-template-columns:1fr}
+</style>
+</head>
+<body class="dark size-1440">
+<div class="app">
+  <aside class="nav">
+    <div class="brand"><div class="mark">PL</div><div><b>ProtoLink</b><span>SET A · 1:1 原型</span></div></div>
+    <div class="ws"><div class="k">当前工作区</div><div class="v">workspace</div><div class="path">…\ProtoLink\workspace</div></div>
+    <div class="navlist" id="nav"></div>
+  </aside>
+  <div class="shell">
+    <div class="topbar">
+      <div class="crumb">默认工作区 / <b id="crumb">串口工作台</b></div>
+      <div class="topspacer"></div>
+      <div class="pill"><span class="dot"></span>链路 02 · RX 184,320</div>
+      <button class="iconbtn" onclick="openPalette()" title="命令面板 Ctrl+K">⌘</button>
+      <button class="iconbtn" onclick="toggleTheme()" title="切换主题">◐</button>
+      <button class="iconbtn" onclick="toggleSize()" title="切换 1440/1280">▭</button>
+      <button class="iconbtn" onclick="openSettings()" title="设置">⚙</button>
+      <button class="iconbtn" onclick="openHelp()" title="帮助">?</button>
+    </div>
+    <div class="pagehead" id="pagehead"></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="linkbar" id="linkbar"></div>
+    <div class="content"><div class="main" id="main"></div><aside class="rail" id="rail"></aside></div>
+    <div class="evidence" id="evidence"></div>
+    <div class="dock" id="dock"></div>
+  </div>
+</div>
+<div class="modal-root" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalbox"></div></div>
+<div class="popover" id="popover" onclick="event.stopPropagation()"></div>
+<div class="help" id="help"><div class="help-h"><b>帮助 · 快捷键与边界</b><button onclick="openHelp()">✕</button></div><div class="help-b">
+  <p><kbd>Ctrl</kbd>+<kbd>K</kbd> 命令面板 · <kbd>?</kbd> 帮助 · <kbd>Esc</kbd> 关闭浮层</p>
+  <p><b>状态约定</b><br>空态：无数据但有明确下一步；等待：已发起、未响应；处理中：有进度；故障：带错误码与恢复动作。</p>
+  <p><b>证据边界</b><br>原始字节只读展示；导出不改写源数据；保留 24h / 500MB，超限只停写入不丢已有证据。</p>
+  <p><b>安全边界</b><br>本机优先、无云同步；网络诊断只读；脚本在受限宿主执行。</p>
+</div></div>
+
+<script>
+const PAGES = [
+ {key:"dashboard",name:"工作台总览",group:"工作台",fam:"A",icon:"▦",eyebrow:"WORKBENCH · OVERVIEW",title:"工作台总览",sub:"一屏判断：链路是否健康、最近会话发生了什么、下一步该点哪里。",tabs:["总览","最近会话","模块健康"],link:"LOCAL · 本机优先 · 无云同步",actions:["刷新","新建会话"],layout:"dashboard"},
+ {key:"serial_studio",name:"串口工作台",group:"传输链路",fam:"S",icon:"⌁",eyebrow:"TRANSPORT · SERIAL",title:"串口工作台",sub:"统一串口生命周期、收发控制、原始字节留痕与预设管理。",tabs:["收发记录","发送历史","链路证据"],link:"loop:// · 9600 8N1 · 已连接 · RX 18,240 / TX 842",actions:["会话配置","暂停接收"],layout:"stream",table:{cols:["时间","向","长度","摘要 / 原始字节","校验"],rows:[
+   ["14:31:52.104","发","7 B","写保持寄存器 40001 × 10","CRC OK"],
+   ["14:31:52.118","收","20 B","响应 · 10 寄存器 / 20 B","CRC OK"],
+   ["14:32:08.552","发","7 B","写单寄存器 40002 = 255","CRC OK"],
+   ["14:32:11.903","收","5 B","异常响应 · 非法数据地址 (EX 02)","EX 02"],
+   ["14:32:18.220","发","9 B","读输入寄存器 30001 × 4","CRC OK"],
+   ["14:32:18.236","收","12 B","响应 · 4 寄存器 / 4 B","CRC OK"]]},send:true},
+ {key:"tcp_client",name:"TCP 客户端",group:"传输链路",fam:"B",icon:"⌁",eyebrow:"TRANSPORT · TCP",title:"TCP 客户端",sub:"连接、收发与证据共用一条链路；发送台不离开视口。",tabs:["收发记录","发送历史","链路证据"],link:"127.0.0.1:502 · 已连接 · RTT 0.4 ms · TX 92,120 / RX 92,200",actions:["断开","发送"],layout:"stream",table:{cols:["时间","向","长度","摘要","原始字节"],rows:[
+   ["14:32:18.220","TX","12 B","请求 #127 · 读保持寄存器 40001 × 10","00 01 00 00 00 06 01 03 00 00 00 0A"],
+   ["14:32:18.234","RX","20 B","响应 #127 · 20 字节 · 10 寄存器","00 01 00 00 00 14 01 03 14 00 …"],
+   ["14:32:08.552","TX","12 B","写单寄存器 40002 = 255","00 03 00 00 00 06 01 06 00 01 00 FF"],
+   ["14:32:11.903","RX","9 B","异常响应 · 非法数据地址 (EX 02)","00 04 00 00 00 03 01 83 02"],
+   ["14:32:12.004","TX","12 B","请求 #130 · 读保持寄存器 40003 × 3","00 05 00 00 00 06 01 03 00 02 00 03"]]},send:true},
+ {key:"tcp_server",name:"TCP 服务端",group:"传输链路",fam:"B",icon:"▤",eyebrow:"TRANSPORT · LISTEN",title:"TCP 服务端",sub:"监听管理、客户端统计、广播发送与共享报文分析。",tabs:["会话","广播记录","链路证据"],link:"监听 0.0.0.0:9000 · 3 客户端 · 运行 02:14:36",actions:["停止监听","广播"],layout:"stream",table:{cols:["时间","会话","向","长度","摘要"],rows:[
+   ["14:32:18.220","#C-01","TX","12 B","广播 · 心跳 0x01 0x02 0x03"],
+   ["14:32:18.234","#C-02","RX","8 B","客户端注册 · 设备 0x02"],
+   ["14:32:19.004","#C-01","RX","16 B","上报 · 温度 24.6 / 湿度 51%"],
+   ["14:32:20.118","#C-03","TX","6 B","单播 · 查询状态"],
+   ["14:32:21.003","#C-02","RX","9 B","ACK · 状态正常"]]},send:true},
+ {key:"udp_lab",name:"UDP 工作台",group:"传输链路",fam:"B",icon:"◌",eyebrow:"TRANSPORT · DATAGRAM",title:"UDP 工作台",sub:"无连接报文收发：绑定、远端目标控制与共享报文分析。",tabs:["数据报流","绑定记录","链路证据"],link:"本地 0.0.0.0:9000 · 远端 192.168.1.20:9000 · 已绑定",actions:["解绑","发送"],layout:"stream",table:{cols:["时间","向","来源 / 目标","长度","载荷"],rows:[
+   ["14:32:18.220","RX","192.168.1.20:9000","8 B","01 02 03 04 05 06 07 08"],
+   ["14:32:18.340","TX","192.168.1.20:9000","5 B","AA BB CC DD EE"],
+   ["14:32:19.002","RX","192.168.1.21:9000","0 B","空载荷心跳"],
+   ["14:32:20.118","RX","192.168.1.20:9000","1472 B","长报文 · 分片边界"],
+   ["14:32:21.003","TX","255.255.255.255:9000","6 B","广播探测"]]},send:true},
+ {key:"mqtt_client",name:"MQTT 客户端",group:"传输链路",fam:"B",icon:"◈",eyebrow:"TRANSPORT · MQTT",title:"MQTT 客户端",sub:"Broker 连接、订阅发布、负载格式转换与报文分析共享链路。",tabs:["消息流","订阅","链路证据"],link:"broker.local:1883 · 已连接 · QoS 1 · 订阅 3",actions:["断开","发布"],layout:"stream",table:{cols:["时间","主题","向","QoS","载荷"],rows:[
+   ["14:32:18.220","plant/line1/temp","RX","1","24.6"],
+   ["14:32:18.340","plant/line1/cmd","TX","1","{\"start\":true}"],
+   ["14:32:19.002","plant/line1/status","RX","0","online"],
+   ["14:32:20.118","plant/line1/temp","RX","1","24.8"],
+   ["14:32:21.003","plant/line1/alert","RX","2","{\"code\":\"EX02\"}"]]},send:true},
+ {key:"mqtt_server",name:"MQTT 服务端",group:"传输链路",fam:"B",icon:"◫",eyebrow:"TRANSPORT · BROKER",title:"MQTT 服务端",sub:"本地 Broker：启动停止、消息发布、认证配置与报文留痕。",tabs:["客户端","消息流","认证"],link:"本地 Broker 0.0.0.0:1883 · 运行中 · 5 客户端",actions:["停止 Broker","发布"],layout:"stream",table:{cols:["时间","客户端","主题","向","载荷"],rows:[
+   ["14:32:18.220","dev-01","plant/line1/temp","RX","24.6"],
+   ["14:32:18.340","dev-02","plant/line1/status","RX","online"],
+   ["14:32:19.002","server","plant/line1/cmd","TX","{\"start\":true}"],
+   ["14:32:20.118","dev-03","plant/line1/temp","RX","24.8"],
+   ["14:32:21.003","dev-01","plant/line1/alert","RX","EX02"]]},send:true},
+ {key:"modbus_rtu_lab",name:"Modbus RTU 调试台",group:"协议调试",fam:"C",icon:"⌗",eyebrow:"PROTOCOL · MODBUS RTU",title:"Modbus RTU 调试台",sub:"请求组装、串口发送、寄存器监视与报文分析联动。",tabs:["响应寄存器","请求历史","帧证据"],link:"COM3 · 9600 8N1 · 从站 01 · 轮询 1,000 ms",actions:["轮询","单次发送"],layout:"protocol",table:{cols:["地址","名称","值","单位","更新"],rows:[
+   ["40001","入口压力","1.200","MPa","14:32:18"],
+   ["40002","出口压力","0.255","MPa","14:32:18"],
+   ["40003","温度","24.6","°C","14:32:18"],
+   ["40004","流量","18.4","L/min","14:32:17"],
+   ["40005","状态字","0x0003","—","14:32:17"],
+   ["40006","电机电流","3.2","A","14:32:17"],
+   ["40007","运行时长","1,842","h","14:32:16"]]},send:true},
+ {key:"modbus_tcp_lab",name:"Modbus TCP 调试台",group:"协议调试",fam:"C",icon:"⌗",eyebrow:"PROTOCOL · MODBUS TCP",title:"Modbus TCP 调试台",sub:"MBAP / PDU 详情、事务配对、轮询启停与寄存器联动。",tabs:["响应寄存器","事务历史","帧证据"],link:"127.0.0.1:502 · 单元 01 · 事务 #129 · 轮询 1,000 ms",actions:["轮询","单次发送"],layout:"protocol",table:{cols:["地址","名称","值","单位","更新"],rows:[
+   ["40001","入口压力","1.200","MPa","14:32:18"],
+   ["40002","出口压力","0.255","MPa","14:32:18"],
+   ["40003","温度","24.6","°C","14:32:18"],
+   ["40004","流量","18.4","L/min","14:32:17"],
+   ["40005","状态字","0x0003","—","14:32:17"]]},send:true},
+ {key:"register_monitor",name:"寄存器监视",group:"协议调试",fam:"C",icon:"▥",eyebrow:"PROTOCOL · REGISTERS",title:"寄存器监视",sub:"点位模型、字节序、缩放与导入导出；刷新不打断采集。",tabs:["点位表","字节序","导入导出"],link:"COM3 · 从站 01 · 20 点位 · 刷新 500 ms",actions:["刷新","导出"],layout:"registers",table:{cols:["地址","名称","原始","解码","单位","质量"],rows:[
+   ["40001","入口压力","0x04B0","1.200","MPa","好"],
+   ["40002","出口压力","0x00FF","0.255","MPa","好"],
+   ["40003","温度","0x00F6","24.6","°C","好"],
+   ["40004","流量","0x00B8","18.4","L/min","好"],
+   ["40005","状态字","0x0003","0b011","—","好"],
+   ["40006","电机电流","0x0020","3.2","A","好"],
+   ["40007","运行时长","0x0732","1,842","h","好"]]}},
+ {key:"automation_rules",name:"自动化规则",group:"自动化",fam:"D",icon:"⚙",eyebrow:"AUTOMATION · RULES",title:"自动化规则",sub:"跨传输的规则匹配、转换与响应流水线，带运行期安全控制。",tabs:["规则","运行日志","安全边界"],link:"3 条规则运行中 · 最近命中 14:32:11 · 单次最大 8 动作",actions:["新建规则","暂停全部"],layout:"rules",table:{cols:["规则","触发","动作","命中","状态"],rows:[
+   ["温度超限告警","plant/line1/temp > 30","发布 alert + 写日志","12","运行"],
+   ["EX_02 自动重试","MODBUS_EX_02","重试 1 次 + 记证据","3","运行"],
+   ["心跳丢失重启","heartbeat > 5s","重连 + Toast","0","待命"],
+   ["班次切换","cron 08:00","切换配置 + 通知","1","运行"],
+   ["原始帧归档","每 1000 帧","导出 JSONL","18","运行"]]}},
+ {key:"script_console",name:"脚本控制台",group:"自动化",fam:"D",icon:"▷",eyebrow:"AUTOMATION · SCRIPT",title:"脚本控制台",sub:"受限脚本宿主的执行面：输出、错误与证据留存。",tabs:["编辑器","输出","错误证据"],link:"受限宿主 · 无网络 · 无文件写入 · 超时 5s",actions:["运行","停止"],layout:"script"},
+ {key:"packet_inspector",name:"报文分析台",group:"共享能力",fam:"D",icon:"▤",eyebrow:"CAPABILITY · TRACE",title:"报文分析台",sub:"全产品会话的原始证据在此汇合；筛选不改字节，导出保留顺序。",tabs:["报文流","详情","导出"],link:"LIVE · 184,320 条 · 保留 24h · 1000 帧/秒",actions:["暂停","导出"],layout:"inspector",table:{cols:["时间","向","会话","协议","长度","摘要"],rows:[
+   ["14:32:18.220","TX","TCP-C-01","Modbus/TCP","12 B","请求 #127 · 读保持寄存器 40001 × 10"],
+   ["14:32:18.234","RX","TCP-C-01","Modbus/TCP","20 B","响应 #127 · 20 字节 · 10 寄存器"],
+   ["14:32:08.552","TX","TCP-C-01","Modbus/TCP","12 B","写单寄存器 40002 = 255"],
+   ["14:32:11.903","RX","TCP-C-01","Modbus/TCP","9 B","异常响应 · 非法数据地址 EX 02"],
+   ["14:32:18.236","RX","RTU-03","Modbus/RTU","7 B","响应 · 入口压力 1.200"]]}},
+ {key:"data_tools",name:"数据工具",group:"共享能力",fam:"D",icon:"◇",eyebrow:"CAPABILITY · DATA",title:"数据工具",sub:"确定性的编码、校验、格式转换与 JSON 辅助；不依赖链路状态。",tabs:["编码","校验","JSON"],link:"本地计算 · 无网络 · 结果可直接回填发送台",actions:["清空","复制结果"],layout:"tools"},
+ {key:"network_tools",name:"网络诊断",group:"运维诊断",fam:"D",icon:"◎",eyebrow:"OPS · DIAGNOSTICS",title:"网络诊断",sub:"只读优先的连通性验证：成功、拒绝、超时三态分明。",tabs:["诊断","结果","导出"],link:"只读边界 · 不修改系统网络配置 · 超时 3s",actions:["开始诊断","导出"],layout:"network",table:{cols:["诊断项","目标","结果","耗时","证据"],rows:[
+   ["TCP 连通","127.0.0.1:502","成功","0.4 ms","#E-01"],
+   ["端口监听","0.0.0.0:9000","成功","—","#E-02"],
+   ["DNS 解析","broker.local","失败 · NXDOMAIN","1.2 ms","#E-03"],
+   ["ICMP","192.168.1.20","超时","3.0 s","#E-04"],
+   ["路由跟踪","8.8.8.8","成功 · 11 跳","—","#E-05"]]}}
+];
+
+const NAV_GROUPS = {"工作台":["dashboard"],"传输链路":["serial_studio","tcp_client","tcp_server","udp_lab","mqtt_client","mqtt_server"],"协议调试":["modbus_rtu_lab","modbus_tcp_lab","register_monitor"],"自动化":["automation_rules","script_console"],"共享能力":["packet_inspector","data_tools"],"运维诊断":["network_tools"]};
+const WIDTHS = {
+  serial_studio:[13,6,8,38,"auto"], tcp_client:[13,6,8,38,"auto"], tcp_server:[13,11,6,10,"auto"],
+  udp_lab:[13,7,16,8,"auto"], mqtt_client:[13,22,6,7,"auto"], mqtt_server:[13,14,18,6,"auto"],
+  modbus_rtu_lab:[11,7,8,7,30,"auto"], modbus_tcp_lab:[12,9,7,8,7,30], register_monitor:[12,22,12,16,10,"auto"],
+  automation_rules:[20,26,26,8,"auto"], packet_inspector:[12,6,12,13,8,"auto"],
+  network_tools:[16,24,20,9,"auto"]
+};
+const OPT_COL = {serial_studio:4,tcp_client:4,tcp_server:3,udp_lab:3,mqtt_client:3,mqtt_server:3,modbus_rtu_lab:5,modbus_tcp_lab:4,register_monitor:2,automation_rules:3,packet_inspector:4,network_tools:4};
+
+let currentKey = "serial_studio";
+let stateMode = "normal";
+let pageOverride = null;
+
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]))}
+
+function buildNav(){
+  let html="";
+  for(const [g,keys] of Object.entries(NAV_GROUPS)){
+    html+=`<div class="group">${g}</div>`;
+    for(const k of keys){
+      const p=PAGES.find(x=>x.key===k);
+      html+=`<a class="nav-item" href="#" data-key="${k}"><span class="ic">${p.icon}</span><span>${p.name}</span><span class="cnt">${p.fam}</span></a>`;
+    }
+  }
+  el("nav").innerHTML=html;
+  el("nav").querySelectorAll(".nav-item").forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.key)});
+}
+
+function go(key){currentKey=key;stateMode="normal";render()}
+function isNarrow(){return document.body.classList.contains("size-1280")}
+
+function render(){
+  const p=PAGES.find(x=>x.key===currentKey);
+  el("crumb").textContent=p.name;
+  el("nav").querySelectorAll(".nav-item").forEach(a=>a.classList.toggle("active",a.dataset.key===currentKey));
+  el("pagehead").innerHTML=`
+    <div><div class="eyebrow">${p.eyebrow}</div><h1>${p.title}</h1><div class="sub">${p.sub}</div></div>
+    <div class="right">
+      <span class="chip ok">● 可用</span>
+      ${p.actions.map((a,i)=>`<button class="btn ${i===0?'primary':''}" onclick="pageAction('${a}')">${a}</button>`).join("")}
+      <button class="btn ghost" onclick="openHelp()">?</button>
+    </div>`;
+  el("tabs").innerHTML=p.tabs.map((t,i)=>`<button class="tab ${i===0?'active':''}" onclick="pickTab(this)">${t}${i===0?'<span class="n">'+(p.tabs.length>2?'默认':'')+'</span>':''}</button>`).join("");
+  el("linkbar").innerHTML=`<span class="state">●</span><span>${p.link}</span><span class="sep">|</span><span>最近事件 14:32:21</span>
+    <div class="right"><span>状态</span>
+      <div class="seg" id="stateSeg">
+        <button class="${stateMode==='normal'?'on':''}" onclick="setState('normal')">正常</button>
+        <button class="${stateMode==='empty'?'on':''}" onclick="setState('empty')">空态</button>
+        <button class="${stateMode==='waiting'?'on':''}" onclick="setState('waiting')">等待</button>
+        <button class="${stateMode==='error'?'on':''}" onclick="setState('error')">异常</button>
+        <button class="${stateMode==='fault'?'on':''}" onclick="setState('fault')">故障</button>
+      </div>
+    </div>`;
+  el("main").innerHTML=renderMain(p);
+  el("rail").innerHTML=renderRail(p);
+  el("evidence").innerHTML=`<span>证据保留 24h / 500MB</span><span>·</span><span>原始字节不改写</span><div class="right"><span>RX 184,320</span><span>TX 92,120</span><span>丢弃 0</span><span>渲染 1:1</span></div>`;
+  el("dock").innerHTML=`<b>报文分析台</b><span>184,320 条 · 保留 50,000 · 异常 1</span><div class="right"><span>实时</span><span>暂停</span><span>导出</span><span>展开</span></div>`;
+}
+
+function pickTab(btn){btn.parentNode.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));btn.classList.add("active")}
+function setState(s){stateMode=s;render()}
+
+function cta(p){
+  const m={udp_lab:["绑定并开始","绑定"],mqtt_client:["连接 Broker","连接"],mqtt_server:["启动 Broker","启动"],tcp_server:["开始监听","监听"],tcp_client:["连接","连接"],packet_inspector:["去链路页","打开链路"],network_tools:["开始诊断","开始诊断"]};
+  const x=m[p.key]||["新建会话","新建会话"];
+  return {label:x[0],action:x[1]};
+}
+function tableCard(p){
+  const t=p.table; if(!t) return "";
+  if(stateMode==="empty") return `<div class="card"><div class="card-h"><b>${p.tabs[0]}</b><span class="right"><span>0 条</span></span></div><div class="empty"><div class="e">EMPTY</div><h3>还没有${p.name}记录</h3><p>${emptyHint(p.key)}</p><button class="btn primary" onclick="pageAction('${cta(p).action}')">${cta(p).label}</button></div></div>`;
+  if(stateMode==="waiting") return waitingCard(p);
+  if(stateMode==="loading") return `<div class="card"><div class="card-h"><b>${p.tabs[0]}</b><span class="right">加载中…</span></div><div style="padding:8px">${Array.from({length:8}).map(()=>'<div class="skel"></div>').join("")}</div></div>`;
+  if(stateMode==="error"||stateMode==="fault") return faultCard();
+  const skip=isNarrow()?(OPT_COL[p.key]??3):-1;
+  const cols=t.cols.map((c,i)=>({c,i})).filter(x=>x.i!==skip);
+  const rows=t.rows.map((r,idx)=>`<tr class="${idx===0?'sel':''}">${r.map((c,i)=>i===skip?"":`<td title="${esc(c)}" class="${i===0||i===r.length-1?'mono':''}">${fmtCell(c)}</td>`).join("")}</tr>`).join("");
+  const head=cols.map(x=>`<th>${x.c}</th>`).join("");
+  const widths=WIDTHS[p.key]||t.cols.map((c,i)=>i===t.cols.length-1?"auto":Math.floor(90/t.cols.length)+"%");
+  return `<div class="card"><div class="card-h"><b>${p.tabs[0]}</b><span>${t.rows.length} 条</span><div class="right"><span>全部</span><span>筛选</span><span>导出</span></div></div>
+    <div class="card-b flush tbl-wrap"><table><colgroup>${cols.map(x=>`<col style="width:${widths[x.i]||'auto'}">`).join("")}</colgroup><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+    ${p.send?sendBar(p):""}</div>`;
+}
+
+function fmtCell(c){
+  if(c==="CRC OK") return '<span class="tag ok">CRC OK</span>';
+  if(c==="EX 02"||c.includes("失败")) return `<span class="tag err">${esc(c)}</span>`;
+  if(c==="成功") return '<span class="tag ok">成功</span>';
+  if(c==="超时") return '<span class="tag warn">超时</span>';
+  if(c==="好"||c==="运行") return `<span class="tag ok">${esc(c)}</span>`;
+  if(c==="待命") return `<span class="tag warn">${esc(c)}</span>`;
+  return esc(c);
+}
+function emptyHint(k){
+  const m={tcp_client:"填写主机与端口后点击连接；串口/网络只在本机打开，不会上传。",tcp_server:"设置监听地址与端口后点击开始；客户端连接后会出现在会话表。",udp_lab:"设置本地与远端地址后点击绑定；数据报会出现在下方流表。",mqtt_client:"填写 Broker 地址并订阅主题；消息会进入这张表。",mqtt_server:"启动本地 Broker 后，客户端连接与消息会出现在这里。",packet_inspector:"任一链路收发后，报文会自动汇入这里；底部 Dock 与页面共用同一份证据。"};
+  return m[k]||"先在左侧选择链路或新建会话，记录会出现在这里。";
+}
+function sendBar(p){
+  return `<div class="send"><div class="send-top"><div class="seg"><button class="on">HEX</button><button>文本</button></div>
+    <span class="field">编码<select><option>UTF-8</option><option>GBK</option></select></span>
+    <span class="field">行尾<select><option>无</option><option>CRLF</option></select></span>
+    <span class="field">校验<select><option>无</option><option>CRC16</option></select></span>
+    <div style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost" onclick="pageAction('序列')">序列</button><button class="btn ghost" onclick="pageAction('文件')">文件</button><button class="btn ghost" onclick="openPresets(event)">预设 ▾</button></div></div>
+    <div class="send-box"><textarea spellcheck="false">01 03 00 00 00 0A C5 CD</textarea><div class="send-side"><button class="btn">清空</button><button class="btn primary" onclick="toast('已发送 7 B · 14:32:21.003')">发送</button></div></div>
+    <div class="send-meta"><span>7 B</span><span>·</span><span>校验 CRC16 = C5 CD</span><span class="right"><span>Ctrl + Enter 发送</span><span>上次 14:32:21.003</span></span></div></div>`;
+}
+function waitingCard(p){
+  return `<div class="card"><div class="card-h"><b>等待响应</b><span>REQUEST #130</span><div class="right"><span>14:32:18.220</span></div></div>
+    <div class="wait"><div class="spinner"></div><div><h3>已发送，等待从站响应</h3><p>请求 #130 · 读保持寄存器 40003 × 3 · 超时 1,000 ms；已等待 0.4 s，期间不阻塞其他会话。</p>
+      <button class="btn" onclick="setState('normal');toast('已取消等待')">取消等待</button> <button class="btn ghost" onclick="toast('已复制请求帧')">复制请求</button></div></div></div>`;
+}
+function faultCard(){
+  const hard=stateMode==="fault";
+  const code=hard?"LINK_LOST":"MODBUS_EX_02";
+  const title=hard?"链路中断":"非法数据地址";
+  const desc=hard?"底层连接已断开：写入失败，重连计时器已启动；已有证据与发送队列保留，不会静默丢弃。":"从站返回异常码 02；请求未生效，已有证据保留。先核对寄存器地址与数量，再重试。";
+  const recover=hard?"自动重连 1.2s 后恢复":"重试 1 次";
+  return `<div class="card"><div class="card-h"><b>链路异常</b><span>${hard?"LINK":"EX 02"}</span><div class="right"><span>14:32:11.903</span></div></div>
+    <div class="fault"><div class="code">FAULT · ${code}</div><h3>${title}</h3><p>${desc}</p>
+      <div class="grid"><div><b>请求</b>40001 × 10</div><div><b>从站</b>01 / COM3</div><div><b>恢复</b>${recover}</div></div>
+      <button class="btn primary" onclick="setState('normal');toast('已重试 · 14:32:21.010')">重试</button> <button class="btn ghost">复制证据</button></div></div>`;
+}
+function renderMain(p){
+  if(p.layout==="dashboard") return dashboard(p);
+  if(p.layout==="tools") return tools(p);
+  if(p.layout==="script") return script(p);
+  if(p.layout==="inspector") return inspector(p);
+  if(p.layout==="network") return tableCard(p)+`<div class="card"><div class="card-h"><b>诊断详情 · #E-04 ICMP</b><span>只读 · 原始输出</span><div class="right"><span>复制</span><span>重新诊断</span></div></div><div class="card-b"><div class="frame">PING 192.168.1.20 (192.168.1.20): 56 data bytes
+Request timeout for icmp_seq 0
+Request timeout for icmp_seq 1
+Request timeout for icmp_seq 2
+--- 192.168.1.20 ping statistics ---
+3 packets transmitted, 0 received, 100.0% packet loss</div><div style="color:var(--dim);font-size:10px;margin-top:6px">超时与拒绝分开记录；3.0s 超时后停止，不重试、不修改系统网络配置。</div></div></div>`;
+  if(p.layout==="protocol") return protocol(p);
+  if(p.layout==="registers") return tableCard(p)+(stateMode==="normal"?historyCard(p,"刷新历史"):"");
+  if(p.layout==="rules") return rules(p);
+  if(p.layout==="stream") return tableCard(p)+(stateMode==="normal"?historyCard(p,"发送历史"):"");
+  return tableCard(p);
+}
+function historyCard(p,title){
+  const rows=[["14:32:21.003","01 03 00 00 00 0A C5 CD","7 B","已发送","↻"],["14:32:08.552","01 06 00 01 00 FF …","8 B","已确认","↻"],["14:31:52.104","01 10 00 00 00 02 04 00 64 00 2A","11 B","已确认","↻"],["14:31:20.880","AT+RST","6 B","超时","↻"]];
+  return `<div class="card"><div class="card-h"><b>${title}</b><span>最近 4 条 · 本会话</span><div class="right"><span>全部</span><span>清空</span></div></div>
+    <div class="card-b flush"><table><thead><tr><th style="width:16%">时间</th><th style="width:48%">内容</th><th style="width:10%">长度</th><th style="width:12%">结果</th><th style="width:8%"></th></tr></thead><tbody>
+    ${rows.map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]==='超时'?'<span class="tag warn">超时</span>':'<span class="tag ok">'+r[3]+'</span>'}</td><td>${r[4]}</td></tr>`).join("")}
+    </tbody></table></div></div>`;
+}
+function dashboard(p){
+  const metrics=[["活跃会话","3","/ 3"],["今日帧","184,320",""],["异常","1",""],["证据完整度","100","%"]];
+  return `<div class="metrics">${metrics.map(m=>`<div class="metric"><div class="k">${m[0]}</div><div class="v">${m[1]}<small>${m[2]}</small></div><div class="note">${m[0]==='异常'?'Modbus EX 02 · 待处理':'本机 · 实时'}</div></div>`).join("")}</div>
+  <div class="dash-grid">
+    <div class="card"><div class="card-h"><b>最近会话</b><span>最近 30 分钟</span><div class="right"><span>全部</span><span>打开</span></div></div>
+      <div class="sessions">${[["TCP-C-01","127.0.0.1:502","成功","14:32:18","2,184"],["RTU-03","COM3 · 9600","成功","14:32:08","18,402"],["UDP-L-02","0.0.0.0:9000","成功","14:31:56","9,010"],["PACKET #127","TCP-C-01 · 9 B","待处理","14:32:11","1"]].map(s=>`<div class="srow"><div><div class="nm">${s[0]}</div><div class="goal">${s[1]}</div></div><div class="st ${s[2]==='待处理'?'warn':''}">${s[2]}</div><div class="mono">${s[3]}</div><div class="mono">${s[4]}</div><div><span class="tag">打开</span></div></div>`).join("")}</div></div>
+    <div class="card"><div class="card-h"><b>模块健康</b><span>15 模块 · 13 页 P7</span></div><div class="hlth">${[["传输链路",6,6],["协议调试",2,2],["共享能力",4,4],["自动化",2,2],["运维诊断",1,1]].map(h=>`<div class="h"><span style="width:64px">${h[0]}</span><div class="bar"><i style="width:${h[1]/h[2]*100}%"></i></div><span class="mono">${h[1]}/${h[2]}</span></div>`).join("")}</div></div>
+  </div>
+  <div class="card"><div class="card-h"><b>近 24 小时吞吐</b><span>采样 5 min · 峰值 22.4k / min</span><div class="right"><span>00:00</span><span>14:32</span></div></div>
+    <div class="spark">${[18,22,17,25,31,28,35,42,38,47,52,44,58,63,55,61,72,66,75,81,74,69,77,84].map(v=>`<i style="height:${v}%"></i>`).join("")}</div></div>
+  <div class="card"><div class="card-h"><b>待处理与建议</b><span>3 项 · 按影响排序</span><div class="right"><span>全部</span></div></div>
+    <div class="card-b flush"><table><thead><tr><th style="width:11%">级别</th><th style="width:26%">事项</th><th style="width:38%">下一步</th><th>来源</th></tr></thead><tbody>
+      <tr><td><span class="tag err">P1</span></td><td>Modbus EX 02 · 非法数据地址</td><td>核对 40001 起始地址后重试，证据已保留</td><td class="mono">TCP-C-01 · 14:32:11</td></tr>
+      <tr><td><span class="tag warn">P2</span></td><td>DNS 解析失败 · NXDOMAIN</td><td>改用 IP 或检查 hosts；只读诊断不修改网络</td><td class="mono">broker.local · #E-03</td></tr>
+      <tr><td><span class="tag">P2</span></td><td>安装器签名未完成</td><td>外部证书依赖，不阻塞本机演示</td><td class="mono">audit/SCORECARD</td></tr>
+    </tbody></table></div></div>`;
+}
+function protocol(p){
+  return `<div class="card"><div class="card-h"><b>请求组装</b><span>从站 / 功能码 / 起始 / 数量 / 超时</span><div class="right"><span>预设 入口压力</span></div></div>
+    <div class="card-b"><div class="form" style="grid-template-columns:repeat(6,minmax(0,1fr));gap:8px">
+      ${[["从站","01"],["功能码","03 读保持"],["起始","40001"],["数量","10"],["超时","1,000 ms"],["重试","1"]].map(f=>`<div><div style="color:var(--dim);font-size:9.5px;margin-bottom:3px">${f[0]}</div><input value="${f[1]}" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:5px;color:var(--text);padding:5px 7px;font:11px inherit"></div>`).join("")}
+    </div></div>
+    <div class="card-b" style="border-top:1px solid var(--line)"><div style="color:var(--dim);font-size:9.5px;margin-bottom:4px">原始请求预览 · 7 B</div><div class="frame">01 03 00 00 00 0A <span class="hl">C5 CD</span></div></div>
+  </div>` + tableCard(p);
+}
+function rules(p){
+  return tableCard(p)+`<div class="card"><div class="card-h"><b>运行日志</b><span>最近 5 条</span></div><div class="card-b"><div class="list">
+    ${[["14:32:11","温度超限告警","命中 · 发布 alert"],["14:32:08","EX_02 自动重试","命中 · 重试 1 次"],["14:31:56","原始帧归档","写入 JSONL 1,000 帧"],["14:30:02","班次切换","切换配置 A → B"],["14:28:44","心跳丢失重启","重连成功 · 1.2s"]].map(x=>`<div class="li"><span class="t mono">${x[0]}</span><span class="x"><b>${x[1]}</b> · ${x[2]}</span></div>`).join("")}
+  </div></div></div>`+`<div class="card"><div class="card-h"><b>运行期保护</b><span>全局 · 不可被规则覆盖</span></div><div class="card-b"><div class="metrics" style="grid-template-columns:repeat(3,1fr)">
+    <div class="metric"><div class="k">单次最大动作</div><div class="v">8<small>步</small></div><div class="note">超出整条规则拒绝执行</div></div>
+    <div class="metric"><div class="k">冷却窗口</div><div class="v">1.0<small>s</small></div><div class="note">同规则去重</div></div>
+    <div class="metric"><div class="k">连续失败</div><div class="v">3<small>次</small></div><div class="note">自动暂停并留证</div></div>
+  </div></div></div>`;
+}
+function script(p){
+  return `<div class="card fill"><div class="card-h"><b>脚本编辑器</b><span>Python 受限宿主 · 超时 5s</span><div class="right"><span>运行</span><span>停止</span></div></div>
+    <div class="card-b"><div class="editor"><textarea spellcheck="false">from protolink import ctx
+
+# 读取最近一帧并解析
+frame = ctx.last_frame()
+if frame is None:
+    ctx.log("no frame yet")
+else:
+    ctx.log(f"len={len(frame.data)} hex={frame.hex()}")
+    ctx.emit("parsed", {"crc": frame.crc_ok})</textarea>
+    <textarea spellcheck="false" readonly>[14:32:21.003] run start
+[14:32:21.004] len=7 hex=01 03 00 00 00 0A C5 CD
+[14:32:21.004] parsed {'crc': True}
+[14:32:21.005] run ok · 1.8 ms</textarea></div></div></div>`;
+}
+function tools(p){
+  const cards=[["编码转换","UTF-8 / GBK / HEX 互转"],["校验计算","CRC16 / LRC / 累加和"],["JSON 辅助","格式化、压缩、路径提取"],["时间戳","Unix / ISO / 本地时间"],["字节序","大小端、字/双字交换"],["报文构造","按字段拼帧并回填发送台"]];
+  return `<div class="card"><div class="card-h"><b>工具</b><span>本地计算 · 无网络</span></div><div class="card-b"><div class="toolcards">${cards.map(c=>`<div class="tool"><b>${c[0]}</b><p>${c[1]}</p></div>`).join("")}</div>
+    <div class="io"><div><div style="color:var(--dim);font-size:9.5px;margin-bottom:4px">输入</div><textarea>01 03 00 00 00 0A</textarea></div><div><div style="color:var(--dim);font-size:9.5px;margin-bottom:4px">结果</div><textarea readonly>CRC16 = C5 CD
+长度 = 7 B
+HEX → ASCII: · · · · · · ·</textarea></div></div></div></div>`+`<div class="card"><div class="card-h"><b>最近计算</b><span>本机 · 仅本次会话</span><div class="right"><span>清空</span></div></div><div class="card-b flush"><table><thead><tr><th style="width:16%">时间</th><th style="width:22%">工具</th><th style="width:30%">输入</th><th>结果</th></tr></thead><tbody>
+      <tr><td class="mono">14:32:21</td><td>CRC16</td><td class="mono">01 03 00 00 00 0A</td><td class="mono">C5 CD</td></tr>
+      <tr><td class="mono">14:31:56</td><td>HEX → ASCII</td><td class="mono">48 65 6C 6C 6F</td><td class="mono">Hello</td></tr>
+      <tr><td class="mono">14:30:12</td><td>大小端交换</td><td class="mono">00 01 00 02</td><td class="mono">02 00 01 00</td></tr>
+      <tr><td class="mono">14:28:44</td><td>JSON 压缩</td><td class="mono">{\n  "a": 1\n}</td><td class="mono">{"a":1}</td></tr>
+    </tbody></table></div></div>`;
+}
+function inspector(p){
+  const t=p.table;
+  const skip=isNarrow()?(OPT_COL[p.key]??4):-1;
+  const cols=t.cols.map((c,i)=>({c,i})).filter(x=>x.i!==skip);
+  const widths=WIDTHS[p.key]||[];
+  return `<div class="inspector"><div class="leftcol"><div class="card"><div class="card-h"><b>报文流</b><span>184,320 条</span><div class="right"><span>全部</span><span>筛选</span><span>导出</span></div></div>
+    <div class="card-b flush tbl-wrap scroll"><table><colgroup>${cols.map(x=>`<col style="width:${widths[x.i]||'auto'}">`).join("")}</colgroup><thead><tr>${cols.map(x=>`<th>${x.c}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r,i)=>`<tr class="${i===0?'sel':''}">${r.map((c,j)=>j===skip?"":`<td title="${esc(c)}" class="${j<2?'mono':''}">${fmtCell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+    <div class="card"><div class="card-h"><b>十六进制视图</b><span>选中 #127 · 偏移 0x0000</span><div class="right"><span>12 B</span><span>复制</span></div></div>
+      <div class="hexdump">
+        <div><span class="off">0000</span>00 01 00 00 00 06 01 03 00 00 00 0A<span class="asc">...........</span></div>
+        <div><span class="off">000C</span><span style="color:var(--dim)">— 响应 #127 · 20 B —</span></div>
+        <div><span class="off">0000</span>00 01 00 00 00 14 01 03 14 00 00 00 00<span class="asc">...........</span></div>
+        <div><span class="off">000D</span>00 00 00 00 00 00 00 00<span class="asc">........</span></div>
+        <div style="color:var(--dim);margin-top:4px">只读视图 · 原始字节不被筛选或导出改写</div>
+      </div></div></div>
+    <div class="card"><div class="card-h"><b>选中报文 #127</b><span>12 B</span></div><div class="card-b"><div class="kv">
+      <dt>会话</dt><dd>TCP-C-01</dd><dt>协议</dt><dd>Modbus/TCP</dd><dt>长度</dt><dd>12 B</dd><dt>原始</dt><dd class="mono">00 01 00 00 00 06 01 03 00 00 00 0A</dd></div>
+      <div style="margin-top:8px" class="tree"><div><b>MBAP</b></div><div class="n">事务 ID <b>0x0001</b></div><div class="n">协议 ID <b>0x0000</b></div><div class="n">长度 <b>6 B</b></div><div class="n">单元 <b>0x01</b></div><div><b>PDU</b></div><div class="n">功能码 <b>0x03</b> 读保持寄存器</div><div class="n">起始 <b>0x0000</b> · 数量 <b>0x000A</b></div></div></div></div></div>`;
+}
+function renderRail(p){
+  const common=`<div class="card"><div class="card-h"><b>运行状态</b><span class="right">LIVE</span></div><div class="card-b"><div class="kv"><dt>链路</dt><dd style="color:var(--green)">已连接</dd><dt>RTT</dt><dd>0.4 ms</dd><dt>RX / TX</dt><dd>184,320 / 92,120</dd><dt>最后错误</dt><dd style="color:var(--red)">EX 02 · 14:32:11</dd></div></div></div>`;
+  const actions=`<div class="card"><div class="card-h"><b>快捷动作</b></div><div class="card-b"><div class="actions3"><button onclick="pageAction('新建会话')">新建会话</button><button onclick="pageAction('解析一帧')">解析一帧</button><button onclick="pageAction('运行脚本')">运行脚本</button><button onclick="pageAction('网络诊断')">网络诊断</button><button onclick="pageAction('导出证据')">导出证据</button><button onclick="openSettings()">设置</button></div></div></div>`;
+  const events=`<div class="card"><div class="card-h"><b>最近事件</b><span>保留 24h</span></div><div class="card-b"><div class="list">
+    <div class="li"><span class="t mono">14:32:18</span><span class="x">响应 #127 · 10 寄存器 · 20 B</span></div>
+    <div class="li"><span class="t mono">14:32:11</span><span class="x" style="color:var(--red)">异常 #128 · 非法数据地址 EX 02</span></div>
+    <div class="li"><span class="t mono">14:32:08</span><span class="x">写确认 #129 · 40002 = 255</span></div>
+    <div class="li"><span class="t mono">14:31:56</span><span class="x">心跳 · 0B · 仅保活</span></div></div></div></div>`;
+  const frame=`<div class="card"><div class="card-h"><b>选中帧</b><span class="right">#127 · 12 B</span></div><div class="card-b"><div class="kv"><dt>事务</dt><dd>0x0001</dd><dt>协议</dt><dd>Modbus / 6 B</dd><dt>功能码</dt><dd>0x03 · 读保持寄存器</dd><dt>起始/数量</dt><dd>40001 × 10</dd></div><div class="frame" style="margin-top:7px">00 01 00 00 00 06 01 03 00 00 00 0A</div></div></div>`;
+  const evidence=`<div class="card"><div class="card-h"><b>证据保留</b><span>24h / 500MB</span></div><div class="card-b"><div class="kv"><dt>已用</dt><dd>209 MB</dd><dt>条数</dt><dd>184,320</dd><dt>采样</dt><dd>降采样 1:10</dd><dt>导出</dt><dd>不改写原始 HEX</dd></div></div></div>`;
+  if(stateMode==="empty") return `<div class="card"><div class="card-h"><b>当前状态</b><span>EMPTY</span></div><div class="card-b"><div class="kv"><dt>链路</dt><dd>待建立</dd><dt>会话</dt><dd>—</dd><dt>证据</dt><dd>0 条</dd><dt>下一步</dt><dd>${cta(p).label}</dd></div><p style="color:var(--dim);font-size:10px;margin:8px 0 0">完成左侧动作后，实时状态、最近事件与选中帧会出现在这里。</p></div></div>`+evidence;
+  if(p.layout==="dashboard") return actions+common+evidence;
+  if(p.layout==="tools") return `<div class="card"><div class="card-h"><b>工具说明</b></div><div class="card-b"><p style="color:var(--muted);margin:0">所有计算在本地完成；结果可复制，也可回填发送台。校验失败时给出期望值与实际值。</p></div></div>`+evidence;
+  if(p.layout==="script") return `<div class="card"><div class="card-h"><b>受限运行时</b></div><div class="card-b"><div class="kv"><dt>网络</dt><dd>禁用</dd><dt>文件写入</dt><dd>禁用</dd><dt>超时</dt><dd>5 s</dd><dt>输出</dt><dd>4 行 · 1.8 ms</dd></div></div></div>`+evidence;
+  if(p.layout==="inspector") return frame+evidence;
+  if(p.layout==="network") return `<div class="card"><div class="card-h"><b>风险边界</b></div><div class="card-b"><p style="color:var(--muted);margin:0">只读诊断，不修改系统网络配置；超时与拒绝分开记录，导出保留原始输出。</p></div></div>`+evidence;
+  return common+events+frame;
+}
+
+/* actions */
+function pageAction(a){
+  if(a.includes("配置")||a==="连接"||a.includes("绑定")||a.includes("监听")||a.includes("Broker")) openConfig();
+  else if(a==="设置") openSettings();
+  else if(a==="新建规则") toast("规则编辑器：触发 → 条件 → 动作");
+  else if(a==="运行"||a==="运行脚本") toast("脚本已运行 · 1.8 ms");
+  else if(a==="导出"||a==="导出证据") toast("已导出 2,184 帧 · JSONL");
+  else if(a==="暂停"||a==="暂停接收"||a==="暂停全部") toast("已暂停渲染 · 证据继续写入");
+  else if(a==="刷新") toast("已刷新 · 14:32:21");
+  else toast(a+" · 已执行");
+}
+function toast(msg){
+  let t=document.createElement("div");
+  t.textContent=msg;
+  t.style.cssText="position:fixed;left:50%;bottom:52px;transform:translateX(-50%);background:#1b242d;border:1px solid #3a4a5c;color:#e6eef6;padding:8px 14px;border-radius:20px;font-size:11.5px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.4)";
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(),1900);
+}
+function openModal(html){el("modalbox").innerHTML=html;el("modal").classList.add("on")}
+function closeModal(){el("modal").classList.remove("on")}
+function openPresets(e){
+  e.stopPropagation();
+  const pop=el("popover");
+  const presets=[["读保持寄存器 40001 × 10","01 03 00 00 00 0A C5 CD","常用"],["写单寄存器 40002 = 255","01 06 00 01 00 FF …","写入"],["读输入寄存器 30001 × 4","01 04 00 00 00 04 …","采集"],["自定义请求…","",""]];
+  pop.innerHTML=presets.map(x=>`<button onclick="pickPreset('${x[1]}')"><span>${x[0]}</span><span class="pk">${x[2]}</span></button>`).join("");
+  const r=e.target.getBoundingClientRect();
+  pop.style.left=Math.max(10,r.right-240)+"px";
+  pop.style.top=(r.bottom+6)+"px";
+  pop.classList.add("on");
+}
+function pickPreset(hex){el("popover").classList.remove("on");if(hex)toast("已载入预设 · "+hex.slice(0,14)+"…")}
+document.addEventListener("click",()=>el("popover").classList.remove("on"));
+function openConfig(){
+  openModal(`<div class="modal-h"><b>会话配置</b><span>${PAGES.find(p=>p.key===currentKey).name}</span><button class="x" onclick="closeModal()">✕</button></div>
+  <div class="modal-b"><div class="form">
+    <label>主机 / 端口</label><input value="127.0.0.1 : 502" style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
+    <label>协议</label><select style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option>Modbus TCP</option><option>Raw TCP</option></select>
+    <label>超时</label><input value="1000 ms" style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
+    <label>重试</label><input value="1" style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
+    <label>编码</label><select style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option>HEX</option><option>UTF-8</option></select>
+    <label>行尾</label><select style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option>无</option><option>CRLF</option></select>
+  </div></div><div class="modal-f"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="closeModal();toast('配置已保存')">保存并连接</button></div>`);
+}
+function openSettings(){
+  openModal(`<div class="modal-h"><b>设置</b><span>提案 · 当前产品仅有文件/CLI 设置</span><button class="x" onclick="closeModal()">✕</button></div>
+  <div class="modal-b"><div class="form">
+    <label>当前工作区</label><input value="C:\\Users\\Administrator\\Desktop\\ProtoLink\\workspace" readonly style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
+    <label>最近工作区</label><select style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option>workspace</option><option>workspace-demo</option></select>
+    <label>主题</label><select onchange="setTheme(this.value)" style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option value="dark">暗色</option><option value="light">亮色</option></select>
+    <label>证据保留</label><input value="24 h / 500 MB" readonly style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
+    <label>设置文件</label><input value=".protolink\\app_settings.json" readonly style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
+  </div><p style="color:var(--dim);font-size:10px;margin:10px 0 0">真实定义来自 core/settings.py：仅 active_workspace 与 recent_workspaces；主题是运行时 ThemeManager，不写入 settings。</p></div>
+  <div class="modal-f"><button class="btn" onclick="closeModal()">关闭</button><button class="btn primary" onclick="closeModal();toast('已保存工作区')">保存</button></div>`);
+}
+function openPalette(){
+  const items=PAGES.map(p=>`<div class="cmd" onclick="closeModal();go('${p.key}')"><span>${p.icon}</span><span>${p.name}</span><span class="k">${p.eyebrow}</span></div>`).join("");
+  openModal(`<div class="modal-h"><b>命令面板</b><span>Ctrl + K</span><button class="x" onclick="closeModal()">✕</button></div><div class="modal-b"><input placeholder="搜索模块、动作、报文…" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--text);padding:7px 9px;font:12px inherit;outline:none"><div class="cmd-list">${items}</div></div>`);
+  setTimeout(()=>el("modalbox").querySelector("input")?.focus(),30);
+}
+function openHelp(){el("help").classList.toggle("on")}
+function toggleTheme(){setTheme(document.body.classList.contains("light")?"dark":"light")}
+function setTheme(t){document.body.classList.toggle("light",t==="light");toast(t==="light"?"亮色主题":"暗色主题")}
+function toggleSize(){document.body.classList.toggle("size-1280");render();toast(document.body.classList.contains("size-1280")?"1280×800":"1440×900")}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeModal();el("help").classList.remove("on")}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()}
+});
+buildNav();
+const q = new URLSearchParams(location.search);
+if(q.get("theme")==="light") document.body.classList.add("light");
+if(q.get("size")==="1280") document.body.classList.add("size-1280");
+if(q.get("page") && PAGES.some(p=>p.key===q.get("page"))) currentKey=q.get("page");
+if(q.get("state")) stateMode=q.get("state");
+render();
+if(q.get("modal")==="settings") openSettings();
+if(q.get("modal")==="config") openConfig();
+if(q.get("modal")==="palette") openPalette();
+if(q.get("modal")==="presets"){const b=document.createElement("button");b.style.cssText="position:fixed;right:420px;bottom:120px";b.textContent="预设";document.body.appendChild(b);openPresets({stopPropagation(){},target:b});}
+</script>
+</body></html>

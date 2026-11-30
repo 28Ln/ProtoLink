@@ -25,6 +25,7 @@ ProtoLink = 面向 Windows 本地场景的工业通信 / 协议调试 / 自动�
 - 串口 v9 18/18（含 1 模拟），P7 14 页 19/19，全产品 15/15 有独立页面。
 - 暗/亮 × 1440/1280 无横向溢出；五态可见。
 - 证据：`design/a-ultimate-v9/` 下 5 类截图 manifest（见 LEDGER 证据索引）。
+- P8 逐页原型 15/15（`design/p8/set-a/`），5 状态、5 浮层、双主题、双尺寸；B/C/D 三套视觉方向各 15 页换肤。**结构 1:1 已交，像素级几何门未过**。
 
 ### G3 · 原生安装器（部分达成）
 - scaffold / toolchain / MSI build / signature verify CLI 就绪。

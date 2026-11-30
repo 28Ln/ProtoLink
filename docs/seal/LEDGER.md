@@ -75,7 +75,7 @@
 | 清理台账 | `docs/seal/cleanup-ledger.md` |
 | 模拟台账 | `docs/simulation-ledger.md` |
 
-### 4.4 阶段二证据（待生成）
+### 4.4 阶段二证据（已生成）
 
 | 证据 | 路径 |
 |---|---|
@@ -86,3 +86,18 @@
 | RSI 轮次 | `audit/rsi/round-*.md` |
 | 审计报告 | `audit/AUDIT-REPORT.md` |
 | 演示 | `docs/DEMO-SCRIPT.md` + `audit/demo/` |
+
+### 4.5 P8 原型证据
+
+| 证据 | 路径 | 数量/说明 |
+|---|---|---|
+| Set A 主原型 | `design/p8/set-a/index.html` | 15 页、5 状态、5 浮层、双主题、双尺寸 |
+| Set A 规范 | `design/p8/SET-A-SPEC.md` | token、布局、状态、浮层、验收清单 |
+| Set A 说明 | `design/p8/set-a/README.md` | 页面清单、尺寸、边界 |
+| Set A 截图 | `design/p8/set-a/shots/` | 60（15 页 × 暗/亮 × 1440/1280）+ 3 套视觉 + 总览 |
+| 截图清单 | `design/p8/set-a/shots/manifest.json` | 64 项，含尺寸/主题/页 key |
+| 截图复现 | `design/p8/set-a/render_shots.py` | headless Chrome，可重跑 |
+| 视觉 B/C/D | `design/p8/set-a/set-b.html`、`set-c.html`、`set-d.html` | 15 页换肤；生成脚本 `build_visual_sets.py` |
+| 四套总览 | `design/p8/index.html` | Set A + B/C/D 入口与缩略图 |
+| 15 页总览 | `design/p8/set-a/contact-sheet.html` | 1440 暗色逐页 |
+| 覆盖对齐 | `design/p8/PROTOTYPE-COVERAGE-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、`contracts/_TEMPLATE.yaml` | 15×20 分母、四道门 |

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Set A · 15 页总览</title>
+<style>
+body{margin:0;background:#0c1116;color:#dde6ef;font:13px/1.5 "Segoe UI","Microsoft YaHei",sans-serif;padding:22px}
+h1{font-size:20px;margin:0 0 4px}
+p{color:#8b9aab;margin:0 0 18px;font-size:11.5px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+figure{margin:0;background:#131a21;border:1px solid #24303b;border-radius:8px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;border-bottom:1px solid #24303b}
+figcaption{display:flex;align-items:center;gap:6px;padding:7px 10px;font-size:11px}
+figcaption b{font-weight:600}
+figcaption span{margin-left:auto;color:#5f6f80;font-size:9.5px}
+a{color:inherit;text-decoration:none}
+</style>
+</head>
+<body>
+<h1>Set A · 15 页结构 1:1 原型</h1>
+<p>1440×900 暗色 · 点击任一页打开可交互原型 · 另见 set-b / set-c / set-d 三套视觉方向</p>
+<div class="grid" id="grid"></div>
+<script>
+const pages=[["dashboard","工作台总览"],["serial_studio","串口工作台"],["tcp_client","TCP 客户端"],["tcp_server","TCP 服务端"],["udp_lab","UDP 工作台"],["mqtt_client","MQTT 客户端"],["mqtt_server","MQTT 服务端"],["modbus_rtu_lab","Modbus RTU 调试台"],["modbus_tcp_lab","Modbus TCP 调试台"],["register_monitor","寄存器监视"],["automation_rules","自动化规则"],["script_console","脚本控制台"],["packet_inspector","报文分析台"],["data_tools","数据工具"],["network_tools","网络诊断"]];
+document.getElementById("grid").innerHTML=pages.map(([k,n],i)=>`<figure><a href="index.html?page=${k}"><img src="shots/${k}-dark-1440.png" alt="${n}"></a><figcaption><b>${String(i+1).padStart(2,"0")} ${n}</b><span>${k}</span></figcaption></figure>`).join("");
+</script>
+</body>
+</html>

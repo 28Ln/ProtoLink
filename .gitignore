@@ -43,3 +43,9 @@ design/a-ultimate-v7/shots/*.png
 design/a-ultimate-v7/after-*/
 design/a-ultimate-v7/baseline-before/screenshots/
 design/ui-variants/preview/
+
+# P8 prototype render scratch
+design/p8/set-a/_render*.html
+design/p8/set-a/_check.js
+design/p8/set-a/v[0-9]*-*.png
+design/p8/set-a/preview-*.png

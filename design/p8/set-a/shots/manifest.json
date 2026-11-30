@@ -1,0 +1,446 @@
+{
+  "generated": "2026-11-30",
+  "count": 64,
+  "items": [
+    {
+      "file": "00-contact-sheet.png",
+      "bytes": 504110,
+      "kind": "overview"
+    },
+    {
+      "file": "automation_rules-dark-1280.png",
+      "bytes": 121355,
+      "page": "automation_rules",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "automation_rules-dark-1440.png",
+      "bytes": 125739,
+      "page": "automation_rules",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "automation_rules-light-1280.png",
+      "bytes": 122449,
+      "page": "automation_rules",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "automation_rules-light-1440.png",
+      "bytes": 126876,
+      "page": "automation_rules",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "dashboard-dark-1280.png",
+      "bytes": 103933,
+      "page": "dashboard",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "dashboard-dark-1440.png",
+      "bytes": 128174,
+      "page": "dashboard",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "dashboard-light-1280.png",
+      "bytes": 104622,
+      "page": "dashboard",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "dashboard-light-1440.png",
+      "bytes": 129087,
+      "page": "dashboard",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "data_tools-dark-1280.png",
+      "bytes": 100171,
+      "page": "data_tools",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "data_tools-dark-1440.png",
+      "bytes": 102808,
+      "page": "data_tools",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "data_tools-light-1280.png",
+      "bytes": 100582,
+      "page": "data_tools",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "data_tools-light-1440.png",
+      "bytes": 103052,
+      "page": "data_tools",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "modbus_rtu_lab-dark-1280.png",
+      "bytes": 121302,
+      "page": "modbus_rtu_lab",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "modbus_rtu_lab-dark-1440.png",
+      "bytes": 125448,
+      "page": "modbus_rtu_lab",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "modbus_rtu_lab-light-1280.png",
+      "bytes": 121827,
+      "page": "modbus_rtu_lab",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "modbus_rtu_lab-light-1440.png",
+      "bytes": 126101,
+      "page": "modbus_rtu_lab",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "modbus_tcp_lab-dark-1280.png",
+      "bytes": 114375,
+      "page": "modbus_tcp_lab",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "modbus_tcp_lab-dark-1440.png",
+      "bytes": 120999,
+      "page": "modbus_tcp_lab",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "modbus_tcp_lab-light-1280.png",
+      "bytes": 114846,
+      "page": "modbus_tcp_lab",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "modbus_tcp_lab-light-1440.png",
+      "bytes": 121571,
+      "page": "modbus_tcp_lab",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "mqtt_client-dark-1280.png",
+      "bytes": 122342,
+      "page": "mqtt_client",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "mqtt_client-dark-1440.png",
+      "bytes": 126246,
+      "page": "mqtt_client",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "mqtt_client-light-1280.png",
+      "bytes": 122919,
+      "page": "mqtt_client",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "mqtt_client-light-1440.png",
+      "bytes": 126927,
+      "page": "mqtt_client",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "mqtt_server-dark-1280.png",
+      "bytes": 123227,
+      "page": "mqtt_server",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "mqtt_server-dark-1440.png",
+      "bytes": 127367,
+      "page": "mqtt_server",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "mqtt_server-light-1280.png",
+      "bytes": 123691,
+      "page": "mqtt_server",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "mqtt_server-light-1440.png",
+      "bytes": 127697,
+      "page": "mqtt_server",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "network_tools-dark-1280.png",
+      "bytes": 101194,
+      "page": "network_tools",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "network_tools-dark-1440.png",
+      "bytes": 106050,
+      "page": "network_tools",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "network_tools-light-1280.png",
+      "bytes": 101551,
+      "page": "network_tools",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "network_tools-light-1440.png",
+      "bytes": 106364,
+      "page": "network_tools",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "packet_inspector-dark-1280.png",
+      "bytes": 113107,
+      "page": "packet_inspector",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "packet_inspector-dark-1440.png",
+      "bytes": 118744,
+      "page": "packet_inspector",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "packet_inspector-light-1280.png",
+      "bytes": 113709,
+      "page": "packet_inspector",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "packet_inspector-light-1440.png",
+      "bytes": 119246,
+      "page": "packet_inspector",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "register_monitor-dark-1280.png",
+      "bytes": 111277,
+      "page": "register_monitor",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "register_monitor-dark-1440.png",
+      "bytes": 116977,
+      "page": "register_monitor",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "register_monitor-light-1280.png",
+      "bytes": 111739,
+      "page": "register_monitor",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "register_monitor-light-1440.png",
+      "bytes": 117497,
+      "page": "register_monitor",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "script_console-dark-1280.png",
+      "bytes": 94617,
+      "page": "script_console",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "script_console-dark-1440.png",
+      "bytes": 96784,
+      "page": "script_console",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "script_console-light-1280.png",
+      "bytes": 94426,
+      "page": "script_console",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "script_console-light-1440.png",
+      "bytes": 96657,
+      "page": "script_console",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "serial_studio-dark-1280.png",
+      "bytes": 125925,
+      "page": "serial_studio",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "serial_studio-dark-1440.png",
+      "bytes": 133155,
+      "page": "serial_studio",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "serial_studio-light-1280.png",
+      "bytes": 126721,
+      "page": "serial_studio",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "serial_studio-light-1440.png",
+      "bytes": 134198,
+      "page": "serial_studio",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "set-b-dashboard.png",
+      "bytes": 132873,
+      "kind": "overview"
+    },
+    {
+      "file": "set-c-dashboard.png",
+      "bytes": 123569,
+      "kind": "overview"
+    },
+    {
+      "file": "set-d-dashboard.png",
+      "bytes": 190376,
+      "kind": "overview"
+    },
+    {
+      "file": "tcp_client-dark-1280.png",
+      "bytes": 123770,
+      "page": "tcp_client",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "tcp_client-dark-1440.png",
+      "bytes": 131744,
+      "page": "tcp_client",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "tcp_client-light-1280.png",
+      "bytes": 124861,
+      "page": "tcp_client",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "tcp_client-light-1440.png",
+      "bytes": 132548,
+      "page": "tcp_client",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "tcp_server-dark-1280.png",
+      "bytes": 123297,
+      "page": "tcp_server",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "tcp_server-dark-1440.png",
+      "bytes": 127750,
+      "page": "tcp_server",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "tcp_server-light-1280.png",
+      "bytes": 123887,
+      "page": "tcp_server",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "tcp_server-light-1440.png",
+      "bytes": 128259,
+      "page": "tcp_server",
+      "theme": "light",
+      "viewport": "1440"
+    },
+    {
+      "file": "udp_lab-dark-1280.png",
+      "bytes": 124582,
+      "page": "udp_lab",
+      "theme": "dark",
+      "viewport": "1280"
+    },
+    {
+      "file": "udp_lab-dark-1440.png",
+      "bytes": 128981,
+      "page": "udp_lab",
+      "theme": "dark",
+      "viewport": "1440"
+    },
+    {
+      "file": "udp_lab-light-1280.png",
+      "bytes": 125343,
+      "page": "udp_lab",
+      "theme": "light",
+      "viewport": "1280"
+    },
+    {
+      "file": "udp_lab-light-1440.png",
+      "bytes": 129614,
+      "page": "udp_lab",
+      "theme": "light",
+      "viewport": "1440"
+    }
+  ]
+}
