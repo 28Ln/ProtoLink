@@ -1,5 +1,7 @@
 # P8 · 全 GUI 1:1 HTML + 三套新视觉 · 执行 Prompt
 
+> 历史任务书：最新全量实施任务见 `CLAUDE-CODE-PROMPT.md`（16 页、6 状态、事件波形、1:1 门槛）。本文件保留为上一轮范围记录。
+
 > 用法：整份粘给 Claude Code，在仓库根 `C:\Users\Administrator\Desktop\ProtoLink` 执行。你被授权自主采集、生成、校验、提交、推送，无需逐次确认。
 
 ## 0. 任务

@@ -1,6 +1,6 @@
 """Build Set B/C/D visual explorations from the Set A prototype.
 
-Each output is a standalone 15-page prototype with a different visual skin,
+Each output is a standalone 16-page prototype with a different visual skin,
 so the three directions can be reviewed without a build step.
 """
 from __future__ import annotations

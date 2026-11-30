@@ -1,0 +1,602 @@
+{
+  "passed": 119,
+  "failed": 0,
+  "total": 119,
+  "items": [
+    {
+      "name": "css.focus-visible",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "css.animations",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "css.reduced-motion",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "css.sizes",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.dashboard.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.dashboard.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.serial_studio.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.serial_studio.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.tcp_client.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.tcp_client.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.tcp_server.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.tcp_server.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.udp_lab.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.udp_lab.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.mqtt_client.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.mqtt_client.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.mqtt_server.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.mqtt_server.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.modbus_rtu_lab.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.modbus_rtu_lab.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.modbus_tcp_lab.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.modbus_tcp_lab.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.register_monitor.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.register_monitor.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.automation_rules.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.automation_rules.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.script_console.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.script_console.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.packet_inspector.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.packet_inspector.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.event_waveform.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.event_waveform.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.data_tools.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.data_tools.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.network_tools.main",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "page.network_tools.rail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state.empty",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state.loading",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state.waiting",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state.error",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state.fault",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.dashboard.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.dashboard.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.dashboard.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.serial_studio.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.serial_studio.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.serial_studio.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.tcp_client.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.tcp_client.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.tcp_client.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.tcp_server.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.tcp_server.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.tcp_server.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.udp_lab.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.udp_lab.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.udp_lab.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.mqtt_client.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.mqtt_client.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.mqtt_client.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.mqtt_server.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.mqtt_server.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.mqtt_server.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.modbus_rtu_lab.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.modbus_rtu_lab.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.modbus_rtu_lab.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.modbus_tcp_lab.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.modbus_tcp_lab.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.modbus_tcp_lab.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.register_monitor.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.register_monitor.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.register_monitor.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.automation_rules.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.automation_rules.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.automation_rules.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.script_console.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.script_console.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.script_console.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.packet_inspector.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.packet_inspector.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.packet_inspector.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.event_waveform.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.event_waveform.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.event_waveform.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.data_tools.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.data_tools.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.data_tools.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.network_tools.0",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.network_tools.1",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "tab.network_tools.2",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.svg",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.events",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.eventRows",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.eventHeader",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.eventCardFixed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "css.waveResponsive",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.playhead",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.window",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.signal",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.laneToggle",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "wave.select",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modal.config",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modal.validation",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modal.export",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modal.exportChecks",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modal.confirm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modal.session",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modal.install",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "modal.shortcuts",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "drawer.ext",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav.collapsed",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "nav.collapsedWidth",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "dock.context",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state.emptyEvidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "state.errorRail",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "virtual.packet",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "css.framePre",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "css.waveTable",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "buttons.count",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "virtual.helper",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

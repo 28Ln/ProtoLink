@@ -126,7 +126,7 @@ td .tag.warn{color:var(--gold);border-color:rgba(224,163,62,.35)}
 .li{display:flex;gap:7px;align-items:flex-start;font-size:10.5px}
 .li .t{color:var(--dim);font-size:9.5px;flex:none;width:48px}
 .li .x{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.frame{border:1px solid var(--line);border-radius:6px;padding:7px;background:var(--panel2);font-family:"Cascadia Mono","Consolas",monospace;font-size:10.5px;line-height:1.7;word-break:break-all}
+.frame{border:1px solid var(--line);border-radius:6px;padding:7px;background:var(--panel2);font-family:"Cascadia Mono","Consolas",monospace;font-size:10.5px;line-height:1.7;word-break:break-all;white-space:pre-wrap}
 .frame .hl{color:var(--gold2)}
 .frame .err{color:var(--red)}
 .actions3{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
@@ -166,6 +166,9 @@ td .tag.warn{color:var(--gold);border-color:rgba(224,163,62,.35)}
 .modal-b{padding:14px}
 .form{display:grid;grid-template-columns:96px minmax(0,1fr);gap:9px 10px;align-items:center;font-size:11px}
 .form label{color:var(--muted)}
+.form .checks{display:flex;flex-direction:column;gap:6px}
+.form .check{display:flex;gap:6px;align-items:center;color:var(--muted)}
+.form input[type=checkbox]{width:13px;height:13px;padding:0;accent-color:var(--gold)}
 .form input,.form select{background:var(--panel2);border:1px solid var(--line);border-radius:5px;color:var(--text);-webkit-text-fill-color:var(--text);font:inherit;font-size:11px;padding:5px 7px;outline:none}
 .form option{background:var(--panel2);color:var(--text)}
 .modal input,.modal select{color:var(--text)!important;-webkit-text-fill-color:var(--text)!important}
@@ -226,6 +229,149 @@ body.size-1280 th.opt,body.size-1280 td.opt{display:none}
 body.size-1280 .pagehead h1{font-size:19px}
 body.size-1280 .metrics{grid-template-columns:repeat(2,1fr)}
 body.size-1280 .dash-grid{grid-template-columns:1fr}
+/* ===== v2 completeness layer: states, focus, buttons, waveform, drawer ===== */
+:root{--focus:#7cc4ff;--ease:cubic-bezier(.2,.8,.2,1);--shadow:0 18px 50px rgba(0,0,0,.38)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.btn{transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease),transform .08s var(--ease)}
+.btn:active{transform:translateY(1px)}
+.btn:disabled,.btn[aria-disabled="true"]{opacity:.42;cursor:not-allowed;transform:none}
+.btn.danger{color:#fff;background:var(--red);border-color:var(--red)}
+.btn.danger:hover{background:#c94a4a;border-color:#c94a4a;color:#fff}
+.btn.sm{padding:3px 8px;font-size:10.5px}
+.btn.icon{padding:4px 6px;min-width:26px;display:inline-grid;place-items:center}
+.btn.is-loading{position:relative;color:transparent!important;pointer-events:none}
+.btn.is-loading::after{content:"";position:absolute;inset:0;margin:auto;width:12px;height:12px;border:2px solid rgba(255,255,255,.35);border-top-color:currentColor;border-radius:50%;animation:spin .8s linear infinite;color:var(--text)}
+.btn.primary.is-loading::after{border-color:rgba(26,20,8,.3);border-top-color:#1a1408}
+.badge{display:inline-flex;align-items:center;gap:4px;border:1px solid var(--line);border-radius:10px;padding:0 6px;font-size:9px;color:var(--muted);line-height:16px}
+.badge.ok{color:var(--green);border-color:rgba(62,207,142,.35)}.badge.warn{color:var(--gold);border-color:rgba(224,163,62,.35)}.badge.err{color:var(--red);border-color:rgba(224,92,92,.35)}
+.toolbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.toolbar .spacer{flex:1}
+.toolgroup{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--panel2)}
+.toolgroup button{padding:4px 8px;font-size:10.5px;color:var(--muted);border-right:1px solid var(--line)}
+.toolgroup button:last-child{border-right:0}
+.toolgroup button.on{background:rgba(224,163,62,.15);color:var(--gold2)}
+.toolgroup button:hover{color:var(--gold2)}
+.mini{font-size:9.5px;color:var(--dim)}
+/* sidebar collapse */
+body.nav-collapsed .app{grid-template-columns:56px minmax(0,1fr)}
+body.nav-collapsed .nav .brand{padding:12px 8px;justify-content:center}
+body.nav-collapsed .nav .brand b,body.nav-collapsed .nav .brand span,body.nav-collapsed .ws .k,body.nav-collapsed .ws .v,body.nav-collapsed .ws .path,
+body.nav-collapsed .group,body.nav-collapsed .nav-item>span:not(.ic),body.nav-collapsed .nav-item .cnt,body.nav-collapsed .nav-ext,body.nav-collapsed .nav-foot{display:none}
+body.nav-collapsed .ws{padding:6px;border-bottom:0}
+body.nav-collapsed .ws::before{content:"◱";display:block;text-align:center;color:var(--gold);font-size:16px}
+body.nav-collapsed .navlist{padding:8px 4px}
+body.nav-collapsed .nav-item{justify-content:center;padding:8px 0;border-left:0;border-radius:6px}
+body.nav-collapsed .nav-item .ic{width:auto;font-size:15px}
+body.nav-collapsed .nav-item.active{border-left:0;background:rgba(224,163,62,.16)}
+.nav-toggle{width:20px;height:20px;margin-left:auto;color:var(--dim);font-size:12px}
+.nav-toggle:hover{color:var(--gold)}
+body.nav-collapsed .nav-toggle{position:absolute;right:2px;top:34px;margin:0;transform:rotate(180deg)}
+.ws{cursor:pointer;text-align:left;width:100%}
+.ws:hover{background:rgba(224,163,62,.06)}
+.nav-ext{border-top:1px solid var(--line);padding:8px 8px 4px}
+.nav-ext .group{margin:2px 0 4px}
+.ext-row{display:flex;align-items:center;gap:6px;padding:4px 6px;border-radius:5px;font-size:10px;color:var(--muted);width:100%;text-align:left}
+.ext-row:hover{background:rgba(224,163,62,.08);color:var(--gold2)}
+.ext-row .dot{width:5px;height:5px;border-radius:50%;background:var(--green);flex:none}
+.ext-row .dot.err{background:var(--red)}.ext-row .dot.warn{background:var(--gold)}
+.ext-row .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ext-row .st{margin-left:auto;font-size:9px;color:var(--dim)}
+.nav-foot{border-top:1px solid var(--line);padding:6px 10px;color:var(--dim);font-size:9px;display:flex;justify-content:space-between}
+/* tabs */
+.tab{position:relative;transition:color .15s var(--ease)}
+.tab::after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .18s var(--ease)}
+.tab.active::after{transform:scaleX(1)}
+/* state cards */
+.state-card .card-b{padding:0}
+.state-body{display:flex;flex-direction:column;align-items:flex-start;gap:8px;padding:22px 18px;border:1px dashed var(--line);border-radius:6px;margin:10px;background:var(--panel2)}
+.state-body .code{font:10px "Cascadia Mono",Consolas,monospace;letter-spacing:1px;color:var(--gold)}
+.state-body h3{margin:0;font-size:15px}
+.state-body p{margin:0;color:var(--muted);font-size:11px;max-width:620px}
+.state-body .row{display:flex;gap:7px;flex-wrap:wrap}
+.state-body.err .code{color:var(--red)}
+.state-body.err{border-color:rgba(224,92,92,.35);background:rgba(224,92,92,.06)}
+/* waveform */
+.wave-card{display:flex;flex-direction:column;min-height:0}
+.wave-toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:7px 10px;border-bottom:1px solid var(--line)}
+.wave-toolbar .spacer{flex:1}
+.wave-wrap{position:relative;padding:6px 8px 2px;background:linear-gradient(180deg,var(--panel),var(--panel2));min-height:280px;overflow:hidden}
+.wave-svg{display:block;width:100%;height:auto;min-height:260px;cursor:crosshair;touch-action:none}
+.wave-svg text{font-family:"Segoe UI","Microsoft YaHei",sans-serif;font-size:9px;fill:var(--dim)}
+.wave-svg .grid{stroke:var(--line);stroke-width:.5;opacity:.65}
+.wave-svg .lane{stroke:var(--line);stroke-width:.8;opacity:.8}
+.wave-svg .lane-label{font-size:10px;fill:var(--muted)}
+.wave-svg .axis{stroke:var(--muted);stroke-width:.7}
+.wave-svg .tr{fill:none;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.wave-svg .thr{stroke:var(--red);stroke-width:.7;stroke-dasharray:4 3;opacity:.55}
+.wave-svg .ev{stroke:var(--panel);stroke-width:1;cursor:pointer}
+.wave-svg .ev.info{fill:var(--blue)}.wave-svg .ev.warn{fill:var(--gold)}.wave-svg .ev.err{fill:var(--red)}.wave-svg .ev.rule{fill:var(--violet)}
+.wave-svg .ev.sel{stroke:var(--text);stroke-width:1.6}
+.wave-svg .playhead{stroke:var(--gold2);stroke-width:1.2;stroke-dasharray:3 3}
+.wave-svg .playhead-dot{fill:var(--gold2)}
+.wave-svg .sel-band{fill:rgba(224,163,62,.10)}
+.wave-svg .hit{fill:transparent;cursor:crosshair}
+.wave-legend{display:flex;gap:10px;flex-wrap:wrap;padding:5px 10px 7px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+.wave-legend button{display:inline-flex;align-items:center;gap:5px;color:var(--muted);font-size:10px}
+.wave-legend button.off{opacity:.38;text-decoration:line-through}
+.wave-legend i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.wave-detail{display:grid;grid-template-columns:1.2fr .8fr;gap:8px;padding:8px 10px;border-top:1px solid var(--line);background:var(--panel2)}
+.wave-detail .frame{max-height:58px;overflow:auto}
+.wave-note{padding:5px 10px 7px;color:var(--dim);font-size:9.5px;display:flex;gap:8px;align-items:center}
+.wave-note .prov{border:1px solid var(--line);border-radius:3px;padding:0 5px;color:var(--gold)}
+.wave-mini{height:52px;display:flex;align-items:flex-end;gap:2px;padding:4px 0}
+.wave-mini i{flex:1;background:rgba(90,169,230,.35);border-top:1px solid var(--blue);min-height:2px}
+/* drawer */
+.drawer-root{position:fixed;inset:0;z-index:60;display:none}
+.drawer-root.on{display:block}
+.drawer-scrim{position:absolute;inset:0;background:rgba(4,7,10,.55);opacity:0;transition:opacity .2s var(--ease)}
+.drawer-root.on .drawer-scrim{opacity:1}
+.drawer{position:absolute;top:0;right:0;bottom:0;width:min(440px,94vw);background:var(--panel);border-left:1px solid var(--line);box-shadow:-18px 0 50px rgba(0,0,0,.35);transform:translateX(102%);transition:transform .24s var(--ease);display:flex;flex-direction:column}
+.drawer-root.on .drawer{transform:none}
+.drawer-h{display:flex;align-items:center;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.drawer-h b{font-size:13px}.drawer-h .x{margin-left:auto;color:var(--muted)}
+.drawer-b{padding:12px 14px;overflow:auto;display:flex;flex-direction:column;gap:8px}
+.ext-card{border:1px solid var(--line);border-radius:7px;padding:9px 10px;background:var(--panel2)}
+.ext-card .top{display:flex;align-items:center;gap:7px}
+.ext-card .top b{font-size:11.5px}
+.ext-card .top .badge{margin-left:auto}
+.ext-card p{margin:4px 0 6px;color:var(--muted);font-size:10px}
+.ext-card .meta{display:flex;gap:8px;flex-wrap:wrap;color:var(--dim);font-size:9px}
+.ext-card .acts{display:flex;gap:6px;margin-top:7px}
+/* modal polish */
+.modal-root.on .modal{animation:modalIn .18s var(--ease)}
+@keyframes modalIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.modal-error{border:1px solid rgba(224,92,92,.4);background:rgba(224,92,92,.08);color:var(--red);font-size:10.5px;padding:6px 8px;border-radius:5px;margin-top:8px}
+.form input.bad,.form select.bad{border-color:var(--red)}
+/* toast stack */
+.toasts{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:120;display:flex;flex-direction:column;gap:6px;align-items:center;pointer-events:none}
+.toast{pointer-events:auto;display:flex;align-items:center;gap:10px;background:#1b242d;border:1px solid #3a4a5c;color:#e6eef6;padding:7px 9px 7px 13px;border-radius:20px;font-size:11.5px;box-shadow:0 8px 24px rgba(0,0,0,.4);animation:toastIn .18s var(--ease)}
+.toast button{color:var(--gold2);font-size:10.5px;border-left:1px solid #3a4a5c;padding-left:8px}
+.toast.leaving{opacity:0;transform:translateY(6px);transition:.18s}
+@keyframes toastIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* row flash / selected */
+tr.flash td{animation:rowFlash .8s var(--ease)}
+@keyframes rowFlash{0%{background:rgba(224,163,62,.28)}100%{background:transparent}}
+tr.sel td{box-shadow:inset 2px 0 0 var(--gold)}
+/* sizes */
+body.size-1440 .app{grid-template-columns:200px minmax(0,1fr)}
+body.size-1920 .app{grid-template-columns:220px minmax(0,1fr)}
+body.size-1920 .content{grid-template-columns:minmax(0,1fr) 360px}
+body.size-1920 .pagehead h1{font-size:23px}
+body.size-1180 .app{grid-template-columns:176px minmax(0,1fr)}
+body.size-1180 .content{grid-template-columns:minmax(0,1fr) 246px;padding:8px}
+body.size-1180 .pagehead h1{font-size:18px}
+body.size-1180 .rail .card:nth-child(n+3){display:none}
+body[data-page="event_waveform"].size-1180 .rail .card:nth-child(3){display:block}
+body.size-1180 .wave-table th:nth-child(4),body.size-1180 .wave-table td:nth-child(4){display:none}
+body.size-1180 .wave-table th:nth-child(1){width:17%!important}
+body.size-1180 .wave-table th:nth-child(2),body.size-1180 .wave-table td:nth-child(2){width:7%!important}
+body.size-1180 .metrics{grid-template-columns:repeat(2,1fr)}
+body.size-1180 .dash-grid{grid-template-columns:1fr}
+body.nav-collapsed.size-1440 .app,body.nav-collapsed.size-1280 .app,body.nav-collapsed.size-1920 .app,body.nav-collapsed.size-1180 .app{grid-template-columns:56px minmax(0,1fr)}
+/* empty/loading/waiting/fault state dimension */
+.state-card .skel{height:14px;margin:7px 10px}
+.fault .grid b{font-size:8.5px}
+@media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 </style>
 <style id="skin">
 
@@ -251,22 +397,27 @@ table th{text-transform:uppercase;letter-spacing:.6px}
 </style>
 </head>
 <body class="dark size-1440">
+<a class="skip" href="#main" style="position:fixed;left:10px;top:-40px;z-index:200;background:var(--gold);color:#1a1408;padding:6px 10px;border-radius:5px" onfocus="this.style.top='10px'" onblur="this.style.top='-40px'">跳到主内容</a>
 <div class="app">
-  <aside class="nav">
-    <div class="brand"><div class="mark">PL</div><div><b>ProtoLink</b><span>SET A · 1:1 原型</span></div></div>
-    <div class="ws"><div class="k">当前工作区</div><div class="v">workspace</div><div class="path">…\ProtoLink\workspace</div></div>
+  <aside class="nav" id="sidebar">
+    <div class="brand"><div class="mark">PL</div><div><b>ProtoLink</b><span>SET A · 1:1 原型</span></div><button class="nav-toggle" id="navToggle" onclick="toggleNav()" title="折叠/展开侧边栏" aria-label="折叠或展开侧边栏" aria-expanded="true">«</button></div>
+    <button class="ws" onclick="openWorkspaceMenu(event)" title="切换工作区">
+      <div class="k">当前工作区</div><div class="v">workspace</div><div class="path">…\ProtoLink\workspace</div>
+    </button>
     <div class="navlist" id="nav"></div>
+    <div class="nav-ext" id="navExt"></div>
+    <div class="nav-foot"><span>v0.2.5</span><span id="buildStamp">p8 · 16 pages</span></div>
   </aside>
   <div class="shell">
     <div class="topbar">
       <div class="crumb">默认工作区 / <b id="crumb">串口工作台</b></div>
       <div class="topspacer"></div>
-      <div class="pill"><span class="dot"></span>链路 02 · RX 184,320</div>
-      <button class="iconbtn" onclick="openPalette()" title="命令面板 Ctrl+K">⌘</button>
-      <button class="iconbtn" onclick="toggleTheme()" title="切换主题">◐</button>
-      <button class="iconbtn" onclick="toggleSize()" title="切换 1440/1280">▭</button>
-      <button class="iconbtn" onclick="openSettings()" title="设置">⚙</button>
-      <button class="iconbtn" onclick="openHelp()" title="帮助">?</button>
+      <div class="pill" id="livePill"><span class="dot"></span>链路 02 · RX 184,320</div>
+      <button class="iconbtn" onclick="openPalette()" title="命令面板 Ctrl+K" aria-label="打开命令面板">⌘</button>
+      <button class="iconbtn" onclick="toggleTheme()" title="切换主题" aria-label="切换主题">◐</button>
+      <button class="iconbtn" onclick="toggleSize()" title="切换尺寸 1440/1280/1920/1180" aria-label="切换窗口尺寸">▭</button>
+      <button class="iconbtn" onclick="openSettings()" title="设置" aria-label="打开设置">⚙</button>
+      <button class="iconbtn" onclick="openHelp()" title="帮助" aria-label="打开帮助">?</button>
     </div>
     <div class="pagehead" id="pagehead"></div>
     <div class="tabs" id="tabs"></div>
@@ -276,7 +427,15 @@ table th{text-transform:uppercase;letter-spacing:.6px}
     <div class="dock" id="dock"></div>
   </div>
 </div>
-<div class="modal-root" id="modal" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalbox"></div></div>
+<div class="modal-root" id="modal" role="presentation" onclick="if(event.target===this)closeModal()"><div class="modal" id="modalbox" role="dialog" aria-modal="true" aria-labelledby="modalTitle"></div></div>
+<div class="drawer-root" id="extDrawer" aria-hidden="true">
+  <div class="drawer-scrim" onclick="closeExtensions()"></div>
+  <div class="drawer" role="dialog" aria-modal="true" aria-label="扩展管理">
+    <div class="drawer-h"><b>扩展管理</b><span class="badge warn">Class A · 受控</span><button class="x" onclick="closeExtensions()" aria-label="关闭扩展管理">✕</button></div>
+    <div class="drawer-b" id="extBody"></div>
+  </div>
+</div>
+<div class="toasts" id="toasts" aria-live="polite" aria-atomic="false"></div>
 <div class="popover" id="popover" onclick="event.stopPropagation()"></div>
 <div class="help" id="help"><div class="help-h"><b>帮助 · 快捷键与边界</b><button onclick="openHelp()">✕</button></div><div class="help-b">
   <p><kbd>Ctrl</kbd>+<kbd>K</kbd> 命令面板 · <kbd>?</kbd> 帮助 · <kbd>Esc</kbd> 关闭浮层</p>
@@ -286,6 +445,7 @@ table th{text-transform:uppercase;letter-spacing:.6px}
 </div></div>
 
 <script>
+/* ================= v2 state ================= */
 const PAGES = [
  {key:"dashboard",name:"工作台总览",group:"工作台",fam:"A",icon:"▦",eyebrow:"WORKBENCH · OVERVIEW",title:"工作台总览",sub:"一屏判断：链路是否健康、最近会话发生了什么、下一步该点哪里。",tabs:["总览","最近会话","模块健康"],link:"LOCAL · 本机优先 · 无云同步",actions:["刷新","新建会话"],layout:"dashboard"},
  {key:"serial_studio",name:"串口工作台",group:"传输链路",fam:"S",icon:"⌁",eyebrow:"TRANSPORT · SERIAL",title:"串口工作台",sub:"统一串口生命周期、收发控制、原始字节留痕与预设管理。",tabs:["收发记录","发送历史","链路证据"],link:"loop:// · 9600 8N1 · 已连接 · RX 18,240 / TX 842",actions:["会话配置","暂停接收"],layout:"stream",table:{cols:["时间","向","长度","摘要 / 原始字节","校验"],rows:[
@@ -360,6 +520,7 @@ const PAGES = [
    ["14:32:08.552","TX","TCP-C-01","Modbus/TCP","12 B","写单寄存器 40002 = 255"],
    ["14:32:11.903","RX","TCP-C-01","Modbus/TCP","9 B","异常响应 · 非法数据地址 EX 02"],
    ["14:32:18.236","RX","RTU-03","Modbus/RTU","7 B","响应 · 入口压力 1.200"]]}},
+ {key:"event_waveform",name:"事件波形",group:"共享能力",fam:"W",icon:"∿",eyebrow:"CAPABILITY · EVENT WAVEFORM",title:"事件波形",sub:"把离散事件与寄存器采样放回同一条时间轴：先看因果，再下钻到帧。",tabs:["事件波形","信号波形","事件表"],link:"共享证据 · 184,320 事件 · 24h · 降采样 1:10",actions:["暂停","导出波形"],layout:"waveform",proposed:true},
  {key:"data_tools",name:"数据工具",group:"共享能力",fam:"D",icon:"◇",eyebrow:"CAPABILITY · DATA",title:"数据工具",sub:"确定性的编码、校验、格式转换与 JSON 辅助；不依赖链路状态。",tabs:["编码","校验","JSON"],link:"本地计算 · 无网络 · 结果可直接回填发送台",actions:["清空","复制结果"],layout:"tools"},
  {key:"network_tools",name:"网络诊断",group:"运维诊断",fam:"D",icon:"◎",eyebrow:"OPS · DIAGNOSTICS",title:"网络诊断",sub:"只读优先的连通性验证：成功、拒绝、超时三态分明。",tabs:["诊断","结果","导出"],link:"只读边界 · 不修改系统网络配置 · 超时 3s",actions:["开始诊断","导出"],layout:"network",table:{cols:["诊断项","目标","结果","耗时","证据"],rows:[
    ["TCP 连通","127.0.0.1:502","成功","0.4 ms","#E-01"],
@@ -369,7 +530,7 @@ const PAGES = [
    ["路由跟踪","8.8.8.8","成功 · 11 跳","—","#E-05"]]}}
 ];
 
-const NAV_GROUPS = {"工作台":["dashboard"],"传输链路":["serial_studio","tcp_client","tcp_server","udp_lab","mqtt_client","mqtt_server"],"协议调试":["modbus_rtu_lab","modbus_tcp_lab","register_monitor"],"自动化":["automation_rules","script_console"],"共享能力":["packet_inspector","data_tools"],"运维诊断":["network_tools"]};
+const NAV_GROUPS = {"工作台":["dashboard"],"传输链路":["serial_studio","tcp_client","tcp_server","udp_lab","mqtt_client","mqtt_server"],"协议调试":["modbus_rtu_lab","modbus_tcp_lab","register_monitor"],"自动化":["automation_rules","script_console"],"共享能力":["packet_inspector","event_waveform","data_tools"],"运维诊断":["network_tools"]};
 const WIDTHS = {
   serial_studio:[13,6,8,38,"auto"], tcp_client:[13,6,8,38,"auto"], tcp_server:[13,11,6,10,"auto"],
   udp_lab:[13,7,16,8,"auto"], mqtt_client:[13,22,6,7,"auto"], mqtt_server:[13,14,18,6,"auto"],
@@ -381,122 +542,254 @@ const OPT_COL = {serial_studio:4,tcp_client:4,tcp_server:3,udp_lab:3,mqtt_client
 
 let currentKey = "serial_studio";
 let stateMode = "normal";
+let activeTab = 0;
 let pageOverride = null;
+let navCollapsed = false;
+let lastFocus = null;
+let failMode = new URLSearchParams(location.search).get("fail") || "";
+let waveMode = "event";
+let waveWindow = 60;
+let waveCursor = 0.04;
+let waveLive = false;
+let waveSelected = 1;
+let waveLanes = {link:true,error:true,rule:true,script:true};
+
+const EXTENSIONS = [
+  {id:"modbus-codec",name:"Modbus 扩展解码器",version:"1.2.0",status:"loaded",cap:"Class A · parser",desc:"补充厂商自定义功能码与寄存器表，只读解析，不改写原始字节。",manifest:"workspace/plugins/modbus-codec/manifest.json"},
+  {id:"csv-export",name:"CSV 导出增强",version:"0.9.3",status:"loaded",cap:"Class A · export",desc:"把当前表按列导出 CSV，保留原始 HEX 与证据号。",manifest:"workspace/plugins/csv-export/manifest.json"},
+  {id:"vendor-scope",name:"厂商示波器桥",version:"0.4.0",status:"error",cap:"Class B · review",desc:"需要串口独占与厂商 DLL；当前未通过 Class B 评审。",manifest:"workspace/plugins/vendor-scope/manifest.json",error:"manifest 缺少 entrypoint；已阻断装载"},
+  {id:"lab-notes",name:"实验记录",version:"1.0.1",status:"disabled",cap:"Class A · workspace",desc:"把会话摘要写入 workspace 笔记，不触碰原始证据。",manifest:"workspace/plugins/lab-notes/manifest.json"}
+];
+
+const WAVE = {
+  events: [
+    {t:2.0,lane:"link",kind:"TX",sev:"info",label:"请求 #127 · 读保持寄存器",session:"TCP-C-01",frame:"00 01 00 00 00 06 01 03 00 00 00 0A"},
+    {t:2.4,lane:"link",kind:"RX",sev:"info",label:"响应 #127 · 10 寄存器",session:"TCP-C-01",frame:"00 01 00 00 00 14 01 03 14 00 …"},
+    {t:8.2,lane:"error",kind:"EX",sev:"err",label:"异常 #128 · 非法数据地址 EX 02",session:"TCP-C-01",frame:"00 04 00 00 00 03 01 83 02"},
+    {t:9.0,lane:"rule",kind:"RULE",sev:"rule",label:"EX_02 自动重试 · 命中",session:"rule/retry",frame:"retry=1 · delay=800ms"},
+    {t:9.8,lane:"link",kind:"RX",sev:"info",label:"重试响应 #129 · 写确认",session:"TCP-C-01",frame:"00 05 00 00 00 06 01 06 00 01 00 FF"},
+    {t:14.0,lane:"script",kind:"RUN",sev:"info",label:"脚本 run · 1.8 ms",session:"script/console",frame:"len=7 hex=01 03 00 00 00 0A C5 CD"},
+    {t:21.0,lane:"error",kind:"LINK",sev:"warn",label:"心跳延迟 1.2s · 接近阈值",session:"RTU-03",frame:"heartbeat=1200ms / limit=1500ms"},
+    {t:26.0,lane:"rule",kind:"RULE",sev:"rule",label:"温度超限 · 发布 alert",session:"rule/temp",frame:"plant/line1/temp=31.2 > 30"},
+    {t:31.0,lane:"link",kind:"RX",sev:"info",label:"恢复 · 链路重新同步",session:"RTU-03",frame:"SYNC 0x01 · 20 B"},
+    {t:38.0,lane:"script",kind:"ERR",sev:"err",label:"脚本超时 · TIMEOUT_5S",session:"script/console",frame:"exec aborted at 5.001s"},
+    {t:44.0,lane:"rule",kind:"RULE",sev:"rule",label:"原始帧归档 · 1,000 帧",session:"rule/archive",frame:"exported 1000 frames → JSONL"},
+    {t:52.0,lane:"link",kind:"TX",sev:"info",label:"广播探测 · 6 B",session:"UDP-L-02",frame:"AA BB CC DD EE FF"}
+  ],
+  signals: [
+    {id:"pressure",name:"入口压力",unit:"MPa",color:"var(--gold)",points:[1.18,1.20,1.19,1.22,1.24,1.21,1.26,1.31,1.28,1.33,1.29,1.25,1.20]},
+    {id:"temp",name:"温度",unit:"°C",color:"var(--blue)",points:[24.1,24.3,24.6,24.8,25.1,25.0,25.4,26.2,25.8,26.1,25.6,25.2,24.9]},
+    {id:"flow",name:"流量",unit:"L/min",color:"var(--green)",points:[17.8,18.1,18.4,18.2,18.6,18.9,19.1,18.7,18.4,18.8,19.0,18.6,18.3]}
+  ],
+  threshold: {signal:"pressure",value:1.30,label:"上限 1.30"}
+};
+
+const WAVE_LANES = [
+  {id:"link",label:"链路",color:"var(--blue)"},
+  {id:"error",label:"错误",color:"var(--red)"},
+  {id:"rule",label:"规则",color:"var(--violet)"},
+  {id:"script",label:"脚本",color:"var(--green)"}
+];
+
+const STATE_TEXT = {
+  event_waveform: {
+    empty:"还没有采集源。先在任一条链路开始收发，或导入一份 capture；事件与波形会共用同一份证据。",
+    wait:"已订阅事件流，等待第一帧。当前窗口内没有可绘制的采样，不会用空白冒充波形。",
+    error:["CAPTURE_GAP","波形窗口内事件不连续；缺口已标记，不以插值伪造。"],
+    fault:["BUFFER_OVERFLOW","环形缓冲已满，旧事件被降采样；已保留最后 24h 的索引与告警。"]
+  },
+  dashboard: {
+    empty:"还没有会话。新建一条串口/TCP 链路后，健康度、最近事件与待处理事项会在这里汇总。",
+    wait:"正在等待首帧；汇总指标暂不可用。",
+    error:["AGGREGATE_FAILED","汇总查询失败；单页数据仍可从左侧模块进入。"],
+    fault:["EVIDENCE_STORE_READONLY","证据库不可写；已停止新增采集，避免静默丢证据。"]
+  },
+  packet_inspector: {
+    empty:"还没有报文。任一链路收发后，原始字节会自动汇入这里。",
+    wait:"正在等待报文索引；已连接，但还没有可显示的帧。",
+    error:["TRACE_INDEX_MISSING","报文索引缺失；导出仍按原始文件顺序，不重排。"],
+    fault:["TRACE_BUFFER_FULL","报文缓冲已满；已停止写入并保留已有证据。"]
+  },
+  script_console: {
+    empty:"还没有运行记录。写一段脚本并点击运行。",
+    wait:"脚本已提交，等待受限宿主返回。",
+    error:["SCRIPT_TIMEOUT","脚本超过 5s 被终止；没有文件写入与网络访问。"],
+    fault:["SCRIPT_HOST_LOST","脚本宿主失联；已终止当前任务并保留最后 20 行输出。"]
+  }
+};
 
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]))}
+function isNarrow(){return document.body.classList.contains("size-1280")||document.body.classList.contains("size-1180")}
+function fmtNum(n){return Number(n).toLocaleString("en-US")}
+let virtualRowsOverride=0;
+function virtualTotal(){if(virtualRowsOverride>0)return virtualRowsOverride;const n=Number(new URLSearchParams(location.search).get("rows")||0);return Number.isFinite(n)&&n>0?n:0}
 
+/* ================= shell ================= */
 function buildNav(){
   let html="";
   for(const [g,keys] of Object.entries(NAV_GROUPS)){
     html+=`<div class="group">${g}</div>`;
     for(const k of keys){
       const p=PAGES.find(x=>x.key===k);
-      html+=`<a class="nav-item" href="#" data-key="${k}"><span class="ic">${p.icon}</span><span>${p.name}</span><span class="cnt">${p.fam}</span></a>`;
+      const proposed=p.proposed?' <span class="badge warn">新</span>':"";
+      html+=`<a class="nav-item" href="#" data-key="${k}" title="${esc(p.name)}" aria-label="${esc(p.name)}"><span class="ic">${p.icon}</span><span>${p.name}</span>${proposed}<span class="cnt">${p.fam}</span></a>`;
     }
   }
   el("nav").innerHTML=html;
   el("nav").querySelectorAll(".nav-item").forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.key)});
+  const ext=EXTENSIONS.slice(0,3).map(x=>`<button class="ext-row" onclick="openExtensions()" title="${esc(x.name)}"><span class="dot ${x.status==='error'?'err':x.status==='disabled'?'warn':''}"></span><span class="nm">${x.name}</span><span class="st">${x.status==='loaded'?'已载入':x.status==='error'?'异常':'停用'}</span></button>`).join("");
+  el("navExt").innerHTML=`<div class="group">扩展</div>${ext}<button class="ext-row" onclick="openExtensions()"><span class="dot"></span><span class="nm">管理扩展…</span><span class="st">${EXTENSIONS.length}</span></button>`;
+  restoreNav();
 }
 
-function go(key){currentKey=key;stateMode="normal";render()}
-function isNarrow(){return document.body.classList.contains("size-1280")}
+function toggleNav(force){
+  navCollapsed = typeof force==="boolean" ? force : !navCollapsed;
+  document.body.classList.toggle("nav-collapsed",navCollapsed);
+  const b=el("navToggle"); if(b){b.setAttribute("aria-expanded",String(!navCollapsed));b.textContent=navCollapsed?"»":"«";}
+  try{localStorage.setItem("pl-nav-collapsed",navCollapsed?"1":"0")}catch(e){}
+}
+function restoreNav(){
+  try{if(localStorage.getItem("pl-nav-collapsed")==="1"){navCollapsed=true;document.body.classList.add("nav-collapsed");const b=el("navToggle");if(b){b.textContent="»";b.setAttribute("aria-expanded","false")}}}catch(e){}
+}
+
+function go(key,tab=0){
+  currentKey=key;activeTab=tab;stateMode="normal";
+  if(key==="event_waveform") waveMode=tab===1?"signal":"event";
+  render();
+}
+function setTab(i){
+  activeTab=i;
+  if(currentKey==="event_waveform") waveMode=i===1?"signal":i===0?"event":waveMode;
+  render();
+}
+function setState(s){stateMode=s;render()}
 
 function render(){
-  const p=PAGES.find(x=>x.key===currentKey);
+  const p=PAGES.find(x=>x.key===currentKey)||PAGES[0];
+  if(!p) return;
+  document.body.dataset.page=p.key;
   el("crumb").textContent=p.name;
-  el("nav").querySelectorAll(".nav-item").forEach(a=>a.classList.toggle("active",a.dataset.key===currentKey));
+  el("nav").querySelectorAll(".nav-item").forEach(a=>{const on=a.dataset.key===currentKey;a.classList.toggle("active",on);a.setAttribute("aria-current",on?"page":"false")});
+  const proposed=p.proposed?'<span class="chip warn">提案 · 新增</span>':'<span class="chip ok">● 可用</span>';
   el("pagehead").innerHTML=`
     <div><div class="eyebrow">${p.eyebrow}</div><h1>${p.title}</h1><div class="sub">${p.sub}</div></div>
-    <div class="right">
-      <span class="chip ok">● 可用</span>
-      ${p.actions.map((a,i)=>`<button class="btn ${i===0?'primary':''}" onclick="pageAction('${a}')">${a}</button>`).join("")}
-      <button class="btn ghost" onclick="openHelp()">?</button>
+    <div class="right">${proposed}
+      ${p.actions.map((a,i)=>`<button class="btn ${i===0?'primary':''}" data-action="${esc(a)}" onclick="pageAction('${esc(a)}')">${a}</button>`).join("")}
+      <button class="btn ghost" onclick="openHelp()" aria-label="帮助">?</button>
     </div>`;
-  el("tabs").innerHTML=p.tabs.map((t,i)=>`<button class="tab ${i===0?'active':''}" onclick="pickTab(this)">${t}${i===0?'<span class="n">'+(p.tabs.length>2?'默认':'')+'</span>':''}</button>`).join("");
-  el("linkbar").innerHTML=`<span class="state">●</span><span>${p.link}</span><span class="sep">|</span><span>最近事件 14:32:21</span>
+  el("tabs").innerHTML=p.tabs.map((t,i)=>`<button class="tab ${i===activeTab?'active':''}" role="tab" aria-selected="${i===activeTab}" tabindex="${i===activeTab?0:-1}" onclick="setTab(${i})">${t}${i===0?'<span class="n">'+(p.tabs.length>2?'默认':'')+'</span>':''}</button>`).join("");
+  el("tabs").setAttribute("role","tablist");
+  const live=stateMode==="normal";
+  const empty=stateMode==="empty";
+  const loading=stateMode==="loading";
+  const linkText=empty?"尚未建立证据 · 0 条":loading?"正在聚合证据…":(virtualTotal()?p.link.replace(/[\d,]+ 条/,fmtNum(virtualTotal())+" 条"):p.link);
+  el("linkbar").innerHTML=`<span class="state" style="color:${live?'var(--green)':'var(--gold)'}">●</span><span>${linkText}</span><span class="sep">|</span><span>最近事件 ${empty?"—":"14:32:21"}</span>
     <div class="right"><span>状态</span>
-      <div class="seg" id="stateSeg">
+      <div class="seg" id="stateSeg" role="group" aria-label="页面状态">
         <button class="${stateMode==='normal'?'on':''}" onclick="setState('normal')">正常</button>
         <button class="${stateMode==='empty'?'on':''}" onclick="setState('empty')">空态</button>
         <button class="${stateMode==='waiting'?'on':''}" onclick="setState('waiting')">等待</button>
+        <button class="${stateMode==='loading'?'on':''}" onclick="setState('loading')">加载</button>
         <button class="${stateMode==='error'?'on':''}" onclick="setState('error')">异常</button>
         <button class="${stateMode==='fault'?'on':''}" onclick="setState('fault')">故障</button>
       </div>
     </div>`;
   el("main").innerHTML=renderMain(p);
   el("rail").innerHTML=renderRail(p);
-  el("evidence").innerHTML=`<span>证据保留 24h / 500MB</span><span>·</span><span>原始字节不改写</span><div class="right"><span>RX 184,320</span><span>TX 92,120</span><span>丢弃 0</span><span>渲染 1:1</span></div>`;
-  el("dock").innerHTML=`<b>报文分析台</b><span>184,320 条 · 保留 50,000 · 异常 1</span><div class="right"><span>实时</span><span>暂停</span><span>导出</span><span>展开</span></div>`;
+  const isWave=p.key==="event_waveform";
+  const waveCount=waveMode==="signal"?WAVE.signals.length:Object.values(waveLanes).filter(Boolean).length;
+  const evCount=empty?"0":loading?"…":"184,320";
+  el("evidence").innerHTML=isWave
+    ? `<span>事件 ${evCount}</span><span>·</span><span>波形 ${empty?"0":waveCount} 轨</span><div class="right"><span>采样 1:10</span><span>窗口 ${waveWindow}s</span><span>证据不改写</span><span>降采样 1:10</span></div>`
+    : `<span>证据保留 24h / 500MB</span><span>·</span><span>原始字节不改写</span><div class="right"><span>RX ${empty?"0":"184,320"}</span><span>TX ${empty?"0":"92,120"}</span><span>丢弃 0</span><span>渲染 1:1</span></div>`;
+  el("dock").innerHTML=isWave
+    ? `<b>事件波形</b><span>${evCount} 事件 · ${waveWindow}s 窗口 · 游标 ${empty?"—":waveTimePrecise(waveCursor*waveWindow)}</span><div class="right"><button onclick="toggleWaveLive()">${waveLive?'暂停':'实时'}</button><button onclick="openExport('waveform')">导出</button><button onclick="fitWave()">Fit</button></div>`
+    : `<b>${esc(p.name)}</b><span>${empty?"0 条":loading?"加载中":(p.key==="packet_inspector"?(virtualTotal()?fmtNum(virtualTotal())+" 条 · 虚拟滚动":"184,320 条 · 保留 50,000 · 异常 1"):p.link.split("·").slice(1).join("·").trim())}</span><div class="right"><button onclick="pageAction('暂停')">实时</button><button onclick="pageAction('暂停')">暂停</button><button onclick="openExport('trace')">导出</button><button onclick="go('packet_inspector')">报文台</button></div>`;
+  const lp=el("livePill"); if(lp) lp.innerHTML=`<span class="dot" style="background:${live?'var(--green)':'var(--gold)'}"></span>${isWave?(empty?'事件流 · 0':`事件流 · ${evCount}`):(empty?'链路 · 未建立':'链路 02 · RX 184,320')}`;
+  document.title=`ProtoLink · ${p.title}`;
 }
 
-function pickTab(btn){btn.parentNode.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));btn.classList.add("active")}
-function setState(s){stateMode=s;render()}
-
+/* ================= shared cards ================= */
 function cta(p){
-  const m={udp_lab:["绑定并开始","绑定"],mqtt_client:["连接 Broker","连接"],mqtt_server:["启动 Broker","启动"],tcp_server:["开始监听","监听"],tcp_client:["连接","连接"],packet_inspector:["去链路页","打开链路"],network_tools:["开始诊断","开始诊断"]};
+  const m={udp_lab:["绑定并开始","绑定"],mqtt_client:["连接 Broker","连接"],mqtt_server:["启动 Broker","启动"],tcp_server:["开始监听","监听"],tcp_client:["连接","连接"],packet_inspector:["去链路页","打开链路"],network_tools:["开始诊断","开始诊断"],event_waveform:["打开采集源","打开链路"],dashboard:["新建会话","新建会话"]};
   const x=m[p.key]||["新建会话","新建会话"];
   return {label:x[0],action:x[1]};
 }
+function card(title,meta,body,cls=""){
+  return `<div class="card ${cls}"><div class="card-h"><b>${title}</b><span>${meta||""}</span></div>${body}</div>`;
+}
 function tableCard(p){
   const t=p.table; if(!t) return "";
-  if(stateMode==="empty") return `<div class="card"><div class="card-h"><b>${p.tabs[0]}</b><span class="right"><span>0 条</span></span></div><div class="empty"><div class="e">EMPTY</div><h3>还没有${p.name}记录</h3><p>${emptyHint(p.key)}</p><button class="btn primary" onclick="pageAction('${cta(p).action}')">${cta(p).label}</button></div></div>`;
-  if(stateMode==="waiting") return waitingCard(p);
-  if(stateMode==="loading") return `<div class="card"><div class="card-h"><b>${p.tabs[0]}</b><span class="right">加载中…</span></div><div style="padding:8px">${Array.from({length:8}).map(()=>'<div class="skel"></div>').join("")}</div></div>`;
-  if(stateMode==="error"||stateMode==="fault") return faultCard();
+  if(stateMode!=="normal") return stateCard(p);
+  const total=virtualTotal();
+  const virtual=total>=50000;
+  const sourceRows=virtual?Array.from({length:70},(_,i)=>t.rows[i%t.rows.length].map((c,j)=>j===0?fmtVirtualTime(i):c)):t.rows;
   const skip=isNarrow()?(OPT_COL[p.key]??3):-1;
   const cols=t.cols.map((c,i)=>({c,i})).filter(x=>x.i!==skip);
-  const rows=t.rows.map((r,idx)=>`<tr class="${idx===0?'sel':''}">${r.map((c,i)=>i===skip?"":`<td title="${esc(c)}" class="${i===0||i===r.length-1?'mono':''}">${fmtCell(c)}</td>`).join("")}</tr>`).join("");
+  const rows=sourceRows.map((r,idx)=>`<tr class="${idx===0?'sel':''}" tabindex="0" onclick="selectRow(this)" onkeydown="if(event.key==='Enter')selectRow(this)">${r.map((c,i)=>i===skip?"":`<td title="${esc(c)}" class="${i===0||i===r.length-1?'mono':''}">${fmtCell(c)}</td>`).join("")}</tr>`).join("");
   const head=cols.map(x=>`<th>${x.c}</th>`).join("");
   const widths=WIDTHS[p.key]||t.cols.map((c,i)=>i===t.cols.length-1?"auto":Math.floor(90/t.cols.length)+"%");
-  return `<div class="card"><div class="card-h"><b>${p.tabs[0]}</b><span>${t.rows.length} 条</span><div class="right"><span>全部</span><span>筛选</span><span>导出</span></div></div>
-    <div class="card-b flush tbl-wrap"><table><colgroup>${cols.map(x=>`<col style="width:${widths[x.i]||'auto'}">`).join("")}</colgroup><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table></div>
+  const count=virtual?`${fmtNum(total)} 条 · 虚拟滚动`:`${t.rows.length} 条`;
+  return `<div class="card"><div class="card-h"><b>${p.tabs[activeTab]||p.tabs[0]}</b><span>${count}</span><div class="right"><span>全部</span><span>筛选</span><button class="btn sm ghost" onclick="openExport('table')">导出</button></div></div>
+    <div class="card-b flush tbl-wrap ${virtual?'scroll':''}"><table data-virtual-total="${total}"><colgroup>${cols.map(x=>`<col style="width:${widths[x.i]||'auto'}">`).join("")}</colgroup><thead><tr>${head}</tr></thead><tbody>${rows}</tbody></table>${virtual?'<div class="mini" style="padding:6px 10px">虚拟滚动 · 仅渲染视口 70 行 · 总计 '+fmtNum(total)+' 行</div>':""}</div>
     ${p.send?sendBar(p):""}</div>`;
 }
-
+function fmtVirtualTime(i){const s=Math.floor(i*0.37)%60,m=Math.floor((i*0.37)/60)%60;return `14:${String(32-m).padStart(2,'0')}:${String(59-s).padStart(2,'0')}.${String(i%1000).padStart(3,'0')}`}
 function fmtCell(c){
   if(c==="CRC OK") return '<span class="tag ok">CRC OK</span>';
-  if(c==="EX 02"||c.includes("失败")) return `<span class="tag err">${esc(c)}</span>`;
+  if(c==="EX 02"||String(c).includes("失败")) return `<span class="tag err">${esc(c)}</span>`;
   if(c==="成功") return '<span class="tag ok">成功</span>';
   if(c==="超时") return '<span class="tag warn">超时</span>';
   if(c==="好"||c==="运行") return `<span class="tag ok">${esc(c)}</span>`;
   if(c==="待命") return `<span class="tag warn">${esc(c)}</span>`;
   return esc(c);
 }
+function selectRow(tr){
+  tr.parentNode.querySelectorAll("tr").forEach(x=>x.classList.remove("sel"));
+  tr.classList.add("sel","flash");
+  setTimeout(()=>tr.classList.remove("flash"),900);
+}
 function emptyHint(k){
-  const m={tcp_client:"填写主机与端口后点击连接；串口/网络只在本机打开，不会上传。",tcp_server:"设置监听地址与端口后点击开始；客户端连接后会出现在会话表。",udp_lab:"设置本地与远端地址后点击绑定；数据报会出现在下方流表。",mqtt_client:"填写 Broker 地址并订阅主题；消息会进入这张表。",mqtt_server:"启动本地 Broker 后，客户端连接与消息会出现在这里。",packet_inspector:"任一链路收发后，报文会自动汇入这里；底部 Dock 与页面共用同一份证据。"};
+  const m={tcp_client:"填写主机与端口后点击连接；串口/网络只在本机打开，不会上传。",tcp_server:"设置监听地址与端口后点击开始；客户端连接后会出现在会话表。",udp_lab:"设置本地与远端地址后点击绑定；数据报会出现在下方流表。",mqtt_client:"填写 Broker 地址并订阅主题；消息会进入这张表。",mqtt_server:"启动本地 Broker 后，客户端连接与消息会出现在这里。",packet_inspector:"任一链路收发后，报文会自动汇入这里；底部 Dock 与页面共用同一份证据。",event_waveform:"先建立一条链路或导入 capture；事件波形不会用示例数据冒充实测。"};
   return m[k]||"先在左侧选择链路或新建会话，记录会出现在这里。";
 }
+function stateCard(p){
+  const copy=STATE_TEXT[p.key]||{};
+  const hint=copy.empty||emptyHint(p.key);
+  if(stateMode==="loading") return `<div class="card state-card"><div class="card-h"><b>${p.name}</b><span>加载中</span></div><div class="card-b">${Array.from({length:8}).map(()=>'<div class="skel"></div>').join("")}</div></div>`;
+  if(stateMode==="waiting") return `<div class="card state-card"><div class="card-h"><b>等待响应</b><span>REQUEST #130</span></div><div class="wait"><div class="spinner"></div><div><h3>已发起，等待返回</h3><p>${copy.wait||"请求已发出，等待对端响应；超时和取消都会留下证据。"}</p><div class="row"><button class="btn" onclick="setState('normal');toast('已取消等待')">取消等待</button><button class="btn ghost" onclick="toast('已复制请求帧')">复制请求</button></div></div></div></div>`;
+  if(stateMode==="empty") return `<div class="card state-card"><div class="card-h"><b>${p.tabs[0]}</b><span>0 条</span></div><div class="state-body"><div class="code">EMPTY</div><h3>还没有${p.name}数据</h3><p>${hint}</p><div class="row"><button class="btn primary" onclick="pageAction('${cta(p).action}')">${cta(p).label}</button><button class="btn ghost" onclick="openHelp()">查看边界</button></div></div></div>`;
+  const err=copy.error||["LINK_LOST","请求未完成；已有证据保留。先核对地址/端口，再重试或取消。"];
+  const fault=copy.fault||["LINK_LOST","连接已断开：写入失败，重连计时器已启动；已有证据与发送队列保留，不会静默丢弃。"];
+  const hard=stateMode==="fault";
+  const pair=hard?fault:err;
+  return `<div class="card state-card"><div class="card-h"><b>链路异常</b><span>${hard?"FAULT":"ERROR"}</span></div><div class="state-body err"><div class="code">${hard?"FAULT":"ERROR"} · ${esc(pair[0])}</div><h3>${hard?"链路故障":"请求异常"}</h3><p>${esc(pair[1])}</p><div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;width:100%"><div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 7px"><b style="display:block;color:var(--dim);font-weight:400;font-size:9px">页面</b>${p.name}</div><div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 7px"><b style="display:block;color:var(--dim);font-weight:400;font-size:9px">证据</b>已保留 · 14:32:11</div><div style="background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:5px 7px"><b style="display:block;color:var(--dim);font-weight:400;font-size:9px">恢复</b>${hard?"自动重连 1.2s":"重试 1 次"}</div></div><div class="row"><button class="btn primary" onclick="retryState()">重试</button><button class="btn ghost" onclick="toast('已复制证据 · SHA256 已写入 manifest')">复制证据</button><button class="btn ghost" onclick="openExport('evidence')">导出证据</button></div></div></div>`;
+}
+function retryState(){setState("normal");toast("已重试 · 14:32:21.010")}
 function sendBar(p){
-  return `<div class="send"><div class="send-top"><div class="seg"><button class="on">HEX</button><button>文本</button></div>
-    <span class="field">编码<select><option>UTF-8</option><option>GBK</option></select></span>
-    <span class="field">行尾<select><option>无</option><option>CRLF</option></select></span>
-    <span class="field">校验<select><option>无</option><option>CRC16</option></select></span>
+  return `<div class="send"><div class="send-top"><div class="toolgroup"><button class="on" onclick="setSendMode(this,'HEX')">HEX</button><button onclick="setSendMode(this,'文本')">文本</button></div>
+    <span class="field">编码<select aria-label="编码"><option>UTF-8</option><option>GBK</option></select></span>
+    <span class="field">行尾<select aria-label="行尾"><option>无</option><option>CRLF</option></select></span>
+    <span class="field">校验<select aria-label="校验"><option>无</option><option>CRC16</option></select></span>
     <div style="margin-left:auto;display:flex;gap:6px"><button class="btn ghost" onclick="pageAction('序列')">序列</button><button class="btn ghost" onclick="pageAction('文件')">文件</button><button class="btn ghost" onclick="openPresets(event)">预设 ▾</button></div></div>
-    <div class="send-box"><textarea spellcheck="false">01 03 00 00 00 0A C5 CD</textarea><div class="send-side"><button class="btn">清空</button><button class="btn primary" onclick="toast('已发送 7 B · 14:32:21.003')">发送</button></div></div>
+    <div class="send-box"><textarea spellcheck="false" aria-label="发送内容">01 03 00 00 00 0A C5 CD</textarea><div class="send-side"><button class="btn" onclick="clearSend()">清空</button><button class="btn primary" onclick="sendFrame(this)">发送</button></div></div>
     <div class="send-meta"><span>7 B</span><span>·</span><span>校验 CRC16 = C5 CD</span><span class="right"><span>Ctrl + Enter 发送</span><span>上次 14:32:21.003</span></span></div></div>`;
 }
-function waitingCard(p){
-  return `<div class="card"><div class="card-h"><b>等待响应</b><span>REQUEST #130</span><div class="right"><span>14:32:18.220</span></div></div>
-    <div class="wait"><div class="spinner"></div><div><h3>已发送，等待从站响应</h3><p>请求 #130 · 读保持寄存器 40003 × 3 · 超时 1,000 ms；已等待 0.4 s，期间不阻塞其他会话。</p>
-      <button class="btn" onclick="setState('normal');toast('已取消等待')">取消等待</button> <button class="btn ghost" onclick="toast('已复制请求帧')">复制请求</button></div></div></div>`;
-}
-function faultCard(){
-  const hard=stateMode==="fault";
-  const code=hard?"LINK_LOST":"MODBUS_EX_02";
-  const title=hard?"链路中断":"非法数据地址";
-  const desc=hard?"底层连接已断开：写入失败，重连计时器已启动；已有证据与发送队列保留，不会静默丢弃。":"从站返回异常码 02；请求未生效，已有证据保留。先核对寄存器地址与数量，再重试。";
-  const recover=hard?"自动重连 1.2s 后恢复":"重试 1 次";
-  return `<div class="card"><div class="card-h"><b>链路异常</b><span>${hard?"LINK":"EX 02"}</span><div class="right"><span>14:32:11.903</span></div></div>
-    <div class="fault"><div class="code">FAULT · ${code}</div><h3>${title}</h3><p>${desc}</p>
-      <div class="grid"><div><b>请求</b>40001 × 10</div><div><b>从站</b>01 / COM3</div><div><b>恢复</b>${recover}</div></div>
-      <button class="btn primary" onclick="setState('normal');toast('已重试 · 14:32:21.010')">重试</button> <button class="btn ghost">复制证据</button></div></div>`;
-}
+function setSendMode(btn,mode){btn.parentNode.querySelectorAll("button").forEach(b=>b.classList.remove("on"));btn.classList.add("on");toast("发送模式 · "+mode)}
+function clearSend(){const t=document.querySelector(".send-box textarea");if(t)t.value="";toast("已清空发送区")}
+function sendFrame(btn){btn.classList.add("is-loading");setTimeout(()=>{btn.classList.remove("is-loading");toast("已发送 7 B · 14:32:21.003")},450)}
+function waitingCard(p){return stateCard(p)}
+
+/* ================= main dispatch ================= */
 function renderMain(p){
+  if(stateMode!=="normal") return stateCard(p);
+  if(activeTab>0) return renderSecondary(p,activeTab);
   if(p.layout==="dashboard") return dashboard(p);
   if(p.layout==="tools") return tools(p);
   if(p.layout==="script") return script(p);
   if(p.layout==="inspector") return inspector(p);
+  if(p.layout==="waveform") return waveformPage(p,waveMode);
   if(p.layout==="network") return tableCard(p)+`<div class="card"><div class="card-h"><b>诊断详情 · #E-04 ICMP</b><span>只读 · 原始输出</span><div class="right"><span>复制</span><span>重新诊断</span></div></div><div class="card-b"><div class="frame">PING 192.168.1.20 (192.168.1.20): 56 data bytes
 Request timeout for icmp_seq 0
 Request timeout for icmp_seq 1
@@ -504,25 +797,182 @@ Request timeout for icmp_seq 2
 --- 192.168.1.20 ping statistics ---
 3 packets transmitted, 0 received, 100.0% packet loss</div><div style="color:var(--dim);font-size:10px;margin-top:6px">超时与拒绝分开记录；3.0s 超时后停止，不重试、不修改系统网络配置。</div></div></div>`;
   if(p.layout==="protocol") return protocol(p);
-  if(p.layout==="registers") return tableCard(p)+(stateMode==="normal"?historyCard(p,"刷新历史"):"");
+  if(p.layout==="registers") return tableCard(p)+historyCard(p,"刷新历史");
   if(p.layout==="rules") return rules(p);
-  if(p.layout==="stream") return tableCard(p)+(stateMode==="normal"?historyCard(p,"发送历史"):"");
+  if(p.layout==="stream") return tableCard(p)+historyCard(p,"发送历史");
   return tableCard(p);
 }
 function historyCard(p,title){
   const rows=[["14:32:21.003","01 03 00 00 00 0A C5 CD","7 B","已发送","↻"],["14:32:08.552","01 06 00 01 00 FF …","8 B","已确认","↻"],["14:31:52.104","01 10 00 00 00 02 04 00 64 00 2A","11 B","已确认","↻"],["14:31:20.880","AT+RST","6 B","超时","↻"]];
-  return `<div class="card"><div class="card-h"><b>${title}</b><span>最近 4 条 · 本会话</span><div class="right"><span>全部</span><span>清空</span></div></div>
+  return `<div class="card"><div class="card-h"><b>${title}</b><span>最近 4 条 · 本会话</span><div class="right"><span>全部</span><button class="btn sm ghost" onclick="openConfirm('清空发送历史','只清空列表，不删除链路证据。','清空',()=>toast('已清空发送历史'))">清空</button></div></div>
     <div class="card-b flush"><table><thead><tr><th style="width:16%">时间</th><th style="width:48%">内容</th><th style="width:10%">长度</th><th style="width:12%">结果</th><th style="width:8%"></th></tr></thead><tbody>
-    ${rows.map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]==='超时'?'<span class="tag warn">超时</span>':'<span class="tag ok">'+r[3]+'</span>'}</td><td>${r[4]}</td></tr>`).join("")}
+    ${rows.map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]==='超时'?'<span class="tag warn">超时</span>':'<span class="tag ok">'+r[3]+'</span>'}</td><td><button class="btn sm ghost" onclick="pageAction('重发')" aria-label="重发">${r[4]}</button></td></tr>`).join("")}
     </tbody></table></div></div>`;
 }
+
+/* ================= secondary tabs ================= */
+function renderSecondary(p,index){
+  if(p.key==="event_waveform") return index===1?waveformPage(p,"signal"):waveEventTable(p);
+  if(p.key==="dashboard") return index===1?dashboardSessions():dashboardHealth();
+  if(p.key==="packet_inspector") return index===1?packetDetail(p):exportPanel("trace");
+  if(["serial_studio","tcp_client","tcp_server","udp_lab","mqtt_client","mqtt_server"].includes(p.key)) return index===1?historyCard(p,"发送历史"):evidencePanel(p);
+  if(["modbus_rtu_lab","modbus_tcp_lab"].includes(p.key)) return index===1?historyCard(p,"请求历史"):frameEvidence(p);
+  if(p.key==="register_monitor") return index===1?byteOrderPanel(p):importExportPanel(p);
+  if(p.key==="automation_rules") return index===1?rulesLog(p):safetyPanel(p);
+  if(p.key==="script_console") return index===1?scriptOutput(p):scriptErrors(p);
+  if(p.key==="data_tools") return index===1?toolsChecksum():toolsJson();
+  if(p.key==="network_tools") return index===1?networkResults(p):exportPanel("diagnostics");
+  return tableCard(p);
+}
+function evidencePanel(p){
+  return `<div class="card"><div class="card-h"><b>链路证据 · ${p.name}</b><span>只读 · 24h</span><div class="right"><button class="btn sm ghost" onclick="openExport('evidence')">导出</button></div></div><div class="card-b"><div class="list">
+    ${[["14:32:18","#127 响应","20 B · CRC OK"],["14:32:11","#128 异常","EX 02 · 请求未生效"],["14:32:08","#129 写确认","40002 = 255"],["14:31:56","心跳","0 B · 仅保活"]].map(x=>`<div class="li"><span class="t mono">${x[0]}</span><span class="x"><b>${x[1]}</b> · ${x[2]}</span></div>`).join("")}
+  </div><div class="frame" style="margin-top:8px">00 01 00 00 00 06 01 03 00 00 00 0A\n↳ 原始字节只读；筛选与导出都不改写源数据。</div></div></div>`+`<div class="card"><div class="card-h"><b>证据完整性</b><span>SHA256 已写入 manifest</span></div><div class="card-b"><div class="kv"><dt>帧数</dt><dd>184,320</dd><dt>丢弃</dt><dd>0</dd><dt>断点</dt><dd>无</dd><dt>最后校验</dt><dd>14:32:21 · OK</dd></div></div></div>`;
+}
+function frameEvidence(p){
+  return `<div class="card"><div class="card-h"><b>帧证据 · ${p.name}</b><span>选中 #127</span><div class="right"><button class="btn sm ghost" onclick="openExport('evidence')">导出</button></div></div><div class="card-b"><div class="frame">00 01 00 00 00 06 01 03 00 00 00 0A\n<span class="hl">C5 CD</span> · CRC16 OK · 12 B</div><div class="tree" style="margin-top:8px"><div><b>MBAP</b></div><div class="n">事务 ID <b>0x0001</b> · 协议 <b>0x0000</b> · 长度 <b>6 B</b> · 单元 <b>0x01</b></div><div><b>PDU</b></div><div class="n">功能码 <b>0x03</b> · 起始 <b>0x0000</b> · 数量 <b>0x000A</b></div></div></div></div>`;
+}
+function byteOrderPanel(p){
+  return `<div class="card"><div class="card-h"><b>字节序与缩放</b><span>只读预览 · 不改写采集</span></div><div class="card-b flush"><table><thead><tr><th>地址</th><th>原始</th><th>大端</th><th>小端</th><th>缩放</th></tr></thead><tbody>
+    ${[["40001","0x04B0","1.200","4,800","×0.001"],["40002","0x00FF","0.255","65,280","×0.001"],["40003","0x00F6","24.6","246","×0.1"],["40004","0x00B8","18.4","184","×0.1"]].map(r=>`<tr><td class="mono">${r[0]}</td><td class="mono">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td></tr>`).join("")}
+  </tbody></table></div></div><div class="card"><div class="card-h"><b>风险提示</b><span>字节序错误会导致十倍/百倍偏差</span></div><div class="card-b"><p style="color:var(--muted);margin:0;font-size:10.5px">修改字节序只影响显示与导出视图；原始寄存器值不变。切换后必须重新核对量程与单位。</p></div></div>`;
+}
+function importExportPanel(p){
+  return `<div class="card"><div class="card-h"><b>导入 / 导出</b><span>CSV · JSON · XLSX</span></div><div class="card-b"><div class="state-body" style="margin:0"><div class="code">DROP ZONE</div><h3>拖入点位表或选择文件</h3><p>导入前校验地址、类型、字节序与重复项；失败逐行报告，不覆盖原表。</p><div class="row"><button class="btn primary" onclick="toast('已打开文件选择器 · 原型')">选择文件</button><button class="btn" onclick="openExport('registers')">导出点位表</button></div></div></div></div><div class="card"><div class="card-h"><b>上次导入</b><span>2026-11-30 14:02</span></div><div class="card-b"><div class="kv"><dt>文件</dt><dd>points_v3.csv</dd><dt>行数</dt><dd>128 · 成功 126</dd><dt>失败</dt><dd style="color:var(--red)">2 行 · 地址重复</dd><dt>证据</dt><dd>import-20261130-1402.json</dd></div></div></div>`;
+}
+function rulesLog(p){
+  return `<div class="card"><div class="card-h"><b>运行日志</b><span>最近 5 条 · 只读</span></div><div class="card-b"><div class="list">
+    ${[["14:32:11","温度超限告警","命中 · 发布 alert"],["14:32:08","EX_02 自动重试","命中 · 重试 1 次"],["14:31:56","原始帧归档","写入 JSONL 1,000 帧"],["14:30:02","班次切换","切换配置 A → B"],["14:28:44","心跳丢失重启","重连成功 · 1.2s"]].map(x=>`<div class="li"><span class="t mono">${x[0]}</span><span class="x"><b>${x[1]}</b> · ${x[2]}</span></div>`).join("")}
+  </div></div></div>`+`<div class="card"><div class="card-h"><b>最近一次命中</b><span>可回放</span></div><div class="card-b"><div class="kv"><dt>规则</dt><dd>EX_02 自动重试</dd><dt>输入</dt><dd>00 04 … 01 83 02</dd><dt>动作</dt><dd>retry=1 · delay=800ms</dd><dt>结果</dt><dd style="color:var(--green)">成功 · #129</dd></div></div></div>`;
+}
+function safetyPanel(p){
+  return `<div class="card"><div class="card-h"><b>运行期保护</b><span>全局 · 不可被规则覆盖</span></div><div class="card-b"><div class="metrics" style="grid-template-columns:repeat(3,1fr)">
+    <div class="metric"><div class="k">单次最大动作</div><div class="v">8<small>步</small></div><div class="note">超出整条规则拒绝执行</div></div>
+    <div class="metric"><div class="k">冷却窗口</div><div class="v">1.0<small>s</small></div><div class="note">同规则去重</div></div>
+    <div class="metric"><div class="k">连续失败</div><div class="v">3<small>次</small></div><div class="note">自动暂停并留证</div></div>
+  </div></div></div><div class="card"><div class="card-h"><b>熔断与恢复</b><span>手动确认后恢复</span></div><div class="card-b"><div class="kv"><dt>当前</dt><dd style="color:var(--green)">未熔断</dd><dt>最近暂停</dt><dd>14:02:11 · 连续失败 3 次</dd><dt>恢复方式</dt><dd>人工确认 + 单次试运行</dd><dt>禁止</dt><dd>自动恢复、绕过证据</dd></div></div></div>`;
+}
+function scriptOutput(p){
+  return `<div class="card fill"><div class="card-h"><b>输出</b><span>4 行 · 1.8 ms</span><div class="right"><button class="btn sm" onclick="runScript(this)">再次运行</button></div></div><div class="card-b"><div class="frame" style="min-height:260px">[14:32:21.003] run start\n[14:32:21.004] len=7 hex=01 03 00 00 00 0A C5 CD\n[14:32:21.004] parsed {'crc': True}\n[14:32:21.005] run ok · 1.8 ms</div></div></div>`;
+}
+function scriptErrors(p){
+  return `<div class="card"><div class="card-h"><b>错误证据</b><span>最近 3 条 · 含 traceback</span></div><div class="card-b flush"><table><thead><tr><th style="width:14%">时间</th><th style="width:18%">错误码</th><th>摘要</th><th style="width:14%">证据</th></tr></thead><tbody>
+    <tr><td class="mono">14:32:21</td><td><span class="tag err">SCRIPT_TIMEOUT</span></td><td>执行超过 5s，已终止</td><td class="mono">#S-03</td></tr>
+    <tr><td class="mono">14:28:44</td><td><span class="tag err">IMPORT_DENIED</span></td><td>受限宿主禁止 import socket</td><td class="mono">#S-02</td></tr>
+    <tr><td class="mono">14:02:11</td><td><span class="tag warn">NO_FRAME</span></td><td>ctx.last_frame() 返回 None</td><td class="mono">#S-01</td></tr>
+  </tbody></table></div></div><div class="card"><div class="card-h"><b>宿主边界</b><span>只读</span></div><div class="card-b"><div class="kv"><dt>网络</dt><dd>禁用</dd><dt>文件写入</dt><dd>禁用</dd><dt>超时</dt><dd>5 s</dd><dt>输出上限</dt><dd>200 行</dd></div></div></div>`;
+}
+function toolsChecksum(){
+  return `<div class="card"><div class="card-h"><b>校验计算</b><span>CRC16 / LRC / 累加和</span></div><div class="card-b"><div class="io"><div><div class="mini">输入 HEX</div><textarea id="crcIn">01 03 00 00 00 0A</textarea></div><div><div class="mini">结果</div><textarea readonly>CRC16 = C5 CD\nLRC = 0x??\nSUM = 0x??</textarea></div></div><div class="row" style="display:flex;gap:7px;margin-top:7px"><button class="btn primary" onclick="toast('CRC16 已重算 · C5 CD')">计算</button><button class="btn" onclick="toast('已复制结果')">复制</button></div></div></div>`;
+}
+function toolsJson(){
+  return `<div class="card"><div class="card-h"><b>JSON 辅助</b><span>格式化 / 压缩 / 路径提取</span></div><div class="card-b"><div class="io"><div><div class="mini">输入</div><textarea>{"a":1,"b":[2,3]}</textarea></div><div><div class="mini">结果</div><textarea readonly>{\n  "a": 1,\n  "b": [\n    2,\n    3\n  ]\n}</textarea></div></div><div class="row" style="display:flex;gap:7px;margin-top:7px"><button class="btn primary" onclick="toast('已格式化')">格式化</button><button class="btn" onclick="toast('已压缩')">压缩</button></div></div></div>`;
+}
+function networkResults(p){
+  return tableCard(p)+`<div class="card"><div class="card-h"><b>结果说明</b><span>只读 · 三态分明</span></div><div class="card-b"><div class="kv"><dt>成功</dt><dd>TCP 0.4 ms · 端口监听</dd><dt>失败</dt><dd style="color:var(--red)">DNS NXDOMAIN</dd><dt>超时</dt><dd style="color:var(--gold)">ICMP 3.0s</dd><dt>边界</dt><dd>不修改系统网络配置</dd></div></div></div>`;
+}
+function exportPanel(kind){
+  return `<div class="card"><div class="card-h"><b>导出</b><span>${kind==='trace'?'报文 / 事件':'诊断结果'}</span></div><div class="card-b"><div class="state-body" style="margin:0"><div class="code">EXPORT</div><h3>选择导出范围与格式</h3><p>导出不改写原始字节；JSONL 保留顺序，CSV 保留证据号。大文件先写临时文件再原子替换。</p><div class="row"><button class="btn primary" onclick="openExport('${kind}')">打开导出</button><button class="btn" onclick="openHelp()">格式说明</button></div></div></div></div>`;
+}
+function packetDetail(p){
+  return `<div class="card"><div class="card-h"><b>选中报文 #127</b><span>12 B · TCP-C-01</span><div class="right"><button class="btn sm ghost" onclick="openExport('trace')">导出</button></div></div><div class="card-b"><div class="kv"><dt>会话</dt><dd>TCP-C-01</dd><dt>协议</dt><dd>Modbus/TCP</dd><dt>长度</dt><dd>12 B</dd><dt>原始</dt><dd class="mono">00 01 00 00 00 06 01 03 00 00 00 0A</dd></div><div class="frame" style="margin-top:8px">0000 00 01 00 00 00 06 01 03 00 00 00 0A <span class="asc">...........</span></div></div></div><div class="card"><div class="card-h"><b>解析树</b><span>MBAP / PDU</span></div><div class="card-b"><div class="tree"><div><b>MBAP</b></div><div class="n">事务 ID <b>0x0001</b></div><div class="n">协议 ID <b>0x0000</b></div><div class="n">长度 <b>6 B</b></div><div class="n">单元 <b>0x01</b></div><div><b>PDU</b></div><div class="n">功能码 <b>0x03</b> 读保持寄存器</div><div class="n">起始 <b>0x0000</b> · 数量 <b>0x000A</b></div></div></div></div>`;
+}
+function dashboardSessions(){
+  return `<div class="card"><div class="card-h"><b>最近会话</b><span>最近 30 分钟 · 4 条</span><div class="right"><button class="btn sm ghost" onclick="go('serial_studio')">打开串口</button></div></div><div class="sessions">${[["TCP-C-01","127.0.0.1:502","成功","14:32:18","2,184"],["RTU-03","COM3 · 9600","成功","14:32:08","18,402"],["UDP-L-02","0.0.0.0:9000","成功","14:31:56","9,010"],["PACKET #127","TCP-C-01 · 9 B","待处理","14:32:11","1"]].map(s=>`<div class="srow"><div><div class="nm">${s[0]}</div><div class="goal">${s[1]}</div></div><div class="st ${s[2]==='待处理'?'warn':''}">${s[2]}</div><div class="mono">${s[3]}</div><div class="mono">${s[4]}</div><div><span class="tag">打开</span></div></div>`).join("")}</div></div><div class="card"><div class="card-h"><b>会话统计</b><span>本机</span></div><div class="card-b"><div class="metrics" style="grid-template-columns:repeat(3,1fr)"><div class="metric"><div class="k">总帧</div><div class="v">184,320</div></div><div class="metric"><div class="k">异常</div><div class="v">1</div></div><div class="metric"><div class="k">证据</div><div class="v">100<small>%</small></div></div></div></div></div>`;
+}
+function dashboardHealth(){
+  return `<div class="card"><div class="card-h"><b>模块健康</b><span>16 页 · 结构基线</span></div><div class="hlth">${[["传输链路",6,6],["协议调试",2,2],["共享能力",5,5],["自动化",2,2],["运维诊断",1,1]].map(h=>`<div class="h"><span style="width:64px">${h[0]}</span><div class="bar"><i style="width:${h[1]/h[2]*100}%"></i></div><span class="mono">${h[1]}/${h[2]}</span></div>`).join("")}</div></div><div class="card"><div class="card-h"><b>近 24 小时吞吐</b><span>采样 5 min · 峰值 22.4k / min</span></div><div class="spark">${[18,22,17,25,31,28,35,42,38,47,52,44,58,63,55,61,72,66,75,81,74,69,77,84].map(v=>`<i style="height:${v}%"></i>`).join("")}</div></div>`;
+}
+
+/* ================= event waveform ================= */
+function waveTime(t){const s=Math.max(0,Math.min(3599,Math.round(t)));return `14:${String(32+Math.floor(s/60)).padStart(2,'0')}:${String(s%60).padStart(2,'0')}`}
+function waveTimePrecise(t){const whole=Math.floor(t);const ms=Math.round((t-whole)*1000);return `${waveTime(whole)}.${String(ms).padStart(3,'0')}`}
+function waveEvent(){return WAVE.events[waveSelected]||WAVE.events[0]}
+function waveformPage(p,mode){
+  const isSignal=mode==="signal";
+  return `<div class="card wave-card" style="flex:1;min-height:0"><div class="wave-toolbar">
+    <div class="toolgroup" role="group" aria-label="波形模式"><button class="${!isSignal?'on':''}" onclick="setWaveMode('event')">事件轨</button><button class="${isSignal?'on':''}" onclick="setWaveMode('signal')">信号波形</button></div>
+    <div class="toolgroup" role="group" aria-label="时间窗口">${[1,10,60,300].map(n=>`<button class="${waveWindow===n?'on':''}" onclick="setWaveWindow(${n})">${n<60?n+'s':n/60+'min'}</button>`).join("")}</div>
+    <button class="btn sm icon" onclick="zoomWave(1.25)" aria-label="放大">＋</button><button class="btn sm icon" onclick="zoomWave(.8)" aria-label="缩小">－</button><button class="btn sm" onclick="fitWave()">Fit</button>
+    <button class="btn sm ${waveLive?'primary':''}" onclick="toggleWaveLive()">${waveLive?'暂停':'实时'}</button>
+    <div class="spacer"></div><span class="mini">窗口 ${waveWindow}s · 游标 <b id="waveCursorLabel">${waveTimePrecise(waveCursor*waveWindow)}</b></span>
+    <button class="btn sm" onclick="openExport('waveform')">导出</button>
+  </div>
+  <div class="wave-wrap" id="waveWrap">${buildWaveSvg(mode)}</div>
+  ${waveLegend(mode)}
+  ${waveDetail(mode)}
+  <div class="wave-note"><span class="prov">示例采集</span><span>仅用于原型交互，不代表真实设备数据；生产必须接真实 capture / event bus。</span><span style="margin-left:auto">降采样 1:10 · 只读</span></div>
+  </div>`+waveEventMiniTable();
+}
+function waveEventMiniTable(){
+  return `<div class="card"><div class="card-h"><b>事件表 · 当前窗口</b><span>${WAVE.events.length} 条 · 点击可选中</span><div class="right"><button class="btn sm ghost" onclick="setTab(2)">查看全部</button></div></div><div class="card-b flush"><table class="wave-table"><thead><tr><th style="width:14%">时间</th><th style="width:8%">轨</th><th style="width:8%">类型</th><th style="width:16%">会话</th><th>事件</th></tr></thead><tbody>
+    ${WAVE.events.slice(0,6).map((e,i)=>`<tr class="${i===waveSelected?'sel':''}" tabindex="0" onclick="selectWaveEvent(${i},true)"><td class="mono">${waveTimePrecise(e.t)}</td><td>${e.lane}</td><td>${e.type||e.kind}</td><td>${e.session}</td><td>${e.label}</td></tr>`).join("")}
+  </tbody></table></div></div>`;
+}
+function buildWaveSvg(mode){
+  const W=1000,H=300,L=82,R=968,T=38,B=266;
+  const isSignal=mode==="signal";
+  const lanes=isSignal?WAVE.signals:WAVE_LANES.filter(l=>waveLanes[l.id]);
+  const n=Math.max(1,lanes.length);
+  const x=t=>L+(t/waveWindow)*(R-L);
+  const yFor=i=>T+(i+.5)*((B-T)/n);
+  let out=`<svg class="wave-svg" id="waveSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isSignal?'信号波形':'事件波形'}" onclick="waveClick(event)">`;
+  out+=`<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"></rect>`;
+  for(let i=0;i<=6;i++){const xx=L+i*(R-L)/6;out+=`<line class="grid" x1="${xx}" y1="${T}" x2="${xx}" y2="${B}"></line><text x="${xx-8}" y="${B+16}">${i*waveWindow/6<60?(i*waveWindow/6).toFixed(0)+'s':((i*waveWindow/6)/60).toFixed(0)+'m'}</text>`}
+  for(let i=0;i<=4;i++){const yy=T+i*(B-T)/4;out+=`<line class="grid" x1="${L}" y1="${yy}" x2="${R}" y2="${yy}"></line>`}
+  out+=`<line class="axis" x1="${L}" y1="${B}" x2="${R}" y2="${B}"></line><line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${B}"></line>`;
+  if(!isSignal){
+    lanes.forEach((lane,li)=>{const y=yFor(li);out+=`<text class="lane-label" x="8" y="${y+4}">${lane.label}</text><line class="lane" x1="${L}" y1="${y+22}" x2="${R}" y2="${y+22}"></line>`});
+    WAVE.events.forEach((e,i)=>{if(!waveLanes[e.lane]||e.t>waveWindow)return;const li=lanes.findIndex(l=>l.id===e.lane);if(li<0)return;const x1=x(e.t),y=yFor(li);const cls=e.sev==='err'?'err':e.sev==='warn'?'warn':e.sev==='rule'?'rule':'info';out+=`<rect class="ev ${cls} ${i===waveSelected?'sel':''}" x="${x1-2}" y="${y-8}" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(${i})"><title>${esc(e.label)} · ${waveTimePrecise(e.t)}</title></rect>`});
+    out+=`<text x="8" y="${T-14}" class="mini">事件轨 · 点击标记选中</text>`;
+  }else{
+    lanes.forEach((s,li)=>{const y=yFor(li);const vals=s.points;const min=Math.min(...vals),max=Math.max(...vals);const pad=(max-min)||1;const pts=vals.map((v,i)=>{const xx=L+(i/(vals.length-1))*(R-L);const yy=y+22-((v-min)/pad)*44;return `${xx.toFixed(1)},${yy.toFixed(1)}`}).join(" ");out+=`<text class="lane-label" x="8" y="${y+4}">${s.name}</text><text x="8" y="${y+15}" style="font-size:8px;fill:var(--dim)">${s.unit}</text><polyline class="tr" points="${pts}" style="stroke:${s.color}"></polyline>`;if(s.id===WAVE.threshold.signal){const ty=y+22-((WAVE.threshold.value-min)/pad)*44;out+=`<line class="thr" x1="${L}" y1="${ty}" x2="${R}" y2="${ty}"></line><text x="${R-62}" y="${ty-3}" style="fill:var(--red)">${WAVE.threshold.label}</text>`}});
+    out+=`<text x="8" y="${T-14}" class="mini">寄存器采样 · 60s / 5s 间隔</text>`;
+  }
+  const px=x(waveCursor*waveWindow);
+  out+=`<rect class="sel-band" x="${px-6}" y="${T}" width="12" height="${B-T}" opacity=".5"></rect><line class="playhead" id="wavePlayhead" x1="${px}" y1="${T}" x2="${px}" y2="${B}"></line><circle class="playhead-dot" id="wavePlayheadDot" cx="${px}" cy="${T}" r="3"></circle>`;
+  out+=`<rect class="hit" x="${L}" y="${T}" width="${R-L}" height="${B-T}"></rect>`;
+  out+=`</svg>`;
+  return out;
+}
+function waveLegend(mode){
+  const items=mode==="signal"?WAVE.signals.map(s=>`<button onclick="toast('信号 ${s.name} · 只读')"><i style="background:${s.color}"></i>${s.name}</button>`):WAVE_LANES.map(l=>`<button class="${waveLanes[l.id]?'':'off'}" onclick="toggleWaveLane('${l.id}')"><i style="background:${l.color}"></i>${l.label}</button>`);
+  return `<div class="wave-legend">${items.join("")}<span style="margin-left:auto">${mode==="signal"?"阈值线 · 采样 1:1":"颜色 + 文字双编码 · 不只用颜色"}</span></div>`;
+}
+function waveDetail(mode){
+  const e=waveEvent();
+  return `<div class="wave-detail"><div><div class="mini">选中事件 · ${waveTimePrecise(e.t)} · ${e.lane}</div><div style="font-size:12px;font-weight:600;margin:2px 0">${e.label}</div><div class="kv" style="grid-template-columns:64px 1fr"><dt>会话</dt><dd>${e.session}</dd><dt>类型</dt><dd>${e.kind} · ${e.sev}</dd><dt>时间</dt><dd class="mono">${waveTimePrecise(e.t)}</dd></div></div><div><div class="mini">原始负载</div><div class="frame">${e.frame}</div><div class="row" style="display:flex;gap:6px;margin-top:5px"><button class="btn sm" onclick="go('packet_inspector')">去报文台</button><button class="btn sm ghost" onclick="toast('已复制帧 · 只读')">复制</button></div></div></div>`;
+}
+function waveEventTable(p){
+  return `<div class="card"><div class="card-h"><b>事件表</b><span>${WAVE.events.length} 条 · 当前窗口</span><div class="right"><button class="btn sm ghost" onclick="openExport('waveform')">导出</button></div></div><div class="card-b flush"><table><thead><tr><th style="width:10%">时间</th><th style="width:9%">轨</th><th style="width:8%">类型</th><th style="width:8%">级别</th><th style="width:18%">会话</th><th>事件</th></tr></thead><tbody>
+    ${WAVE.events.map((e,i)=>`<tr class="${i===waveSelected?'sel':''}" tabindex="0" onclick="selectWaveEvent(${i},true)"><td class="mono">${waveTimePrecise(e.t)}</td><td>${e.lane}</td><td>${e.kind}</td><td><span class="tag ${e.sev==='err'?'err':e.sev==='warn'?'warn':'ok'}">${e.sev}</span></td><td>${e.session}</td><td>${e.label}</td></tr>`).join("")}
+  </tbody></table></div></div><div class="card"><div class="card-h"><b>窗口统计</b><span>只读</span></div><div class="card-b"><div class="metrics" style="grid-template-columns:repeat(3,1fr)"><div class="metric"><div class="k">事件</div><div class="v">${WAVE.events.length}</div></div><div class="metric"><div class="k">错误</div><div class="v">${WAVE.events.filter(e=>e.sev==='err').length}</div></div><div class="metric"><div class="k">覆盖</div><div class="v">${waveWindow}<small>s</small></div></div></div></div></div>`;
+}
+function setWaveMode(m){waveMode=m;if(currentKey==="event_waveform")activeTab=m==="signal"?1:0;render()}
+function setWaveWindow(n){waveWindow=Math.max(1,Math.min(300,Number(n)||60));waveCursor=Math.min(1,waveCursor);render()}
+function zoomWave(f){waveWindow=Math.max(1,Math.min(300,Math.round(waveWindow/f)));render();toast("窗口 "+waveWindow+"s")}
+function fitWave(){waveWindow=60;waveCursor=(WAVE.events[waveSelected]?.t||0)/waveWindow;render();toast("已 Fit · 60s")}
+function toggleWaveLive(){waveLive=!waveLive;render();toast(waveLive?"波形跟随实时":"波形已暂停")}
+function toggleWaveLane(id){waveLanes[id]=!waveLanes[id];render()}
+function selectWaveEvent(i,fromTable){
+  waveSelected=Math.max(0,Math.min(WAVE.events.length-1,Number(i)||0));
+  waveCursor=Math.min(1,WAVE.events[waveSelected].t/waveWindow);
+  if(fromTable) activeTab=0,waveMode="event";
+  render();
+}
+function waveClick(evt){
+  const svg=el("waveSvg");if(!svg)return;const r=svg.getBoundingClientRect();const frac=Math.max(0,Math.min(1,(evt.clientX-r.left)/r.width));waveCursor=frac;render();
+}
+
+/* ================= rail ================= */
+
 function dashboard(p){
   const metrics=[["活跃会话","3","/ 3"],["今日帧","184,320",""],["异常","1",""],["证据完整度","100","%"]];
   return `<div class="metrics">${metrics.map(m=>`<div class="metric"><div class="k">${m[0]}</div><div class="v">${m[1]}<small>${m[2]}</small></div><div class="note">${m[0]==='异常'?'Modbus EX 02 · 待处理':'本机 · 实时'}</div></div>`).join("")}</div>
   <div class="dash-grid">
     <div class="card"><div class="card-h"><b>最近会话</b><span>最近 30 分钟</span><div class="right"><span>全部</span><span>打开</span></div></div>
       <div class="sessions">${[["TCP-C-01","127.0.0.1:502","成功","14:32:18","2,184"],["RTU-03","COM3 · 9600","成功","14:32:08","18,402"],["UDP-L-02","0.0.0.0:9000","成功","14:31:56","9,010"],["PACKET #127","TCP-C-01 · 9 B","待处理","14:32:11","1"]].map(s=>`<div class="srow"><div><div class="nm">${s[0]}</div><div class="goal">${s[1]}</div></div><div class="st ${s[2]==='待处理'?'warn':''}">${s[2]}</div><div class="mono">${s[3]}</div><div class="mono">${s[4]}</div><div><span class="tag">打开</span></div></div>`).join("")}</div></div>
-    <div class="card"><div class="card-h"><b>模块健康</b><span>15 模块 · 13 页 P7</span></div><div class="hlth">${[["传输链路",6,6],["协议调试",2,2],["共享能力",4,4],["自动化",2,2],["运维诊断",1,1]].map(h=>`<div class="h"><span style="width:64px">${h[0]}</span><div class="bar"><i style="width:${h[1]/h[2]*100}%"></i></div><span class="mono">${h[1]}/${h[2]}</span></div>`).join("")}</div></div>
+    <div class="card"><div class="card-h"><b>模块健康</b><span>15 模块 · 15 页</span></div><div class="hlth">${[["传输链路",6,6],["协议调试",2,2],["共享能力",4,4],["自动化",2,2],["运维诊断",1,1]].map(h=>`<div class="h"><span style="width:64px">${h[0]}</span><div class="bar"><i style="width:${h[1]/h[2]*100}%"></i></div><span class="mono">${h[1]}/${h[2]}</span></div>`).join("")}</div></div>
   </div>
   <div class="card"><div class="card-h"><b>近 24 小时吞吐</b><span>采样 5 min · 峰值 22.4k / min</span><div class="right"><span>00:00</span><span>14:32</span></div></div>
     <div class="spark">${[18,22,17,25,31,28,35,42,38,47,52,44,58,63,55,61,72,66,75,81,74,69,77,84].map(v=>`<i style="height:${v}%"></i>`).join("")}</div></div>
@@ -580,11 +1030,15 @@ HEX → ASCII: · · · · · · ·</textarea></div></div></div></div>`+`<div cl
 }
 function inspector(p){
   const t=p.table;
+  const total=virtualTotal();
+  const virtual=total>=50000;
+  const sourceRows=virtual?Array.from({length:70},(_,i)=>t.rows[i%t.rows.length].map((c,j)=>j===0?fmtVirtualTime(i):c)):t.rows;
   const skip=isNarrow()?(OPT_COL[p.key]??4):-1;
   const cols=t.cols.map((c,i)=>({c,i})).filter(x=>x.i!==skip);
   const widths=WIDTHS[p.key]||[];
-  return `<div class="inspector"><div class="leftcol"><div class="card"><div class="card-h"><b>报文流</b><span>184,320 条</span><div class="right"><span>全部</span><span>筛选</span><span>导出</span></div></div>
-    <div class="card-b flush tbl-wrap scroll"><table><colgroup>${cols.map(x=>`<col style="width:${widths[x.i]||'auto'}">`).join("")}</colgroup><thead><tr>${cols.map(x=>`<th>${x.c}</th>`).join("")}</tr></thead><tbody>${t.rows.map((r,i)=>`<tr class="${i===0?'sel':''}">${r.map((c,j)=>j===skip?"":`<td title="${esc(c)}" class="${j<2?'mono':''}">${fmtCell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></div>
+  const count=virtual?`${fmtNum(total)} 条 · 虚拟滚动`:`${t.rows.length} 条`;
+  return `<div class="inspector"><div class="leftcol"><div class="card"><div class="card-h"><b>报文流</b><span>${count}</span><div class="right"><span>全部</span><span>筛选</span><span>导出</span></div></div>
+    <div class="card-b flush tbl-wrap scroll"><table data-virtual-total="${total}"><colgroup>${cols.map(x=>`<col style="width:${widths[x.i]||'auto'}">`).join("")}</colgroup><thead><tr>${cols.map(x=>`<th>${x.c}</th>`).join("")}</tr></thead><tbody>${sourceRows.map((r,i)=>`<tr class="${i===0?'sel':''}">${r.map((c,j)=>j===skip?"":`<td title="${esc(c)}" class="${j<2?'mono':''}">${fmtCell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table>${virtual?'<div class="mini" style="padding:6px 10px">虚拟滚动 · 仅渲染视口 70 行 · 总计 '+fmtNum(total)+' 行</div>':""}</div></div>
     <div class="card"><div class="card-h"><b>十六进制视图</b><span>选中 #127 · 偏移 0x0000</span><div class="right"><span>12 B</span><span>复制</span></div></div>
       <div class="hexdump">
         <div><span class="off">0000</span>00 01 00 00 00 06 01 03 00 00 00 0A<span class="asc">...........</span></div>
@@ -597,6 +1051,7 @@ function inspector(p){
       <dt>会话</dt><dd>TCP-C-01</dd><dt>协议</dt><dd>Modbus/TCP</dd><dt>长度</dt><dd>12 B</dd><dt>原始</dt><dd class="mono">00 01 00 00 00 06 01 03 00 00 00 0A</dd></div>
       <div style="margin-top:8px" class="tree"><div><b>MBAP</b></div><div class="n">事务 ID <b>0x0001</b></div><div class="n">协议 ID <b>0x0000</b></div><div class="n">长度 <b>6 B</b></div><div class="n">单元 <b>0x01</b></div><div><b>PDU</b></div><div class="n">功能码 <b>0x03</b> 读保持寄存器</div><div class="n">起始 <b>0x0000</b> · 数量 <b>0x000A</b></div></div></div></div></div>`;
 }
+
 function renderRail(p){
   const common=`<div class="card"><div class="card-h"><b>运行状态</b><span class="right">LIVE</span></div><div class="card-b"><div class="kv"><dt>链路</dt><dd style="color:var(--green)">已连接</dd><dt>RTT</dt><dd>0.4 ms</dd><dt>RX / TX</dt><dd>184,320 / 92,120</dd><dt>最后错误</dt><dd style="color:var(--red)">EX 02 · 14:32:11</dd></div></div></div>`;
   const actions=`<div class="card"><div class="card-h"><b>快捷动作</b></div><div class="card-b"><div class="actions3"><button onclick="pageAction('新建会话')">新建会话</button><button onclick="pageAction('解析一帧')">解析一帧</button><button onclick="pageAction('运行脚本')">运行脚本</button><button onclick="pageAction('网络诊断')">网络诊断</button><button onclick="pageAction('导出证据')">导出证据</button><button onclick="openSettings()">设置</button></div></div></div>`;
@@ -606,99 +1061,337 @@ function renderRail(p){
     <div class="li"><span class="t mono">14:32:08</span><span class="x">写确认 #129 · 40002 = 255</span></div>
     <div class="li"><span class="t mono">14:31:56</span><span class="x">心跳 · 0B · 仅保活</span></div></div></div></div>`;
   const frame=`<div class="card"><div class="card-h"><b>选中帧</b><span class="right">#127 · 12 B</span></div><div class="card-b"><div class="kv"><dt>事务</dt><dd>0x0001</dd><dt>协议</dt><dd>Modbus / 6 B</dd><dt>功能码</dt><dd>0x03 · 读保持寄存器</dd><dt>起始/数量</dt><dd>40001 × 10</dd></div><div class="frame" style="margin-top:7px">00 01 00 00 00 06 01 03 00 00 00 0A</div></div></div>`;
-  const evidence=`<div class="card"><div class="card-h"><b>证据保留</b><span>24h / 500MB</span></div><div class="card-b"><div class="kv"><dt>已用</dt><dd>209 MB</dd><dt>条数</dt><dd>184,320</dd><dt>采样</dt><dd>降采样 1:10</dd><dt>导出</dt><dd>不改写原始 HEX</dd></div></div></div>`;
+  const evidence=`<div class="card"><div class="card-h"><b>证据保留</b><span>24h / 500MB</span></div><div class="card-b"><div class="kv"><dt>已用</dt><dd>${stateMode==="empty"?"0 MB":"209 MB"}</dd><dt>条数</dt><dd>${stateMode==="empty"?"0":stateMode==="loading"?"…":"184,320"}</dd><dt>采样</dt><dd>${stateMode==="empty"?"—":"降采样 1:10"}</dd><dt>导出</dt><dd>不改写原始 HEX</dd></div></div></div>`;
   if(stateMode==="empty") return `<div class="card"><div class="card-h"><b>当前状态</b><span>EMPTY</span></div><div class="card-b"><div class="kv"><dt>链路</dt><dd>待建立</dd><dt>会话</dt><dd>—</dd><dt>证据</dt><dd>0 条</dd><dt>下一步</dt><dd>${cta(p).label}</dd></div><p style="color:var(--dim);font-size:10px;margin:8px 0 0">完成左侧动作后，实时状态、最近事件与选中帧会出现在这里。</p></div></div>`+evidence;
-  if(p.layout==="dashboard") return actions+common+evidence;
+  if(p.key==="event_waveform") return waveRail(p);
+  if(p.layout==="dashboard") return actions+waveMiniCard()+common+evidence;
   if(p.layout==="tools") return `<div class="card"><div class="card-h"><b>工具说明</b></div><div class="card-b"><p style="color:var(--muted);margin:0">所有计算在本地完成；结果可复制，也可回填发送台。校验失败时给出期望值与实际值。</p></div></div>`+evidence;
   if(p.layout==="script") return `<div class="card"><div class="card-h"><b>受限运行时</b></div><div class="card-b"><div class="kv"><dt>网络</dt><dd>禁用</dd><dt>文件写入</dt><dd>禁用</dd><dt>超时</dt><dd>5 s</dd><dt>输出</dt><dd>4 行 · 1.8 ms</dd></div></div></div>`+evidence;
   if(p.layout==="inspector") return frame+evidence;
   if(p.layout==="network") return `<div class="card"><div class="card-h"><b>风险边界</b></div><div class="card-b"><p style="color:var(--muted);margin:0">只读诊断，不修改系统网络配置；超时与拒绝分开记录，导出保留原始输出。</p></div></div>`+evidence;
   return common+events+frame;
 }
+function waveMiniCard(){
+  const buckets=Array.from({length:12},(_,i)=>WAVE.events.filter(e=>e.t>=i*5&&e.t<(i+1)*5).length);
+  const max=Math.max(1,...buckets);
+  return `<div class="card"><div class="card-h"><b>事件波形</b><span>最近 60s</span><div class="right"><button class="btn sm ghost" onclick="go('event_waveform')">打开</button></div></div><div class="card-b"><div class="wave-mini">${buckets.map((n,i)=>`<i style="height:${Math.max(8,n/max*100)}%;background:${n?'rgba(224,163,62,.35)':'rgba(90,169,230,.18)'};border-top-color:${n?'var(--gold)':'var(--line)'}" title="${(i*5)}-${(i+1)*5}s · ${n} 事件"></i>`).join("")}</div><div class="mini">4 轨 · ${WAVE.events.length} 事件 · 示例采集</div></div></div>`;
+}
+function waveRail(p){
+  if(stateMode==="error"||stateMode==="fault"){
+    const hard=stateMode==="fault";
+    const pair=(STATE_TEXT[p.key]||{})[hard?"fault":"error"]||["CAPTURE_GAP","采集不连续。"];
+    return `<div class="card"><div class="card-h"><b>采集状态</b><span class="badge ${hard?'err':'warn'}">${hard?'FAULT':'ERROR'}</span></div><div class="card-b"><div class="kv"><dt>窗口</dt><dd>${waveWindow}s</dd><dt>错误码</dt><dd style="color:var(--red)">${esc(pair[0])}</dd><dt>缺口</dt><dd>14:32:11 · 1.8s</dd><dt>证据</dt><dd>已保留 · 只读</dd></div></div></div>
+    <div class="card"><div class="card-h"><b>恢复</b><span>${hard?'自动重连 1.2s':'重试 1 次'}</span></div><div class="card-b"><p style="color:var(--muted);margin:0 0 8px">${esc(pair[1])}</p><div class="row" style="display:flex;gap:6px"><button class="btn sm primary" onclick="retryState()">重试</button><button class="btn sm" onclick="openExport('waveform')">导出证据</button></div></div></div>`;
+  }
+  if(stateMode==="loading"||stateMode==="waiting"){
+    return `<div class="card"><div class="card-h"><b>采集状态</b><span class="badge warn">${stateMode==='loading'?'LOADING':'WAITING'}</span></div><div class="card-b"><div class="kv"><dt>窗口</dt><dd>${waveWindow}s</dd><dt>已接收</dt><dd>${stateMode==='loading'?'0 / 184,320':'1 帧'}</dd><dt>进度</dt><dd>${stateMode==='loading'?'索引构建中':'等待下一帧'}</dd><dt>取消</dt><dd>保留已到证据</dd></div></div></div><div class="card"><div class="card-h"><b>说明</b></div><div class="card-b"><p style="color:var(--muted);margin:0">${stateMode==='loading'?'正在从 capture 索引事件；不会用占位波形填充。':'采集源已打开，等待第一帧到达；超时不会伪造数据。'}</p></div></div>`;
+  }
+  const e=waveEvent();
+  const sig=waveMode==="signal";
+  const count=sig?WAVE.signals.length:Object.values(waveLanes).filter(Boolean).length;
+  const legend=sig
+    ? WAVE.signals.map(s=>`<div class="li"><span class="t"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${s.color}"></span></span><span class="x">${s.name} · ${s.unit}</span></div>`).join("")
+    : WAVE_LANES.map(l=>`<div class="li"><span class="t"><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${l.color}"></span></span><span class="x"><button style="color:${waveLanes[l.id]?'var(--text)':'var(--dim)'}" onclick="toggleWaveLane('${l.id}')">${l.label} ${waveLanes[l.id]?'· 显示':'· 隐藏'}</button></span></div>`).join("");
+  return `<div class="card"><div class="card-h"><b>采集状态</b><span class="badge ok">LIVE</span></div><div class="card-b"><div class="kv"><dt>窗口</dt><dd>${waveWindow}s</dd><dt>${sig?'可见信号':'可见轨'}</dt><dd>${count}/${sig?WAVE.signals.length:4}</dd><dt>采样</dt><dd>1:10 · 184,320</dd><dt>渲染</dt><dd>3.2 ms</dd></div></div></div>
+  <div class="card"><div class="card-h"><b>游标</b><span class="mono">${waveTimePrecise(waveCursor*waveWindow)}</span></div><div class="card-b"><div class="kv"><dt>选中</dt><dd>${e.kind} · ${e.lane}</dd><dt>会话</dt><dd>${e.session}</dd><dt>事件</dt><dd>${e.label}</dd><dt>证据</dt><dd>${e.frame.slice(0,22)}…</dd></div></div></div>
+  <div class="card"><div class="card-h"><b>图例</b><span>${sig?'寄存器采样':'点击开关'}</span></div><div class="card-b"><div class="list">${legend}</div></div></div>`
+  +`<div class="card"><div class="card-h"><b>证据保留</b><span>24h / 500MB</span></div><div class="card-b"><div class="kv"><dt>事件</dt><dd>184,320</dd><dt>降采样</dt><dd>1:10</dd><dt>缺口</dt><dd>0</dd><dt>导出</dt><dd>不改写原始</dd></div></div></div>`;
+}
 
-/* actions */
+/* ================= actions ================= */
 function pageAction(a){
-  if(a.includes("配置")||a==="连接"||a.includes("绑定")||a.includes("监听")||a.includes("Broker")) openConfig();
-  else if(a==="设置") openSettings();
-  else if(a==="新建规则") toast("规则编辑器：触发 → 条件 → 动作");
-  else if(a==="运行"||a==="运行脚本") toast("脚本已运行 · 1.8 ms");
-  else if(a==="导出"||a==="导出证据") toast("已导出 2,184 帧 · JSONL");
-  else if(a==="暂停"||a==="暂停接收"||a==="暂停全部") toast("已暂停渲染 · 证据继续写入");
-  else if(a==="刷新") toast("已刷新 · 14:32:21");
-  else toast(a+" · 已执行");
+  const act=String(a||"");
+  if(act.includes("暂停")&&currentKey==="event_waveform"){toggleWaveLive();return}
+  if(act.includes("导出")){openExport(currentKey==="event_waveform"?"waveform":"evidence");return}
+  if(act.includes("配置")||act==="连接"||act.includes("绑定")||act.includes("监听")||act.includes("Broker")){openConfig();return}
+  if(act.includes("断开")||act.includes("停止")||act.includes("解绑")||act.includes("暂停全部")||act.includes("清空")){openConfirm(act,"该操作会停止当前链路/任务，但不会删除已有证据。","确认"+act,()=>{toast("已执行 · "+act);setState("normal")},true);return}
+  if(act.includes("新建规则")){openRuleEditor();return}
+  if(act.includes("运行")){runScript();return}
+  if(act.includes("开始诊断")||act.includes("诊断")){runDiagnostic();return}
+  if(act.includes("刷新")){toast("已刷新 · 14:32:21");return}
+  if(act.includes("重发")){toast("已重发 · 14:32:21.010");return}
+  if(act.includes("新建会话")){openConfig();return}
+  toast(act+" · 已执行");
 }
-function toast(msg){
-  let t=document.createElement("div");
-  t.textContent=msg;
-  t.style.cssText="position:fixed;left:50%;bottom:52px;transform:translateX(-50%);background:#1b242d;border:1px solid #3a4a5c;color:#e6eef6;padding:8px 14px;border-radius:20px;font-size:11.5px;z-index:99;box-shadow:0 8px 24px rgba(0,0,0,.4)";
-  document.body.appendChild(t);
-  setTimeout(()=>t.remove(),1900);
+function runScript(btn){
+  if(btn&&btn.classList){btn.classList.add("is-loading");setTimeout(()=>{btn.classList.remove("is-loading");toast("脚本已运行 · 1.8 ms")},450)}
+  else toast("脚本已运行 · 1.8 ms");
 }
-function openModal(html){el("modalbox").innerHTML=html;el("modal").classList.add("on")}
-function closeModal(){el("modal").classList.remove("on")}
-function openPresets(e){
-  e.stopPropagation();
-  const pop=el("popover");
-  const presets=[["读保持寄存器 40001 × 10","01 03 00 00 00 0A C5 CD","常用"],["写单寄存器 40002 = 255","01 06 00 01 00 FF …","写入"],["读输入寄存器 30001 × 4","01 04 00 00 00 04 …","采集"],["自定义请求…","",""]];
-  pop.innerHTML=presets.map(x=>`<button onclick="pickPreset('${x[1]}')"><span>${x[0]}</span><span class="pk">${x[2]}</span></button>`).join("");
-  const r=e.target.getBoundingClientRect();
-  pop.style.left=Math.max(10,r.right-240)+"px";
-  pop.style.top=(r.bottom+6)+"px";
-  pop.classList.add("on");
+function runDiagnostic(){
+  toast("诊断中 · TCP / DNS / ICMP");
+  setTimeout(()=>toast("诊断完成 · 3 成功 / 1 失败 / 1 超时"),700);
 }
-function pickPreset(hex){el("popover").classList.remove("on");if(hex)toast("已载入预设 · "+hex.slice(0,14)+"…")}
-document.addEventListener("click",()=>el("popover").classList.remove("on"));
+function openRuleEditor(){
+  openModal(`<div class="modal-h"><b id="modalTitle">新建规则</b><span>触发 → 条件 → 动作</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div>
+  <div class="modal-b"><div class="form"><label>名称</label><input value="温度超限告警" data-required><label>触发</label><select><option>plant/line1/temp</option><option>MODBUS_EX_02</option></select><label>条件</label><input value="> 30" data-required><label>动作</label><select><option>发布 alert + 写日志</option><option>重试 1 次 + 记证据</option></select><label>冷却</label><input value="1.0 s"></div><div class="modal-error" id="formErr" style="display:none"></div></div>
+  <div class="modal-f"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveSimple(this)">保存规则</button></div>`);
+}
+function saveSimple(btn){
+  const bad=[...document.querySelectorAll('#modalbox [data-required]')].filter(x=>!x.value.trim());
+  if(bad.length){bad.forEach(x=>x.classList.add('bad'));const e=el("formErr");if(e){e.style.display="block";e.textContent="请填写名称与条件";}return}
+  btn.classList.add("is-loading");setTimeout(()=>{closeModal();toast("规则已保存 · 未启用")},500);
+}
+
+/* ================= toast / modal ================= */
+function toast(msg,actionLabel,actionFn){
+  const box=el("toasts");if(!box)return;
+  const t=document.createElement("div");t.className="toast";
+  const s=document.createElement("span");s.textContent=String(msg);t.appendChild(s);
+  if(actionLabel){const b=document.createElement("button");b.textContent=actionLabel;b.onclick=()=>{try{actionFn&&actionFn()}catch(e){}t.remove()};t.appendChild(b)}
+  box.appendChild(t);
+  while(box.children.length>4)box.firstElementChild.remove();
+  setTimeout(()=>{t.classList.add("leaving");setTimeout(()=>t.remove(),200)},2600);
+}
+function openModal(html,kind){
+  lastFocus=document.activeElement;
+  el("modalbox").innerHTML=html;
+  el("modal").classList.add("on");
+  el("modal").dataset.kind=kind||"";
+  setTimeout(()=>{const f=el("modalbox").querySelector("input:not([readonly]),select,textarea")||el("modalbox").querySelector("button");if(f)f.focus()},30);
+}
+function closeModal(){
+  el("modal").classList.remove("on");
+  el("modalbox").innerHTML="";
+  if(lastFocus&&lastFocus.focus)try{lastFocus.focus()}catch(e){}
+}
+let confirmAction=null;
+function openConfirm(title,body,label,fn,danger=true){
+  confirmAction=fn;
+  openModal(`<div class="modal-h"><b id="modalTitle">${esc(title)}</b><span>需要确认</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div>
+  <div class="modal-b"><p style="margin:0;color:var(--muted);font-size:11.5px">${esc(body)}</p><div class="modal-error" style="display:block;border-color:rgba(224,163,62,.35);background:rgba(224,163,62,.08);color:var(--gold)">操作会写入审计日志，可用证据回滚。</div></div>
+  <div class="modal-f"><button class="btn" onclick="closeModal()">取消</button><button class="btn ${danger?'danger':'primary'}" onclick="runConfirm()">${esc(label)}</button></div>`,"confirm");
+}
+function runConfirm(){const fn=confirmAction;confirmAction=null;closeModal();if(fn)fn();}
+
+/* ================= dialogs ================= */
+function configFields(p){
+  const map={
+    serial_studio:[["串口","COM3"],["波特率","9600"],["数据位","8"],["停止位","1"],["校验","None"],["超时","1000 ms"]],
+    tcp_client:[["主机","127.0.0.1"],["端口","502"],["协议","Modbus TCP"],["超时","1000 ms"],["重试","1"]],
+    tcp_server:[["监听地址","0.0.0.0"],["端口","9000"],["最大客户端","8"],["空闲超时","300 s"]],
+    udp_lab:[["本地地址","0.0.0.0"],["本地端口","9000"],["远端地址","192.168.1.20"],["远端端口","9000"]],
+    mqtt_client:[["Broker","broker.local"],["端口","1883"],["Client ID","pl-client-01"],["QoS","1"]],
+    mqtt_server:[["监听地址","0.0.0.0"],["端口","1883"],["最大客户端","32"],["认证","匿名（仅本机）"]],
+    modbus_rtu_lab:[["串口","COM3"],["从站","01"],["功能码","03 读保持"],["超时","1000 ms"]],
+    modbus_tcp_lab:[["主机","127.0.0.1"],["端口","502"],["单元","01"],["超时","1000 ms"]]
+  };
+  return map[p.key]||[["主机 / 端口","127.0.0.1 : 502"],["协议","Modbus TCP"],["超时","1000 ms"],["重试","1"]];
+}
 function openConfig(){
-  openModal(`<div class="modal-h"><b>会话配置</b><span>${PAGES.find(p=>p.key===currentKey).name}</span><button class="x" onclick="closeModal()">✕</button></div>
-  <div class="modal-b"><div class="form">
-    <label>主机 / 端口</label><input value="127.0.0.1 : 502" style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
-    <label>协议</label><select style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option>Modbus TCP</option><option>Raw TCP</option></select>
-    <label>超时</label><input value="1000 ms" style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
-    <label>重试</label><input value="1" style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
-    <label>编码</label><select style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option>HEX</option><option>UTF-8</option></select>
-    <label>行尾</label><select style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option>无</option><option>CRLF</option></select>
-  </div></div><div class="modal-f"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="closeModal();toast('配置已保存')">保存并连接</button></div>`);
+  const p=PAGES.find(x=>x.key===currentKey)||PAGES[0];
+  const fields=configFields(p).map(f=>`<label>${f[0]}</label><input value="${esc(f[1])}" data-required aria-label="${esc(f[0])}">`).join("");
+  openModal(`<div class="modal-h"><b id="modalTitle">会话配置</b><span>${esc(p.name)}</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div>
+  <div class="modal-b"><form id="configForm" class="form" onsubmit="return false">${fields}<label>编码</label><select><option>HEX</option><option>UTF-8</option></select><label>行尾</label><select><option>无</option><option>CRLF</option></select></form><div class="modal-error" id="formErr" style="display:none"></div><p style="color:var(--dim);font-size:10px;margin:9px 0 0">字段随页面变化；保存前做本地校验，不发起网络请求。</p></div>
+  <div class="modal-f"><button class="btn" onclick="testConnection(this)">测试连接</button><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="saveConfig(this)">保存并连接</button></div>`,"config");
+  const f=el("modalbox").querySelector("input");if(f)f.focus();
 }
+function validateConfigForm(){
+  const form=el("configForm");if(!form)return false;
+  const bad=[...form.querySelectorAll("[data-required]")].filter(x=>!x.value.trim());
+  form.querySelectorAll("[data-required]").forEach(x=>x.classList.toggle("bad",bad.includes(x)));
+  const e=el("formErr");if(e){e.style.display=bad.length?"block":"none";e.textContent=bad.length?("请填写："+bad.map(x=>x.getAttribute("aria-label")||"必填项").join("、")):""}
+  return bad.length===0;
+}
+function saveConfig(btn){
+  if(!validateConfigForm())return;
+  btn.classList.add("is-loading");btn.setAttribute("aria-disabled","true");
+  setTimeout(()=>{btn.classList.remove("is-loading");btn.removeAttribute("aria-disabled");closeModal();toast("配置已保存并连接")},650);
+}
+function testConnection(btn){
+  if(!validateConfigForm())return;
+  btn.classList.add("is-loading");
+  setTimeout(()=>{btn.classList.remove("is-loading");toast(failMode==="connect"?"连接失败 · ECONNREFUSED":"连接成功 · RTT 0.4 ms")},700);
+}
+function openExport(kind){
+  const title=kind==="waveform"?"导出波形":kind==="diagnostics"?"导出诊断结果":kind==="registers"?"导出点位表":"导出证据";
+  openModal(`<div class="modal-h"><b id="modalTitle">${title}</b><span>不改写原始字节</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div>
+  <div class="modal-b"><form id="exportForm" class="form" onsubmit="return false"><label>格式</label><select><option>JSONL</option><option>CSV</option><option>XLSX</option></select><label>范围</label><select><option>当前窗口</option><option>整段会话</option><option>仅选中</option></select><label>路径</label><input id="exportPath" value="workspace/exports/${kind||'evidence'}-20261201.jsonl" data-required aria-label="导出路径"><label>选项</label><div class="checks"><label class="check"><input type="checkbox" checked> 含原始 HEX</label><label class="check"><input type="checkbox"> 含 SHA256 manifest</label></div></form><div class="modal-error" id="formErr" style="display:none"></div><p style="color:var(--dim);font-size:10px;margin:9px 0 0">大文件先写临时文件，再原子替换；导出失败不会留下半截文件。</p></div>
+  <div class="modal-f"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="doExport(this)">开始导出</button></div>`,"export");
+}
+function doExport(btn){
+  const path=el("exportPath");const e=el("formErr");
+  if(!path||!path.value.trim()){if(e){e.style.display="block";e.textContent="导出路径不能为空"}if(path)path.classList.add("bad");return}
+  if(failMode==="export"||path.value.includes("bad")){if(e){e.style.display="block";e.textContent="EXPORT_DENIED · 目标目录不可写；未生成半截文件，请换路径"}return}
+  btn.classList.add("is-loading");
+  setTimeout(()=>{btn.classList.remove("is-loading");closeModal();toast("已导出 · "+path.value.split("/").pop()+" · 2,184 帧")},700);
+}
+function openSessionDetail(id){
+  openModal(`<div class="modal-h"><b id="modalTitle">会话详情</b><span>${esc(id||"TCP-C-01")}</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div>
+  <div class="modal-b"><div class="kv"><dt>会话</dt><dd>${esc(id||"TCP-C-01")}</dd><dt>远端</dt><dd>127.0.0.1:502</dd><dt>状态</dt><dd style="color:var(--green)">已连接</dd><dt>RTT</dt><dd>0.4 ms</dd><dt>帧数</dt><dd>2,184</dd><dt>最后错误</dt><dd style="color:var(--red)">EX 02 · 14:32:11</dd></div><div class="frame" style="margin-top:9px">00 01 00 00 00 06 01 03 00 00 00 0A\n只读 · 关闭会话不会删除证据。</div></div>
+  <div class="modal-f"><button class="btn" onclick="closeModal()">关闭</button><button class="btn" onclick="toast('已复制会话摘要')">复制摘要</button><button class="btn danger" onclick="closeModal();openConfirm('关闭会话','连接会断开，发送队列保留；证据不删除。','关闭会话',()=>toast('会话已关闭'),true)">关闭会话</button></div>`,"session");
+}
+function openExtensions(){
+  renderExtensions();
+  el("extDrawer").classList.add("on");el("extDrawer").setAttribute("aria-hidden","false");
+  setTimeout(()=>{const b=el("extBody").querySelector("button");if(b)b.focus()},30);
+}
+function closeExtensions(){el("extDrawer").classList.remove("on");el("extDrawer").setAttribute("aria-hidden","true")}
+function renderExtensions(){
+  el("extBody").innerHTML=`<div class="toolbar"><span class="mini">workspace/plugins · 静态校验后装载</span><span class="spacer"></span><button class="btn sm primary" onclick="openInstallExtension()">安装扩展</button></div>`+
+  EXTENSIONS.map(x=>`<div class="ext-card" data-ext="${x.id}"><div class="top"><b>${x.name}</b><span class="badge ${x.status==='loaded'?'ok':x.status==='error'?'err':'warn'}">${x.status==='loaded'?'已载入':x.status==='error'?'装载失败':'已停用'}</span></div><p>${x.desc}</p><div class="meta"><span>${x.version}</span><span>${x.cap}</span><span>${x.id}</span></div>${x.error?`<div class="modal-error" style="display:block;margin-top:6px">${x.error}</div>`:""}<div class="acts"><button class="btn sm" onclick="openExtensionDetail('${x.id}')">详情</button>${x.status==='error'?`<button class="btn sm primary" onclick="retryExtension('${x.id}',this)">重试加载</button>`:`<button class="btn sm" onclick="toggleExtension('${x.id}',this)">${x.status==='loaded'?'停用':'启用'}</button>`}</div></div>`).join("")+
+  `<div class="card"><div class="card-h"><b>边界</b><span>Class A only</span></div><div class="card-b"><p style="color:var(--muted);margin:0;font-size:10px">扩展只能消费 snapshot、service action 与受控事件；不得在 UI 线程阻塞 I/O，不得改写原始字节。</p></div></div>`;
+}
+function openExtensionDetail(id){
+  const x=EXTENSIONS.find(e=>e.id===id);if(!x)return;
+  openModal(`<div class="modal-h"><b id="modalTitle">${x.name}</b><span>${x.version}</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div>
+  <div class="modal-b"><div class="kv"><dt>plugin_id</dt><dd>${x.id}</dd><dt>capability</dt><dd>${x.cap}</dd><dt>status</dt><dd>${x.status}</dd><dt>manifest</dt><dd class="mono">${x.manifest}</dd></div><div class="frame" style="margin-top:9px">format_version: protolink-plugin-manifest-v1\nentrypoint: plugin.py\nmin_app_version: 0.2.0</div>${x.error?`<div class="modal-error" style="display:block;margin-top:8px">${x.error}</div>`:""}</div>
+  <div class="modal-f"><button class="btn" onclick="closeModal()">关闭</button><button class="btn" onclick="toast('已复制 manifest 路径')">复制路径</button></div>`,"extension");
+}
+function toggleExtension(id,btn){
+  const x=EXTENSIONS.find(e=>e.id===id);if(!x)return;
+  x.status=x.status==="loaded"?"disabled":"loaded";x.error="";renderExtensions();toast(x.name+" · "+x.status);
+}
+function retryExtension(id,btn){
+  btn.classList.add("is-loading");
+  setTimeout(()=>{const x=EXTENSIONS.find(e=>e.id===id);if(x&&failMode!=="ext"){x.status="loaded";x.error=""}renderExtensions();toast(x&&x.status==="loaded"?"扩展已载入":"扩展仍失败 · 查看 manifest")},700);
+}
+function openInstallExtension(){
+  openModal(`<div class="modal-h"><b id="modalTitle">安装扩展</b><span>Class A · manifest 校验</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div>
+  <div class="modal-b"><div class="form"><label>目录</label><input id="extPath" value="workspace/plugins/new-parser" data-required aria-label="扩展目录"><label>manifest</label><input value="manifest.json" readonly></div><div class="modal-error" id="formErr" style="display:none"></div><p style="color:var(--dim);font-size:10px;margin:9px 0 0">安装前校验 plugin_id、版本、capabilities、entrypoint；失败不写入 workspace。</p></div>
+  <div class="modal-f"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="installExtension(this)">校验并安装</button></div>`,"extension");
+}
+function installExtension(btn){
+  const p=el("extPath");const e=el("formErr");
+  if(!p||!p.value.trim()){if(e){e.style.display="block";e.textContent="请填写扩展目录"}return}
+  btn.classList.add("is-loading");
+  setTimeout(()=>{btn.classList.remove("is-loading");closeModal();toast("扩展已安装 · 待启用")},650);
+}
+function openWorkspaceMenu(e){
+  e.stopPropagation();const pop=el("popover");
+  pop.innerHTML=`<div class="mini" style="padding:4px 8px">切换工作区</div>${["workspace","workspace-demo","field-lab"].map((w,i)=>`<button onclick="pickWorkspace('${w}')"><span>${w}</span><span class="pk">${i===0?'当前':''}</span></button>`).join("")}<button onclick="pickWorkspace('__new__')"><span>新建工作区…</span><span class="pk">＋</span></button><button onclick="toast('已打开 workspace 目录')"><span>在文件管理器中打开</span><span class="pk">↗</span></button>`;
+  const r=e.currentTarget.getBoundingClientRect();pop.style.left=Math.min(window.innerWidth-250,Math.max(8,r.left))+"px";pop.style.top=(r.bottom+6)+"px";pop.classList.add("on");
+}
+function pickWorkspace(w){el("popover").classList.remove("on");if(w==="__new__"){openModal(`<div class="modal-h"><b id="modalTitle">新建工作区</b><button class="x" onclick="closeModal()">✕</button></div><div class="modal-b"><div class="form"><label>名称</label><input value="field-lab-02" data-required><label>路径</label><input value="…\\ProtoLink\\field-lab-02"></div></div><div class="modal-f"><button class="btn" onclick="closeModal()">取消</button><button class="btn primary" onclick="closeModal();toast('工作区已创建')">创建</button></div>`);return}toast("已切换工作区 · "+w)}
 function openSettings(){
-  openModal(`<div class="modal-h"><b>设置</b><span>提案 · 当前产品仅有文件/CLI 设置</span><button class="x" onclick="closeModal()">✕</button></div>
+  openModal(`<div class="modal-h"><b id="modalTitle">设置</b><span>提案 · 产品仅有文件/CLI 设置</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div>
   <div class="modal-b"><div class="form">
-    <label>当前工作区</label><input value="C:\\Users\\Administrator\\Desktop\\ProtoLink\\workspace" readonly style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
-    <label>最近工作区</label><select style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option>workspace</option><option>workspace-demo</option></select>
-    <label>主题</label><select onchange="setTheme(this.value)" style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important"><option value="dark">暗色</option><option value="light">亮色</option></select>
-    <label>证据保留</label><input value="24 h / 500 MB" readonly style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
-    <label>设置文件</label><input value=".protolink\\app_settings.json" readonly style="color:var(--text)!important;-webkit-text-fill-color:var(--text)!important">
-  </div><p style="color:var(--dim);font-size:10px;margin:10px 0 0">真实定义来自 core/settings.py：仅 active_workspace 与 recent_workspaces；主题是运行时 ThemeManager，不写入 settings。</p></div>
-  <div class="modal-f"><button class="btn" onclick="closeModal()">关闭</button><button class="btn primary" onclick="closeModal();toast('已保存工作区')">保存</button></div>`);
+    <label>当前工作区</label><input value="C:\\Users\\Administrator\\Desktop\\ProtoLink\\workspace" readonly>
+    <label>最近工作区</label><select><option>workspace</option><option>workspace-demo</option></select>
+    <label>主题</label><select onchange="setTheme(this.value)"><option value="dark">暗色</option><option value="light">亮色</option></select>
+    <label>证据保留</label><input value="24 h / 500 MB" readonly>
+    <label>设置文件</label><input value=".protolink\\app_settings.json" readonly>
+  </div><p style="color:var(--dim);font-size:10px;margin:10px 0 0">真实定义来自 core/settings.py：仅 active_workspace 与 recent_workspaces；主题是运行时 ThemeManager，不写入 settings。</p><div class="row" style="display:flex;gap:7px;margin-top:9px"><button class="btn" onclick="closeModal();openExtensions()">扩展管理</button><button class="btn" onclick="closeModal();openShortcuts()">快捷键</button></div></div>
+  <div class="modal-f"><button class="btn" onclick="closeModal()">关闭</button><button class="btn primary" onclick="closeModal();toast('已保存工作区')">保存</button></div>`,"settings");
+}
+function openShortcuts(){
+  openModal(`<div class="modal-h"><b id="modalTitle">快捷键</b><span>键盘可达</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div><div class="modal-b"><div class="kv"><dt>Ctrl K</dt><dd>命令面板</dd><dt>?</dt><dd>帮助</dd><dt>Esc</dt><dd>关闭浮层</dd><dt>Ctrl Enter</dt><dd>发送</dd><dt>Alt 1…6</dt><dd>切换导航分组</dd><dt>Tab</dt><dd>焦点顺序</dd></div></div><div class="modal-f"><button class="btn primary" onclick="closeModal()">知道了</button></div>`,"shortcuts");
 }
 function openPalette(){
-  const items=PAGES.map(p=>`<div class="cmd" onclick="closeModal();go('${p.key}')"><span>${p.icon}</span><span>${p.name}</span><span class="k">${p.eyebrow}</span></div>`).join("");
-  openModal(`<div class="modal-h"><b>命令面板</b><span>Ctrl + K</span><button class="x" onclick="closeModal()">✕</button></div><div class="modal-b"><input placeholder="搜索模块、动作、报文…" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--text);padding:7px 9px;font:12px inherit;outline:none"><div class="cmd-list">${items}</div></div>`);
-  setTimeout(()=>el("modalbox").querySelector("input")?.focus(),30);
+  const items=PAGES.map(p=>`<div class="cmd" data-search="${esc((p.name+' '+p.title+' '+p.eyebrow).toLowerCase())}" onclick="closeModal();go('${p.key}')"><span>${p.icon}</span><span>${p.name}</span><span class="k">${p.eyebrow}</span></div>`).join("");
+  openModal(`<div class="modal-h"><b id="modalTitle">命令面板</b><span>Ctrl + K</span><button class="x" onclick="closeModal()" aria-label="关闭">✕</button></div><div class="modal-b"><input id="paletteInput" placeholder="搜索模块、动作、报文…" aria-label="搜索命令" style="width:100%;background:var(--panel2);border:1px solid var(--line);border-radius:6px;color:var(--text);padding:7px 9px;font:12px inherit;outline:none" oninput="filterPalette(this.value)" onkeydown="paletteKey(event)"><div class="cmd-list" id="paletteList">${items}</div></div>`,"palette");
+  setTimeout(()=>el("paletteInput")?.focus(),30);
+}
+function filterPalette(q){
+  q=String(q||"").toLowerCase();const list=el("paletteList");if(!list)return;let n=0;
+  list.querySelectorAll(".cmd").forEach(x=>{const on=!q||x.dataset.search.includes(q);x.style.display=on?"":"none";if(on)n++});
+  let empty=list.querySelector(".palette-empty");if(!n){if(!empty){empty=document.createElement("div");empty.className="palette-empty mini";empty.style.padding="8px";empty.textContent="没有匹配项";list.appendChild(empty)}}else if(empty)empty.remove();
+}
+function paletteKey(e){
+  const list=el("paletteList");if(!list)return;const vis=[...list.querySelectorAll(".cmd")].filter(x=>x.style.display!=="none");if(!vis.length)return;
+  let idx=vis.findIndex(x=>x.classList.contains("sel"));if(idx<0)idx=0;
+  if(e.key==="ArrowDown"){e.preventDefault();vis[idx].classList.remove("sel");vis[(idx+1)%vis.length].classList.add("sel")}
+  if(e.key==="ArrowUp"){e.preventDefault();vis[idx].classList.remove("sel");vis[(idx-1+vis.length)%vis.length].classList.add("sel")}
+  if(e.key==="Enter"){e.preventDefault();vis[idx].click()}
 }
 function openHelp(){el("help").classList.toggle("on")}
 function toggleTheme(){setTheme(document.body.classList.contains("light")?"dark":"light")}
-function setTheme(t){document.body.classList.toggle("light",t==="light");toast(t==="light"?"亮色主题":"暗色主题")}
-function toggleSize(){document.body.classList.toggle("size-1280");render();toast(document.body.classList.contains("size-1280")?"1280×800":"1440×900")}
-document.addEventListener("keydown",e=>{
-  if(e.key==="Escape"){closeModal();el("help").classList.remove("on")}
-  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()}
-});
-buildNav();
-const q = new URLSearchParams(location.search);
-if(q.get("theme")==="light") document.body.classList.add("light");
-if(q.get("size")==="1280") document.body.classList.add("size-1280");
-if(q.get("page") && PAGES.some(p=>p.key===q.get("page"))) currentKey=q.get("page");
-if(q.get("state")) stateMode=q.get("state");
-render();
-if(q.get("modal")==="settings") openSettings();
-if(q.get("modal")==="config") openConfig();
-if(q.get("modal")==="palette") openPalette();
-if(q.get("modal")==="presets"){const b=document.createElement("button");b.style.cssText="position:fixed;right:420px;bottom:120px";b.textContent="预设";document.body.appendChild(b);openPresets({stopPropagation(){},target:b});}
-if(q.get("audit")==="1"){
-  const doc=document.documentElement, main=el("main");
-  const ovf=doc.scrollWidth>window.innerWidth+1 ? 1:0;
-  const movf=main.scrollWidth>main.clientWidth+1 ? 1:0;
-  document.title=`AUDIT ovf=${ovf} main=${movf} w=${window.innerWidth}`;
+function setTheme(t){document.body.classList.toggle("light",t==="light");toast(t==="light"?"亮色主题":"暗色主题");try{localStorage.setItem("pl-theme",t)}catch(e){}}
+function toggleSize(){
+  const order=["1440","1280","1920","1180"];const cur=order.find(s=>document.body.classList.contains("size-"+s))||"1440";const next=order[(order.indexOf(cur)+1)%order.length];
+  order.forEach(s=>document.body.classList.remove("size-"+s));document.body.classList.add("size-"+next);render();toast("窗口 "+next+"×"+({1440:900,1280:800,1920:1080,1180:760}[next]));
 }
+function openPresets(e){
+  e.stopPropagation();const pop=el("popover");
+  const presets=[["读保持寄存器 40001 × 10","01 03 00 00 00 0A C5 CD","常用"],["写单寄存器 40002 = 255","01 06 00 01 00 FF …","写入"],["读输入寄存器 30001 × 4","01 04 00 00 00 04 …","采集"],["自定义请求…","",""]];
+  pop.innerHTML=presets.map(x=>`<button onclick="pickPreset('${x[1]}')"><span>${x[0]}</span><span class="pk">${x[2]}</span></button>`).join("");
+  const r=e.target.getBoundingClientRect();pop.style.left=Math.max(10,r.right-240)+"px";pop.style.top=(r.bottom+6)+"px";pop.classList.add("on");
+}
+function pickPreset(hex){el("popover").classList.remove("on");if(hex)toast("已载入预设 · "+hex.slice(0,14)+"…")}
+document.addEventListener("click",()=>el("popover")?.classList.remove("on"));
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){closeModal();closeExtensions();el("help")?.classList.remove("on");el("popover")?.classList.remove("on")}
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();openPalette()}
+  if(e.key==="?"&&!e.ctrlKey&&!e.metaKey&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||"")){e.preventDefault();openHelp()}
+  if(e.key==="Tab"&&el("modal")?.classList.contains("on")){
+    const f=[...el("modalbox").querySelectorAll("button,input,select,textarea,[tabindex='0']")].filter(x=>!x.disabled&&x.offsetParent!==null);
+    if(!f.length)return;const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
+  }
+});
+setInterval(()=>{
+  if(!waveLive||currentKey!=="event_waveform"||stateMode!=="normal")return;
+  waveCursor=(waveCursor+0.0016)%1;const x=82+waveCursor*(968-82);const line=el("wavePlayhead"),dot=el("wavePlayheadDot"),lab=el("waveCursorLabel");
+  if(line){line.setAttribute("x1",x);line.setAttribute("x2",x)}if(dot)dot.setAttribute("cx",x);if(lab)lab.textContent=waveTimePrecise(waveCursor*waveWindow);
+},120);
+
+/* ================= selftest ================= */
+function runSelfTest(){
+  const results=[];const ck=(name,cond,detail="")=>results.push({name,ok:!!cond,detail});
+  const css=[...document.styleSheets].map(s=>{try{return [...s.cssRules].map(r=>r.cssText).join("\n")}catch(e){return ""}}).join("\n");
+  ck("css.focus-visible",css.includes(":focus-visible"));
+  ck("css.animations",["modalIn","toastIn","spin","sk","rowFlash"].every(n=>css.includes("@keyframes "+n)));
+  ck("css.reduced-motion",css.includes("prefers-reduced-motion"));
+  ck("css.sizes",["size-1440","size-1280","size-1920","size-1180"].every(s=>css.includes(s)));
+  const oldKey=currentKey,oldState=stateMode,oldTab=activeTab,oldWave=waveMode;
+  for(const p of PAGES){currentKey=p.key;activeTab=0;stateMode="normal";render();ck("page."+p.key+".main",el("main").children.length>0);ck("page."+p.key+".rail",el("rail").children.length>0)}
+  for(const s of ["empty","loading","waiting","error","fault"]){currentKey="serial_studio";activeTab=0;stateMode=s;render();ck("state."+s,!!el("main").querySelector(".state-card,.wait,.fault,.skel"))}
+  for(const p of PAGES){currentKey=p.key;stateMode="normal";for(let i=0;i<p.tabs.length;i++){activeTab=i;render();ck("tab."+p.key+"."+i,el("main").children.length>0)}}
+  currentKey="event_waveform";activeTab=0;stateMode="normal";waveMode="event";waveWindow=60;waveSelected=1;render();
+  ck("wave.svg",!!el("waveSvg"));
+  ck("wave.events",(el("waveSvg")?.querySelectorAll(".ev").length||0)>=8);
+  ck("wave.playhead",!!el("wavePlayhead"));
+  setWaveWindow(10);ck("wave.window",waveWindow===10&&el("main").innerHTML.includes("窗口 10s"));setWaveWindow(60);
+  setWaveMode("signal");ck("wave.signal",(el("waveSvg")?.querySelectorAll(".tr").length||0)===3);setWaveMode("event");
+  const prev=waveLanes.rule;toggleWaveLane("rule");ck("wave.laneToggle",waveLanes.rule!==prev);toggleWaveLane("rule");
+  selectWaveEvent(2);ck("wave.select",waveSelected===2);
+  currentKey="serial_studio";activeTab=0;stateMode="normal";render();openConfig();
+  ck("modal.config",el("modal").classList.contains("on")&&!!el("configForm"));
+  const req=document.querySelector("#configForm [data-required]");if(req)req.value="";ck("modal.validation",validateConfigForm()===false);closeModal();
+  openExport("trace");ck("modal.export",el("modal").classList.contains("on")&&!!el("exportForm"));ck("modal.exportChecks",!!document.querySelector("#exportForm .checks"));closeModal();
+  openExtensions();ck("drawer.ext",el("extDrawer").classList.contains("on")&&el("extBody").querySelectorAll(".ext-card").length===EXTENSIONS.length);closeExtensions();
+  toggleNav(true);ck("nav.collapsed",document.body.classList.contains("nav-collapsed"));ck("nav.collapsedWidth",getComputedStyle(document.querySelector(".app")).gridTemplateColumns.startsWith("56px"));toggleNav(false);
+  currentKey="serial_studio";activeTab=0;stateMode="normal";render();ck("dock.context",el("dock").querySelector("b")?.textContent==="串口工作台");
+  currentKey="event_waveform";stateMode="empty";render();ck("state.emptyEvidence",el("rail").textContent.includes("0 MB")&&!el("rail").textContent.includes("184,320"));
+  stateMode="error";render();ck("state.errorRail",el("rail").textContent.includes("CAPTURE_GAP")&&!el("rail").textContent.includes("LIVE"));
+  virtualRowsOverride=50000;currentKey="packet_inspector";activeTab=0;stateMode="normal";render();
+  ck("virtual.packet",el("main").querySelector("table")?.dataset.virtualTotal==="50000"&&el("main").querySelectorAll("tbody tr").length===70);
+  virtualRowsOverride=0;
+  ck("css.framePre",css.includes("pre-wrap"));ck("css.waveTable",css.includes(".wave-table"));
+  currentKey="serial_studio";activeTab=0;stateMode="normal";render();ck("buttons.count",document.querySelectorAll(".btn").length>20);
+  ck("virtual.helper",typeof virtualTotal==="function");
+  currentKey=oldKey;stateMode=oldState;activeTab=oldTab;waveMode=oldWave;render();
+  const pass=results.filter(r=>r.ok).length;document.title=`SELFTEST pass=${pass} fail=${results.length-pass}`;
+  const pre=document.createElement("pre");pre.id="selftest";pre.style.display="none";pre.textContent=JSON.stringify(results);document.body.appendChild(pre);
+}
+
+/* ================= init ================= */
+buildNav();
+const q=new URLSearchParams(location.search);
+if(q.get("theme")==="light")document.body.classList.add("light");
+const size=q.get("size");if(size&&["1440","1280","1920","1180"].includes(size)){["1440","1280","1920","1180"].forEach(s=>document.body.classList.remove("size-"+s));document.body.classList.add("size-"+size)}
+if(q.get("nav")==="collapsed")toggleNav(true);
+if(q.get("page")&&PAGES.some(p=>p.key===q.get("page")))currentKey=q.get("page");
+if(q.get("tab")!==null){const n=Number(q.get("tab"));const p=PAGES.find(x=>x.key===currentKey);if(p&&n>=0&&n<p.tabs.length)activeTab=n}
+if(q.get("state"))stateMode=q.get("state");
+if(q.get("live")==="1")waveLive=true;
+if(currentKey==="event_waveform"&&activeTab===1)waveMode="signal";
+render();
+if(q.get("modal")==="settings")openSettings();
+if(q.get("modal")==="config")openConfig();
+if(q.get("modal")==="palette")openPalette();
+if(q.get("modal")==="export")openExport("trace");
+if(q.get("drawer")==="extensions")openExtensions();
+if(q.get("modal")==="presets"){const b=document.createElement("button");b.style.cssText="position:fixed;right:420px;bottom:120px";b.textContent="预设";document.body.appendChild(b);openPresets({stopPropagation(){},target:b})}
+if(q.get("audit")==="1"){
+  const doc=document.documentElement,main=el("main");
+  const ovf=doc.scrollWidth>window.innerWidth+1?1:0;
+  const movf=main.scrollWidth>main.clientWidth+1?1:0;
+  const modal=el("modal").classList.contains("on")?1:0;
+  const drawer=el("extDrawer").classList.contains("on")?1:0;
+  document.title=`AUDIT ovf=${ovf} main=${movf} w=${window.innerWidth} tab=${activeTab} modal=${modal} drawer=${drawer}`;
+}
+if(q.get("selftest")==="1")setTimeout(runSelfTest,80);
+
 </script>
 </body></html>

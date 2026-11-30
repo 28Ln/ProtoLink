@@ -91,13 +91,16 @@
 
 | 证据 | 路径 | 数量/说明 |
 |---|---|---|
-| Set A 主原型 | `design/p8/set-a/index.html` | 15 页、5 状态、5 浮层、双主题、双尺寸 |
-| Set A 规范 | `design/p8/SET-A-SPEC.md` | token、布局、状态、浮层、验收清单 |
-| Set A 说明 | `design/p8/set-a/README.md` | 页面清单、尺寸、边界 |
-| Set A 截图 | `design/p8/set-a/shots/` | 60（15 页 × 暗/亮 × 1440/1280）+ 3 套视觉 + 总览 |
-| 截图清单 | `design/p8/set-a/shots/manifest.json` | 64 项，含尺寸/主题/页 key |
-| 截图复现 | `design/p8/set-a/render_shots.py` | headless Chrome，可重跑 |
-| 视觉 B/C/D | `design/p8/set-a/set-b.html`、`set-c.html`、`set-d.html` | 15 页换肤；生成脚本 `build_visual_sets.py` |
+| Set A 主原型 | `design/p8/set-a/index.html` | 16 页（含事件波形提案）、6 状态、完整弹框/抽屉/侧边栏、双主题、四尺寸 |
+| Set A 规范 | `design/p8/SET-A-SPEC.md` | token、布局、状态、页面/Tab、事件波形、浮层、验收清单 |
+| Set A 说明 | `design/p8/set-a/README.md` | 页面清单、尺寸、审计、边界 |
+| Set A 截图 | `design/p8/set-a/shots/` | 148 个 PNG：128（16 页 × 暗/亮 × 1440/1280/1920/1180）+ 16 组件/边界 + 3 套视觉 + 1 总览 |
+| 截图清单 | `design/p8/set-a/shots/manifest.json` | 由 `build_manifest.py` 从实际 PNG 重建，含 kind/页 key/尺寸/主题 |
+| 截图复现 | `design/p8/set-a/render_shots.py`、`render_components.py` | headless Chrome，可重跑 |
+| 布局审计 | `design/p8/set-a/audit_layout.py` → `shots/layout-audit.json` | 236/236 PASS（layout 96、states 80、tabs 48、components 12） |
+| 交互自测 | `design/p8/set-a/audit_interactions.py` → `shots/interaction-audit.json` | 119/119 PASS |
+| 视觉 B/C/D | `design/p8/set-a/set-b.html`、`set-c.html`、`set-d.html` | 16 页换肤；生成脚本 `build_visual_sets.py` |
 | 四套总览 | `design/p8/index.html` | Set A + B/C/D 入口与缩略图 |
-| 15 页总览 | `design/p8/set-a/contact-sheet.html` | 1440 暗色逐页 |
+| 16 页总览 | `design/p8/set-a/contact-sheet.html` | 1440 暗色逐页 |
+| Claude Code 任务书 | `design/p8/CLAUDE-CODE-PROMPT.md` | 16 页、事件波形数据层、1:1 门槛、测试/对抗审计 |
 | 覆盖对齐 | `design/p8/PROTOTYPE-COVERAGE-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、`contracts/_TEMPLATE.yaml` | 15×20 分母、四道门 |

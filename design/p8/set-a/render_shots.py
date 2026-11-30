@@ -18,9 +18,9 @@ PAGES = [
     "dashboard", "serial_studio", "tcp_client", "tcp_server", "udp_lab",
     "mqtt_client", "mqtt_server", "modbus_rtu_lab", "modbus_tcp_lab",
     "register_monitor", "automation_rules", "script_console",
-    "packet_inspector", "data_tools", "network_tools",
+    "packet_inspector", "event_waveform", "data_tools", "network_tools",
 ]
-SIZES = {"1440": (1440, 900), "1280": (1280, 800)}
+SIZES = {"1440": (1440, 900), "1280": (1280, 800), "1920": (1920, 1080), "1180": (1180, 760)}
 CHROME_CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",
@@ -57,6 +57,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--themes", default="dark")
     parser.add_argument("--sizes", default="1440")
+    parser.add_argument("--pages", default="")
     args = parser.parse_args()
 
     root = Path(__file__).resolve().parent
@@ -65,12 +66,13 @@ def main() -> None:
     chrome = find_chrome()
     themes = [t.strip() for t in args.themes.split(",") if t.strip()]
     sizes = [s.strip() for s in args.sizes.split(",") if s.strip()]
+    pages = [p.strip() for p in args.pages.split(",") if p.strip()] or PAGES
 
-    total = len(PAGES) * len(themes) * len(sizes)
+    total = len(pages) * len(themes) * len(sizes)
     done = 0
     for size in sizes:
         for theme in themes:
-            for key in PAGES:
+            for key in pages:
                 out = shots / f"{key}-{theme}-{size}.png"
                 render(chrome, root, key, theme, size, out)
                 done += 1
