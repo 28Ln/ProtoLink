@@ -1,0 +1,83 @@
+# 页面契约模板 · 复制为 contracts/<page_key>.yaml 后填写
+# 规则：任何字段为空 -> 该页不得开工；states/overlays 按当前代码实际存在项填，不存在的记 product_gap。
+
+page: <page_key>
+name: <中文名>
+family: <A|B|C|D|serial>
+contract_version: 1
+source_commit: <git rev-parse HEAD>
+
+# 1. 区域：从上到下、从左到右，按真实渲染顺序
+regions:
+  - id: shell_sidebar
+    required: true
+    note: 全局侧栏，192px，不随页面变
+  - id: page_header
+    required: true
+    note: eyebrow / 标题 / 副标题 / 状态 / 主次动作
+  - id: link_bar
+    required: false
+    note: 30px 链路条，B/C 族必需
+  - id: primary_table
+    required: true
+  - id: send_console
+    required: false
+    note: B/C 族常驻发送台
+  - id: context_rail
+    required: true
+    note: 应用级右栏，300/278px
+  - id: evidence_strip
+    required: true
+  - id: dock
+    required: false
+    note: 非串口页 132px，串口 34px
+
+# 2. 状态：每项都要有整窗截图，不接受组件截图
+states:
+  normal_empty: {required: true, data: none}
+  normal_filled: {required: true, data: demo}
+  loading: {required: true}
+  waiting: {required: true}
+  processing: {required: true}
+  error: {required: true}
+  fault: {required: true}
+  paused: {required: false}
+  pressure: {required: false}
+
+# 3. 浮层：每个能打开的面都要 open 态
+overlays:
+  - {id: session_config, type: dialog, required: true}
+  - {id: import_export, type: file_dialog, required: true}
+  - {id: command_palette, type: popup, required: true}
+  - {id: help_drawer, type: dock, required: true}
+  - {id: toast, type: transient, required: true}
+  - {id: combo_open, type: dropdown, required: true, count: <该页 QComboBox 数>}
+  - {id: tab_switch, type: tab, required: false, count: <QTabWidget 数>}
+
+# 4. 控件：只列该页真实存在的
+controls:
+  inputs: []
+  combos: []
+  tables:
+    - {id: <table_id>, rows: [0, 1, 50000], columns: <n>}
+  buttons: []
+  checkboxes: []
+
+# 5. 文案与字段来源
+copy_source: src/protolink/catalog.py
+field_source: src/protolink/application/<service>.py
+
+# 6. 尺寸与主题
+sizes: [1440x900, 1280x800]
+themes: [dark, light]
+wide_screen: 1920x1080   # 可选，未验就标 todo
+
+# 7. 验收
+acceptance:
+  geometry_px: 2
+  delta_e: 2
+  structure: 0.90
+  evidence: design/p8/verify/<page_key>.json
+
+# 8. 已知产品缺口（不是原型能补的）
+product_gaps: []
