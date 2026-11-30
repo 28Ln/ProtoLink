@@ -694,5 +694,11 @@ if(q.get("modal")==="settings") openSettings();
 if(q.get("modal")==="config") openConfig();
 if(q.get("modal")==="palette") openPalette();
 if(q.get("modal")==="presets"){const b=document.createElement("button");b.style.cssText="position:fixed;right:420px;bottom:120px";b.textContent="预设";document.body.appendChild(b);openPresets({stopPropagation(){},target:b});}
+if(q.get("audit")==="1"){
+  const doc=document.documentElement, main=el("main");
+  const ovf=doc.scrollWidth>window.innerWidth+1 ? 1:0;
+  const movf=main.scrollWidth>main.clientWidth+1 ? 1:0;
+  document.title=`AUDIT ovf=${ovf} main=${movf} w=${window.innerWidth}`;
+}
 </script>
 </body></html>

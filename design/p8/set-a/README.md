@@ -45,6 +45,7 @@
 - `shots/`：60 张 Set A 截图（15 页 × 暗/亮 × 1440/1280）+ 3 张视觉套截图 + `manifest.json`。
 - `render_shots.py`：headless Chrome 批量截图，可复现。
 - `build_visual_sets.py`：生成 B/C/D 三套视觉稿。
+- `audit_layout.py`：60 组横向溢出断言，结果 `shots/layout-audit.json`（当前 **60/60 PASS**）。
 - `contact-sheet.html`：15 页 1440 暗色总览。
 
 ## 边界（不要当成已完成）
