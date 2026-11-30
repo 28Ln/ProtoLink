@@ -46,11 +46,11 @@ li{margin:3px 0}
   <div class="kpi"><b class="ok">14/14</b><span>全链路真跑通过</span></div>
   <div class="kpi"><b class="ok">60/60</b><span>主题×尺寸组合无溢出</span></div>
   <div class="kpi"><b class="warn">3.94 / 5</b><span>八维综合评分</span></div>
-  <div class="kpi"><b class="bad">58.6%</b><span>HTML 1:1 原型覆盖</span></div>
+  <div class="kpi"><b class="bad">58.6%</b><span>已有普通页视觉相似度</span></div>
 </div>
 
 <div class="note">
-两个“还原度”不是一回事：<b>生产 UI 对设计的还原</b>审计给 4.0/5（≈80%）；<b>HTML 原型对当前 GUI 的 1:1 覆盖</b>只有 58.6%。前者是“做出来的产品像不像设计”，后者是“有没有逐页可对照的 1:1 视觉稿”。后者才是 P8 要补的 41.4 个点。
+两个“还原度”不是一回事：<b>生产 UI 对设计的还原</b>审计给 4.0/5（≈80%）；<b>HTML 原型对当前 GUI 的视觉相似度</b>是 58.6%，但这只算已有 normal 页。按 15 页 × 20 项状态分母，<b>原型覆盖只有约 2–3%</b>（14 页 L0、串口 L2）。定义见 <code>design/p8/PROTOTYPE-COVERAGE-SPEC.md</code>。
 </div>
 
 <h2>1. 轨道进度</h2>
@@ -66,7 +66,7 @@ li{margin:3px 0}
 <tr><td>取证链</td><td class="ok">可复现</td><td class="num">47/47</td><td>manifest.json + EVIDENCE.md，SHA256 校验 0 mismatch</td></tr>
 <tr><td>演示可用</td><td class="ok">已完成</td><td class="num">9 张</td><td>DEMO-SCRIPT 8–10 分钟无硬件；audit/demo/</td></tr>
 <tr><td>原生安装器</td><td class="warn">构建链就绪</td><td class="num">3.5/5</td><td>MSI/签名校验 CLI 齐；正式签名与时间戳未上（外部证书）</td></tr>
-<tr><td>HTML 1:1 原型</td><td class="bad">未开工</td><td class="num">58.6%</td><td>1/15 有专属稿；0/15 有整窗五态；弹框 3/8</td></tr>
+<tr><td>HTML 1:1 原型</td><td class="bad">未开工</td><td class="num">2–3%</td><td>14 页 L0、串口 L2；normal 页视觉相似度 58.6%</td></tr>
 </tbody>
 </table>
 
