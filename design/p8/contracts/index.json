@@ -1,26 +1,26 @@
 {
-  "generated_at": "2026-12-01T01:52:04.516100+00:00",
-  "source_commit": "eca0f2cdc1ad59baa0ffa70315cd2898e5130417",
+  "generated_at": "2026-12-01T04:29:46.007471+00:00",
+  "source_commit": "47fde5b0f62c67ba95c25b258d2ca882301166b1",
   "pages": [
     {
       "page": "dashboard",
       "registered": true,
-      "tab_count": 0
+      "tab_count": 3
     },
     {
       "page": "serial_studio",
       "registered": true,
-      "tab_count": 0
+      "tab_count": 3
     },
     {
       "page": "modbus_rtu_lab",
       "registered": true,
-      "tab_count": 0
+      "tab_count": 3
     },
     {
       "page": "modbus_tcp_lab",
       "registered": true,
-      "tab_count": 0
+      "tab_count": 3
     },
     {
       "page": "mqtt_client",
@@ -55,7 +55,7 @@
     {
       "page": "register_monitor",
       "registered": true,
-      "tab_count": 0
+      "tab_count": 3
     },
     {
       "page": "automation_rules",
@@ -65,7 +65,7 @@
     {
       "page": "script_console",
       "registered": true,
-      "tab_count": 0
+      "tab_count": 3
     },
     {
       "page": "event_waveform",
@@ -75,12 +75,12 @@
     {
       "page": "data_tools",
       "registered": true,
-      "tab_count": 0
+      "tab_count": 3
     },
     {
       "page": "network_tools",
       "registered": true,
-      "tab_count": 0
+      "tab_count": 3
     }
   ]
 }

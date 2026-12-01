@@ -223,6 +223,14 @@ def main() -> int:
                 "waiting": "page.set_state('waiting', ...)",
                 "fault": "page.set_state('fault', ...)",
             }
+        missing_states = [
+            state
+            for state in ("normal", "empty", "loading", "waiting", "error", "fault")
+            if state not in states_implemented
+        ]
+        gaps = list(PRODUCT_GAPS.get(key, []))
+        if missing_states:
+            gaps.append("缺少页级状态：" + "、".join(missing_states))
         record = {
             "page": key,
             "name": module.name,
@@ -237,9 +245,11 @@ def main() -> int:
             "sizes": ["1440x900", "1280x800", "1180x760"],
             "themes": ["dark", "light"],
             "evidence": (
-                "design/p8/verify/waveform/" if key == "event_waveform" else "design/p8/verify/<page>/ (todo)"
+                "design/p8/verify/waveform/"
+                if key == "event_waveform"
+                else "design/p8/verify/pages/"
             ),
-            "product_gaps": PRODUCT_GAPS.get(key, []),
+            "product_gaps": gaps,
         }
         (OUT / f"{key}.yaml").write_text(_yaml_block(record), encoding="utf-8")
         written.append((key, registered, len(tabs)))

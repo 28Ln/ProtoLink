@@ -3,8 +3,8 @@ page: network_tools
 name: 网络诊断
 family: D
 contract_version: 1
-source_commit: eca0f2cdc1ad59baa0ffa70315cd2898e5130417
-generated_at: 2026-12-01T01:52:04.516100+00:00
+source_commit: 47fde5b0f62c67ba95c25b258d2ca882301166b1
+generated_at: 2026-12-01T04:29:46.007471+00:00
 registered: true
 
 regions:
@@ -16,7 +16,7 @@ regions:
   - {id: evidence, required: true}
   - {id: dock, required: true}
 
-tabs: []
+tabs: ["诊断", "结果", "导出"]
 
 states: [normal, empty, loading, waiting, error, fault]
 states_implemented:
@@ -27,12 +27,12 @@ controls:
   inputs: ["QLineEdit", "qt_spinbox_lineedit"]
   combos: []
   tables: []
-  buttons: ["?", "TCP 探测", "刷新本地", "刷新本地信息", "解析主机"]
+  buttons: ["?", "TCP 探测", "刷新本地", "刷新本地信息", "导出 JSON", "解析主机"]
 
 copy_source: src/protolink/catalog.py
 sizes: ["1440x900", "1280x800", "1180x760"]
 themes: ["dark", "light"]
 acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
 
-evidence: "design/p8/verify/<page>/ (todo)"
-product_gaps: []
+evidence: "design/p8/verify/pages/"
+product_gaps: ["缺少页级状态：normal、empty、loading、waiting、error、fault"]

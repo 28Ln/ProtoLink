@@ -42,6 +42,7 @@
 | P0 | 保持 CI / 文档 / 交付脚本同一真值 | 本轮进行中（本文件建立即为此） |
 | P1 | 签名/时间戳受控流程定义 | 未完成（见 `docs/NATIVE_INSTALLER_PLAN.md`） |
 | P1 | 扩展 Class B review / Class C 执行边界 | 部分；Class A runtime load 已入门禁 |
+| P1 | 页级 6 状态覆盖 | 15/16 页仅 normal/empty/waiting/fault，缺 loading/error；`event_waveform` 6/6；契约已自动登记缺口 |
 | P1 | 原型像素级几何对齐 | 几何基线已采（`design/p8/verify/pages/`）；逐页 diff 未完成 |
 | P1 | 1180 宽度生产页横向溢出 | 页面级 0（表内横向滚动不计入页面溢出）；1440/1280/1180 均通过 |
 | P1 | 设置界面产品定义 | 产品只有 `active_workspace` / `recent_workspaces`；原型中为提案，未进代码 |
@@ -54,7 +55,7 @@
 
 - **原生安装器签名**：需企业代码签名证书与发布审批，非代码可解；不作为封板阻塞。
 - **P4-03 更早 5,000 条加载**：依赖原始证据落盘能力，当前挂起；已有代理层性能达标（见 `P4-TABLE-QA.md`）。
-- **网络推送**：上次 `git push` 报 `Recv failure: Connection was reset`（网络不通，非鉴权）。封板轮最后重试一次，失败仅记录不阻塞。
+- **网络推送**：本次已成功推送 `f58f756` / `47fde5b` 到 `origin/main`；此前 `Recv failure` 为临时网络问题。
 
 ## 5. 下一步
 

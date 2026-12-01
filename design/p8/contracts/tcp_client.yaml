@@ -3,8 +3,8 @@ page: tcp_client
 name: TCP 客户端
 family: B
 contract_version: 1
-source_commit: eca0f2cdc1ad59baa0ffa70315cd2898e5130417
-generated_at: 2026-12-01T01:52:04.516100+00:00
+source_commit: 47fde5b0f62c67ba95c25b258d2ca882301166b1
+generated_at: 2026-12-01T04:29:46.007471+00:00
 registered: true
 
 regions:
@@ -38,5 +38,5 @@ sizes: ["1440x900", "1280x800", "1180x760"]
 themes: ["dark", "light"]
 acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
 
-evidence: "design/p8/verify/<page>/ (todo)"
-product_gaps: []
+evidence: "design/p8/verify/pages/"
+product_gaps: ["缺少页级状态：loading、error"]
