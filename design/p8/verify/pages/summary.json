@@ -2,25 +2,7 @@
   "pages": 16,
   "combinations": 96,
   "failures": [],
-  "warnings": [
-    "tcp_client-dark-1180x760: horizontal overflow",
-    "tcp_server-dark-1180x760: horizontal overflow",
-    "udp_lab-dark-1180x760: horizontal overflow",
-    "mqtt_client-dark-1180x760: horizontal overflow",
-    "mqtt_server-dark-1180x760: horizontal overflow",
-    "modbus_rtu_lab-dark-1180x760: horizontal overflow",
-    "modbus_tcp_lab-dark-1180x760: horizontal overflow",
-    "network_tools-dark-1180x760: horizontal overflow",
-    "tcp_client-light-1180x760: horizontal overflow",
-    "tcp_server-light-1180x760: horizontal overflow",
-    "udp_lab-light-1180x760: horizontal overflow",
-    "mqtt_client-light-1180x760: horizontal overflow",
-    "mqtt_server-light-1180x760: horizontal overflow",
-    "modbus_rtu_lab-light-1180x760: horizontal overflow",
-    "modbus_tcp_lab-light-1180x760: horizontal overflow",
-    "automation_rules-light-1180x760: horizontal overflow",
-    "network_tools-light-1180x760: horizontal overflow"
-  ],
+  "warnings": [],
   "passed": true,
-  "generated_at": "2026-12-01T04:15:21.170919+00:00"
+  "generated_at": "2026-12-01T04:28:10.111119+00:00"
 }

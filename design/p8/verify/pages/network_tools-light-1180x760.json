@@ -27,7 +27,7 @@
       "visible": true
     }
   ],
-  "h_overflow": true,
+  "h_overflow": false,
   "widgets": [
     {
       "class": "QScrollArea",
@@ -501,5 +501,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/network_tools-light-1180x760.png",
-  "timestamp": "2026-12-01T04:15:21.164750+00:00"
+  "timestamp": "2026-12-01T04:28:10.105635+00:00"
 }

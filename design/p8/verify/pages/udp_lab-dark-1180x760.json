@@ -27,7 +27,7 @@
       "visible": false
     }
   ],
-  "h_overflow": true,
+  "h_overflow": false,
   "widgets": [
     {
       "class": "QScrollArea",
@@ -2291,5 +2291,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/udp_lab-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:14:58.299339+00:00"
+  "timestamp": "2026-12-01T04:27:48.062349+00:00"
 }

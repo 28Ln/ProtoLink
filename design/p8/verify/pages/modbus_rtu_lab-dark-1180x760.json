@@ -27,7 +27,7 @@
       "visible": false
     }
   ],
-  "h_overflow": true,
+  "h_overflow": false,
   "widgets": [
     {
       "class": "QScrollArea",
@@ -54,7 +54,7 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 690,
+      "w": 698,
       "h": 446,
       "visible": true,
       "text": ""
@@ -64,7 +64,7 @@
       "objectName": "P7PageHeader",
       "x": 16,
       "y": 10,
-      "w": 658,
+      "w": 666,
       "h": 73,
       "visible": true,
       "text": ""
@@ -74,7 +74,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 9,
-      "w": 521,
+      "w": 529,
       "h": 10,
       "visible": true,
       "text": "协议调试 · Modbus RTU"
@@ -104,7 +104,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 49,
-      "w": 521,
+      "w": 529,
       "h": 15,
       "visible": true,
       "text": "请求组装 → 响应/寄存器 → 请求历史同屏；原始字节不被中文映射改写。"
@@ -112,7 +112,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 546,
+      "x": 554,
       "y": 21,
       "w": 29,
       "h": 30,
@@ -122,7 +122,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 581,
+      "x": 589,
       "y": 24,
       "w": 64,
       "h": 25,
@@ -134,7 +134,7 @@
       "objectName": "P7WorkbenchStack",
       "x": 16,
       "y": 91,
-      "w": 658,
+      "w": 666,
       "h": 315,
       "visible": true,
       "text": ""
@@ -1094,7 +1094,7 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 658,
+      "w": 666,
       "h": 315,
       "visible": true,
       "text": ""
@@ -1104,7 +1104,7 @@
       "objectName": "P7EmptyMark",
       "x": 17,
       "y": 115,
-      "w": 624,
+      "w": 632,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -1114,7 +1114,7 @@
       "objectName": "P7EmptyTitle",
       "x": 17,
       "y": 130,
-      "w": 624,
+      "w": 632,
       "h": 20,
       "visible": true,
       "text": "还没有打开串口"
@@ -1124,7 +1124,7 @@
       "objectName": "P7EmptyDetail",
       "x": 17,
       "y": 155,
-      "w": 624,
+      "w": 632,
       "h": 15,
       "visible": true,
       "text": "打开串口会话后即可组装并发送 Modbus RTU 请求；原始字节不会被改写。"
@@ -1154,7 +1154,7 @@
       "objectName": "P7EvidenceStrip",
       "x": 16,
       "y": 414,
-      "w": 658,
+      "w": 666,
       "h": 20,
       "visible": true,
       "text": ""
@@ -1214,7 +1214,7 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 445,
+      "w": 453,
       "h": 11,
       "visible": true,
       "text": ""
@@ -1241,5 +1241,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/modbus_rtu_lab-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:14:58.695046+00:00"
+  "timestamp": "2026-12-01T04:27:48.422959+00:00"
 }

@@ -27,7 +27,7 @@
       "visible": false
     }
   ],
-  "h_overflow": true,
+  "h_overflow": false,
   "widgets": [
     {
       "class": "QScrollArea",
@@ -2221,5 +2221,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/tcp_client-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:14:58.028146+00:00"
+  "timestamp": "2026-12-01T04:27:47.775716+00:00"
 }

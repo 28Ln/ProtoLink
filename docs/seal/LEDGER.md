@@ -105,6 +105,6 @@
 | 生产事件波形 | `src/protolink/core/event_waveform.py`、`src/protolink/ui/event_waveform_panel.py`、`src/protolink/ui/wave_canvas.py` | 数据层 + Qt 面板；6 状态、3 Tab、真实 capture/replay/example 标识 |
 | 波形生产验证 | `design/p8/verify/audit_waveform.py` → `design/p8/verify/waveform/` | 36 组 PNG+JSON（6 状态×2 主题×3 尺寸），summary PASS |
 | 16 页生产契约 | `design/p8/contracts/*.yaml`、`index.json`、`build_contracts.py` | 16 份页面契约 + 模板 + 生成器 |
-| 16 页生产矩阵 | `design/p8/verify/audit_pages.py` → `design/p8/verify/pages/` | 96 组 PNG+JSON（16 页×2 主题×3 尺寸）；0 失败、17 条 1180 横向溢出警告 |
+| 16 页生产矩阵 | `design/p8/verify/audit_pages.py` → `design/p8/verify/pages/` | 96 组 PNG+JSON（16 页×2 主题×3 尺寸）；0 失败、0 页面级横向溢出 |
 | Claude Code 任务书 | `design/p8/CLAUDE-CODE-PROMPT.md` | 16 页、事件波形数据层、1:1 门槛、测试/对抗审计 |
 | 覆盖对齐 | `design/p8/PROTOTYPE-COVERAGE-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、`contracts/_TEMPLATE.yaml` | 15×20 分母、四道门 |

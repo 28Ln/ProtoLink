@@ -55,7 +55,7 @@
       "x": 0,
       "y": 0,
       "w": 633,
-      "h": 506,
+      "h": 508,
       "visible": true,
       "text": ""
     },
@@ -125,7 +125,7 @@
       "x": 16,
       "y": 91,
       "w": 601,
-      "h": 375,
+      "h": 377,
       "visible": true,
       "text": ""
     },
@@ -505,7 +505,7 @@
       "x": 0,
       "y": 0,
       "w": 601,
-      "h": 375,
+      "h": 377,
       "visible": true,
       "text": ""
     },
@@ -513,7 +513,7 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 145,
+      "y": 146,
       "w": 567,
       "h": 10,
       "visible": true,
@@ -523,7 +523,7 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 160,
+      "y": 161,
       "w": 567,
       "h": 20,
       "visible": true,
@@ -533,7 +533,7 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 185,
+      "y": 186,
       "w": 567,
       "h": 15,
       "visible": true,
@@ -543,7 +543,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 205,
+      "y": 206,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -553,7 +553,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 93,
-      "y": 205,
+      "y": 206,
       "w": 46,
       "h": 25,
       "visible": true,
@@ -563,7 +563,7 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 16,
-      "y": 474,
+      "y": 476,
       "w": 601,
       "h": 20,
       "visible": true,
@@ -651,5 +651,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/script_console-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:14:59.205742+00:00"
+  "timestamp": "2026-12-01T04:27:48.878418+00:00"
 }

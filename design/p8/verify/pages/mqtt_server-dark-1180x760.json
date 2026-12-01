@@ -27,7 +27,7 @@
       "visible": false
     }
   ],
-  "h_overflow": true,
+  "h_overflow": false,
   "widgets": [
     {
       "class": "QScrollArea",
@@ -55,7 +55,7 @@
       "x": 0,
       "y": 0,
       "w": 644,
-      "h": 502,
+      "h": 504,
       "visible": true,
       "text": ""
     },
@@ -145,7 +145,7 @@
       "x": 16,
       "y": 91,
       "w": 612,
-      "h": 371,
+      "h": 373,
       "visible": true,
       "text": ""
     },
@@ -2075,7 +2075,7 @@
       "x": 0,
       "y": 0,
       "w": 612,
-      "h": 371,
+      "h": 373,
       "visible": true,
       "text": ""
     },
@@ -2083,7 +2083,7 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 143,
+      "y": 144,
       "w": 578,
       "h": 10,
       "visible": true,
@@ -2093,7 +2093,7 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 158,
+      "y": 159,
       "w": 578,
       "h": 20,
       "visible": true,
@@ -2103,7 +2103,7 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 183,
+      "y": 184,
       "w": 578,
       "h": 15,
       "visible": true,
@@ -2113,7 +2113,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 203,
+      "y": 204,
       "w": 88,
       "h": 25,
       "visible": true,
@@ -2123,7 +2123,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 111,
-      "y": 203,
+      "y": 204,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -2133,7 +2133,7 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 16,
-      "y": 470,
+      "y": 472,
       "w": 612,
       "h": 20,
       "visible": true,
@@ -2221,5 +2221,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/mqtt_server-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:14:58.562655+00:00"
+  "timestamp": "2026-12-01T04:27:48.301168+00:00"
 }

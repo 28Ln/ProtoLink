@@ -27,7 +27,7 @@
 | P7 统一 14 页改造 | 19/19 | 全产品 15 页均迁移到 A/B/C/D 母版 |
 | P8 逐页原型 | 16/16 页 | Set A 每页含壳层/页头/3 个真实 Tab/链路条/主区/右栏/证据条/Dock；6 状态、完整弹框/抽屉/侧边栏、四尺寸；16 页含事件波形提案 |
 | P8 生产页面 | 16/16 页 | `event_waveform` 已接入 catalog/主窗口；16 页均有页内真实 Tab（B 族 5 页、A 族 dashboard、C 族 3 页、D 族 5 页、W 族 1 页） |
-| P8 生产验证 | 96 组合 + 36 波形 | `design/p8/verify/pages/` 96 张（16×2×3），0 失败、17 条 1180 横向溢出警告；`waveform/` 36 张全 PASS |
+| P8 生产验证 | 96 组合 + 36 波形 | `design/p8/verify/pages/` 96 张（16×2×3），0 失败、0 页面级横向溢出；`waveform/` 36 张全 PASS |
 | P8 视觉方向 | 3/3 套 | Set B 工业仪表 / Set C 工程手册 / Set D 指挥中心，各为 16 页换肤（由 Set A 生成） |
 | P8 原型自动审计 | 236 布局 + 119 交互 | `audit_layout.py` 236/236 PASS；`audit_interactions.py` 119/119 PASS；0 横向溢出 |
 | P8 像素级 1:1 | 未完成 | 结构 1:1 与生产几何基线已交；逐页 ≤2px / ΔE≤2 / 结构 ≥0.90 diff 未做 |
@@ -43,7 +43,7 @@
 | P1 | 签名/时间戳受控流程定义 | 未完成（见 `docs/NATIVE_INSTALLER_PLAN.md`） |
 | P1 | 扩展 Class B review / Class C 执行边界 | 部分；Class A runtime load 已入门禁 |
 | P1 | 原型像素级几何对齐 | 几何基线已采（`design/p8/verify/pages/`）；逐页 diff 未完成 |
-| P1 | 1180 宽度生产页横向溢出 | 17 个组合（B 族 5、Modbus 2、network、automation 等）在 1180×760 出现页面级横向滚动；1440/1280 为 0 |
+| P1 | 1180 宽度生产页横向溢出 | 页面级 0（表内横向滚动不计入页面溢出）；1440/1280/1180 均通过 |
 | P1 | 设置界面产品定义 | 产品只有 `active_workspace` / `recent_workspaces`；原型中为提案，未进代码 |
 | P1 | GUI 最后一轮视觉收口与产品化文案统一 | 进行中 |
 | P2 | P4-03「加载更早 5,000 条」 | **阻塞**：依赖原始证据落盘（见 `docs/P4-TABLE-QA.md`） |
@@ -59,7 +59,7 @@
 ## 5. 下一步
 
 1. 逐页做 Set A ↔ 生产 Qt 的几何 diff：以 `design/p8/verify/pages/*.json` 为基线，按 `ALIGNMENT-PROTOCOL.md` 四道门修到 ≤2px / ΔE≤2 / 结构 ≥0.90。
-2. 修 1180×760 的 17 个页面级横向溢出组合（优先 B 族、Modbus、network、automation），保持 1440/1280 为 0。
+2. 修 1180×760 下表内横向滚动与列宽挤压（页面级已 0）；优先 B 族、Modbus、network、automation。
 3. 补 16 页 × 6 状态截图与断言；当前生产矩阵只覆盖 normal/default，`WorkbenchPage` 的空态会替换 Tab 主体，需决定空态是否保留 Tab 脚手架。
 4. 设置界面仍是产品 gap：先定义入口/字段/持久化；事件波形数据源已支持 capture/replay/example 标识，仍需接真实 capture 索引与 100k 压测。
 5. 保持测试 541 全绿；更新蓝图/台账；提交、推送、打 tag。

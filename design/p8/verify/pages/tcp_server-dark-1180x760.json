@@ -27,7 +27,7 @@
       "visible": false
     }
   ],
-  "h_overflow": true,
+  "h_overflow": false,
   "widgets": [
     {
       "class": "QScrollArea",
@@ -55,7 +55,7 @@
       "x": 0,
       "y": 0,
       "w": 644,
-      "h": 550,
+      "h": 552,
       "visible": true,
       "text": ""
     },
@@ -145,7 +145,7 @@
       "x": 16,
       "y": 91,
       "w": 612,
-      "h": 419,
+      "h": 421,
       "visible": true,
       "text": ""
     },
@@ -2325,7 +2325,7 @@
       "x": 0,
       "y": 0,
       "w": 612,
-      "h": 419,
+      "h": 421,
       "visible": true,
       "text": ""
     },
@@ -2333,7 +2333,7 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 167,
+      "y": 168,
       "w": 578,
       "h": 10,
       "visible": true,
@@ -2343,7 +2343,7 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 182,
+      "y": 183,
       "w": 578,
       "h": 20,
       "visible": true,
@@ -2353,7 +2353,7 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 207,
+      "y": 208,
       "w": 578,
       "h": 15,
       "visible": true,
@@ -2363,7 +2363,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 227,
+      "y": 228,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -2373,7 +2373,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 93,
-      "y": 227,
+      "y": 228,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -2383,7 +2383,7 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 16,
-      "y": 518,
+      "y": 520,
       "w": 612,
       "h": 20,
       "visible": true,
@@ -2471,5 +2471,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/tcp_server-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:14:58.165065+00:00"
+  "timestamp": "2026-12-01T04:27:47.913336+00:00"
 }

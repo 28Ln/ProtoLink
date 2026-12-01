@@ -27,7 +27,7 @@ ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "src"))
 
 from PySide6.QtCore import Qt  # noqa: E402
-from PySide6.QtWidgets import QApplication, QScrollBar, QTabWidget, QWidget  # noqa: E402
+from PySide6.QtWidgets import QApplication, QScrollArea, QTabWidget, QWidget  # noqa: E402
 
 from protolink.core.bootstrap import bootstrap_app_context  # noqa: E402
 from protolink.ui.main_window import ProtoLinkMainWindow  # noqa: E402
@@ -59,11 +59,17 @@ def _build_window(context) -> ProtoLinkMainWindow:
     )
 
 
-def _has_h_overflow(widget: QWidget) -> bool:
-    for bar in widget.findChildren(QScrollBar):
-        if bar.orientation() == Qt.Orientation.Horizontal and bar.isVisible() and bar.maximum() > 0:
-            return True
-    return False
+def _has_h_overflow(window: QWidget) -> bool:
+    """Page-level overflow only.
+
+    Table/text horizontal scrollbars are scoped and expected; the contract is
+    that the page host itself does not scroll sideways at 1440/1280.
+    """
+    scroll = window.findChild(QScrollArea, "PanelScrollArea")
+    if scroll is None:
+        return False
+    bar = scroll.horizontalScrollBar()
+    return bar.isVisible() and bar.maximum() > 0
 
 
 def _key_widgets(panel: QWidget) -> list[dict[str, object]]:

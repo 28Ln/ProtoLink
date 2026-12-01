@@ -37,7 +37,7 @@
       "visible": false
     }
   ],
-  "h_overflow": true,
+  "h_overflow": false,
   "widgets": [
     {
       "class": "QScrollArea",
@@ -711,5 +711,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/automation_rules-light-1180x760.png",
-  "timestamp": "2026-12-01T04:15:20.508584+00:00"
+  "timestamp": "2026-12-01T04:28:09.465046+00:00"
 }

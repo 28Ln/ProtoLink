@@ -27,7 +27,7 @@
       "visible": false
     }
   ],
-  "h_overflow": true,
+  "h_overflow": false,
   "widgets": [
     {
       "class": "QScrollArea",
@@ -1241,5 +1241,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/modbus_tcp_lab-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:14:58.826673+00:00"
+  "timestamp": "2026-12-01T04:27:48.558252+00:00"
 }
