@@ -1,0 +1,1245 @@
+{
+  "page": "modbus_tcp_lab",
+  "theme": "dark",
+  "size": "1280x800",
+  "window": [
+    1280,
+    800
+  ],
+  "rail_width": 278,
+  "panel_visible": true,
+  "panel_geometry": [
+    0,
+    0,
+    742,
+    495
+  ],
+  "tabs": [
+    {
+      "objectName": "P7PageTabWidget",
+      "count": 3,
+      "labels": [
+        "响应寄存器",
+        "请求历史",
+        "帧证据"
+      ],
+      "current": 0,
+      "visible": false
+    }
+  ],
+  "h_overflow": false,
+  "widgets": [
+    {
+      "class": "QScrollArea",
+      "objectName": "PanelScrollArea",
+      "x": 0,
+      "y": 0,
+      "w": 742,
+      "h": 495,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 742,
+      "h": 495,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "WorkbenchPage",
+      "objectName": "P7WorkbenchPage",
+      "x": 0,
+      "y": 0,
+      "w": 742,
+      "h": 495,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "PageHeader",
+      "objectName": "P7PageHeader",
+      "x": 16,
+      "y": 10,
+      "w": 710,
+      "h": 73,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageEyebrow",
+      "x": 13,
+      "y": 9,
+      "w": 573,
+      "h": 10,
+      "visible": true,
+      "text": "协议调试 · Modbus TCP"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageTitle",
+      "x": 13,
+      "y": 21,
+      "w": 175,
+      "h": 26,
+      "visible": true,
+      "text": "Modbus TCP 调试台"
+    },
+    {
+      "class": "StateChip",
+      "objectName": "StateChip",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageSubtitle",
+      "x": 13,
+      "y": 49,
+      "w": 573,
+      "h": 15,
+      "visible": true,
+      "text": "请求组装 → 响应寄存器 → 请求历史同屏；右栏显示 MBAP/PDU。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "HelpButton",
+      "x": 598,
+      "y": 21,
+      "w": 29,
+      "h": 30,
+      "visible": true,
+      "text": "?"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7PageAction",
+      "x": 633,
+      "y": 24,
+      "w": 64,
+      "h": 25,
+      "visible": true,
+      "text": "请求配置"
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "P7WorkbenchStack",
+      "x": 16,
+      "y": 91,
+      "w": 710,
+      "h": 364,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "P7WorkbenchBody",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7WorkbenchMain",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "LinkBar",
+      "objectName": "P7LinkBar",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7LinkDot",
+      "x": 9,
+      "y": 12,
+      "w": 6,
+      "h": 6,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7LinkState",
+      "x": 23,
+      "y": 4,
+      "w": 33,
+      "h": 22,
+      "visible": false,
+      "text": "未连接"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7LinkEndpoint",
+      "x": 64,
+      "y": 4,
+      "w": 448,
+      "h": 22,
+      "visible": false,
+      "text": "127.0.0.1:502"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7LinkParams",
+      "x": 520,
+      "y": 4,
+      "w": 50,
+      "h": 22,
+      "visible": false,
+      "text": "Modbus TCP"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7LinkMetrics",
+      "x": 578,
+      "y": 4,
+      "w": 53,
+      "h": 22,
+      "visible": false,
+      "text": "事务 0x0001"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7LinkAction",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "PageTabs",
+      "objectName": "P7PageTabs",
+      "x": 0,
+      "y": 40,
+      "w": 640,
+      "h": 440,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTabWidget",
+      "objectName": "P7PageTabWidget",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 440,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "qt_tabwidget_stackedwidget",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "P7PageTab_2",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 6,
+      "w": 640,
+      "h": 474,
+      "visible": false,
+      "text": "回放：空闲。"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "P7PageTab_1",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "FormDrawer",
+      "objectName": "P7FormDrawer",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormTitle",
+      "x": 12,
+      "y": 10,
+      "w": 48,
+      "h": 21,
+      "visible": false,
+      "text": "请求组装"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormSubtitle",
+      "x": 68,
+      "y": 10,
+      "w": 531,
+      "h": 21,
+      "visible": false,
+      "text": "事务 / 从站 / 功能 / 起始 / 数量 / 超时"
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "P7FormClose",
+      "x": 607,
+      "y": 10,
+      "w": 21,
+      "h": 21,
+      "visible": false,
+      "text": "×"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7FormCancel",
+      "x": 526,
+      "y": 445,
+      "w": 48,
+      "h": 25,
+      "visible": false,
+      "text": "取消"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7FormSave",
+      "x": 580,
+      "y": 445,
+      "w": 48,
+      "h": 25,
+      "visible": false,
+      "text": "保存"
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7FormField",
+      "x": 12,
+      "y": 38,
+      "w": 199,
+      "h": 197,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormLabel",
+      "x": 0,
+      "y": 0,
+      "w": 199,
+      "h": 162,
+      "visible": false,
+      "text": "事务号"
+    },
+    {
+      "class": "QLineEdit",
+      "objectName": "qt_spinbox_lineedit",
+      "x": 9,
+      "y": 6,
+      "w": 167,
+      "h": 21,
+      "visible": false,
+      "text": "1"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormError",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7FormField",
+      "x": 221,
+      "y": 38,
+      "w": 198,
+      "h": 197,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormLabel",
+      "x": 0,
+      "y": 0,
+      "w": 198,
+      "h": 162,
+      "visible": false,
+      "text": "从站地址"
+    },
+    {
+      "class": "QLineEdit",
+      "objectName": "qt_spinbox_lineedit",
+      "x": 9,
+      "y": 6,
+      "w": 166,
+      "h": 21,
+      "visible": false,
+      "text": "1"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormError",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7FormField",
+      "x": 429,
+      "y": 38,
+      "w": 199,
+      "h": 197,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormLabel",
+      "x": 0,
+      "y": 0,
+      "w": 199,
+      "h": 165,
+      "visible": false,
+      "text": "功能码"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormError",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7FormField",
+      "x": 12,
+      "y": 241,
+      "w": 199,
+      "h": 197,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormLabel",
+      "x": 0,
+      "y": 0,
+      "w": 199,
+      "h": 162,
+      "visible": false,
+      "text": "起始地址"
+    },
+    {
+      "class": "QLineEdit",
+      "objectName": "qt_spinbox_lineedit",
+      "x": 9,
+      "y": 6,
+      "w": 167,
+      "h": 21,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormError",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7FormField",
+      "x": 221,
+      "y": 241,
+      "w": 198,
+      "h": 197,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormLabel",
+      "x": 0,
+      "y": 0,
+      "w": 198,
+      "h": 162,
+      "visible": false,
+      "text": "数量"
+    },
+    {
+      "class": "QLineEdit",
+      "objectName": "qt_spinbox_lineedit",
+      "x": 9,
+      "y": 6,
+      "w": 166,
+      "h": 21,
+      "visible": false,
+      "text": "2"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormError",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7FormField",
+      "x": 429,
+      "y": 241,
+      "w": 199,
+      "h": 197,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormLabel",
+      "x": 0,
+      "y": 0,
+      "w": 199,
+      "h": 165,
+      "visible": false,
+      "text": "操作"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7FormError",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 0,
+      "y": 6,
+      "w": 640,
+      "h": 378,
+      "visible": false,
+      "text": "请求历史"
+    },
+    {
+      "class": "RecordTable",
+      "objectName": "P7RecordTableHost",
+      "x": 0,
+      "y": 392,
+      "w": 640,
+      "h": 88,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "P7RecordStack",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 88,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTableView",
+      "objectName": "P7RecordTable",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 30,
+      "w": 638,
+      "h": 449,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 449,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 638,
+      "h": 29,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 88,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 17,
+      "w": 606,
+      "h": 10,
+      "visible": false,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 32,
+      "w": 606,
+      "h": 19,
+      "visible": false,
+      "text": "暂无记录"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 56,
+      "w": 606,
+      "h": 15,
+      "visible": false,
+      "text": "连接链路或开始一次会话后，记录会出现在这里。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "P7PageTab_0",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 0,
+      "y": 17,
+      "w": 100,
+      "h": 3,
+      "visible": false,
+      "text": "响应寄存器"
+    },
+    {
+      "class": "RecordTable",
+      "objectName": "P7RecordTableHost",
+      "x": 0,
+      "y": 28,
+      "w": 100,
+      "h": 2,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "P7RecordStack",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 2,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTableView",
+      "objectName": "P7RecordTable",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 30,
+      "w": 638,
+      "h": 449,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 449,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 638,
+      "h": 29,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 2,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 11,
+      "w": 66,
+      "h": 0,
+      "visible": false,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 10,
+      "w": 66,
+      "h": 0,
+      "visible": false,
+      "text": "暂无寄存器点位"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 9,
+      "w": 66,
+      "h": 0,
+      "visible": false,
+      "text": "在请求配置中保存点位，或发送一次请求后查看响应。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTabBar",
+      "objectName": "qt_tabwidget_tabbar",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollLeftButton",
+      "x": 69,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollRightButton",
+      "x": 84,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7WorkbenchSide",
+      "x": 340,
+      "y": 0,
+      "w": 300,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 0,
+      "y": 0,
+      "w": 710,
+      "h": 364,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 140,
+      "w": 676,
+      "h": 10,
+      "visible": true,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 155,
+      "w": 676,
+      "h": 20,
+      "visible": true,
+      "text": "还没有连接 TCP 目标"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 180,
+      "w": 676,
+      "h": 15,
+      "visible": true,
+      "text": "连接 TCP 客户端后即可组装并发送 Modbus TCP 请求；MBAP 头保留原始字节。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 17,
+      "y": 200,
+      "w": 70,
+      "h": 25,
+      "visible": true,
+      "text": "请求配置"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 93,
+      "y": 200,
+      "w": 46,
+      "h": 25,
+      "visible": true,
+      "text": "刷新"
+    },
+    {
+      "class": "EvidenceStrip",
+      "objectName": "P7EvidenceStrip",
+      "x": 16,
+      "y": 463,
+      "w": 710,
+      "h": 20,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceCount",
+      "x": 8,
+      "y": 5,
+      "w": 22,
+      "h": 11,
+      "visible": true,
+      "text": "0 条"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceRender",
+      "x": 37,
+      "y": 5,
+      "w": 5,
+      "h": 11,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceSampling",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceRetention",
+      "x": 49,
+      "y": 5,
+      "w": 114,
+      "h": 11,
+      "visible": true,
+      "text": "原始字节保留 24h / 500MB"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceErrors",
+      "x": 170,
+      "y": 5,
+      "w": 28,
+      "h": 11,
+      "visible": true,
+      "text": "异常 0"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceNote",
+      "x": 205,
+      "y": 5,
+      "w": 497,
+      "h": 11,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 586,
+      "w": 880,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    }
+  ],
+  "shot": "design/p8/verify/pages/modbus_tcp_lab-dark-1280x800.png",
+  "timestamp": "2026-12-01T04:14:56.510630+00:00"
+}

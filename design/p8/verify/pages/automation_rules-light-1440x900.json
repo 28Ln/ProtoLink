@@ -1,0 +1,715 @@
+{
+  "page": "automation_rules",
+  "theme": "light",
+  "size": "1440x900",
+  "window": [
+    1440,
+    900
+  ],
+  "rail_width": 300,
+  "panel_visible": true,
+  "panel_geometry": [
+    0,
+    0,
+    880,
+    595
+  ],
+  "tabs": [
+    {
+      "objectName": "AutomationRulesTabs",
+      "count": 2,
+      "labels": [
+        "规则编辑",
+        "运行安全"
+      ],
+      "current": 0,
+      "visible": false
+    },
+    {
+      "objectName": "AutomationActionTabs",
+      "count": 3,
+      "labels": [
+        "回放计划",
+        "设备扫描",
+        "自动响应"
+      ],
+      "current": 0,
+      "visible": false
+    }
+  ],
+  "h_overflow": false,
+  "widgets": [
+    {
+      "class": "QScrollArea",
+      "objectName": "PanelScrollArea",
+      "x": 0,
+      "y": 0,
+      "w": 880,
+      "h": 595,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 871,
+      "h": 595,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "WorkbenchPage",
+      "objectName": "P7WorkbenchPage",
+      "x": 0,
+      "y": 0,
+      "w": 871,
+      "h": 659,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "PageHeader",
+      "objectName": "P7PageHeader",
+      "x": 16,
+      "y": 10,
+      "w": 839,
+      "h": 73,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageEyebrow",
+      "x": 13,
+      "y": 9,
+      "w": 772,
+      "h": 10,
+      "visible": true,
+      "text": "工具 · 自动化规则"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageTitle",
+      "x": 13,
+      "y": 21,
+      "w": 95,
+      "h": 26,
+      "visible": true,
+      "text": "自动化规则"
+    },
+    {
+      "class": "StateChip",
+      "objectName": "StateChip",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageSubtitle",
+      "x": 13,
+      "y": 49,
+      "w": 772,
+      "h": 15,
+      "visible": true,
+      "text": "左侧规则列表 → 中间编辑器 → 右侧运行日志；受控自动化，仅在明确停止/禁用边界内开放。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "HelpButton",
+      "x": 797,
+      "y": 21,
+      "w": 29,
+      "h": 30,
+      "visible": true,
+      "text": "?"
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "P7WorkbenchStack",
+      "x": 16,
+      "y": 91,
+      "w": 839,
+      "h": 556,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "P7WorkbenchBody",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7WorkbenchMain",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 15,
+      "visible": false,
+      "text": "规则数: 0    运行次数: 0    扫描任务: 0"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 17,
+      "w": 640,
+      "h": 15,
+      "visible": false,
+      "text": "配置文件: C:\\Users\\Administrator\\Desktop\\ProtoLink\\design\\p8\\verify\\pages\\_ws\\workspace\\profiles\\automation_rules.json"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 34,
+      "w": 640,
+      "h": 15,
+      "visible": false,
+      "text": "受控自动化，仅在明确的停止/禁用边界内开放，避免未授权扩展。"
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 0,
+      "w": 190,
+      "h": 421,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 11,
+      "y": 9,
+      "w": 168,
+      "h": 19,
+      "visible": false,
+      "text": "自动化规则"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 11,
+      "y": 32,
+      "w": 168,
+      "h": 19,
+      "visible": false,
+      "text": "规则列表"
+    },
+    {
+      "class": "QListWidget",
+      "objectName": "AutomationRuleList",
+      "x": 11,
+      "y": 55,
+      "w": 168,
+      "h": 357,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 166,
+      "h": 355,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTabWidget",
+      "objectName": "AutomationRulesTabs",
+      "x": 0,
+      "y": 0,
+      "w": 440,
+      "h": 400,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "qt_tabwidget_stackedwidget",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 19,
+      "y": 19,
+      "w": 602,
+      "h": 328,
+      "visible": false,
+      "text": "自动化运行安全"
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 2,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 15,
+      "y": 15,
+      "w": 70,
+      "h": 0,
+      "visible": false,
+      "text": "规则入口"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 15,
+      "y": 12,
+      "w": 70,
+      "h": 0,
+      "visible": false,
+      "text": "先选规则，再编辑名称和动作类型，避免所有字段同时堆在一张长表单里。"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 14,
+      "w": 100,
+      "h": 2,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 15,
+      "y": 15,
+      "w": 70,
+      "h": 0,
+      "visible": false,
+      "text": "动作配置"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 15,
+      "y": 12,
+      "w": 70,
+      "h": 0,
+      "visible": false,
+      "text": "将回放、扫描和自动响应拆成独立页签，降低中文标签挤压与纵向堆叠。"
+    },
+    {
+      "class": "QTabWidget",
+      "objectName": "AutomationActionTabs",
+      "x": 15,
+      "y": 9,
+      "w": 70,
+      "h": 0,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "qt_tabwidget_stackedwidget",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 15,
+      "visible": false,
+      "text": "当前操作：禁用自动响应。"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLineEdit",
+      "objectName": "qt_spinbox_lineedit",
+      "x": 9,
+      "y": 6,
+      "w": 185,
+      "h": 21,
+      "visible": false,
+      "text": "1"
+    },
+    {
+      "class": "QLineEdit",
+      "objectName": "qt_spinbox_lineedit",
+      "x": 9,
+      "y": 6,
+      "w": 185,
+      "h": 21,
+      "visible": false,
+      "text": "16"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTabBar",
+      "objectName": "qt_tabwidget_tabbar",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollLeftButton",
+      "x": 69,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollRightButton",
+      "x": 84,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 28,
+      "w": 100,
+      "h": 2,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 15,
+      "y": 15,
+      "w": 70,
+      "h": 0,
+      "visible": false,
+      "text": "执行控制"
+    },
+    {
+      "class": "QTabBar",
+      "objectName": "qt_tabwidget_tabbar",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollLeftButton",
+      "x": 69,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollRightButton",
+      "x": 84,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 406,
+      "w": 440,
+      "h": 15,
+      "visible": false,
+      "text": "等待操作"
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7WorkbenchSide",
+      "x": 340,
+      "y": 0,
+      "w": 300,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 0,
+      "y": 0,
+      "w": 839,
+      "h": 556,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 236,
+      "w": 805,
+      "h": 10,
+      "visible": true,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 251,
+      "w": 805,
+      "h": 20,
+      "visible": true,
+      "text": "还没有自动化规则"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 276,
+      "w": 805,
+      "h": 15,
+      "visible": true,
+      "text": "在中间编辑器填写名称与动作后保存；运行日志会显示在右栏。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 17,
+      "y": 296,
+      "w": 70,
+      "h": 25,
+      "visible": true,
+      "text": "规则编辑"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 93,
+      "y": 296,
+      "w": 70,
+      "h": 25,
+      "visible": true,
+      "text": "重新加载"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 586,
+      "w": 871,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 871,
+      "y": 0,
+      "w": 9,
+      "h": 595,
+      "visible": true,
+      "text": ""
+    }
+  ],
+  "shot": "design/p8/verify/pages/automation_rules-light-1440x900.png",
+  "timestamp": "2026-12-01T04:15:15.256748+00:00"
+}

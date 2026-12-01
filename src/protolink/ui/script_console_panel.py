@@ -17,7 +17,7 @@ from PySide6.QtWidgets import (
 from protolink.application.script_console_service import ScriptConsoleService, ScriptConsoleSnapshot
 from protolink.core.script_host import ScriptLanguage
 from protolink.ui.text import READY_TEXT, script_language_text
-from protolink.ui.widgets.p7_primitives import DetailPane, EvidenceStrip, WorkbenchPage
+from protolink.ui.widgets.p7_primitives import DetailPane, EvidenceStrip, PageTabs, WorkbenchPage
 
 _TEMPLATES = (
     ("回声", "result = payload"),
@@ -94,11 +94,14 @@ class ScriptConsolePanel(QWidget):
         cl.addWidget(self.run_button)
         self.page.add_main(controls, 0)
 
-        # body: left templates + center editor/output
-        body = QWidget()
-        body_layout = QHBoxLayout(body)
-        body_layout.setContentsMargins(0, 0, 0, 0)
-        body_layout.setSpacing(10)
+        self.tabs = PageTabs(("编辑器", "输出", "错误证据"))
+        self.page.add_main(self.tabs, 1)
+
+        # editor tab: templates + code
+        editor = QWidget()
+        editor_layout = QHBoxLayout(editor)
+        editor_layout.setContentsMargins(0, 0, 0, 0)
+        editor_layout.setSpacing(10)
 
         left = QFrame()
         left.setObjectName("Panel")
@@ -119,27 +122,33 @@ class ScriptConsolePanel(QWidget):
         ll.addWidget(lt)
         ll.addWidget(self.template_list, 1)
 
-        center = QWidget()
-        center_layout = QVBoxLayout(center)
-        center_layout.setContentsMargins(0, 0, 0, 0)
-        center_layout.setSpacing(4)
+        code_column = QWidget()
+        code_layout = QVBoxLayout(code_column)
+        code_layout.setContentsMargins(0, 0, 0, 0)
+        code_layout.setSpacing(4)
         code_title = QLabel("脚本")
         code_title.setObjectName("SectionTitle")
         self.code_input = QTextEdit()
         self.code_input.textChanged.connect(self._on_code_changed)
+        code_layout.addWidget(code_title)
+        code_layout.addWidget(self.code_input, 1)
+
+        editor_layout.addWidget(left, 0)
+        editor_layout.addWidget(code_column, 1)
+        self.tabs.add_tab("编辑器", editor, stretch=1)
+
+        # output tab
+        output = QWidget()
+        output_layout = QVBoxLayout(output)
+        output_layout.setContentsMargins(0, 0, 0, 0)
+        output_layout.setSpacing(4)
         out_title = QLabel("输出")
         out_title.setObjectName("SectionTitle")
         self.output_text = QTextEdit()
         self.output_text.setReadOnly(True)
-        self.output_text.setMaximumHeight(150)
-        center_layout.addWidget(code_title)
-        center_layout.addWidget(self.code_input, 1)
-        center_layout.addWidget(out_title)
-        center_layout.addWidget(self.output_text, 0)
-
-        body_layout.addWidget(left, 0)
-        body_layout.addWidget(center, 1)
-        self.page.add_main(body, 1)
+        output_layout.addWidget(out_title)
+        output_layout.addWidget(self.output_text, 1)
+        self.tabs.add_tab("输出", output, stretch=1)
 
         # compat labels (result / script file / error)
         self.result_label = QLabel()
@@ -149,8 +158,18 @@ class ScriptConsolePanel(QWidget):
         self.error_label = QLabel()
         self.error_label.setObjectName("MetaLabel")
         self.error_label.setWordWrap(True)
-        self.page.add_main(self.result_label, 0)
-        self.page.add_main(self.error_label, 0)
+        error_panel = QWidget()
+        error_layout = QVBoxLayout(error_panel)
+        error_layout.setContentsMargins(0, 0, 0, 0)
+        error_layout.setSpacing(4)
+        error_title = QLabel("错误证据")
+        error_title.setObjectName("SectionTitle")
+        error_layout.addWidget(error_title)
+        error_layout.addWidget(self.result_label)
+        error_layout.addWidget(self.script_file_label)
+        error_layout.addWidget(self.error_label)
+        error_layout.addStretch(1)
+        self.tabs.add_tab("错误证据", error_panel, stretch=1)
 
         self.evidence = EvidenceStrip()
         self.page.set_evidence(self.evidence)

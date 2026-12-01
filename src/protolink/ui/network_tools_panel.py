@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from PySide6.QtWidgets import (
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -15,7 +19,7 @@ from PySide6.QtWidgets import (
 
 from protolink.application.network_tools_service import NetworkToolsService, NetworkToolsSnapshot
 from protolink.ui.text import READY_TEXT
-from protolink.ui.widgets.p7_primitives import DetailPane, PageHeader
+from protolink.ui.widgets.p7_primitives import DetailPane, PageHeader, PageTabs
 
 
 class NetworkToolsPanel(QWidget):
@@ -47,6 +51,9 @@ class NetworkToolsPanel(QWidget):
         help_button.setObjectName("HelpButton")
         self.header.add_action("刷新本地", tooltip="刷新本地网络信息", callback=self.service.refresh_local_info)
         outer.addWidget(self.header)
+
+        self.tabs = PageTabs(("诊断", "结果", "导出"))
+        outer.addWidget(self.tabs, 1)
 
         # compat labels
         self.status_label = QLabel()
@@ -135,7 +142,47 @@ class NetworkToolsPanel(QWidget):
 
         body_layout.addWidget(left, 0)
         body_layout.addWidget(center, 1)
-        outer.addWidget(body, 1)
+        self.tabs.add_tab("诊断", body, stretch=1)
+
+        self.result_view = QTextEdit()
+        self.result_view.setObjectName("NetworkResultView")
+        self.result_view.setReadOnly(True)
+        result_panel = QWidget()
+        result_layout = QVBoxLayout(result_panel)
+        result_layout.setContentsMargins(0, 0, 0, 0)
+        result_layout.setSpacing(4)
+        result_title = QLabel("只读结果快照")
+        result_title.setObjectName("SectionTitle")
+        result_layout.addWidget(result_title)
+        result_layout.addWidget(self.result_view, 1)
+        self.tabs.add_tab("结果", result_panel, stretch=1)
+
+        export_panel = QFrame()
+        export_panel.setObjectName("Panel")
+        export_layout = QVBoxLayout(export_panel)
+        export_layout.setContentsMargins(12, 10, 12, 10)
+        export_layout.setSpacing(6)
+        export_title = QLabel("导出诊断证据")
+        export_title.setObjectName("SectionTitle")
+        export_hint = QLabel("导出当前本地信息、解析结果与 TCP 探测摘要；不包含凭据，不写远端。")
+        export_hint.setObjectName("MetaLabel")
+        export_hint.setWordWrap(True)
+        export_actions = QHBoxLayout()
+        export_actions.setContentsMargins(0, 0, 0, 0)
+        export_actions.setSpacing(6)
+        self.export_button = QPushButton("导出 JSON")
+        self.export_button.clicked.connect(self._export_diagnostics)
+        export_actions.addWidget(self.export_button)
+        export_actions.addStretch(1)
+        self.export_log = QLabel("尚未导出。")
+        self.export_log.setObjectName("MetaLabel")
+        self.export_log.setWordWrap(True)
+        export_layout.addWidget(export_title)
+        export_layout.addWidget(export_hint)
+        export_layout.addLayout(export_actions)
+        export_layout.addWidget(self.export_log)
+        export_layout.addStretch(1)
+        self.tabs.add_tab("导出", export_panel, stretch=1)
 
         self.error_label = QLabel()
         self.error_label.setObjectName("MetaLabel")
@@ -174,6 +221,30 @@ class NetworkToolsPanel(QWidget):
         if hasattr(window, "toggle_help_drawer"):
             window.toggle_help_drawer()
 
+    def _export_diagnostics(self) -> None:
+        snapshot = self.service.snapshot
+        path, _ = QFileDialog.getSaveFileName(
+            self, "导出网络诊断", str(Path.home() / "protolink-network-diagnostics.json"), "JSON (*.json)"
+        )
+        if not path:
+            return
+        payload = {
+            "target_host": snapshot.target_host,
+            "target_port": snapshot.target_port,
+            "local_hostname": snapshot.local_hostname,
+            "local_ip_addresses": list(snapshot.local_ip_addresses),
+            "resolved_ip_addresses": list(snapshot.resolved_ip_addresses),
+            "tcp_probe_summary": snapshot.tcp_probe_summary,
+            "execution_count": snapshot.execution_count,
+            "last_error": snapshot.last_error,
+        }
+        try:
+            Path(path).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        except OSError as error:
+            self.export_log.setText(f"导出失败：{error}")
+            return
+        self.export_log.setText(f"已导出诊断证据到 {path}")
+
     def refresh(self, snapshot: NetworkToolsSnapshot) -> None:
         self._syncing = True
         try:
@@ -188,6 +259,19 @@ class NetworkToolsPanel(QWidget):
         self.resolve_text.setPlainText("\n".join(snapshot.resolved_ip_addresses))
         self.probe_label.setText(snapshot.tcp_probe_summary or "-")
         self.error_label.setText(snapshot.last_error or READY_TEXT)
+        self.result_view.setPlainText(
+            "\n".join(
+                [
+                    f"主机: {snapshot.local_hostname or '-'}",
+                    f"本地地址: {', '.join(snapshot.local_ip_addresses) or '-'}",
+                    f"目标: {snapshot.target_host or '-'}:{snapshot.target_port}",
+                    f"解析地址: {', '.join(snapshot.resolved_ip_addresses) or '-'}",
+                    f"TCP 探测: {snapshot.tcp_probe_summary or '-'}",
+                    f"执行次数: {snapshot.execution_count}",
+                    f"错误: {snapshot.last_error or '无'}",
+                ]
+            )
+        )
         self._refresh_action_state(snapshot)
         self.risk_detail.set_detail(
             title="诊断结果",

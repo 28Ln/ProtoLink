@@ -41,6 +41,7 @@ from protolink.ui.widgets.p7_primitives import (
     EvidenceStrip,
     FormDrawer,
     LinkBar,
+    PageTabs,
     RecordTable,
     WorkbenchPage,
 )
@@ -146,6 +147,9 @@ class ModbusRtuLabPanel(QWidget):
         self.link_bar = LinkBar()
         self.page.add_main(self.link_bar, 0)
 
+        self.tabs = PageTabs(("响应寄存器", "请求历史", "帧证据"))
+        self.page.add_main(self.tabs, 1)
+
         # request assembly (FormDrawer) --------------------------------------
         self.request_drawer = FormDrawer()
         self.request_drawer.set_title("请求组装", "从站 / 功能码 / 起始 / 数量 / 超时 · 3 列")
@@ -177,7 +181,7 @@ class ModbusRtuLabPanel(QWidget):
         self.request_drawer.add_field("timeout", "响应超时", self.timeout_spin)
         self.request_drawer.add_field("send", "操作", self.send_request_button)
         self.request_drawer.setVisible(False)
-        self.page.add_main(self.request_drawer, 0)
+        self.tabs.add_tab("请求历史", self.request_drawer, stretch=0)
 
         # register point settings + preview row ------------------------------
         self.point_name_input = QLineEdit()
@@ -208,12 +212,12 @@ class ModbusRtuLabPanel(QWidget):
         point_layout.addWidget(QLabel("偏移"))
         point_layout.addWidget(self.offset_input)
         point_layout.addWidget(self.apply_point_button)
-        self.page.add_main(self.point_row, 0)
+        self.tabs.add_tab("响应寄存器", self.point_row, stretch=0)
 
         # response / register table -----------------------------------------
         resp_title = QLabel("响应寄存器")
         resp_title.setObjectName("SectionTitle")
-        self.page.add_main(resp_title, 0)
+        self.tabs.add_tab("响应寄存器", resp_title, stretch=0)
         self.response_table = RecordTable()
         self.response_table.set_columns(
             [
@@ -225,19 +229,19 @@ class ModbusRtuLabPanel(QWidget):
             ]
         )
         self.response_table.record_selected.connect(self._on_register_selected)
-        self.page.add_main(self.response_table, 1)
+        self.tabs.add_tab("响应寄存器", self.response_table, stretch=1)
 
         # request history ----------------------------------------------------
         hist_title = QLabel("请求历史")
         hist_title.setObjectName("SectionTitle")
-        self.page.add_main(hist_title, 0)
+        self.tabs.add_tab("请求历史", hist_title, stretch=0)
         self.history_table = RecordTable()
         self.history_table.set_columns(
             [{"key": "time", "label": "时间", "width": 92}, {"key": "request", "label": "请求字节"}]
         )
         self.history_table.setFixedHeight(88)
         self._history_rows: list[dict] = []
-        self.page.add_main(self.history_table, 0)
+        self.tabs.add_tab("请求历史", self.history_table, stretch=0)
 
         # hidden legacy preview widgets (compat: keep .toPlainText() working) -
         from PySide6.QtWidgets import QTextEdit
@@ -280,8 +284,8 @@ class ModbusRtuLabPanel(QWidget):
         rc.addWidget(self.run_replay_button)
         rc.addWidget(self.export_capture_bundle_button)
         self.replay_controls.hide()
-        self.page.add_main(self.replay_controls, 0)
-        self.page.add_main(self.replay_status_label, 0)
+        self.tabs.add_tab("帧证据", self.replay_controls, stretch=0)
+        self.tabs.add_tab("帧证据", self.replay_status_label, stretch=0)
 
         self.evidence = EvidenceStrip()
         self.page.set_evidence(self.evidence)
@@ -315,6 +319,8 @@ class ModbusRtuLabPanel(QWidget):
         visible = not self.request_drawer.isVisible()
         self.request_drawer.setVisible(visible)
         self.replay_controls.setVisible(visible)
+        if visible:
+            self.tabs.set_current("请求历史")
 
     # ------------------------------------------------------------- state hooks
     def _apply_state(self, snapshot: SerialSessionSnapshot) -> None:

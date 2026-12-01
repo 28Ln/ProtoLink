@@ -29,18 +29,24 @@ from protolink.ui.main_window import ProtoLinkMainWindow  # noqa: E402
 
 # Pages whose tab strip has not landed yet, with the concrete reason.
 PENDING_PAGES = {
-    "dashboard": "context stack owns recent-sessions/module-health, not a page tab strip",
-    "serial_studio": "v9 baseline page; migration tracked separately",
-    "modbus_rtu_lab": "request/response/history tabs not yet split out",
-    "modbus_tcp_lab": "request/transaction/history tabs not yet split out",
-    "register_monitor": "point table / byte order / import-export not yet split out",
-
-    "script_console": "editor/output/error tabs not yet split out",
-    "data_tools": "encoding/checksum/json tabs not yet split out",
-    "network_tools": "diagnostics/result/export tabs not yet split out",
 }
 
-TABBED_PAGES = ("tcp_client", "tcp_server", "udp_lab", "mqtt_client", "mqtt_server", "event_waveform")
+TABBED_PAGES = (
+    "dashboard",
+    "serial_studio",
+    "tcp_client",
+    "tcp_server",
+    "udp_lab",
+    "mqtt_client",
+    "mqtt_server",
+    "modbus_rtu_lab",
+    "modbus_tcp_lab",
+    "register_monitor",
+    "script_console",
+    "event_waveform",
+    "data_tools",
+    "network_tools",
+)
 
 
 @pytest.fixture(scope="module")
@@ -53,12 +59,20 @@ def qapp() -> QApplication:
 
 def _panel(window: ProtoLinkMainWindow, key: str) -> QWidget:
     return getattr(window, {
+        "dashboard": "dashboard_panel",
+        "serial_studio": "serial_panel",
         "tcp_client": "tcp_client_panel",
         "tcp_server": "tcp_server_panel",
         "udp_lab": "udp_panel",
         "mqtt_client": "mqtt_client_panel",
         "mqtt_server": "mqtt_server_panel",
+        "modbus_rtu_lab": "modbus_rtu_panel",
+        "modbus_tcp_lab": "modbus_tcp_panel",
+        "register_monitor": "register_monitor_panel",
+        "script_console": "script_console_panel",
         "event_waveform": "event_waveform_panel",
+        "data_tools": "data_tools_panel",
+        "network_tools": "network_tools_panel",
     }[key])
 
 

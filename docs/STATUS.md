@@ -1,7 +1,7 @@
 # ProtoLink Status
 
 > **单一状态入口。** 其他文档只引用本文件，不复述版本/进度/测试基线数字。
-> 最后更新：2026-12-01（P8 原型 v2 轮）
+> 最后更新：2026-12-01（P8 生产接管轮：16 页 Tab、事件波形、生产矩阵）
 > 维护者：交付负责人（本文件为唯一真值；任何冲突以本文件为准并回改其他文档）
 
 ## 1. 版本与基线
@@ -12,7 +12,7 @@
 | Python | 3.11–3.13（本机 3.13.18，`.venv`） |
 | UI | PySide6 6.8.3 |
 | 分支 | `main` |
-| 测试基线 | **468 passed, 0 failed, 0 skipped**（封板 `v9-sealed-a` 时为 464；审计轮 +4 回归测试） |
+| 测试基线 | **541 passed, 1 skipped, 0 failed**（2026-12-01 接管复跑；跳过项为环境依赖，不是失败） |
 | 测试命令 | `.\.venv\Scripts\python.exe -m pytest -q` |
 | 编译门禁 | `.\.venv\Scripts\python.exe -m compileall -q src` → OK |
 | 工作区 | 封板轮清理后干净（旧世代截图由 `.gitignore` 覆盖，不入库） |
@@ -21,15 +21,17 @@
 
 | 轨道 | 进度 | 口径 |
 |---|---|---|
-| 核心工程基线 | 已收敛 | `PL-012` 交付基线、`PL-013` 瘦身硬化已闭；测试 468 全绿 |
+| 核心工程基线 | 已收敛 | `PL-012` 交付基线、`PL-013` 瘦身硬化已闭；测试 541 全绿（1 环境跳过） |
 | 原生安装器 `PL-014` | 构建链就绪，签名未上 | scaffold / toolchain / MSI build / signature verify CLI 齐；正式签名发布 lane 未完成（依赖企业证书，非代码阻塞） |
 | 串口 v9 生产改造 | 18/18 | 17 已完成 + 1 模拟完成（P6-02 加速长跑，见 `simulation-ledger.md`） |
 | P7 统一 14 页改造 | 19/19 | 全产品 15 页均迁移到 A/B/C/D 母版 |
 | P8 逐页原型 | 16/16 页 | Set A 每页含壳层/页头/3 个真实 Tab/链路条/主区/右栏/证据条/Dock；6 状态、完整弹框/抽屉/侧边栏、四尺寸；16 页含事件波形提案 |
+| P8 生产页面 | 16/16 页 | `event_waveform` 已接入 catalog/主窗口；16 页均有页内真实 Tab（B 族 5 页、A 族 dashboard、C 族 3 页、D 族 5 页、W 族 1 页） |
+| P8 生产验证 | 96 组合 + 36 波形 | `design/p8/verify/pages/` 96 张（16×2×3），0 失败、17 条 1180 横向溢出警告；`waveform/` 36 张全 PASS |
 | P8 视觉方向 | 3/3 套 | Set B 工业仪表 / Set C 工程手册 / Set D 指挥中心，各为 16 页换肤（由 Set A 生成） |
 | P8 原型自动审计 | 236 布局 + 119 交互 | `audit_layout.py` 236/236 PASS；`audit_interactions.py` 119/119 PASS；0 横向溢出 |
-| P8 像素级 1:1 | 未开始 | 结构 1:1 已完成；像素门需 Qt 控件树几何采集，任务书见 `design/p8/CLAUDE-CODE-PROMPT.md` |
-| 全产品页面深度覆盖 | 15/15 | 15 个 catalog 模块全部有独立页面 |
+| P8 像素级 1:1 | 未完成 | 结构 1:1 与生产几何基线已交；逐页 ≤2px / ΔE≤2 / 结构 ≥0.90 diff 未做 |
+| 全产品页面深度覆盖 | 16/16 | 16 个 catalog 模块（含 `event_waveform`）全部有独立页面 |
 | 本轮封板 + 取证审计 | 阶段一 100%；阶段二主体完成 | 详见 `audit/AUDIT-REPORT.md`、`docs/seal/GOAL.md` |
 
 ## 3. 未完成事项（真实清单）
@@ -40,7 +42,8 @@
 | P0 | 保持 CI / 文档 / 交付脚本同一真值 | 本轮进行中（本文件建立即为此） |
 | P1 | 签名/时间戳受控流程定义 | 未完成（见 `docs/NATIVE_INSTALLER_PLAN.md`） |
 | P1 | 扩展 Class B review / Class C 执行边界 | 部分；Class A runtime load 已入门禁 |
-| P1 | 原型像素级几何对齐 | 结构 1:1 已交（`design/p8/set-a/`）；逐页几何 ≤2px 门未开始 |
+| P1 | 原型像素级几何对齐 | 几何基线已采（`design/p8/verify/pages/`）；逐页 diff 未完成 |
+| P1 | 1180 宽度生产页横向溢出 | 17 个组合（B 族 5、Modbus 2、network、automation 等）在 1180×760 出现页面级横向滚动；1440/1280 为 0 |
 | P1 | 设置界面产品定义 | 产品只有 `active_workspace` / `recent_workspaces`；原型中为提案，未进代码 |
 | P1 | GUI 最后一轮视觉收口与产品化文案统一 | 进行中 |
 | P2 | P4-03「加载更早 5,000 条」 | **阻塞**：依赖原始证据落盘（见 `docs/P4-TABLE-QA.md`） |
@@ -55,10 +58,11 @@
 
 ## 5. 下一步
 
-1. 提交并推送 P8 原型 v2 资产（Set A 16 页 + B/C/D 三套 + 128 张页面截图 + 组件/边界截图 + 规范/清单/审计），保持 `main` 可追溯。
-2. 做 Qt 控件树几何采集（`QWidget.geometry` → JSON），按 `ALIGNMENT-PROTOCOL.md` 四道门校 Set A；先串口，再其余 15 页；事件波形先做数据层。
-3. 决定设置界面是否进入产品定义；把事件波形从“示例采集”切到真实 capture / event bus；补真实 50k 索引与取消机制。
-4. 继续阶段二剩余：保持测试 468 全绿，更新蓝图/台账，重试 push。
+1. 逐页做 Set A ↔ 生产 Qt 的几何 diff：以 `design/p8/verify/pages/*.json` 为基线，按 `ALIGNMENT-PROTOCOL.md` 四道门修到 ≤2px / ΔE≤2 / 结构 ≥0.90。
+2. 修 1180×760 的 17 个页面级横向溢出组合（优先 B 族、Modbus、network、automation），保持 1440/1280 为 0。
+3. 补 16 页 × 6 状态截图与断言；当前生产矩阵只覆盖 normal/default，`WorkbenchPage` 的空态会替换 Tab 主体，需决定空态是否保留 Tab 脚手架。
+4. 设置界面仍是产品 gap：先定义入口/字段/持久化；事件波形数据源已支持 capture/replay/example 标识，仍需接真实 capture 索引与 100k 压测。
+5. 保持测试 541 全绿；更新蓝图/台账；提交、推送、打 tag。
 
 ## 6. 相关入口
 

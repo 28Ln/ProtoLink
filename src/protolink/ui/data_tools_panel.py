@@ -13,8 +13,9 @@ from PySide6.QtWidgets import (
 )
 
 from protolink.application.data_tools_service import DataToolMode, DataToolsService, DataToolsSnapshot
+from protolink.core.data_tools import hex_modbus_crc16, pretty_json
 from protolink.ui.text import READY_TEXT
-from protolink.ui.widgets.p7_primitives import DetailPane, EmptyState, PageHeader
+from protolink.ui.widgets.p7_primitives import DetailPane, EmptyState, PageHeader, PageTabs
 
 _MODE_LABELS = (
     ("UTF-8 → 十六进制", DataToolMode.UTF8_TO_HEX),
@@ -54,6 +55,9 @@ class DataToolsPanel(QWidget):
         help_button = self.header.add_action("?", tooltip="打开帮助", callback=self._open_help)
         help_button.setObjectName("HelpButton")
         outer.addWidget(self.header)
+
+        self.tabs = PageTabs(("编码", "校验", "JSON"))
+        outer.addWidget(self.tabs, 1)
 
         # compat labels
         self.status_label = QLabel()
@@ -128,7 +132,29 @@ class DataToolsPanel(QWidget):
 
         body_layout.addWidget(left, 0)
         body_layout.addWidget(center, 1)
-        outer.addWidget(body, 1)
+        self.tabs.add_tab("编码", body, stretch=1)
+
+        self.checksum_input = QTextEdit()
+        self.checksum_input.setPlaceholderText("输入十六进制字节，例如 01 03 00 00 00 02")
+        self.checksum_output = QTextEdit()
+        self.checksum_output.setReadOnly(True)
+        self.checksum_button = QPushButton("计算 Modbus CRC16")
+        self.checksum_button.clicked.connect(self._run_checksum)
+        self.tabs.add_tab("校验", self._tool_panel(
+            "Modbus CRC16", "输入十六进制字节，输出 CRC 与完整帧；非法输入在下方错误条显示。",
+            self.checksum_input, self.checksum_button, self.checksum_output,
+        ), stretch=1)
+
+        self.json_input = QTextEdit()
+        self.json_input.setPlaceholderText('输入 JSON，例如 {"b":2,"a":1}')
+        self.json_output = QTextEdit()
+        self.json_output.setReadOnly(True)
+        self.json_button = QPushButton("美化 JSON")
+        self.json_button.clicked.connect(self._run_json)
+        self.tabs.add_tab("JSON", self._tool_panel(
+            "JSON 美化", "按 UTF-8 解析并缩进；解析失败保留原始错误，不修改输入。",
+            self.json_input, self.json_button, self.json_output,
+        ), stretch=1)
 
         self.error_label = QLabel()
         self.error_label.setObjectName("MetaLabel")
@@ -150,6 +176,45 @@ class DataToolsPanel(QWidget):
         ctx_layout.addWidget(self.state_view)
         ctx_layout.addStretch(1)
         self.context_widget = self.tools_context
+
+    def _tool_panel(
+        self,
+        title: str,
+        hint: str,
+        input_widget: QTextEdit,
+        action: QPushButton,
+        output_widget: QTextEdit,
+    ) -> QWidget:
+        panel = QWidget()
+        layout = QVBoxLayout(panel)
+        layout.setContentsMargins(0, 0, 0, 0)
+        layout.setSpacing(4)
+        title_label = QLabel(title)
+        title_label.setObjectName("SectionTitle")
+        hint_label = QLabel(hint)
+        hint_label.setObjectName("MetaLabel")
+        hint_label.setWordWrap(True)
+        output_title = QLabel("结果")
+        output_title.setObjectName("SectionTitle")
+        layout.addWidget(title_label)
+        layout.addWidget(hint_label)
+        layout.addWidget(input_widget, 1)
+        layout.addWidget(action, 0)
+        layout.addWidget(output_title)
+        layout.addWidget(output_widget, 1)
+        return panel
+
+    def _run_checksum(self) -> None:
+        try:
+            self.checksum_output.setPlainText(hex_modbus_crc16(self.checksum_input.toPlainText()))
+        except Exception as error:
+            self.checksum_output.setPlainText(f"{type(error).__name__}: {error}")
+
+    def _run_json(self) -> None:
+        try:
+            self.json_output.setPlainText(pretty_json(self.json_input.toPlainText()))
+        except Exception as error:
+            self.json_output.setPlainText(f"{type(error).__name__}: {error}")
 
     def _open_help(self) -> None:
         window = self.window()

@@ -1,0 +1,505 @@
+{
+  "page": "network_tools",
+  "theme": "light",
+  "size": "1280x800",
+  "window": [
+    1280,
+    800
+  ],
+  "rail_width": 278,
+  "panel_visible": true,
+  "panel_geometry": [
+    0,
+    0,
+    742,
+    495
+  ],
+  "tabs": [
+    {
+      "objectName": "P7PageTabWidget",
+      "count": 3,
+      "labels": [
+        "诊断",
+        "结果",
+        "导出"
+      ],
+      "current": 0,
+      "visible": true
+    }
+  ],
+  "h_overflow": false,
+  "widgets": [
+    {
+      "class": "QScrollArea",
+      "objectName": "PanelScrollArea",
+      "x": 0,
+      "y": 0,
+      "w": 742,
+      "h": 495,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 733,
+      "h": 495,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "PageHeader",
+      "objectName": "P7PageHeader",
+      "x": 16,
+      "y": 10,
+      "w": 701,
+      "h": 73,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageEyebrow",
+      "x": 13,
+      "y": 9,
+      "w": 564,
+      "h": 10,
+      "visible": true,
+      "text": "工具 · 网络诊断"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageTitle",
+      "x": 13,
+      "y": 21,
+      "w": 76,
+      "h": 26,
+      "visible": true,
+      "text": "网络诊断"
+    },
+    {
+      "class": "StateChip",
+      "objectName": "StateChip",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageSubtitle",
+      "x": 13,
+      "y": 49,
+      "w": 564,
+      "h": 15,
+      "visible": true,
+      "text": "只读诊断面板，禁止任何网络或系统写入操作。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "HelpButton",
+      "x": 589,
+      "y": 21,
+      "w": 29,
+      "h": 30,
+      "visible": true,
+      "text": "?"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7PageAction",
+      "x": 624,
+      "y": 24,
+      "w": 64,
+      "h": 25,
+      "visible": true,
+      "text": "刷新本地"
+    },
+    {
+      "class": "PageTabs",
+      "objectName": "P7PageTabs",
+      "x": 16,
+      "y": 91,
+      "w": 701,
+      "h": 526,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QTabWidget",
+      "objectName": "P7PageTabWidget",
+      "x": 0,
+      "y": 0,
+      "w": 701,
+      "h": 526,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "qt_tabwidget_stackedwidget",
+      "x": 1,
+      "y": 32,
+      "w": 699,
+      "h": 493,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "P7PageTab_2",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 6,
+      "w": 640,
+      "h": 474,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 13,
+      "y": 11,
+      "w": 614,
+      "h": 19,
+      "visible": false,
+      "text": "导出诊断证据"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 13,
+      "y": 36,
+      "w": 614,
+      "h": 15,
+      "visible": false,
+      "text": "导出当前本地信息、解析结果与 TCP 探测摘要；不包含凭据，不写远端。"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 13,
+      "y": 93,
+      "w": 614,
+      "h": 15,
+      "visible": false,
+      "text": "尚未导出。"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "P7PageTab_1",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 19,
+      "visible": false,
+      "text": "只读结果快照"
+    },
+    {
+      "class": "QTextEdit",
+      "objectName": "NetworkResultView",
+      "x": 0,
+      "y": 23,
+      "w": 640,
+      "h": 451,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 9,
+      "y": 9,
+      "w": 622,
+      "h": 433,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "P7PageTab_0",
+      "x": 0,
+      "y": 0,
+      "w": 699,
+      "h": 493,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 0,
+      "w": 170,
+      "h": 487,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 11,
+      "y": 9,
+      "w": 148,
+      "h": 19,
+      "visible": true,
+      "text": "网络诊断"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 11,
+      "y": 32,
+      "w": 148,
+      "h": 19,
+      "visible": true,
+      "text": "诊断项"
+    },
+    {
+      "class": "QListWidget",
+      "objectName": "NetworkDiagList",
+      "x": 11,
+      "y": 55,
+      "w": 148,
+      "h": 423,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 146,
+      "h": 421,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLineEdit",
+      "objectName": "qt_spinbox_lineedit",
+      "x": 9,
+      "y": 6,
+      "w": 43,
+      "h": 18,
+      "visible": true,
+      "text": "502"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 0,
+      "y": 34,
+      "w": 519,
+      "h": 19,
+      "visible": true,
+      "text": "本地信息"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 9,
+      "y": 9,
+      "w": 501,
+      "h": 174,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 9,
+      "y": 174,
+      "w": 496,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 505,
+      "y": 9,
+      "w": 9,
+      "h": 165,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 0,
+      "y": 253,
+      "w": 519,
+      "h": 19,
+      "visible": true,
+      "text": "解析结果"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 9,
+      "y": 9,
+      "w": 501,
+      "h": 174,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 505,
+      "y": 9,
+      "w": 9,
+      "h": 174,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 472,
+      "w": 519,
+      "h": 15,
+      "visible": true,
+      "text": "-"
+    },
+    {
+      "class": "QTabBar",
+      "objectName": "qt_tabwidget_tabbar",
+      "x": 0,
+      "y": 0,
+      "w": 701,
+      "h": 29,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollLeftButton",
+      "x": 69,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollRightButton",
+      "x": 84,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 16,
+      "y": 625,
+      "w": 701,
+      "h": 15,
+      "visible": true,
+      "text": "等待操作"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 586,
+      "w": 893,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 733,
+      "y": 0,
+      "w": 9,
+      "h": 495,
+      "visible": true,
+      "text": ""
+    }
+  ],
+  "shot": "design/p8/verify/pages/network_tools-light-1280x800.png",
+  "timestamp": "2026-12-01T04:15:18.887301+00:00"
+}

@@ -1,0 +1,1136 @@
+{
+  "page": "packet_inspector",
+  "theme": "dark",
+  "size": "1180x760",
+  "window": [
+    1180,
+    760
+  ],
+  "rail_width": 278,
+  "panel_visible": true,
+  "panel_geometry": [
+    0,
+    0,
+    642,
+    596
+  ],
+  "tabs": [
+    {
+      "objectName": "PacketConsoleTabs",
+      "count": 3,
+      "labels": [
+        "分析",
+        "构建",
+        "重放"
+      ],
+      "current": 0,
+      "visible": false
+    },
+    {
+      "objectName": "PacketConsoleInspectorTabs",
+      "count": 3,
+      "labels": [
+        "载荷",
+        "元数据",
+        "协议解析"
+      ],
+      "current": 0,
+      "visible": false
+    }
+  ],
+  "h_overflow": false,
+  "widgets": [
+    {
+      "class": "QScrollArea",
+      "objectName": "PanelScrollArea",
+      "x": 0,
+      "y": 0,
+      "w": 642,
+      "h": 596,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 642,
+      "h": 596,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "WorkbenchPage",
+      "objectName": "P7WorkbenchPage",
+      "x": 0,
+      "y": 0,
+      "w": 642,
+      "h": 596,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "PageHeader",
+      "objectName": "P7PageHeader",
+      "x": 16,
+      "y": 10,
+      "w": 610,
+      "h": 73,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageEyebrow",
+      "x": 13,
+      "y": 9,
+      "w": 495,
+      "h": 10,
+      "visible": true,
+      "text": "工具 · 报文分析台"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageTitle",
+      "x": 13,
+      "y": 21,
+      "w": 95,
+      "h": 26,
+      "visible": true,
+      "text": "报文分析台"
+    },
+    {
+      "class": "StateChip",
+      "objectName": "StateChip",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7PageSubtitle",
+      "x": 13,
+      "y": 49,
+      "w": 495,
+      "h": 15,
+      "visible": true,
+      "text": "筛选 → 全宽报文表 → 选中报文详情；与底部 Dock 共用同一份证据。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "HelpButton",
+      "x": 520,
+      "y": 21,
+      "w": 29,
+      "h": 30,
+      "visible": true,
+      "text": "?"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7PageAction",
+      "x": 555,
+      "y": 24,
+      "w": 42,
+      "h": 25,
+      "visible": true,
+      "text": "刷新"
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "P7WorkbenchStack",
+      "x": 16,
+      "y": 91,
+      "w": 610,
+      "h": 465,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "P7WorkbenchBody",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7WorkbenchMain",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "PacketConsoleWidget",
+      "objectName": "PacketConsoleWidget",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTabWidget",
+      "objectName": "PacketConsoleTabs",
+      "x": 11,
+      "y": 11,
+      "w": 618,
+      "h": 458,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "qt_tabwidget_stackedwidget",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 15,
+      "visible": false,
+      "text": "将捕获记录转成回放计划，或直接执行现有计划。"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 137,
+      "w": 640,
+      "h": 15,
+      "visible": false,
+      "text": "重放空闲。"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 38,
+      "w": 640,
+      "h": 15,
+      "visible": false,
+      "text": "0 字节 · 十六进制 · 无"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QSplitter",
+      "objectName": "PacketConsoleComposerSplitter",
+      "x": 0,
+      "y": 61,
+      "w": 640,
+      "h": 419,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 9,
+      "y": 9,
+      "w": 300,
+      "h": 379,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 9,
+      "y": 9,
+      "w": 300,
+      "h": 379,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QSplitterHandle",
+      "objectName": "qt_splithandle_",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QSplitterHandle",
+      "objectName": "qt_splithandle_",
+      "x": 318,
+      "y": 0,
+      "w": 4,
+      "h": 419,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 0,
+      "y": 0,
+      "w": 16,
+      "h": 12,
+      "visible": false,
+      "text": "可见 0/0 · 会话 0 · 警告 0 · 错误 0"
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "PauseToggle",
+      "x": 24,
+      "y": 0,
+      "w": 34,
+      "h": 12,
+      "visible": false,
+      "text": "暂停"
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "SubtleButton",
+      "x": 66,
+      "y": 0,
+      "w": 34,
+      "h": 12,
+      "visible": false,
+      "text": "筛选"
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 1,
+      "w": 98,
+      "h": 18,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "PauseBanner",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "PauseText",
+      "x": 11,
+      "y": 7,
+      "w": 540,
+      "h": 466,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "PrimaryButton",
+      "x": 559,
+      "y": 225,
+      "w": 72,
+      "h": 30,
+      "visible": false,
+      "text": "回到最新"
+    },
+    {
+      "class": "QSplitter",
+      "objectName": "PacketConsoleInspectorSplitter",
+      "x": 0,
+      "y": 18,
+      "w": 100,
+      "h": 12,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTabWidget",
+      "objectName": "PacketConsoleInspectorTabs",
+      "x": 52,
+      "y": 0,
+      "w": 48,
+      "h": 12,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "qt_tabwidget_stackedwidget",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 9,
+      "y": 9,
+      "w": 622,
+      "h": 462,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 9,
+      "y": 9,
+      "w": 622,
+      "h": 462,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 9,
+      "y": 9,
+      "w": 82,
+      "h": 122,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTabBar",
+      "objectName": "qt_tabwidget_tabbar",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollLeftButton",
+      "x": 69,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollRightButton",
+      "x": 84,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "PacketEntryStack",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 12,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "PacketEntryTable",
+      "objectName": "PacketEntryTable",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 30,
+      "w": 638,
+      "h": 449,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 449,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 638,
+      "h": 29,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "StateView",
+      "objectName": "StateView",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 12,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "StateViewMark",
+      "x": 13,
+      "y": 7,
+      "w": 22,
+      "h": 0,
+      "visible": false,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "StateViewTitle",
+      "x": 13,
+      "y": 9,
+      "w": 22,
+      "h": 0,
+      "visible": false,
+      "text": "分析台为空"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "StateViewDetail",
+      "x": 13,
+      "y": 10,
+      "w": 22,
+      "h": 0,
+      "visible": false,
+      "text": "连接任一链路后，原始帧会自动记录到本机工作区；暂停视图不会暂停采集。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "StateViewAction",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QSplitterHandle",
+      "objectName": "qt_splithandle_PacketEntryStack",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QSplitterHandle",
+      "objectName": "qt_splithandle_PacketConsoleInspectorTabs",
+      "x": 48,
+      "y": 0,
+      "w": 4,
+      "h": 12,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QTabBar",
+      "objectName": "qt_tabwidget_tabbar",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollLeftButton",
+      "x": 69,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QToolButton",
+      "objectName": "ScrollRightButton",
+      "x": 84,
+      "y": 0,
+      "w": 16,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "P7WorkbenchSide",
+      "x": 340,
+      "y": 0,
+      "w": 300,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 0,
+      "y": 0,
+      "w": 610,
+      "h": 465,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 190,
+      "w": 576,
+      "h": 10,
+      "visible": true,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 205,
+      "w": 576,
+      "h": 20,
+      "visible": true,
+      "text": "还没有报文"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 230,
+      "w": 576,
+      "h": 15,
+      "visible": true,
+      "text": "任一链路收发后，报文会自动汇入这里；底部 Dock 与页面共用同一份证据。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 17,
+      "y": 250,
+      "w": 46,
+      "h": 25,
+      "visible": true,
+      "text": "刷新"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EvidenceStrip",
+      "objectName": "P7EvidenceStrip",
+      "x": 16,
+      "y": 564,
+      "w": 610,
+      "h": 20,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceCount",
+      "x": 8,
+      "y": 5,
+      "w": 22,
+      "h": 11,
+      "visible": true,
+      "text": "0 条"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceRender",
+      "x": 37,
+      "y": 5,
+      "w": 5,
+      "h": 11,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceSampling",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceRetention",
+      "x": 49,
+      "y": 5,
+      "w": 114,
+      "h": 11,
+      "visible": true,
+      "text": "原始字节保留 24h / 500MB"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceErrors",
+      "x": 170,
+      "y": 5,
+      "w": 28,
+      "h": 11,
+      "visible": true,
+      "text": "异常 0"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EvidenceNote",
+      "x": 205,
+      "y": 5,
+      "w": 397,
+      "h": 11,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    }
+  ],
+  "shot": "design/p8/verify/pages/packet_inspector-dark-1180x760.png",
+  "timestamp": "2026-12-01T04:14:59.325286+00:00"
+}

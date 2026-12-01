@@ -34,6 +34,7 @@ from protolink.ui.widgets.p7_primitives import (
     EvidenceStrip,
     FormDrawer,
     LinkBar,
+    PageTabs,
     RecordTable,
     WorkbenchPage,
 )
@@ -155,6 +156,9 @@ class ModbusTcpLabPanel(QWidget):
         self.link_bar = LinkBar()
         self.page.add_main(self.link_bar, 0)
 
+        self.tabs = PageTabs(("响应寄存器", "请求历史", "帧证据"))
+        self.page.add_main(self.tabs, 1)
+
         self.request_drawer = FormDrawer()
         self.request_drawer.set_title("请求组装", "事务 / 从站 / 功能 / 起始 / 数量 / 超时")
         self.transaction_id_spin = QSpinBox()
@@ -189,7 +193,7 @@ class ModbusTcpLabPanel(QWidget):
         self.request_drawer.add_field("qty", "数量", self.quantity_spin)
         self.request_drawer.add_field("send", "操作", self.send_request_button)
         self.request_drawer.setVisible(False)
-        self.page.add_main(self.request_drawer, 0)
+        self.tabs.add_tab("请求历史", self.request_drawer, stretch=0)
 
         # point tool row
         self.point_name_input = QLineEdit()
@@ -219,11 +223,11 @@ class ModbusTcpLabPanel(QWidget):
         point_layout.addWidget(QLabel("偏移"))
         point_layout.addWidget(self.offset_input)
         point_layout.addWidget(self.apply_point_button)
-        self.page.add_main(self.point_row, 0)
+        self.tabs.add_tab("响应寄存器", self.point_row, stretch=0)
 
         resp_title = QLabel("响应寄存器")
         resp_title.setObjectName("SectionTitle")
-        self.page.add_main(resp_title, 0)
+        self.tabs.add_tab("响应寄存器", resp_title, stretch=0)
         self.response_table = RecordTable()
         self.response_table.set_columns(
             [
@@ -235,18 +239,18 @@ class ModbusTcpLabPanel(QWidget):
             ]
         )
         self.response_table.record_selected.connect(self._on_register_selected)
-        self.page.add_main(self.response_table, 1)
+        self.tabs.add_tab("响应寄存器", self.response_table, stretch=1)
 
         hist_title = QLabel("请求历史")
         hist_title.setObjectName("SectionTitle")
-        self.page.add_main(hist_title, 0)
+        self.tabs.add_tab("请求历史", hist_title, stretch=0)
         self.history_table = RecordTable()
         self.history_table.set_columns(
             [{"key": "time", "label": "时间", "width": 92}, {"key": "request", "label": "请求字节"}]
         )
         self.history_table.setFixedHeight(88)
         self._history_rows: list[dict] = []
-        self.page.add_main(self.history_table, 0)
+        self.tabs.add_tab("请求历史", self.history_table, stretch=0)
 
         from PySide6.QtWidgets import QSplitter, QTextEdit
 
@@ -297,8 +301,8 @@ class ModbusTcpLabPanel(QWidget):
         rc.addWidget(self.run_replay_button)
         rc.addWidget(self.export_capture_bundle_button)
         self.replay_controls.hide()
-        self.page.add_main(self.replay_controls, 0)
-        self.page.add_main(self.replay_status_label, 0)
+        self.tabs.add_tab("帧证据", self.replay_controls, stretch=0)
+        self.tabs.add_tab("帧证据", self.replay_status_label, stretch=0)
 
         self.evidence = EvidenceStrip()
         self.page.set_evidence(self.evidence)
@@ -324,6 +328,8 @@ class ModbusTcpLabPanel(QWidget):
         visible = not self.request_drawer.isVisible()
         self.request_drawer.setVisible(visible)
         self.replay_controls.setVisible(visible)
+        if visible:
+            self.tabs.set_current("请求历史")
 
     # ------------------------------------------------------------------ state
     def _apply_state(self, snapshot: TcpClientSessionSnapshot) -> None:

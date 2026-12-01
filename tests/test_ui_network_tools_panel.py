@@ -14,7 +14,6 @@ from protolink.application.network_tools_service import NetworkToolsService
 from protolink.ui.network_tools_panel import NetworkToolsPanel
 from tests.support import TcpEchoServer
 
-
 @pytest.fixture(scope="module")
 def qapp() -> QApplication:
     app = QApplication.instance()
@@ -48,4 +47,6 @@ def test_network_tools_panel_runs_resolve_and_probe(qapp: QApplication) -> None:
         assert panel.resolve_text.toPlainText()
         assert "reachable" in panel.probe_label.text().lower() or "可达" in panel.probe_label.text()
         assert "只读诊断面板" in panel.notice_label.text()
+        assert panel.tabs.tab_titles() == ("诊断", "结果", "导出")
+        assert server.host in panel.result_view.toPlainText()
     panel.close()

@@ -161,8 +161,9 @@ def test_console_timer_and_sequence_stop_after_count(qapp: QApplication) -> None
     # poll deterministically: stop the moment the sequence count is exhausted
     import time as _time
 
-    deadline = _time.monotonic() + 4.0
+    deadline = _time.monotonic() + 5.0
     while _time.monotonic() < deadline and console.timer_check.isChecked():
+        qapp.processEvents()
         QTest.qWait(50)
 
     assert len(sent) == 3

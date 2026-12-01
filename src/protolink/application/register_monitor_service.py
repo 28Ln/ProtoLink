@@ -36,6 +36,11 @@ class RegisterMonitorService:
     def snapshot(self) -> RegisterMonitorSnapshot:
         return self._snapshot
 
+    @property
+    def points(self) -> tuple[RegisterPoint, ...]:
+        """Stable read-only point definitions, sorted by name for export."""
+        return tuple(self._points_by_name[name] for name in sorted(self._points_by_name))
+
     def subscribe(self, listener: Callable[[RegisterMonitorSnapshot], None]) -> Callable[[], None]:
         self._listeners.append(listener)
         listener(self._snapshot)

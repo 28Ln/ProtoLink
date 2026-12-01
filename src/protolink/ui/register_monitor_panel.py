@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import json
+from pathlib import Path
+
 from PySide6.QtWidgets import (
     QComboBox,
+    QFileDialog,
     QFrame,
     QHBoxLayout,
     QLabel,
@@ -20,6 +24,7 @@ from protolink.ui.widgets.p7_primitives import (
     EvidenceStrip,
     FormDrawer,
     LinkBar,
+    PageTabs,
     RecordTable,
     WorkbenchPage,
 )
@@ -89,6 +94,9 @@ class RegisterMonitorPanel(QWidget):
         self.link_bar = LinkBar()
         self.page.add_main(self.link_bar, 0)
 
+        self.tabs = PageTabs(("点位表", "字节序", "导入导出"))
+        self.page.add_main(self.tabs, 1)
+
         # toolbar: current point + decode input
         bar = QWidget()
         bar_layout = QHBoxLayout(bar)
@@ -109,7 +117,7 @@ class RegisterMonitorPanel(QWidget):
         bar_layout.addWidget(self.register_words_input, 1)
         bar_layout.addWidget(self.decode_button)
         bar_layout.addWidget(self.delete_button)
-        self.page.add_main(bar, 0)
+        self.tabs.add_tab("点位表", bar, stretch=0)
 
         # point definition drawer
         self.form = FormDrawer()
@@ -141,12 +149,12 @@ class RegisterMonitorPanel(QWidget):
         self.form.save_requested.connect(self._on_upsert_point)
         self.form.cancel_requested.connect(lambda: self.form.setVisible(False))
         self.form.setVisible(False)
-        self.page.add_main(self.form, 0)
+        self.tabs.add_tab("字节序", self.form, stretch=0)
 
         # register table
         table_title = QLabel("寄存器表")
         table_title.setObjectName("SectionTitle")
-        self.page.add_main(table_title, 0)
+        self.tabs.add_tab("点位表", table_title, stretch=0)
         self.records = RecordTable()
         self.records.set_columns(
             [
@@ -159,12 +167,45 @@ class RegisterMonitorPanel(QWidget):
             ]
         )
         self.records.record_selected.connect(self._on_record_selected)
-        self.page.add_main(self.records, 1)
+        self.tabs.add_tab("点位表", self.records, stretch=1)
 
         # decode result (compat label)
         self.decoded_value_label = QLabel("解码：-")
         self.decoded_value_label.setObjectName("MetaLabel")
-        self.page.add_main(self.decoded_value_label, 0)
+        self.tabs.add_tab("点位表", self.decoded_value_label, stretch=0)
+
+        # real point-definition exchange (JSON), no fabricated defaults
+        self.io_panel = QFrame()
+        self.io_panel.setObjectName("Panel")
+        io_layout = QVBoxLayout(self.io_panel)
+        io_layout.setContentsMargins(12, 10, 12, 10)
+        io_layout.setSpacing(6)
+        io_title = QLabel("点位定义交换")
+        io_title.setObjectName("SectionTitle")
+        io_hint = QLabel(
+            "导出当前点位定义为 JSON；导入时逐项走服务校验，非法项保留错误码与原文，不覆盖已有点位。"
+        )
+        io_hint.setObjectName("MetaLabel")
+        io_hint.setWordWrap(True)
+        io_actions = QHBoxLayout()
+        io_actions.setContentsMargins(0, 0, 0, 0)
+        io_actions.setSpacing(6)
+        self.export_points_button = QPushButton("导出点位 JSON")
+        self.export_points_button.clicked.connect(self._export_points_json)
+        self.import_points_button = QPushButton("导入点位 JSON")
+        self.import_points_button.clicked.connect(self._import_points_json)
+        io_actions.addWidget(self.export_points_button)
+        io_actions.addWidget(self.import_points_button)
+        io_actions.addStretch(1)
+        self.io_log = QLabel("尚未导出或导入。")
+        self.io_log.setObjectName("MetaLabel")
+        self.io_log.setWordWrap(True)
+        io_layout.addWidget(io_title)
+        io_layout.addWidget(io_hint)
+        io_layout.addLayout(io_actions)
+        io_layout.addWidget(self.io_log)
+        io_layout.addStretch(1)
+        self.tabs.add_tab("导入导出", self.io_panel, stretch=1)
 
         self.evidence = EvidenceStrip()
         self.page.set_evidence(self.evidence)
@@ -186,8 +227,90 @@ class RegisterMonitorPanel(QWidget):
         if hasattr(window, "toggle_help_drawer"):
             window.toggle_help_drawer()
 
+    def _export_points_json(self) -> None:
+        points = self.service.points
+        if not points:
+            self.io_log.setText("没有可导出的点位定义；先保存一个点位。")
+            return
+        path, _ = QFileDialog.getSaveFileName(
+            self, "导出点位 JSON", str(Path.home() / "protolink-points.json"), "JSON (*.json)"
+        )
+        if not path:
+            return
+        payload = [
+            {
+                "name": point.name,
+                "address": point.address,
+                "data_type": point.data_type.value,
+                "byte_order": point.byte_order.value,
+                "scale": point.scale,
+                "offset": point.offset,
+                "unit": point.unit,
+            }
+            for point in points
+        ]
+        try:
+            Path(path).write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
+        except OSError as error:
+            self.io_log.setText(f"导出失败：{error}")
+            return
+        self.io_log.setText(f"已导出 {len(payload)} 个点位到 {path}")
+
+    def _import_points_json(self) -> None:
+        path, _ = QFileDialog.getOpenFileName(self, "导入点位 JSON", str(Path.home()), "JSON (*.json)")
+        if not path:
+            return
+        try:
+            raw = json.loads(Path(path).read_text(encoding="utf-8"))
+        except (OSError, ValueError) as error:
+            self.io_log.setText(f"导入失败：{error}")
+            return
+        if not isinstance(raw, list):
+            self.io_log.setText("导入失败：顶层必须是点位数组。")
+            return
+        existing = {point.name for point in self.service.points}
+        imported = 0
+        skipped: list[str] = []
+        errors: list[str] = []
+        for index, item in enumerate(raw):
+            if not isinstance(item, dict):
+                errors.append(f"第 {index + 1} 项不是对象")
+                continue
+            try:
+                name = " ".join(str(item["name"]).strip().split())
+                if not name:
+                    raise ValueError("点位名称为空")
+                if name in existing:
+                    skipped.append(name)
+                    continue
+                data_type = RegisterDataType(str(item["data_type"]))
+                byte_order = RegisterByteOrder(str(item.get("byte_order", "AB")))
+                self.service.upsert_point(
+                    name=name,
+                    address=int(item["address"]),
+                    data_type=data_type,
+                    byte_order=byte_order,
+                    scale=float(item.get("scale", 1.0)),
+                    offset=float(item.get("offset", 0.0)),
+                    unit=str(item.get("unit", "")),
+                )
+                existing.add(name)
+                imported += 1
+            except (KeyError, TypeError, ValueError) as error:
+                errors.append(f"第 {index + 1} 项：{error}")
+        detail = f"已导入 {imported} 个点位"
+        if skipped:
+            detail += f"；跳过同名 {len(skipped)} 个"
+        if errors:
+            detail += f"；失败 {len(errors)} 项：" + " | ".join(errors[:3])
+            if len(errors) > 3:
+                detail += f" 等 {len(errors)} 项"
+        self.io_log.setText(detail)
+
     def _toggle_form(self) -> None:
         self.form.setVisible(not self.form.isVisible())
+        if self.form.isVisible():
+            self.tabs.set_current("字节序")
 
     def refresh(self, snapshot: RegisterMonitorSnapshot) -> None:
         self._syncing_controls = True

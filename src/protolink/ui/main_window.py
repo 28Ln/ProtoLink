@@ -78,6 +78,7 @@ from protolink.ui.widgets.p7_primitives import (
     DetailPane,
     EmptyState,
     PageHeader,
+    PageTabs,
     RecordTable,
     WorkbenchPage,
 )
@@ -687,6 +688,9 @@ class ProtoLinkMainWindow(QMainWindow):
         page.header.add_action("刷新", tooltip="刷新最近会话与模块健康", callback=self._refresh_dashboard)
         self.dashboard_page = page
 
+        self.dashboard_tabs = PageTabs(("总览", "最近会话", "模块健康"))
+        page.add_main(self.dashboard_tabs, 1)
+
         # 4 metric cards -------------------------------------------------------
         self.dashboard_metric_row = QFrame()
         self.dashboard_metric_row.setObjectName("MetricStrip")
@@ -723,12 +727,12 @@ class ProtoLinkMainWindow(QMainWindow):
             metric_layout.addWidget(cell, 1)
             self._dashboard_metrics[key] = value
             setattr(self, f"_metric_cell_{key}", cell)
-        page.add_main(self.dashboard_metric_row, 0)
+        self.dashboard_tabs.add_tab("总览", self.dashboard_metric_row, stretch=0)
 
         # recent sessions (1fr) -----------------------------------------------
         recent_title = QLabel("最近会话")
         recent_title.setObjectName("SectionTitle")
-        page.add_main(recent_title, 0)
+        self.dashboard_tabs.add_tab("最近会话", recent_title, stretch=0)
         self.dashboard_sessions = RecordTable()
         self.dashboard_sessions.set_columns(
             [
@@ -739,25 +743,25 @@ class ProtoLinkMainWindow(QMainWindow):
             ]
         )
         self.dashboard_sessions.record_selected.connect(self._on_dashboard_session_selected)
-        page.add_main(self.dashboard_sessions, 1)
+        self.dashboard_tabs.add_tab("最近会话", self.dashboard_sessions, stretch=1)
 
         # module health matrix ------------------------------------------------
         health_title = QLabel("模块健康")
         health_title.setObjectName("SectionTitle")
-        page.add_main(health_title, 0)
+        self.dashboard_tabs.add_tab("模块健康", health_title, stretch=0)
         self.dashboard_health = QFrame()
         self.dashboard_health.setObjectName("Panel")
         self._health_grid = QGridLayout(self.dashboard_health)
         self._health_grid.setContentsMargins(10, 8, 10, 8)
         self._health_grid.setHorizontalSpacing(10)
         self._health_grid.setVerticalSpacing(4)
-        page.add_main(self.dashboard_health, 0)
+        self.dashboard_tabs.add_tab("模块健康", self.dashboard_health, stretch=0)
 
-        # 24h throughput placeholder -----------------------------------------
+        # 24h throughput summary ---------------------------------------------
         self.dashboard_throughput = QLabel("近 24h 吞吐趋势 · 采样：按分钟聚合 · 峰值 —")
         self.dashboard_throughput.setObjectName("MetaLabel")
         self.dashboard_throughput.setWordWrap(True)
-        page.add_main(self.dashboard_throughput, 0)
+        self.dashboard_tabs.add_tab("总览", self.dashboard_throughput, stretch=0)
 
         # right rail context --------------------------------------------------
         self.dashboard_context = QWidget()
