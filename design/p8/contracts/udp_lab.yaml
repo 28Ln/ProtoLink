@@ -1,0 +1,42 @@
+# 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
+page: udp_lab
+name: UDP 工作台
+family: B
+contract_version: 1
+source_commit: eca0f2cdc1ad59baa0ffa70315cd2898e5130417
+generated_at: 2026-12-01T01:52:04.516100+00:00
+registered: true
+
+regions:
+  - {id: header, required: true}
+  - {id: linkbar, required: true}
+  - {id: tabs, required: true}
+  - {id: main, required: true}
+  - {id: rail, required: true}
+  - {id: evidence, required: true}
+  - {id: dock, required: true}
+
+tabs: ["数据报流", "绑定记录", "链路证据"]
+
+states: [normal, empty, loading, waiting, error, fault]
+states_implemented:
+  normal: "page.set_state('normal')"
+  empty: "page.set_state('empty', ...)"
+  waiting: "page.set_state('waiting', ...)"
+  fault: "page.set_state('fault', ...)"
+
+overlays: ["command_palette", "help_drawer", "toast"]
+
+controls:
+  inputs: ["QLineEdit", "qt_spinbox_lineedit"]
+  combos: ["QComboBox", "TxChecksum", "TxEncoding", "TxLineEnding", "TxMode", "TxPreset"]
+  tables: ["P7RecordTable", "TxSeqTable"]
+  buttons: ["?", "保存", "停止", "发送", "取消", "地址配置", "复制", "开始", "开始序列", "暂停", "绑定", "选择文件", "配置"]
+
+copy_source: src/protolink/catalog.py
+sizes: ["1440x900", "1280x800", "1180x760"]
+themes: ["dark", "light"]
+acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
+
+evidence: "design/p8/verify/<page>/ (todo)"
+product_gaps: []

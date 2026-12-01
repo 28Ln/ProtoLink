@@ -29,6 +29,7 @@ from protolink.ui.widgets.p7_primitives import (
     LinkBar,
     RecordTable,
     WorkbenchPage,
+    PageTabs,
 )
 from protolink.ui.widgets.tx_console import TxConsole
 
@@ -172,7 +173,11 @@ class UdpPanel(QWidget):
 
         stream_title = QLabel("数据报流")
         stream_title.setObjectName("SectionTitle")
-        self.page.add_main(stream_title, 0)
+        self.tabs = PageTabs(("数据报流", "绑定记录", "链路证据"))
+        self.page.add_main(self.tabs, 1)
+        self.current_tab = "数据报流"
+        self.tabs.tabs.currentChanged.connect(self._on_tab_changed)
+        self.tabs.add_tab("数据报流", stream_title, stretch=0)
         self.records = RecordTable()
         self.records.set_columns(
             [
@@ -183,7 +188,7 @@ class UdpPanel(QWidget):
             ]
         )
         self.records.record_selected.connect(self._on_record_selected)
-        self.page.add_main(self.records, 1)
+        self.tabs.add_tab("数据报流", self.records)
 
         self.console = TxConsole()
         self.console.sendRequested.connect(self._on_console_send)
@@ -192,7 +197,40 @@ class UdpPanel(QWidget):
         self.console.setFixedHeight(180)
         self.send_button = self.console.send_button  # compat alias
         self.send_text = self.console.text_editor  # compat alias
-        self.page.add_main(self.console, 0)
+        self.tabs.add_tab("数据报流", self.console, stretch=0)
+
+        bind_title = QLabel("绑定记录")
+        bind_title.setObjectName("SectionTitle")
+        self.bind_table = RecordTable()
+        self.bind_table.set_columns(
+            [
+                {"key": "time", "label": "时间", "width": 92},
+                {"key": "event", "label": "事件", "width": 120},
+                {"key": "endpoint", "label": "端点"},
+            ]
+        )
+        self._bind_rows: list[dict] = []
+        self.bind_table.set_rows([], empty_title="还没有绑定记录", empty_detail="绑定/解绑后，事件会按时间顺序出现在这里。")
+        self.tabs.add_tab("绑定记录", bind_title, stretch=0)
+        self.tabs.add_tab("绑定记录", self.bind_table)
+
+        boundary = QLabel("原始字节不改写；导出保留顺序；证据保留 24h / 500MB。")
+        boundary.setObjectName("MetaLabel")
+        boundary.setWordWrap(True)
+        self.evidence_table = RecordTable()
+        self.evidence_table.set_columns(
+            [
+                {"key": "time", "label": "时间", "width": 92},
+                {"key": "dir", "label": "向", "width": 40},
+                {"key": "len", "label": "长度", "width": 50},
+                {"key": "digest", "label": "证据摘要"},
+            ]
+        )
+        self._evidence_rows: list[dict] = []
+        self._last_connection_state: ConnectionState | None = None
+        self.evidence_table.set_rows([], empty_title="还没有链路证据", empty_detail="收发后，帧会按原顺序出现在这里。")
+        self.tabs.add_tab("链路证据", boundary, stretch=0)
+        self.tabs.add_tab("链路证据", self.evidence_table)
 
         self.evidence = EvidenceStrip()
         self.page.set_evidence(self.evidence)
@@ -207,6 +245,33 @@ class UdpPanel(QWidget):
 
         self.context_widget = _UdpContext()
         outer.addWidget(self.page)
+
+    def _on_tab_changed(self, index: int) -> None:
+        titles = self.tabs.tab_titles()
+        if 0 <= index < len(titles):
+            self.current_tab = titles[index]
+
+    def _record_bind_transition(self, snapshot: UdpSessionSnapshot) -> None:
+        """Append a bind record when the service really changes state."""
+        state = snapshot.connection_state
+        previous = getattr(self, "_last_connection_state", None)
+        self._last_connection_state = state
+        if state == previous:
+            return
+        if state == ConnectionState.CONNECTED:
+            event = "绑定"
+        elif state in {ConnectionState.DISCONNECTED, ConnectionState.STOPPING} and previous == ConnectionState.CONNECTED:
+            event = "解绑"
+        else:
+            return
+        endpoint = f"{snapshot.local_host}:{snapshot.local_port} → {snapshot.remote_host or '-'}:{snapshot.remote_port}"
+        self._bind_rows.insert(0, {
+            "time": datetime.now().strftime("%H:%M:%S"),
+            "event": event,
+            "endpoint": endpoint,
+        })
+        self._bind_rows = self._bind_rows[:200]
+        self.bind_table.set_rows(self._bind_rows)
 
     def _open_help(self) -> None:
         window = self.window()
@@ -276,6 +341,7 @@ class UdpPanel(QWidget):
         )
 
     def refresh(self, snapshot: UdpSessionSnapshot) -> None:
+        self._record_bind_transition(snapshot)
         self._syncing_controls = True
         try:
             self._set_text(self.local_host_input, snapshot.local_host)
@@ -358,6 +424,14 @@ class UdpPanel(QWidget):
         )
         self._rows = self._rows[-2000:]
         self.records.set_rows(self._rows)
+        self._evidence_rows.insert(0, {
+            "time": message.timestamp.astimezone().strftime("%H:%M:%S.%f")[:-3],
+            "dir": "↓ RX" if inbound else "↑ TX",
+            "len": f"{len(payload)} B",
+            "digest": hex_text[:48],
+        })
+        self._evidence_rows = self._evidence_rows[:500]
+        self.evidence_table.set_rows(self._evidence_rows)
         self.evidence.set_evidence(total=len(self._rows), rendered=len(self._rows), retention="原始字节保留 24h / 500MB")
         self._push_event(("↓ RX" if inbound else "↑ TX") + f" {len(payload)} B")
 

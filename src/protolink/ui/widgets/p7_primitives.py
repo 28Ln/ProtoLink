@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
     QStackedWidget,
+    QTabWidget,
     QTableView,
     QToolButton,
     QVBoxLayout,
@@ -715,6 +716,66 @@ class EmptyState(QFrame):
 
     def state(self) -> str:
         return _state(str(self.property("state") or "empty"))
+
+
+class PageTabs(QFrame):
+    """Page-level tab strip shared by every module page.
+
+    The tab strip swaps *real* widgets; it never only changes a highlight.
+    Panels add their existing widgets (record table, history, evidence) with
+    :meth:`add_tab`, which reparents the widget into the page body. A hidden
+    tab keeps its contents and state, so switching back does not rebuild it.
+
+    Design intent: a page owns one tab strip, and the widgets in it are the
+    page's own widgets, not a second copy. The host page header, link bar and
+    evidence strip stay outside the strip so every tab keeps the same chrome.
+    """
+
+    def __init__(self, tab_titles: Sequence[str], parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        self.setObjectName("P7PageTabs")
+        root = QVBoxLayout(self)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
+
+        self.tabs = QTabWidget()
+        self.tabs.setObjectName("P7PageTabWidget")
+        self.tabs.setDocumentMode(True)
+        root.addWidget(self.tabs)
+        self._pages: dict[str, QWidget] = {}
+        for title in tab_titles:
+            page = QWidget()
+            page.setObjectName(f"P7PageTab_{len(self._pages)}")
+            layout = QVBoxLayout(page)
+            layout.setContentsMargins(0, 6, 0, 0)
+            layout.setSpacing(8)
+            page_layout = layout
+            self._pages[title] = page
+            self.tabs.addTab(page, title)
+            # keep the layout addressable for add_tab
+            page.setProperty("pl_layout_index", str(len(self._pages) - 1))
+
+    def add_tab(self, title: str, widget: QWidget, *, stretch: int = 1) -> None:
+        page = self._pages.get(title)
+        if page is None:
+            return
+        layout = page.layout()
+        if layout is not None:
+            layout.addWidget(widget, stretch)
+
+    def page(self, title: str) -> QWidget | None:
+        return self._pages.get(title)
+
+    def tab_titles(self) -> tuple[str, ...]:
+        return tuple(self._pages.keys())
+
+    def set_current(self, title: str) -> None:
+        page = self._pages.get(title)
+        if page is not None:
+            self.tabs.setCurrentWidget(page)
+
+    def current_title(self) -> str:
+        return self.tabs.tabText(self.tabs.currentIndex()) if self.tabs.count() else ""
 
 
 class WorkbenchPage(QFrame):

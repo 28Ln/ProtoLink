@@ -30,6 +30,7 @@ from protolink.ui.widgets.p7_primitives import (
     LinkBar,
     RecordTable,
     WorkbenchPage,
+    PageTabs,
 )
 from protolink.ui.widgets.tx_console import TxConsole
 
@@ -168,22 +169,27 @@ class TcpServerPanel(QWidget):
         self.form.setVisible(False)
         self.page.add_main(self.form, 0)
 
+        self.tabs = PageTabs(("会话", "广播记录", "链路证据"))
+        self.page.add_main(self.tabs, 1)
+        self.current_tab = "会话"
+        self.tabs.tabs.currentChanged.connect(self._on_tab_changed)
+
         # client sessions table
         clients_title = QLabel("客户端会话")
         clients_title.setObjectName("SectionTitle")
-        self.page.add_main(clients_title, 0)
+        self.tabs.add_tab("会话", clients_title, stretch=0)
         self.client_table = RecordTable()
         self.client_table.set_columns(
             [{"key": "peer", "label": "客户端"}, {"key": "state", "label": "状态", "width": 80}]
         )
         self.client_table.setFixedHeight(96)
         self.client_table.record_selected.connect(self._on_client_selected)
-        self.page.add_main(self.client_table, 0)
+        self.tabs.add_tab("会话", self.client_table, stretch=0)
 
-        # message stream
+        # message stream (会话 tab keeps the full session view)
         stream_title = QLabel("消息流")
         stream_title.setObjectName("SectionTitle")
-        self.page.add_main(stream_title, 0)
+        self.tabs.add_tab("会话", stream_title, stretch=0)
         self.records = RecordTable()
         self.records.set_columns(
             [
@@ -194,7 +200,41 @@ class TcpServerPanel(QWidget):
             ]
         )
         self.records.record_selected.connect(self._on_record_selected)
-        self.page.add_main(self.records, 1)
+        self.tabs.add_tab("会话", self.records)
+
+        # broadcast record (same rows, filtered to outbound broadcasts)
+        self.broadcast_title = QLabel("广播记录")
+        self.broadcast_title.setObjectName("SectionTitle")
+        self.broadcast_table = RecordTable()
+        self.broadcast_table.set_columns(
+            [
+                {"key": "time", "label": "时间", "width": 92},
+                {"key": "peer", "label": "目标", "width": 120},
+                {"key": "len", "label": "长度", "width": 50},
+                {"key": "summary", "label": "摘要 / 原始字节"},
+            ]
+        )
+        self._broadcast_rows: list[dict] = []
+        self.broadcast_table.set_rows([], empty_title="还没有广播", empty_detail="广播发送后，记录会出现在这里。")
+        self.tabs.add_tab("广播记录", self.broadcast_title, stretch=0)
+        self.tabs.add_tab("广播记录", self.broadcast_table)
+
+        boundary = QLabel("原始字节不改写；导出保留顺序；证据保留 24h / 500MB。")
+        boundary.setObjectName("MetaLabel")
+        boundary.setWordWrap(True)
+        self.evidence_table = RecordTable()
+        self.evidence_table.set_columns(
+            [
+                {"key": "time", "label": "时间", "width": 92},
+                {"key": "dir", "label": "向", "width": 40},
+                {"key": "peer", "label": "客户端", "width": 120},
+                {"key": "digest", "label": "证据摘要"},
+            ]
+        )
+        self._evidence_rows: list[dict] = []
+        self.evidence_table.set_rows([], empty_title="还没有链路证据", empty_detail="收发后，帧会按原顺序出现在这里。")
+        self.tabs.add_tab("链路证据", boundary, stretch=0)
+        self.tabs.add_tab("链路证据", self.evidence_table)
 
         # send console (broadcast / selected)
         send_row = QHBoxLayout()
@@ -206,7 +246,7 @@ class TcpServerPanel(QWidget):
         send_row.addWidget(self.client_target_combo, 1)
         send_widget = QWidget()
         send_widget.setLayout(send_row)
-        self.page.add_main(send_widget, 0)
+        self.tabs.add_tab("广播记录", send_widget, stretch=0)
 
         self.console = TxConsole()
         self.console.sendRequested.connect(self._on_console_send)
@@ -215,7 +255,7 @@ class TcpServerPanel(QWidget):
         self.console.setFixedHeight(180)
         self.send_button = self.console.send_button  # compat alias
         self.send_text = self.console.text_editor  # compat alias
-        self.page.add_main(self.console, 0)
+        self.tabs.add_tab("广播记录", self.console, stretch=0)
 
         self.evidence = EvidenceStrip()
         self.page.set_evidence(self.evidence)
@@ -230,6 +270,11 @@ class TcpServerPanel(QWidget):
 
         self.context_widget = _TcpServerContext()
         outer.addWidget(self.page)
+
+    def _on_tab_changed(self, index: int) -> None:
+        titles = self.tabs.tab_titles()
+        if 0 <= index < len(titles):
+            self.current_tab = titles[index]
 
     def _open_help(self) -> None:
         window = self.window()
@@ -391,6 +436,24 @@ class TcpServerPanel(QWidget):
         )
         self._rows = self._rows[-2000:]
         self.records.set_rows(self._rows)
+        self._evidence_rows.insert(0, {
+            "time": message.timestamp.astimezone().strftime("%H:%M:%S.%f")[:-3],
+            "dir": "↓ RX" if inbound else "↑ TX",
+            "peer": peer,
+            "digest": hex_text[:48],
+        })
+        self._evidence_rows = self._evidence_rows[:500]
+        self.evidence_table.set_rows(self._evidence_rows)
+        if not inbound:
+            self._broadcast_rows.insert(0, {
+                "time": message.timestamp.astimezone().strftime("%H:%M:%S.%f")[:-3],
+                "peer": peer,
+                "len": f"{len(payload)} B",
+                "summary": hex_text,
+                "raw": hex_text,
+            })
+            self._broadcast_rows = self._broadcast_rows[:500]
+            self.broadcast_table.set_rows(self._broadcast_rows)
         self.evidence.set_evidence(total=len(self._rows), rendered=len(self._rows), retention="原始字节保留 24h / 500MB")
         self._push_event(("↓ RX" if inbound else "↑ TX") + f" {len(payload)} B")
 

@@ -1,0 +1,86 @@
+{
+  "generated_at": "2026-12-01T01:52:04.516100+00:00",
+  "source_commit": "eca0f2cdc1ad59baa0ffa70315cd2898e5130417",
+  "pages": [
+    {
+      "page": "dashboard",
+      "registered": true,
+      "tab_count": 0
+    },
+    {
+      "page": "serial_studio",
+      "registered": true,
+      "tab_count": 0
+    },
+    {
+      "page": "modbus_rtu_lab",
+      "registered": true,
+      "tab_count": 0
+    },
+    {
+      "page": "modbus_tcp_lab",
+      "registered": true,
+      "tab_count": 0
+    },
+    {
+      "page": "mqtt_client",
+      "registered": true,
+      "tab_count": 3
+    },
+    {
+      "page": "mqtt_server",
+      "registered": true,
+      "tab_count": 3
+    },
+    {
+      "page": "tcp_client",
+      "registered": true,
+      "tab_count": 3
+    },
+    {
+      "page": "tcp_server",
+      "registered": true,
+      "tab_count": 3
+    },
+    {
+      "page": "udp_lab",
+      "registered": true,
+      "tab_count": 3
+    },
+    {
+      "page": "packet_inspector",
+      "registered": true,
+      "tab_count": 3
+    },
+    {
+      "page": "register_monitor",
+      "registered": true,
+      "tab_count": 0
+    },
+    {
+      "page": "automation_rules",
+      "registered": true,
+      "tab_count": 3
+    },
+    {
+      "page": "script_console",
+      "registered": true,
+      "tab_count": 0
+    },
+    {
+      "page": "event_waveform",
+      "registered": true,
+      "tab_count": 3
+    },
+    {
+      "page": "data_tools",
+      "registered": true,
+      "tab_count": 0
+    },
+    {
+      "page": "network_tools",
+      "registered": true,
+      "tab_count": 0
+    }
+  ]
+}

@@ -28,6 +28,7 @@ from protolink.ui.widgets.p7_primitives import (
     EvidenceStrip,
     FormDrawer,
     LinkBar,
+    PageTabs,
     RecordTable,
     WorkbenchPage,
 )
@@ -177,6 +178,11 @@ class TcpClientPanel(QWidget):
         self.form.setVisible(False)
         self.page.add_main(self.form, 0)
 
+        self.tabs = PageTabs(("收发记录", "发送历史", "链路证据"))
+        self.page.add_main(self.tabs, 1)
+        self.current_tab = "收发记录"
+        self.tabs.tabs.currentChanged.connect(self._on_tab_changed)
+
         # Record table (收发流)
         self.records = RecordTable()
         self.records.set_columns(
@@ -189,7 +195,7 @@ class TcpClientPanel(QWidget):
         )
         self.records.record_selected.connect(self._on_record_selected)
         self._rows: list[dict] = []
-        self.page.add_main(self.records, 1)
+        self.tabs.add_tab("收发记录", self.records)
 
         # send history (compact)
         hist_title = QLabel("发送历史")
@@ -201,7 +207,9 @@ class TcpClientPanel(QWidget):
         )
         self.history_table.setFixedHeight(96)
         self._history_rows: list[dict] = []
-        self.page.add_main(self.history_table, 0)
+        self._evidence_rows: list[dict] = []
+        self.tabs.add_tab("发送历史", hist_title)
+        self.tabs.add_tab("发送历史", self.history_table, stretch=0)
 
         # persistent send console (single sender; bridged to service snapshot)
         self.console = TxConsole()
@@ -211,7 +219,23 @@ class TcpClientPanel(QWidget):
         self.console.hex_editor.textChanged.connect(self._on_console_text_changed)
         self.send_button = self.console.send_button  # compat alias
         self.send_text = self.console.text_editor  # compat alias (QPlainTextEdit)
-        self.page.add_main(self.console, 0)
+        self.tabs.add_tab("收发记录", self.console, stretch=0)
+
+        self.evidence_table = RecordTable()
+        self.evidence_table.set_columns(
+            [
+                {"key": "time", "label": "时间", "width": 92},
+                {"key": "dir", "label": "向", "width": 40},
+                {"key": "len", "label": "长度", "width": 50},
+                {"key": "digest", "label": "证据摘要"},
+            ]
+        )
+        boundary = QLabel("原始字节不改写；导出保留顺序；证据保留 24h / 500MB。")
+        boundary.setObjectName("MetaLabel")
+        boundary.setWordWrap(True)
+        self.evidence_table.set_rows([], empty_title="还没有链路证据", empty_detail="连接并收发后，帧会按原顺序出现在这里。")
+        self.tabs.add_tab("链路证据", boundary, stretch=0)
+        self.tabs.add_tab("链路证据", self.evidence_table)
 
         # evidence strip
         self.evidence = EvidenceStrip()
@@ -230,6 +254,11 @@ class TcpClientPanel(QWidget):
         self.context_widget.detail.copy_requested.connect(lambda _raw: None)
 
         outer.addWidget(self.page)
+
+    def _on_tab_changed(self, index: int) -> None:
+        titles = self.tabs.tab_titles()
+        if 0 <= index < len(titles):
+            self.current_tab = titles[index]
 
     def _open_help(self) -> None:
         window = self.window()
@@ -396,6 +425,14 @@ class TcpClientPanel(QWidget):
             rendered=len(self._rows),
             retention="原始字节保留 24h / 500MB",
         )
+        self._evidence_rows.insert(0, {
+            "time": message.timestamp.astimezone().strftime("%H:%M:%S.%f")[:-3],
+            "dir": "↓ RX" if inbound else "↑ TX",
+            "len": f"{len(payload)} B",
+            "digest": hex_text[:48],
+        })
+        self._evidence_rows = self._evidence_rows[:500]
+        self.evidence_table.set_rows(self._evidence_rows)
         if not inbound:
             self._history_rows.insert(
                 0,

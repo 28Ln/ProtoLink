@@ -1,0 +1,44 @@
+# 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
+page: dashboard
+name: 工作台总览
+family: A
+contract_version: 1
+source_commit: eca0f2cdc1ad59baa0ffa70315cd2898e5130417
+generated_at: 2026-12-01T01:52:04.516100+00:00
+registered: true
+
+regions:
+  - {id: header, required: true}
+  - {id: linkbar, required: true}
+  - {id: tabs, required: true}
+  - {id: main, required: true}
+  - {id: rail, required: true}
+  - {id: evidence, required: true}
+  - {id: dock, required: true}
+
+tabs: []
+
+states: [normal, empty, loading, waiting, error, fault]
+states_implemented:
+  normal: "set_state('normal')"
+  empty: "set_state('empty')"
+  loading: "set_state('loading')"
+  waiting: "set_state('waiting')"
+  error: "set_state('error')"
+  fault: "set_state('fault')"
+
+overlays: ["command_palette", "help_drawer", "toast"]
+
+controls:
+  inputs: []
+  combos: []
+  tables: ["P7RecordTable"]
+  buttons: ["?", "刷新", "新建会话"]
+
+copy_source: src/protolink/catalog.py
+sizes: ["1440x900", "1280x800", "1180x760"]
+themes: ["dark", "light"]
+acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
+
+evidence: "design/p8/verify/<page>/ (todo)"
+product_gaps: ["最近会话由 inspector 汇总，不是独立会话库"]

@@ -28,6 +28,7 @@ from protolink.ui.widgets.p7_primitives import (
     LinkBar,
     RecordTable,
     WorkbenchPage,
+    PageTabs,
 )
 from protolink.ui.widgets.tx_console import TxConsole
 
@@ -158,9 +159,34 @@ class MqttServerPanel(QWidget):
         self.form.setVisible(False)
         self.page.add_main(self.form, 0)
 
+        self.tabs = PageTabs(("客户端", "消息流", "认证"))
+        self.page.add_main(self.tabs, 1)
+        self.current_tab = "客户端"
+        self.tabs.tabs.currentChanged.connect(self._on_tab_changed)
+
+        client_title = QLabel("客户端")
+        client_title.setObjectName("SectionTitle")
+        self.client_table = RecordTable()
+        self.client_table.set_columns(
+            [{"key": "client", "label": "客户端", "width": 140},
+             {"key": "state", "label": "状态", "width": 90},
+             {"key": "topic", "label": "最近主题"}]
+        )
+        self._client_rows: list[dict] = []
+        self.client_table.set_rows([], empty_title="还没有客户端", empty_detail="Broker 启动后，接入的客户端会出现在这里。")
+        client_gap = QLabel(
+            "产品缺口：当前 MQTT 服务端传输层不暴露客户端列表或客户端 ID，"
+            "此表在接入 per-client 事件前保持空态，不用推测填充。"
+        )
+        client_gap.setObjectName("MetaLabel")
+        client_gap.setWordWrap(True)
+        self.tabs.add_tab("客户端", client_title, stretch=0)
+        self.tabs.add_tab("客户端", client_gap, stretch=0)
+        self.tabs.add_tab("客户端", self.client_table)
+
         stream_title = QLabel("消息流")
         stream_title.setObjectName("SectionTitle")
-        self.page.add_main(stream_title, 0)
+        self.tabs.add_tab("消息流", stream_title, stretch=0)
         self.records = RecordTable()
         self.records.set_columns(
             [
@@ -171,7 +197,28 @@ class MqttServerPanel(QWidget):
             ]
         )
         self.records.record_selected.connect(self._on_record_selected)
-        self.page.add_main(self.records, 1)
+        self.tabs.add_tab("消息流", self.records)
+
+        auth_title = QLabel("认证")
+        auth_title.setObjectName("SectionTitle")
+        auth_note = QLabel(
+            "产品缺口：当前传输层只把 broker 自身的 CONNACK 作为链路状态上报，"
+            "没有 per-client 认证事件流；本页在接入该事件前保持空态，不把链路成功当认证成功。"
+        )
+        auth_note.setObjectName("MetaLabel")
+        auth_note.setWordWrap(True)
+        self.auth_table = RecordTable()
+        self.auth_table.set_columns(
+            [{"key": "time", "label": "时间", "width": 92},
+             {"key": "client", "label": "客户端", "width": 140},
+             {"key": "result", "label": "结果", "width": 90},
+             {"key": "detail", "label": "详情"}]
+        )
+        self._auth_rows: list[dict] = []
+        self.auth_table.set_rows([], empty_title="还没有认证事件", empty_detail="客户端接入后，认证结果会出现在这里。")
+        self.tabs.add_tab("认证", auth_title, stretch=0)
+        self.tabs.add_tab("认证", auth_note, stretch=0)
+        self.tabs.add_tab("认证", self.auth_table)
 
         self.console = TxConsole()
         self.console.sendRequested.connect(self._on_console_send)
@@ -181,7 +228,7 @@ class MqttServerPanel(QWidget):
         self.send_button = self.console.send_button  # compat alias
         self.send_button.setText("发布")
         self.send_text = self.console.text_editor  # compat alias
-        self.page.add_main(self.console, 0)
+        self.tabs.add_tab("消息流", self.console, stretch=0)
 
         self.evidence = EvidenceStrip()
         self.page.set_evidence(self.evidence)
@@ -196,6 +243,11 @@ class MqttServerPanel(QWidget):
 
         self.context_widget = _MqttServerContext()
         outer.addWidget(self.page)
+
+    def _on_tab_changed(self, index: int) -> None:
+        titles = self.tabs.tab_titles()
+        if 0 <= index < len(titles):
+            self.current_tab = titles[index]
 
     def _open_help(self) -> None:
         window = self.window()

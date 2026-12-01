@@ -294,6 +294,7 @@ class EventWaveformPanel(QWidget):
         self._source = SOURCE_CAPTURE
         self._mode = "event"
         self._state = "normal"
+        self._state_is_operator = False
         self._lanes: dict[str, bool] = {lane.id: lane.visible for lane in DEFAULT_LANES}
         self._gaps: list[WaveGap] = []
         self._gaps_enabled: dict[str, bool] = {CAPTURE_GAP: True, BUFFER_OVERFLOW: True}
@@ -775,6 +776,7 @@ class EventWaveformPanel(QWidget):
 
     def set_state(self, state: str) -> None:
         self._state = state if state in STATE_DEFINITIONS or state == "normal" else "normal"
+        self._state_is_operator = state != "empty"
         self.refresh()
 
     # ---------------------------------------------------------------- refresh
@@ -783,7 +785,8 @@ class EventWaveformPanel(QWidget):
 
         if self._state == "normal" and not entries:
             self._state = "empty"
-        elif self._state == "empty" and entries:
+            self._state_is_operator = False
+        elif self._state == "empty" and entries and not getattr(self, "_state_is_operator", False):
             self._state = "normal"
 
         if entries and (self._window.live or not self._user_navigated):

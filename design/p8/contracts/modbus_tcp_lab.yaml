@@ -1,0 +1,42 @@
+# 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
+page: modbus_tcp_lab
+name: Modbus TCP 调试台
+family: C
+contract_version: 1
+source_commit: eca0f2cdc1ad59baa0ffa70315cd2898e5130417
+generated_at: 2026-12-01T01:52:04.516100+00:00
+registered: true
+
+regions:
+  - {id: header, required: true}
+  - {id: linkbar, required: true}
+  - {id: tabs, required: true}
+  - {id: main, required: true}
+  - {id: rail, required: true}
+  - {id: evidence, required: true}
+  - {id: dock, required: true}
+
+tabs: []
+
+states: [normal, empty, loading, waiting, error, fault]
+states_implemented:
+  normal: "page.set_state('normal')"
+  empty: "page.set_state('empty', ...)"
+  waiting: "page.set_state('waiting', ...)"
+  fault: "page.set_state('fault', ...)"
+
+overlays: ["command_palette", "help_drawer", "toast"]
+
+controls:
+  inputs: ["QLineEdit", "qt_spinbox_lineedit"]
+  combos: ["QComboBox"]
+  tables: ["P7RecordTable"]
+  buttons: ["?", "保存", "刷新", "发送 TCP 请求", "取消", "在起始地址保存点位", "导出当前请求回放", "导出抓包", "请求配置", "运行已保存回放"]
+
+copy_source: src/protolink/catalog.py
+sizes: ["1440x900", "1280x800", "1180x760"]
+themes: ["dark", "light"]
+acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
+
+evidence: "design/p8/verify/<page>/ (todo)"
+product_gaps: []

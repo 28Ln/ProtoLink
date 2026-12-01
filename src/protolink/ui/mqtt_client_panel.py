@@ -29,6 +29,7 @@ from protolink.ui.widgets.p7_primitives import (
     LinkBar,
     RecordTable,
     WorkbenchPage,
+    PageTabs,
 )
 from protolink.ui.widgets.tx_console import TxConsole
 
@@ -228,7 +229,44 @@ class MqttClientPanel(QWidget):
 
         split_layout.addWidget(topic_panel, 0)
         split_layout.addWidget(stream_panel, 1)
-        self.page.add_main(split, 1)
+
+        self.tabs = PageTabs(("消息流", "订阅", "链路证据"))
+        self.page.add_main(self.tabs, 1)
+        self.current_tab = "消息流"
+        self.tabs.tabs.currentChanged.connect(self._on_tab_changed)
+        self.tabs.add_tab("消息流", split)
+        # 订阅 tab shows the same topic list (no second copy of message data)
+        sub_panel = QFrame()
+        sub_panel.setObjectName("Panel")
+        sub_layout = QVBoxLayout(sub_panel)
+        sub_layout.setContentsMargins(10, 8, 10, 8)
+        sub_layout.setSpacing(4)
+        sub_title = QLabel("订阅主题")
+        sub_title.setObjectName("SectionTitle")
+        sub_hint = QLabel("订阅列表来自 broker 的 SUBACK；取消订阅会立即反映在这里，不保留已收载荷。")
+        sub_hint.setObjectName("MetaLabel")
+        sub_hint.setWordWrap(True)
+        sub_layout.addWidget(sub_title)
+        sub_layout.addWidget(self.topic_list, 1)
+        sub_layout.addWidget(sub_hint)
+        self.tabs.add_tab("订阅", sub_panel)
+
+        boundary = QLabel("原始字节不改写；导出保留顺序；证据保留 24h / 500MB。")
+        boundary.setObjectName("MetaLabel")
+        boundary.setWordWrap(True)
+        self.evidence_table = RecordTable()
+        self.evidence_table.set_columns(
+            [
+                {"key": "time", "label": "时间", "width": 92},
+                {"key": "dir", "label": "向", "width": 40},
+                {"key": "topic", "label": "主题", "width": 150},
+                {"key": "digest", "label": "证据摘要"},
+            ]
+        )
+        self._evidence_rows: list[dict] = []
+        self.evidence_table.set_rows([], empty_title="还没有链路证据", empty_detail="收发后，消息会按原顺序出现在这里。")
+        self.tabs.add_tab("链路证据", boundary, stretch=0)
+        self.tabs.add_tab("链路证据", self.evidence_table)
 
         # publish console
         self.console = TxConsole()
@@ -239,7 +277,7 @@ class MqttClientPanel(QWidget):
         self.send_button = self.console.send_button  # compat alias
         self.send_button.setText("发布")
         self.send_text = self.console.text_editor  # compat alias
-        self.page.add_main(self.console, 0)
+        self.tabs.add_tab("消息流", self.console, stretch=0)
 
         self.evidence = EvidenceStrip()
         self.page.set_evidence(self.evidence)
@@ -257,6 +295,11 @@ class MqttClientPanel(QWidget):
 
         self.context_widget = _MqttClientContext()
         outer.addWidget(self.page)
+
+    def _on_tab_changed(self, index: int) -> None:
+        titles = self.tabs.tab_titles()
+        if 0 <= index < len(titles):
+            self.current_tab = titles[index]
 
     def _open_help(self) -> None:
         window = self.window()

@@ -1,0 +1,42 @@
+# 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
+page: automation_rules
+name: 自动化规则
+family: D
+contract_version: 1
+source_commit: eca0f2cdc1ad59baa0ffa70315cd2898e5130417
+generated_at: 2026-12-01T01:52:04.516100+00:00
+registered: true
+
+regions:
+  - {id: header, required: true}
+  - {id: linkbar, required: true}
+  - {id: tabs, required: true}
+  - {id: main, required: true}
+  - {id: rail, required: true}
+  - {id: evidence, required: true}
+  - {id: dock, required: true}
+
+tabs: ["回放计划", "设备扫描", "自动响应"]
+
+states: [normal, empty, loading, waiting, error, fault]
+states_implemented:
+  normal: "page.set_state('normal')"
+  empty: "page.set_state('empty', ...)"
+  waiting: "page.set_state('waiting', ...)"
+  fault: "page.set_state('fault', ...)"
+
+overlays: ["command_palette", "help_drawer", "toast"]
+
+controls:
+  inputs: ["QLineEdit", "qt_spinbox_lineedit"]
+  combos: ["QComboBox"]
+  tables: []
+  buttons: ["?", "保存规则", "停止定时任务", "删除规则", "启动定时任务", "启用自动响应", "清除扫描任务", "清除桥接", "禁用自动响应", "规则编辑", "运行规则", "重新加载", "重新加载规则"]
+
+copy_source: src/protolink/catalog.py
+sizes: ["1440x900", "1280x800", "1180x760"]
+themes: ["dark", "light"]
+acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
+
+evidence: "design/p8/verify/<page>/ (todo)"
+product_gaps: []

@@ -1,0 +1,42 @@
+# 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
+page: packet_inspector
+name: 报文分析台
+family: D
+contract_version: 1
+source_commit: eca0f2cdc1ad59baa0ffa70315cd2898e5130417
+generated_at: 2026-12-01T01:52:04.516100+00:00
+registered: true
+
+regions:
+  - {id: header, required: true}
+  - {id: linkbar, required: true}
+  - {id: tabs, required: true}
+  - {id: main, required: true}
+  - {id: rail, required: true}
+  - {id: evidence, required: true}
+  - {id: dock, required: true}
+
+tabs: ["分析", "构建", "重放"]
+
+states: [normal, empty, loading, waiting, error, fault]
+states_implemented:
+  normal: "page.set_state('normal')"
+  empty: "page.set_state('empty', ...)"
+  waiting: "page.set_state('waiting', ...)"
+  fault: "page.set_state('fault', ...)"
+
+overlays: ["command_palette", "help_drawer", "toast"]
+
+controls:
+  inputs: ["QLineEdit"]
+  combos: ["QComboBox"]
+  tables: ["PacketEntryTable"]
+  buttons: ["?", "以可见构建", "刷新", "加载选中载荷", "回到最新", "执行重放", "清空", "清除草稿"]
+
+copy_source: src/protolink/catalog.py
+sizes: ["1440x900", "1280x800", "1180x760"]
+themes: ["dark", "light"]
+acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
+
+evidence: "design/p8/verify/<page>/ (todo)"
+product_gaps: ["更早 5,000 条加载依赖原始证据落盘（P4-03，挂起）"]
