@@ -1,0 +1,22 @@
+{
+  "page": "event_waveform",
+  "state": "waiting",
+  "theme": "dark",
+  "size": "1280x800",
+  "window": [
+    1280,
+    800
+  ],
+  "rail_width": 278,
+  "tabs": 3,
+  "tab_labels": [
+    "事件波形",
+    "信号波形",
+    "事件表"
+  ],
+  "canvas_visible": false,
+  "event_rows": 24,
+  "h_overflow": false,
+  "shot": "design/p8/verify/waveform/waiting-dark-1280x800.png",
+  "timestamp": "2026-12-01T01:34:20.329020+00:00"
+}

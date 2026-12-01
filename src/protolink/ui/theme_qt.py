@@ -1622,6 +1622,49 @@ QPushButton#P7EmptySecondary {{
     color: {p.muted};
 }}
 
+/* ---- event waveform page ---- */
+QWidget#WavePage, QWidget#WaveToolbar, QWidget#WaveLegend {{ background: transparent; }}
+QTabWidget#WaveTabs QTabBar::tab {{ font-size: 10.5px; }}
+QFrame#Panel {{ background: {p.surface}; border: 1px solid {p.line}; border-radius: 2px; }}
+QLabel#WaveProposalChip {{
+    border: 1px solid {p.warn_line};
+    border-radius: 9px;
+    padding: 1px 8px;
+    color: {p.warn};
+    font-family: {MONO_FONT};
+    font-size: 9px;
+}}
+QLabel#WaveCursorLabel, QLabel#WaveLegendNote, QLabel#WaveStat {{
+    color: {p.dim};
+    font-family: {MONO_FONT};
+    font-size: 9.5px;
+}}
+QLabel#WaveLegendLabel_link {{ color: {p.blue}; font-family: {MONO_FONT}; font-size: 9.5px; }}
+QLabel#WaveLegendLabel_error {{ color: {p.red}; font-family: {MONO_FONT}; font-size: 9.5px; }}
+QLabel#WaveLegendLabel_rule {{ color: {p.accent}; font-family: {MONO_FONT}; font-size: 9.5px; }}
+QLabel#WaveLegendLabel_script {{ color: {p.green}; font-family: {MONO_FONT}; font-size: 9.5px; }}
+QLabel#WaveLegendLabel_link[visible="false"],
+QLabel#WaveLegendLabel_error[visible="false"],
+QLabel#WaveLegendLabel_rule[visible="false"],
+QLabel#WaveLegendLabel_script[visible="false"] {{ color: {p.dim}; }}
+QLabel#WaveDetailNote {{
+    color: {p.muted};
+    font-size: 9.5px;
+    padding: 4px 6px;
+    border-top: 1px solid {p.line};
+}}
+QLabel#WaveProvNote {{
+    color: {p.dim};
+    font-size: 9px;
+}}
+QPushButton#WaveLegend_link:checked, QPushButton#WaveLegend_error:checked,
+QPushButton#WaveLegend_rule:checked, QPushButton#WaveLegend_script:checked {{
+    color: {p.text};
+}}
+QTableView#WaveEventTable {{
+    font-size: 10px;
+}}
+
 QFrame#P7DetailPane {{
     background: {p.surface};
     border: 1px solid {p.line};

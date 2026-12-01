@@ -1,0 +1,22 @@
+{
+  "page": "event_waveform",
+  "state": "normal",
+  "theme": "light",
+  "size": "1180x760",
+  "window": [
+    1180,
+    760
+  ],
+  "rail_width": 278,
+  "tabs": 3,
+  "tab_labels": [
+    "事件波形",
+    "信号波形",
+    "事件表"
+  ],
+  "canvas_visible": true,
+  "event_rows": 24,
+  "h_overflow": false,
+  "shot": "design/p8/verify/waveform/normal-light-1180x760.png",
+  "timestamp": "2026-12-01T01:34:33.889312+00:00"
+}

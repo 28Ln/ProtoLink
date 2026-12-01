@@ -144,6 +144,10 @@ class PacketInspectorState:
 
         return entries
 
+    def all_entries(self) -> list[StructuredLogEntry]:
+        """Every buffered entry, ignoring the active filter (read-only)."""
+        return list(self._entries)
+
     def all_rows(self) -> list[PacketInspectorRow]:
         return [self._row_for_entry(entry) for entry in self._entries]
 

@@ -1,0 +1,22 @@
+{
+  "page": "event_waveform",
+  "state": "empty",
+  "theme": "light",
+  "size": "1440x900",
+  "window": [
+    1440,
+    900
+  ],
+  "rail_width": 300,
+  "tabs": 3,
+  "tab_labels": [
+    "事件波形",
+    "信号波形",
+    "事件表"
+  ],
+  "canvas_visible": true,
+  "event_rows": 24,
+  "h_overflow": false,
+  "shot": "design/p8/verify/waveform/empty-light-1440x900.png",
+  "timestamp": "2026-12-01T01:34:32.004586+00:00"
+}

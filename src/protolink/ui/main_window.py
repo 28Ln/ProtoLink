@@ -57,6 +57,7 @@ from protolink.presentation import (
 from protolink.ui.automation_rules_panel import AutomationRulesPanel
 from protolink.ui.command_palette import CommandPalette, PaletteCommand
 from protolink.ui.data_tools_panel import DataToolsPanel
+from protolink.ui.event_waveform_panel import EventWaveformPanel
 from protolink.ui.modbus_rtu_panel import ModbusRtuLabPanel
 from protolink.ui.modbus_tcp_panel import ModbusTcpLabPanel
 from protolink.ui.mqtt_client_panel import MqttClientPanel
@@ -104,6 +105,7 @@ P7_HEADER_PAGES: set[str] = {
     "automation_rules",
     "script_console",
     "packet_inspector",
+    "event_waveform",
     "data_tools",
     "network_tools",
 }
@@ -123,7 +125,10 @@ NAV_GROUPS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ),
     ("协议调试", ("modbus_rtu_lab", "modbus_tcp_lab", "register_monitor")),
     ("自动化", ("automation_rules", "script_console")),
-    ("共享能力", ("packet_inspector", "data_tools", "network_tools")),
+    (
+        "共享能力",
+        ("packet_inspector", "event_waveform", "data_tools", "network_tools"),
+    ),
 )
 NAV_GROUP_BY_KEY = {
     module_key: group_name
@@ -1015,6 +1020,16 @@ class ProtoLinkMainWindow(QMainWindow):
             "packet_inspector",
             self._wrap_panel(self.packet_inspector_panel),
             context_widget=self.packet_inspector_panel.context_widget,
+        )
+
+        self.event_waveform_panel = EventWaveformPanel(
+            self.inspector,
+            self.register_monitor_service,
+        )
+        self._register_panel_page(
+            "event_waveform",
+            self._wrap_panel(self.event_waveform_panel),
+            context_widget=self.event_waveform_panel.context_widget,
         )
 
         self.network_tools_panel = NetworkToolsPanel(self.network_tools_service)

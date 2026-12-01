@@ -171,6 +171,20 @@ def build_module_catalog() -> list[FeatureModule]:
             ),
         ),
         FeatureModule(
+            key="event_waveform",
+            name="事件波形",
+            area="共享能力",
+            milestone="M2",
+            status=ModuleStatus.BOOTSTRAPPED,
+            summary="把离散事件与寄存器采样放回同一条时间轴：先看因果，再下钻到帧；与报文台共用同一份证据。",
+            acceptance=(
+                "事件轨与信号波形共用同一采集时钟。",
+                "缺口与缓冲溢出显式标记，不以插值伪造。",
+                "选中事件可追溯回报文台原始帧。",
+                "示例 / 回放 / 真实采集在界面上明确区分。",
+            ),
+        ),
+        FeatureModule(
             key="data_tools",
             name="数据工具",
             area="共享能力",
