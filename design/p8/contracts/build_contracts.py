@@ -31,8 +31,12 @@ from PySide6.QtWidgets import QApplication, QComboBox, QLineEdit, QPushButton, Q
 from protolink.catalog import build_module_catalog  # noqa: E402
 from protolink.core.bootstrap import bootstrap_app_context  # noqa: E402
 from protolink.ui.main_window import ProtoLinkMainWindow  # noqa: E402
+from protolink.ui.widgets.p7_primitives import PAGE_STATES, WorkbenchPage  # noqa: E402
 
 OUT = Path(__file__).resolve().parent
+
+REQUIRED_STATES = ("normal", "empty", "loading", "waiting", "error", "fault")
+FULL_STATE_PAGES = {"event_waveform"}
 
 FAMILY = {
     "dashboard": "A",
@@ -121,6 +125,23 @@ def _controls(panel) -> dict:
     }
 
 
+def _states_implemented(panel, key: str) -> dict[str, str]:
+    """Only claim states the page can actually render.
+
+    ``WorkbenchPage`` owns normal/empty/waiting/processing/fault; it does not
+    render loading/error. Event waveform has its own six-state model. Pages
+    without a page-level state surface are deliberately reported as having
+    none, even if they have local banners.
+    """
+    if key in FULL_STATE_PAGES:
+        return {state: f"set_state('{state}', ...)" for state in REQUIRED_STATES}
+    target = getattr(panel, "page", None) if panel is not None else None
+    if isinstance(target, WorkbenchPage) or isinstance(panel, WorkbenchPage):
+        supported = [state for state in REQUIRED_STATES if state in PAGE_STATES]
+        return {state: f"page.set_state('{state}', ...)" for state in supported}
+    return {}
+
+
 def _yaml_block(record: dict) -> str:
     def dump(value) -> str:
         return json.dumps(value, ensure_ascii=False)
@@ -206,28 +227,8 @@ def main() -> int:
         panel = _panel_for(window, key)
         registered = key in window._panel_pages
         tabs = _tabs(panel)
-        states_implemented = {}
-        if panel is not None and hasattr(panel, "set_state"):
-            states_implemented = {
-                "normal": "set_state('normal')",
-                "empty": "set_state('empty')",
-                "loading": "set_state('loading')",
-                "waiting": "set_state('waiting')",
-                "error": "set_state('error')",
-                "fault": "set_state('fault')",
-            }
-        elif panel is not None and hasattr(panel, "page"):
-            states_implemented = {
-                "normal": "page.set_state('normal')",
-                "empty": "page.set_state('empty', ...)",
-                "waiting": "page.set_state('waiting', ...)",
-                "fault": "page.set_state('fault', ...)",
-            }
-        missing_states = [
-            state
-            for state in ("normal", "empty", "loading", "waiting", "error", "fault")
-            if state not in states_implemented
-        ]
+        states_implemented = _states_implemented(panel, key)
+        missing_states = [state for state in REQUIRED_STATES if state not in states_implemented]
         gaps = list(PRODUCT_GAPS.get(key, []))
         if missing_states:
             gaps.append("缺少页级状态：" + "、".join(missing_states))
@@ -251,7 +252,7 @@ def main() -> int:
             ),
             "product_gaps": gaps,
         }
-        (OUT / f"{key}.yaml").write_text(_yaml_block(record), encoding="utf-8")
+        (OUT / f"{key}.yaml").write_text(_yaml_block(record), encoding="utf-8", newline="\n")
         written.append((key, registered, len(tabs)))
 
     window.close()
@@ -276,7 +277,7 @@ def main() -> int:
             for key, registered, tab_count in written
         ],
     }
-    (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8")
+    (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     for key, registered, tab_count in written:
         marker = "OK " if registered else "MISS"
         print(f"{marker} {key:18s} tabs={tab_count}")

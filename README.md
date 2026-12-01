@@ -8,7 +8,7 @@ ProtoLink 的目标不是拼接多个调试工具，而是提供一套可长期�
 
 - 串口、TCP Client、TCP Server、UDP、MQTT Client、MQTT Server
 - Modbus RTU / Modbus TCP 调试流程
-- 报文分析、回放、寄存器监视
+- 报文分析、回放、寄存器监视、事件波形
 - 自动化规则、自动应答、脚本控制台、定时任务、通道桥接
 - 工作区、日志、导出、打包、安装与验证链路
 
@@ -22,7 +22,7 @@ ProtoLink 的目标不是拼接多个调试工具，而是提供一套可长期�
 - Formal baseline freeze: `PL-012` completed
 - Delivery hardening baseline: `PL-013` completed
 - Current canonical mainline: `PL-014` Native Installer and Signing Path
-- v9 生产改造与 P7 14 页统一改造已完成；详见 `docs/STATUS.md` 与 `design/a-ultimate-v9/README.md`
+- v9 生产改造、P7 14 页统一改造、P8 16 页生产 Tab/矩阵已完成；详见 `docs/STATUS.md` 与 `design/a-ultimate-v9/README.md`
 
 ## Native installer scaffold and CLI surface
 
@@ -67,7 +67,7 @@ uv run protolink
 
 ```powershell
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 373
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 541
 uv run python scripts/run_targeted_regressions.py --suite all
 uv run python scripts/audit_gui_layout.py --output-dir dist\\gui-audit\\latest
 uv run protolink --audit-plugin-manifests
@@ -117,6 +117,9 @@ docs/            正式工程文档与归档
 ## 文档入口
 
 - `docs/INDEX.md`：文档索引
+- `docs/STATUS.md`：唯一状态入口（版本/测试/三维进度/阻塞）
+- `docs/BLUEPRINT.md`：唯一蓝图入口（全链路/闭环/架构/Gate）
+- `docs/seal/LEDGER.md`：唯一模块台账与证据索引
 - `docs/PROJECT_FLOW_2_0.md`：2.0 全链路流程与入口
 - `docs/FEATURES_2_0.md`：2.0 功能说明
 - `docs/ISSUE_REGISTER_2_0.md`：2.0 问题台账

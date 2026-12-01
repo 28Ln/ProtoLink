@@ -1,5 +1,11 @@
 # ProtoLink Documentation Index
 
+## 真值入口（优先）
+
+- `STATUS.md`：**唯一状态入口**；版本、测试基线、三维进度、未完成/阻塞
+- `BLUEPRINT.md`：**唯一蓝图入口**；1 运行时 + 3 闭环 + 4 层、7 段全链路、Gate
+- `seal/LEDGER.md`：**唯一模块台账/证据索引**；16 模块、全链路台账、P8 证据
+
 ## 产品
 
 - `PROJECT_FLOW_2_0.md`：2.0 全链路流程与运行/交付入口

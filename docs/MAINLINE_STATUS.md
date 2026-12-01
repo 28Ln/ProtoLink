@@ -1,6 +1,6 @@
 # ProtoLink Mainline Status
 
-Last updated: 2026-04-16
+Last updated: 2026-12-01
 
 ## Single active mainline
 
@@ -27,7 +27,7 @@ Last updated: 2026-04-16
 
 当前已经具备：
 
-- `373 passed`
+- `541 passed, 1 skipped, 0 failed`
 - `release-staging passed`
 - `dist fresh-install passed`
 - `soak ready gate passed`

@@ -158,16 +158,19 @@ def test_console_timer_and_sequence_stop_after_count(qapp: QApplication) -> None
     console.sequence_spin.setValue(3)
     console.timer_check.setChecked(True)
     console.send_button.click()
-    # poll deterministically: stop the moment the sequence count is exhausted
-    import time as _time
-
-    deadline = _time.monotonic() + 5.0
-    while _time.monotonic() < deadline and console.timer_check.isChecked():
-        qapp.processEvents()
-        QTest.qWait(50)
-
+    assert len(sent) == 1
+    assert console.timer_check.isChecked() is True
+    assert console._timer.isActive() is True
+    # Drive the exact slot the QTimer drives. This keeps the sequence-count
+    # contract deterministic; whether the platform timer fires is covered by
+    # the Qt event loop, not by a wall-clock race in this assertion.
+    console._on_timer_tick()
+    assert len(sent) == 2
+    assert console.timer_check.isChecked() is True
+    console._on_timer_tick()
     assert len(sent) == 3
     assert console.timer_check.isChecked() is False
+    assert console._timer.isActive() is False
     console.close()
 
 

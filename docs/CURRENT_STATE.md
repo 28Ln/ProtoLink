@@ -1,6 +1,8 @@
 # ProtoLink Current State
 
-Last updated: 2026-04-16
+Last updated: 2026-12-01
+
+> 当前**唯一状态入口**是 `docs/STATUS.md`。本文保留基础工程/安装器的当前快照；P8 页面、1:1、全链路口径以 STATUS 为准，不再在这里维护第二套数字。
 
 ## 当前真实进展
 
@@ -36,6 +38,9 @@ ProtoLink 已完成正式基线收敛、第一次交付瘦身、运行证据补�
 - 已新增 `core.documents` 基础设施，并把 `settings.py`、`workspace.py`、`automation_rule_profiles.py` 迁移到共享 atomic JSON contract
 - 已新增 `workspace/plugins/*/manifest.json` 的发现、静态校验、审计报告与 release-preflight 阻断
 - 已新增 valid manifest 到 extension descriptor registry 的受控列举边界
+- P8 生产页 16/16 注册，48/48 页内 Tab；`event_waveform` 数据层/Qt 面板/6 状态已接入
+- P8 生产矩阵 96 组（16 页×暗/亮×1440/1280/1180）0 失败、0 页面级横向溢出；波形 36 组 PASS
+- P8 页级状态契约实测 54/96（56.3%），15 页仍有 loading/error 或全状态缺口
 - 已新增基于 `registry.json` 的 controlled extension loading plan 生成能力
 - 已新增 `uv run protolink --load-enabled-extensions` 显式 Class A runtime loading 入口，只执行 enabled 且 `effective_state=eligible_for_loading` 的扩展 `register()`
 - `uv run protolink --release-preflight` 已把 enabled Class A runtime load 结果纳入正式门禁，并在 `load_failed` 时写入结构化 failure evidence
@@ -61,8 +66,8 @@ ProtoLink 已完成正式基线收敛、第一次交付瘦身、运行证据补�
 
 ## 当前验证基线
 
-- `uv run python scripts/run_full_test_suite.py` -> `373 passed`
-- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 373` -> passed
+- `uv run python scripts/run_full_test_suite.py` -> `541 passed`
+- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 541` -> passed
 - `uv run python scripts/run_targeted_regressions.py --suite all` -> passed
 - `uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest` -> passed
 - `uv run python scripts/verify_release_staging.py --name ci` -> passed

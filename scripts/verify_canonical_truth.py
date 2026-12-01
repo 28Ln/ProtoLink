@@ -9,6 +9,9 @@ ROOT = Path(__file__).resolve().parents[1]
 FULL_SUITE_COMMAND = "uv run python scripts/run_full_test_suite.py"
 TARGET_FILES = {
     "INDEX": ROOT / "docs" / "INDEX.md",
+    "STATUS": ROOT / "docs" / "STATUS.md",
+    "BLUEPRINT": ROOT / "docs" / "BLUEPRINT.md",
+    "LEDGER": ROOT / "docs" / "seal" / "LEDGER.md",
     "README": ROOT / "README.md",
     "TASKS": ROOT / "TASKS.md",
     "PROJECT_BRIEF": ROOT / "docs" / "PROJECT_BRIEF.md",
@@ -65,6 +68,9 @@ def main() -> int:
     args = parser.parse_args()
 
     index = _read("INDEX")
+    status = _read("STATUS")
+    blueprint = _read("BLUEPRINT")
+    ledger = _read("LEDGER")
     readme = _read("README")
     tasks = _read("TASKS")
     _read("PROJECT_BRIEF")
@@ -86,6 +92,18 @@ def main() -> int:
 
     expected_mainline = args.expected_mainline
     expected_count = str(args.expected_pytest_count)
+
+    _require_contains("STATUS", status, f"{expected_count} passed")
+    _require_contains("STATUS", status, "16/16 页")
+    _require_contains("STATUS", status, "96 组合")
+    _require_contains("STATUS", status, "54/96")
+    _require_contains("BLUEPRINT", blueprint, "16 个功能模块")
+    _require_contains("BLUEPRINT", blueprint, "7 段全链路")
+    _require_contains("LEDGER", ledger, "16 个功能模块")
+    _require_contains("LEDGER", ledger, "541 passed")
+    _require_contains("INDEX", index, "`STATUS.md`")
+    _require_contains("INDEX", index, "`BLUEPRINT.md`")
+    _require_contains("INDEX", index, "`seal/LEDGER.md`")
 
     _require_contains("INDEX", index, "HANDOFF.md")
     _require_contains("INDEX", index, "NATIVE_INSTALLER_PLAN.md")
@@ -139,7 +157,6 @@ def main() -> int:
 
     _require_absent(ROOT / "docs" / "REFERENCE_ANALYSIS.md")
     _require_absent(ROOT / "docs" / "WORKTREE_RECONCILIATION.md")
-    _require_absent(ROOT / "docs" / "STATUS.md")
 
     return 0
 

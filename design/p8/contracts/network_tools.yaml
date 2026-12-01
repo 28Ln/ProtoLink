@@ -3,8 +3,8 @@ page: network_tools
 name: 网络诊断
 family: D
 contract_version: 1
-source_commit: 47fde5b0f62c67ba95c25b258d2ca882301166b1
-generated_at: 2026-12-01T04:29:46.007471+00:00
+source_commit: e89a8087957a8da380b5fc450c06f252fc37b237
+generated_at: 2026-12-01T09:50:44.073693+00:00
 registered: true
 
 regions:

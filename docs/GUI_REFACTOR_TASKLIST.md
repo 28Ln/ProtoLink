@@ -24,8 +24,8 @@ ProtoLink 的 GUI 已从“主工作面被说明区与底部 dock 挤压”的�
 
 当前验证真值：
 
-- `uv run python scripts/run_full_test_suite.py --json-only` -> `373 passed`
-- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 373` -> passed
+- `uv run python scripts/run_full_test_suite.py --json-only` -> `541 passed`
+- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 541` -> passed
 
 ## 3. 已完成进展
 
@@ -325,7 +325,7 @@ GUI 收口阶段默认涉及以下文件族；如需新增例外，必须以测�
 至少保留以下证据链：
 
 - `uv run python scripts/run_full_test_suite.py --json-only`
-- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 373`
+- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 541`
 - 关键 UI 测试用例通过
 - 固定分辨率截图巡检记录
 

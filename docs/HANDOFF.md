@@ -1,6 +1,8 @@
 # ProtoLink Handoff
 
-Last updated: 2026-04-16
+Last updated: 2026-12-01
+
+> 当前**唯一状态入口**是 `docs/STATUS.md`；当前**唯一蓝图入口**是 `docs/BLUEPRINT.md`；当前**唯一模块台账**是 `docs/seal/LEDGER.md`。
 
 ## 1. 交接目的
 
@@ -17,7 +19,9 @@ ProtoLink 是一个面向 Windows 的本地工业通信、协议调试与自动�
 
 ## 3. 当前真实进展
 
-- full pytest: `373 passed`
+- full pytest: `541 passed, 1 skipped, 0 failed`
+- P8 生产页 16/16、页内 Tab 48/48；生产矩阵 96 组 0 失败、0 页面级横向溢出；波形 36 组 PASS
+- 页级状态 54/96（56.3%）；1:1 综合 53%，逐页像素 diff 0/16；全链路功能 84%
 - targeted regressions: passed
 - release-staging: passed
 - dist fresh-install: passed
@@ -80,7 +84,7 @@ uv run protolink
 ### 当前 bundled baseline 核心验证
 ```powershell
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 373
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 541
 uv run python scripts/run_targeted_regressions.py --suite all
 uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest
 uv run protolink --audit-plugin-manifests

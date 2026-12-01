@@ -1,10 +1,10 @@
 # ProtoLink 模块台账与证据索引 · Ledger
 
-> **单一模块台账入口。** 15 模块清单、八维评分归口、技术债摘要、证据索引都在本文件。
+> **单一模块台账入口。** 16 模块清单、八维评分归口、全链路台账、技术债摘要、证据索引都在本文件。
 > 数字口径引用 `docs/STATUS.md`；详细评分见 `audit/SCORECARD.md`；技术债全文见 `docs/BLUEPRINT.md` §5。
-> 最后更新：2026-11-30
+> 最后更新：2026-12-01
 
-## 1. 15 个功能模块（源自 `src/protolink/catalog.py`）
+## 1. 16 个功能模块（源自 `src/protolink/catalog.py`）
 
 | # | key | 名称 | 领域 | 里程碑 | 页面组件 | 应用服务 |
 |---|-----|------|------|--------|----------|----------|
@@ -21,10 +21,11 @@
 | 11 | register_monitor | 寄存器监视 | 共享能力 | M2 | `register_monitor_panel.py` | `register_monitor_service.py` |
 | 12 | automation_rules | 自动化规则 | 自动化 | M3 | `automation_rules_panel.py` | `rule_engine_service.py` / `auto_response_runtime_service.py` |
 | 13 | script_console | 脚本控制台 | 自动化 | M3 | `script_console_panel.py` | `script_console_service.py` / `script_host_service.py` |
-| 14 | data_tools | 数据工具 | 共享能力 | M2 | `data_tools_panel.py` | `data_tools_service.py` |
-| 15 | network_tools | 网络诊断 | 运维诊断 | M4 | `network_tools_panel.py` | `network_tools_service.py` |
+| 14 | event_waveform | 事件波形 | 共享能力 | M2 | `event_waveform_panel.py` / `wave_canvas.py` | `core/event_waveform.py` |
+| 15 | data_tools | 数据工具 | 共享能力 | M2 | `data_tools_panel.py` | `data_tools_service.py` |
+| 16 | network_tools | 网络诊断 | 运维诊断 | M4 | `network_tools_panel.py` | `network_tools_service.py` |
 
-> 全部 15 页已注册为独立页面；`packet_inspector` 由 `PacketInspectorPanel` 承载，不再回落 dashboard。
+> 全部 16 页已注册为独立页面；`packet_inspector` 由 `PacketInspectorPanel` 承载，`event_waveform` 由 `EventWaveformPanel` 承载，均不再回落 dashboard。
 
 ## 2. 八维评分总览
 
@@ -48,8 +49,8 @@
 
 | 证据 | 路径 | 说明 |
 |---|---|---|
-| 全量回归 | `tests/`（84 个测试文件） | 464 passed |
-| UI 页面单测 | `tests/test_ui_*.py` | 15 页 + 原语 + 状态 |
+| 全量回归 | `tests/`（88 个测试文件） | **541 passed, 1 skipped, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
+| UI 页面单测 | `tests/test_ui_*.py` | 16 页 + 原语 + 状态 + 页内 Tab/导入导出 |
 | 工作流验收 | `tests/test_modbus_*_workflow_acceptance.py` | RTU/TCP 端到端 |
 | 传输回环 | `tests/test_*_transport.py`、`test_*_service.py` | serial/tcp/udp/mqtt |
 
@@ -104,7 +105,35 @@
 | 16 页总览 | `design/p8/set-a/contact-sheet.html` | 1440 暗色逐页 |
 | 生产事件波形 | `src/protolink/core/event_waveform.py`、`src/protolink/ui/event_waveform_panel.py`、`src/protolink/ui/wave_canvas.py` | 数据层 + Qt 面板；6 状态、3 Tab、真实 capture/replay/example 标识 |
 | 波形生产验证 | `design/p8/verify/audit_waveform.py` → `design/p8/verify/waveform/` | 36 组 PNG+JSON（6 状态×2 主题×3 尺寸），summary PASS |
-| 16 页生产契约 | `design/p8/contracts/*.yaml`、`index.json`、`build_contracts.py` | 16 份页面契约 + 模板 + 生成器 |
+| 16 页生产契约 | `design/p8/contracts/*.yaml`、`index.json`、`build_contracts.py` | 16 份页面契约 + 模板 + 生成器；每页 3 Tab（合计 48）；页级状态 54/96（56.3%），15 页有状态缺口 |
 | 16 页生产矩阵 | `design/p8/verify/audit_pages.py` → `design/p8/verify/pages/` | 96 组 PNG+JSON（16 页×2 主题×3 尺寸）；0 失败、0 页面级横向溢出 |
 | Claude Code 任务书 | `design/p8/CLAUDE-CODE-PROMPT.md` | 16 页、事件波形数据层、1:1 门槛、测试/对抗审计 |
-| 覆盖对齐 | `design/p8/PROTOTYPE-COVERAGE-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、`contracts/_TEMPLATE.yaml` | 15×20 分母、四道门 |
+| 覆盖对齐 | `design/p8/PROTOTYPE-COVERAGE-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、`contracts/_TEMPLATE.yaml` | 16×20 分母、四道门；当前 L3/L4 与像素门未完成 |
+
+## 5. 全链路台账（产品闭环口径）
+
+> 不是“页面清单”，而是“一次现场通信从进入产品到交付证据”的链路。总判断：前 3 段主路径已通，第 4–7 段是产品化主缺口。
+
+| # | 链路阶段 | 当前状态 | 已有证据 | 主要缺口 |
+|---|---|---|---|---|
+| 1 | 进入/工作区 | 已通 | workspace / recent / command palette；主窗口 16 页可进入 | 设置/profile 仅有 `active_workspace` / `recent_workspaces`，原型设置弹框未产品化 |
+| 2 | 建立链路 | 已通 | serial、TCP client/server、UDP、MQTT client/server、Modbus RTU/TCP 真跑链路 | 真机硬件、弱网/长稳未验 |
+| 3 | 收发与协议 | 已通 | TxConsole、帧构造、Modbus 解析、寄存器读写、请求/响应配对 | 个别页面的页级 loading/error 状态未统一 |
+| 4 | 观测与取证 | 部分 | packet inspector、event waveform、证据条、96 组生产矩阵 | 统一 session/evidence 模型；capture 生命周期/索引；更早 5,000 条依赖落盘（P4-03 挂起） |
+| 5 | 分析与定位 | 部分 | 波形/事件表、过滤、寄存器监视、报文分析 | 阈值线无 per-point 字段；capture 只消费 PacketInspectorState；100k 压测未做 |
+| 6 | 自动化与复现 | 部分 | 规则、脚本控制台、定时/序列、自动响应 | 自动化动作未进入统一证据链；确定性回放未闭环 |
+| 7 | 交付与治理 | 部分 | 导出、打包、MSI scaffold、签名校验 CLI、取证哈希 | 正式签名/时间戳发布 lane 需企业证书；设置界面/交付治理未完成 |
+
+### 5.1 三条闭环判断
+
+| 闭环 | 状态 | 判断 |
+|---|---|---|
+| 连接闭环 | 主路径已通 | 建立/保持/断开/重连可用；真机与弱网长稳未验 |
+| 证据闭环 | 部分 | 有证据条、截图、导出；缺统一 session/evidence 模型、capture 生命周期、确定性回放 |
+| 自动化闭环 | 部分 | 规则/脚本可执行；动作证据、重跑与审计未闭环 |
+
+### 5.2 真值边界
+
+- 原型完整度 **100% / 10.0**：148 截图、236 布局、119 交互、16 页、6 状态、完整浮层/动画/异常，作为设计交付物成立。
+- 全链路功能 **84% / 8.4**：14/14 真跑链路 PASS，但状态矩阵只有 54/96，真机/规模未验。
+- 1:1 生产还原 **53% / 5.3**：结构 1:1 成立；逐页像素 diff **0/16 已验收**，不得写成像素 1:1。

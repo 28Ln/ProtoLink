@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased - 2026-12-01 (P8 真值统计轮)
+
+- 16/16 生产页注册，48/48 页内 Tab；事件波形数据层/Qt 页/6 状态接入
+- 生产矩阵 96 组（16 页×暗/亮×1440/1280/1180）0 失败、0 页面级横向溢出；波形 36 组 PASS
+- 页级状态契约实测修正为 54/96（56.3%）：1 页 6/6、12 页 4/6、3 页 0/6
+- 全量回归基线提升到 `541 passed, 1 skipped, 0 failed`
+- 三维真值：原型 100%/10.0；全链路 84%/8.4；1:1 生产还原 53%/5.3
+- `docs/STATUS.md` / `docs/BLUEPRINT.md` / `docs/seal/LEDGER.md` 收口；`verify_canonical_truth.py` 改为校验当前 STATUS
+
 ## Unreleased - 2026-11-30 (v9 封板轮)
 
 - v9 串口生产改造 18/18、P7 全 14 页统一改造 19/19，全产品 15/15 页面覆盖（详见 `docs/STATUS.md`）
