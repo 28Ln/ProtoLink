@@ -8,7 +8,7 @@ import pytest
 
 pytest.importorskip("PySide6.QtWidgets")
 
-from PySide6.QtWidgets import QApplication, QLabel, QLineEdit
+from PySide6.QtWidgets import QApplication, QLabel, QLineEdit, QWidget
 
 from protolink.ui.theme_qt import build_stylesheet
 from protolink.ui.widgets.p7_primitives import (
@@ -18,6 +18,7 @@ from protolink.ui.widgets.p7_primitives import (
     FormDrawer,
     LinkBar,
     PageHeader,
+    PageStateOverlay,
     RecordTable,
     WorkbenchPage,
 )
@@ -79,6 +80,15 @@ def test_workbench_page_switches_body_and_state(qapp: QApplication) -> None:
     qapp.processEvents()
     assert page.body_visible() is True
 
+    for state in ("loading", "error"):
+        page.set_state(state, f"{state} title", f"{state} detail")
+        qapp.processEvents()
+        assert page.body_visible() is False
+        assert page.state_view.state() == state
+    page.set_state("normal")
+    qapp.processEvents()
+    assert page.body_visible() is True
+
     page.set_side_visible(False)
     qapp.processEvents()
     assert page.side.isVisible() is False
@@ -86,6 +96,29 @@ def test_workbench_page_switches_body_and_state(qapp: QApplication) -> None:
     qapp.processEvents()
     assert page.side.isVisible() is True
     page.close()
+
+
+def test_page_state_overlay_covers_all_six_required_states(qapp: QApplication) -> None:
+    host = QWidget()
+    host.resize(640, 480)
+    header = QLabel("header", host)
+    header.setGeometry(0, 0, 640, 48)
+    overlay = PageStateOverlay(host, top_widget=header)
+    host.show()
+    qapp.processEvents()
+
+    for state in ("normal", "empty", "loading", "waiting", "error", "fault"):
+        overlay.set_state(state, f"{state} title", f"{state} detail")
+        qapp.processEvents()
+        if state == "normal":
+            assert overlay.isVisible() is False
+        else:
+            assert overlay.isVisible() is True
+            assert overlay.state() == state
+    overlay.set_state("normal")
+    qapp.processEvents()
+    assert overlay.isVisible() is False
+    host.close()
 
 
 def test_link_bar_exposes_state_endpoint_and_action(qapp: QApplication) -> None:

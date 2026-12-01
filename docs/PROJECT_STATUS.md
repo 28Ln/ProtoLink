@@ -11,10 +11,10 @@ ProtoLink 当前处于：**0.2.5 正式版本基线已冻结，P8 16 页生产�
 ## 当前真实进展
 
 - 工程代码入口、工作区、日志、配置、打包链路已统一
-- **541 passed, 1 skipped, 0 failed**
+- **542 passed, 1 skipped, 0 failed**
 - P8 生产页 16/16、页内 Tab 48/48；生产矩阵 96 组 0 失败、0 页面级横向溢出；波形 36 组 PASS
-- 页级状态契约 54/96（56.3%）；1:1 综合 53%，逐页像素 diff 0/16
-- 全链路功能 84%（14/14 真跑链路 PASS；真机/规模未验）
+- 页级状态 96/96（100%）；1:1 综合 61%，逐页像素差异仍 0/16 通过（96/96 对已测）
+- 全链路功能 91%（14/14 真跑链路 PASS；真机/规模未验）
 - targeted regression 全绿
 - release-staging 验证全链通过
 - wheel / sdist fresh-install 验证通过
@@ -42,8 +42,8 @@ ProtoLink 当前处于：**0.2.5 正式版本基线已冻结，P8 16 页生产�
 
 ## 当前验证快照
 
-- `uv run python scripts/run_full_test_suite.py` -> `541 passed`
-- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 541` -> passed
+- `uv run python scripts/run_full_test_suite.py` -> `542 passed`
+- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 542` -> passed
 - `uv run python scripts/run_targeted_regressions.py --suite all` -> passed
 - `uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest` -> passed
 - `uv run python scripts/verify_release_staging.py --name ci` -> passed
@@ -65,8 +65,8 @@ ProtoLink 当前处于：**0.2.5 正式版本基线已冻结，P8 16 页生产�
 4. 明确脚本与扩展边界，避免被误解为不受信执行环境
 5. 在 Class A runtime load 已进入 preflight gate 的基础上推进 lifecycle、Class B review workflow、Class C 执行边界与扩展契约
 6. 按 `docs/GUI_REFACTOR_TASKLIST.md` 完成 GUI 的最后一轮视觉收口、滚动层级收敛与产品化文案统一
-7. P8 逐页像素 1:1：以 96 组几何基线做 diff，按 ≤2px / ΔE≤2 / 结构 ≥0.90 逐页验收（当前 0/16）
-8. 页级 6 状态补齐：15 页仍缺 loading/error 或全状态面（当前 54/96）
+7. P8 逐页像素 1:1：以 96 组几何基线 + 96 组同状态基线做 diff，按 ≤2px / ΔE≤2 / 结构 ≥0.90 逐页验收（当前 0/16 通过；几何门 96/96）
+8. 页级 6 状态补齐：已 96/96；后续只补真实业务事件到状态面的映射与文案
 
 ### P2
 7. 规划 HIL / 长稳回归能力

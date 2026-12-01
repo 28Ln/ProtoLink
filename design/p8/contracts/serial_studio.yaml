@@ -3,8 +3,8 @@ page: serial_studio
 name: 串口工作台
 family: serial
 contract_version: 1
-source_commit: e89a8087957a8da380b5fc450c06f252fc37b237
-generated_at: 2026-12-01T09:50:44.073693+00:00
+source_commit: 9914867f3ca4a7d836817892510fcb746ecc7e69
+generated_at: 2026-12-01T11:07:50.891522+00:00
 registered: true
 
 regions:
@@ -20,6 +20,12 @@ tabs: ["收发记录", "发送历史", "链路证据"]
 
 states: [normal, empty, loading, waiting, error, fault]
 states_implemented:
+  normal: "page_state_overlay.set_state('normal', ...)"
+  empty: "page_state_overlay.set_state('empty', ...)"
+  loading: "page_state_overlay.set_state('loading', ...)"
+  waiting: "page_state_overlay.set_state('waiting', ...)"
+  error: "page_state_overlay.set_state('error', ...)"
+  fault: "page_state_overlay.set_state('fault', ...)"
 
 overlays: ["command_palette", "help_drawer", "toast"]
 
@@ -35,4 +41,4 @@ themes: ["dark", "light"]
 acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
 
 evidence: "design/p8/verify/pages/"
-product_gaps: ["缺少页级状态：normal、empty、loading、waiting、error、fault"]
+product_gaps: []

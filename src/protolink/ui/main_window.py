@@ -89,7 +89,7 @@ from protolink.ui.widgets.toast import Toast
 WINDOW_EDGE_MARGIN = 6
 CONTENT_SPLITTER_DETAIL_WIDTH = 390
 PACKET_DOCK_TARGET_HEIGHT = 208
-PACKET_DOCK_COMPACT_HEIGHT = 34
+PACKET_DOCK_COMPACT_HEIGHT = 32
 
 # Pages that render their own PageHeader and therefore hide the global hero
 # (DESIGN_SPEC §3.1 in the P7 brief: one page head, no double title).
@@ -201,7 +201,7 @@ class WindowTitleBar(QFrame):
         self._window = window
         self.setObjectName("TitleBar")
 
-        self.setFixedHeight(44)
+        self.setFixedHeight(38)
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
@@ -586,7 +586,7 @@ class ProtoLinkMainWindow(QMainWindow):
         panel_surface = QFrame()
         panel_surface.setObjectName("Panel")
         panel_layout = QVBoxLayout(panel_surface)
-        panel_layout.setContentsMargins(12, 12, 12, 12)
+        panel_layout.setContentsMargins(0, 0, 0, 0)
         panel_layout.setSpacing(0)
 
         self.panel_stack = QStackedWidget()
@@ -599,8 +599,8 @@ class ProtoLinkMainWindow(QMainWindow):
         context_surface.setMinimumWidth(340)
         context_surface.setMaximumWidth(430)
         context_layout = QVBoxLayout(context_surface)
-        context_layout.setContentsMargins(12, 12, 12, 12)
-        context_layout.setSpacing(8)
+        context_layout.setContentsMargins(0, 0, 0, 0)
+        context_layout.setSpacing(6)
 
         section_header = QHBoxLayout()
         section_header.setContentsMargins(0, 0, 0, 0)
@@ -1199,10 +1199,9 @@ class ProtoLinkMainWindow(QMainWindow):
             self.module_context_surface.setMinimumWidth(340)
             self.module_context_surface.setMaximumWidth(430)
 
-        compact_dock = active and getattr(self, "_current_module_key", None) in {
-            "serial_studio",
-            "packet_inspector",
-        }
+        compact_dock = active and getattr(self, "_current_module_key", None) in (
+            P7_HEADER_PAGES | {"serial_studio"}
+        )
         if compact_dock:
             if getattr(self, "_current_module_key", None) == "serial_studio" and hasattr(self, "serial_panel"):
                 self.serial_panel.set_console_height(198 if compact else 224)

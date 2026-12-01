@@ -3,8 +3,8 @@ page: dashboard
 name: 工作台总览
 family: A
 contract_version: 1
-source_commit: e89a8087957a8da380b5fc450c06f252fc37b237
-generated_at: 2026-12-01T09:50:44.073693+00:00
+source_commit: 9914867f3ca4a7d836817892510fcb746ecc7e69
+generated_at: 2026-12-01T11:07:50.891522+00:00
 registered: true
 
 regions:
@@ -22,7 +22,9 @@ states: [normal, empty, loading, waiting, error, fault]
 states_implemented:
   normal: "page.set_state('normal', ...)"
   empty: "page.set_state('empty', ...)"
+  loading: "page.set_state('loading', ...)"
   waiting: "page.set_state('waiting', ...)"
+  error: "page.set_state('error', ...)"
   fault: "page.set_state('fault', ...)"
 
 overlays: ["command_palette", "help_drawer", "toast"]
@@ -39,4 +41,4 @@ themes: ["dark", "light"]
 acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
 
 evidence: "design/p8/verify/pages/"
-product_gaps: ["最近会话由 inspector 汇总，不是独立会话库", "缺少页级状态：loading、error"]
+product_gaps: ["最近会话由 inspector 汇总，不是独立会话库"]

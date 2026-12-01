@@ -6,13 +6,23 @@
     1280,
     800
   ],
+  "shell": {
+    "sidebar": 192,
+    "titlebar": 38,
+    "rail": 278,
+    "dock": 32,
+    "splitter": [
+      768,
+      278
+    ]
+  },
   "rail_width": 278,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    742,
-    495
+    766,
+    668
   ],
   "tabs": [
     {
@@ -34,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 742,
-      "h": 495,
+      "w": 766,
+      "h": 668,
       "visible": true,
       "text": ""
     },
@@ -44,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 733,
-      "h": 495,
+      "w": 766,
+      "h": 668,
       "visible": true,
       "text": ""
     },
@@ -54,8 +64,8 @@
       "objectName": "P7PageHeader",
       "x": 16,
       "y": 10,
-      "w": 701,
-      "h": 73,
+      "w": 734,
+      "h": 69,
       "visible": true,
       "text": ""
     },
@@ -63,8 +73,8 @@
       "class": "QLabel",
       "objectName": "P7PageEyebrow",
       "x": 13,
-      "y": 9,
-      "w": 564,
+      "y": 7,
+      "w": 597,
       "h": 10,
       "visible": true,
       "text": "工具 · 网络诊断"
@@ -73,7 +83,7 @@
       "class": "QLabel",
       "objectName": "P7PageTitle",
       "x": 13,
-      "y": 21,
+      "y": 19,
       "w": 76,
       "h": 26,
       "visible": true,
@@ -93,8 +103,8 @@
       "class": "QLabel",
       "objectName": "P7PageSubtitle",
       "x": 13,
-      "y": 49,
-      "w": 564,
+      "y": 47,
+      "w": 597,
       "h": 15,
       "visible": true,
       "text": "只读诊断面板，禁止任何网络或系统写入操作。"
@@ -102,8 +112,8 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 589,
-      "y": 21,
+      "x": 622,
+      "y": 19,
       "w": 29,
       "h": 30,
       "visible": true,
@@ -112,8 +122,8 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 624,
-      "y": 24,
+      "x": 657,
+      "y": 22,
       "w": 64,
       "h": 25,
       "visible": true,
@@ -123,9 +133,9 @@
       "class": "PageTabs",
       "objectName": "P7PageTabs",
       "x": 16,
-      "y": 91,
-      "w": 701,
-      "h": 526,
+      "y": 87,
+      "w": 734,
+      "h": 546,
       "visible": true,
       "text": ""
     },
@@ -134,8 +144,8 @@
       "objectName": "P7PageTabWidget",
       "x": 0,
       "y": 0,
-      "w": 701,
-      "h": 526,
+      "w": 734,
+      "h": 546,
       "visible": true,
       "text": ""
     },
@@ -144,8 +154,8 @@
       "objectName": "qt_tabwidget_stackedwidget",
       "x": 1,
       "y": 32,
-      "w": 699,
-      "h": 493,
+      "w": 732,
+      "h": 513,
       "visible": true,
       "text": ""
     },
@@ -264,8 +274,8 @@
       "objectName": "P7PageTab_0",
       "x": 0,
       "y": 0,
-      "w": 699,
-      "h": 493,
+      "w": 732,
+      "h": 513,
       "visible": true,
       "text": ""
     },
@@ -275,7 +285,7 @@
       "x": 0,
       "y": 0,
       "w": 170,
-      "h": 487,
+      "h": 507,
       "visible": true,
       "text": ""
     },
@@ -305,7 +315,7 @@
       "x": 11,
       "y": 55,
       "w": 148,
-      "h": 423,
+      "h": 443,
       "visible": true,
       "text": ""
     },
@@ -315,7 +325,7 @@
       "x": 1,
       "y": 1,
       "w": 146,
-      "h": 421,
+      "h": 441,
       "visible": true,
       "text": ""
     },
@@ -354,7 +364,7 @@
       "objectName": "SectionTitle",
       "x": 0,
       "y": 34,
-      "w": 519,
+      "w": 552,
       "h": 19,
       "visible": true,
       "text": "本地信息"
@@ -364,8 +374,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 9,
       "y": 9,
-      "w": 501,
-      "h": 174,
+      "w": 534,
+      "h": 184,
       "visible": true,
       "text": ""
     },
@@ -393,8 +403,8 @@
       "class": "QLabel",
       "objectName": "SectionTitle",
       "x": 0,
-      "y": 253,
-      "w": 519,
+      "y": 263,
+      "w": 552,
       "h": 19,
       "visible": true,
       "text": "解析结果"
@@ -404,8 +414,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 9,
       "y": 9,
-      "w": 501,
-      "h": 174,
+      "w": 534,
+      "h": 184,
       "visible": true,
       "text": ""
     },
@@ -433,8 +443,8 @@
       "class": "QLabel",
       "objectName": "MetaLabel",
       "x": 0,
-      "y": 472,
-      "w": 519,
+      "y": 492,
+      "w": 552,
       "h": 15,
       "visible": true,
       "text": "-"
@@ -444,7 +454,7 @@
       "objectName": "qt_tabwidget_tabbar",
       "x": 0,
       "y": 0,
-      "w": 701,
+      "w": 734,
       "h": 29,
       "visible": true,
       "text": ""
@@ -473,18 +483,88 @@
       "class": "QLabel",
       "objectName": "MetaLabel",
       "x": 16,
-      "y": 625,
-      "w": 701,
+      "y": 641,
+      "w": 734,
       "h": 15,
       "visible": true,
       "text": "等待操作"
     },
     {
+      "class": "PageStateOverlay",
+      "objectName": "P7PageStateOverlay",
+      "x": 0,
+      "y": 79,
+      "w": 766,
+      "h": 589,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 1,
+      "y": 1,
+      "w": 764,
+      "h": 587,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 266,
+      "w": 730,
+      "h": 10,
+      "visible": false,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 281,
+      "w": 730,
+      "h": 20,
+      "visible": false,
+      "text": "暂无内容"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 306,
+      "w": 730,
+      "h": 15,
+      "visible": false,
+      "text": "连接或开始一次操作后，这里会显示结果。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
       "class": "QWidget",
       "objectName": "qt_scrollarea_hcontainer",
       "x": 0,
-      "y": 586,
-      "w": 893,
+      "y": 759,
+      "w": 917,
       "h": 9,
       "visible": false,
       "text": ""
@@ -492,14 +572,14 @@
     {
       "class": "QWidget",
       "objectName": "qt_scrollarea_vcontainer",
-      "x": 733,
+      "x": 917,
       "y": 0,
       "w": 9,
-      "h": 495,
-      "visible": true,
+      "h": 759,
+      "visible": false,
       "text": ""
     }
   ],
   "shot": "design/p8/verify/pages/network_tools-light-1280x800.png",
-  "timestamp": "2026-12-01T04:28:07.946517+00:00"
+  "timestamp": "2026-12-01T10:52:45.547963+00:00"
 }

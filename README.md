@@ -67,7 +67,7 @@ uv run protolink
 
 ```powershell
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 541
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 542
 uv run python scripts/run_targeted_regressions.py --suite all
 uv run python scripts/audit_gui_layout.py --output-dir dist\\gui-audit\\latest
 uv run protolink --audit-plugin-manifests

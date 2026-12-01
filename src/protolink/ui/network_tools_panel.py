@@ -19,7 +19,7 @@ from PySide6.QtWidgets import (
 
 from protolink.application.network_tools_service import NetworkToolsService, NetworkToolsSnapshot
 from protolink.ui.text import READY_TEXT
-from protolink.ui.widgets.p7_primitives import DetailPane, PageHeader, PageTabs
+from protolink.ui.widgets.p7_primitives import DetailPane, PageHeader, PageStateOverlay, PageTabs
 
 
 class NetworkToolsPanel(QWidget):
@@ -215,6 +215,17 @@ class NetworkToolsPanel(QWidget):
         ctx_layout.addWidget(card)
         ctx_layout.addStretch(1)
         self.context_widget = self.net_context
+
+        self.state_overlay = PageStateOverlay(self, top_widget=self.header)
+
+    def set_state(
+        self,
+        state: str,
+        title: str = "",
+        detail: str = "",
+        **kwargs,
+    ) -> None:
+        self.state_overlay.set_state(state, title, detail, **kwargs)
 
     def _open_help(self) -> None:
         window = self.window()

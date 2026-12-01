@@ -6,13 +6,23 @@
     1280,
     800
   ],
+  "shell": {
+    "sidebar": 192,
+    "titlebar": 38,
+    "rail": 278,
+    "dock": 32,
+    "splitter": [
+      768,
+      278
+    ]
+  },
   "rail_width": 278,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    742,
-    495
+    766,
+    668
   ],
   "tabs": [
     {
@@ -44,8 +54,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 742,
-      "h": 495,
+      "w": 766,
+      "h": 668,
       "visible": true,
       "text": ""
     },
@@ -54,8 +64,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 733,
-      "h": 495,
+      "w": 766,
+      "h": 668,
       "visible": true,
       "text": ""
     },
@@ -64,18 +74,18 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 733,
-      "h": 659,
+      "w": 766,
+      "h": 668,
       "visible": true,
       "text": ""
     },
     {
       "class": "PageHeader",
       "objectName": "P7PageHeader",
-      "x": 16,
-      "y": 10,
-      "w": 701,
-      "h": 73,
+      "x": 0,
+      "y": 0,
+      "w": 766,
+      "h": 69,
       "visible": true,
       "text": ""
     },
@@ -83,8 +93,8 @@
       "class": "QLabel",
       "objectName": "P7PageEyebrow",
       "x": 13,
-      "y": 9,
-      "w": 634,
+      "y": 7,
+      "w": 699,
       "h": 10,
       "visible": true,
       "text": "工具 · 自动化规则"
@@ -93,7 +103,7 @@
       "class": "QLabel",
       "objectName": "P7PageTitle",
       "x": 13,
-      "y": 21,
+      "y": 19,
       "w": 95,
       "h": 26,
       "visible": true,
@@ -113,8 +123,8 @@
       "class": "QLabel",
       "objectName": "P7PageSubtitle",
       "x": 13,
-      "y": 49,
-      "w": 634,
+      "y": 47,
+      "w": 699,
       "h": 15,
       "visible": true,
       "text": "左侧规则列表 → 中间编辑器 → 右侧运行日志；受控自动化，仅在明确停止/禁用边界内开放。"
@@ -122,8 +132,8 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 659,
-      "y": 21,
+      "x": 724,
+      "y": 19,
       "w": 29,
       "h": 30,
       "visible": true,
@@ -132,10 +142,10 @@
     {
       "class": "QStackedWidget",
       "objectName": "P7WorkbenchStack",
-      "x": 16,
-      "y": 91,
-      "w": 701,
-      "h": 556,
+      "x": 0,
+      "y": 75,
+      "w": 766,
+      "h": 593,
       "visible": true,
       "text": ""
     },
@@ -634,8 +644,8 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 701,
-      "h": 556,
+      "w": 766,
+      "h": 593,
       "visible": true,
       "text": ""
     },
@@ -643,8 +653,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 236,
-      "w": 667,
+      "y": 254,
+      "w": 732,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -653,8 +663,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 251,
-      "w": 667,
+      "y": 269,
+      "w": 732,
       "h": 20,
       "visible": true,
       "text": "还没有自动化规则"
@@ -663,8 +673,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 276,
-      "w": 667,
+      "y": 294,
+      "w": 732,
       "h": 15,
       "visible": true,
       "text": "在中间编辑器填写名称与动作后保存；运行日志会显示在右栏。"
@@ -673,7 +683,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 296,
+      "y": 314,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -683,7 +693,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 93,
-      "y": 296,
+      "y": 314,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -693,8 +703,8 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_hcontainer",
       "x": 0,
-      "y": 586,
-      "w": 871,
+      "y": 0,
+      "w": 100,
       "h": 9,
       "visible": false,
       "text": ""
@@ -702,14 +712,14 @@
     {
       "class": "QWidget",
       "objectName": "qt_scrollarea_vcontainer",
-      "x": 733,
+      "x": 895,
       "y": 0,
       "w": 9,
-      "h": 495,
-      "visible": true,
+      "h": 768,
+      "visible": false,
       "text": ""
     }
   ],
   "shot": "design/p8/verify/pages/automation_rules-light-1280x800.png",
-  "timestamp": "2026-12-01T04:28:07.180650+00:00"
+  "timestamp": "2026-12-01T10:52:44.589146+00:00"
 }

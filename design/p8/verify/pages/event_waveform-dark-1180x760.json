@@ -6,13 +6,23 @@
     1180,
     760
   ],
+  "shell": {
+    "sidebar": 192,
+    "titlebar": 38,
+    "rail": 278,
+    "dock": 32,
+    "splitter": [
+      668,
+      278
+    ]
+  },
   "rail_width": 278,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    642,
-    455
+    666,
+    628
   ],
   "tabs": [
     {
@@ -34,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 642,
-      "h": 455,
+      "w": 666,
+      "h": 628,
       "visible": true,
       "text": ""
     },
@@ -44,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 642,
-      "h": 455,
+      "w": 666,
+      "h": 628,
       "visible": true,
       "text": ""
     },
@@ -54,8 +64,8 @@
       "objectName": "WavePage",
       "x": 0,
       "y": 0,
-      "w": 642,
-      "h": 455,
+      "w": 666,
+      "h": 628,
       "visible": true,
       "text": ""
     },
@@ -64,8 +74,8 @@
       "objectName": "P7PageHeader",
       "x": 16,
       "y": 10,
-      "w": 610,
-      "h": 88,
+      "w": 634,
+      "h": 69,
       "visible": true,
       "text": ""
     },
@@ -73,8 +83,8 @@
       "class": "QLabel",
       "objectName": "P7PageEyebrow",
       "x": 13,
-      "y": 9,
-      "w": 327,
+      "y": 7,
+      "w": 351,
       "h": 10,
       "visible": true,
       "text": "CAPABILITY · EVENT WAVEFORM"
@@ -83,7 +93,7 @@
       "class": "QLabel",
       "objectName": "P7PageTitle",
       "x": 13,
-      "y": 21,
+      "y": 19,
       "w": 76,
       "h": 26,
       "visible": true,
@@ -93,7 +103,7 @@
       "class": "StateChip",
       "objectName": "StateChip",
       "x": 96,
-      "y": 25,
+      "y": 23,
       "w": 54,
       "h": 17,
       "visible": true,
@@ -103,27 +113,27 @@
       "class": "QLabel",
       "objectName": "P7PageSubtitle",
       "x": 13,
-      "y": 49,
-      "w": 327,
-      "h": 30,
+      "y": 47,
+      "w": 351,
+      "h": 15,
       "visible": true,
       "text": "把离散事件与寄存器采样放回同一条时间轴：先看因果，再下钻到帧。"
     },
     {
       "class": "QLabel",
       "objectName": "WaveProposalChip",
-      "x": 352,
-      "y": 9,
+      "x": 376,
+      "y": 7,
       "w": 92,
-      "h": 70,
+      "h": 55,
       "visible": true,
       "text": "提案 · 新增能力"
     },
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 450,
-      "y": 29,
+      "x": 474,
+      "y": 19,
       "w": 29,
       "h": 30,
       "visible": true,
@@ -132,8 +142,8 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 485,
-      "y": 31,
+      "x": 509,
+      "y": 22,
       "w": 42,
       "h": 25,
       "visible": true,
@@ -142,8 +152,8 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 533,
-      "y": 31,
+      "x": 557,
+      "y": 22,
       "w": 64,
       "h": 25,
       "visible": true,
@@ -153,8 +163,8 @@
       "class": "LinkBar",
       "objectName": "P7LinkBar",
       "x": 16,
-      "y": 106,
-      "w": 610,
+      "y": 87,
+      "w": 634,
       "h": 30,
       "visible": true,
       "text": ""
@@ -184,7 +194,7 @@
       "objectName": "P7LinkEndpoint",
       "x": 126,
       "y": 4,
-      "w": 362,
+      "w": 386,
       "h": 22,
       "visible": true,
       "text": "0 事件"
@@ -192,7 +202,7 @@
     {
       "class": "QLabel",
       "objectName": "P7LinkParams",
-      "x": 496,
+      "x": 520,
       "y": 4,
       "w": 38,
       "h": 22,
@@ -202,7 +212,7 @@
     {
       "class": "QLabel",
       "objectName": "P7LinkMetrics",
-      "x": 542,
+      "x": 566,
       "y": 4,
       "w": 59,
       "h": 22,
@@ -663,8 +673,8 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 16,
-      "y": 144,
-      "w": 610,
+      "y": 125,
+      "w": 634,
       "h": 20,
       "visible": true,
       "text": ""
@@ -724,7 +734,7 @@
       "objectName": "P7EvidenceNote",
       "x": 187,
       "y": 5,
-      "w": 415,
+      "w": 439,
       "h": 11,
       "visible": true,
       "text": "来源 真实采集 · 原始字节不改写"
@@ -733,9 +743,9 @@
       "class": "EmptyState",
       "objectName": "P7EmptyState",
       "x": 16,
-      "y": 172,
-      "w": 610,
-      "h": 271,
+      "y": 153,
+      "w": 634,
+      "h": 463,
       "visible": true,
       "text": ""
     },
@@ -743,8 +753,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 93,
-      "w": 576,
+      "y": 189,
+      "w": 600,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -753,8 +763,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 108,
-      "w": 576,
+      "y": 204,
+      "w": 600,
       "h": 20,
       "visible": true,
       "text": "等待采集源"
@@ -763,8 +773,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 133,
-      "w": 576,
+      "y": 229,
+      "w": 600,
       "h": 15,
       "visible": true,
       "text": "还没有采集源。先在任一条链路开始收发，或导入一份 capture；事件与波形会共用同一份证据。"
@@ -773,7 +783,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 153,
+      "y": 249,
       "w": 82,
       "h": 25,
       "visible": true,
@@ -811,5 +821,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/event_waveform-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:27:49.133965+00:00"
+  "timestamp": "2026-12-01T10:52:13.417312+00:00"
 }

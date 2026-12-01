@@ -37,7 +37,7 @@ from protolink.presentation import display_connection_state
 from protolink.ui.text import CURRENT_DRAFT_TEXT
 from protolink.ui.widgets.receive_log import ReceiveLogView, ReceiveRecord
 from protolink.ui.widgets.serial_primitives import InlineNotice, SamplingChip, WindowCountChip
-from protolink.ui.widgets.p7_primitives import PageTabs
+from protolink.ui.widgets.p7_primitives import PageStateOverlay, PageTabs
 from protolink.ui.widgets.state_chip import StateChip
 from protolink.ui.widgets.tx_console import TxConsole
 from protolink.ui.serial_context import SerialContextPanel, SerialRuntimeStats
@@ -406,7 +406,8 @@ class SerialStudioPanel(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(3)
 
-        root.addWidget(self._build_link_bar())
+        self.link_bar = self._build_link_bar()
+        root.addWidget(self.link_bar)
         root.addWidget(self._build_state_banner())
         root.addWidget(self._build_receive_toolbar())
         root.addWidget(self._build_pause_note())
@@ -428,6 +429,16 @@ class SerialStudioPanel(QWidget):
         self.link_evidence_view.setPlaceholderText("链路事件、错误码与恢复动作会追加到这里。")
         self.tabs.add_tab("链路证据", self.link_evidence_view, stretch=1)
         self.context_widget.preset_layout.addWidget(self._build_preset_editor())
+        self.state_overlay = PageStateOverlay(self, top_widget=self.link_bar)
+
+    def set_state(
+        self,
+        state: str,
+        title: str = "",
+        detail: str = "",
+        **kwargs,
+    ) -> None:
+        self.state_overlay.set_state(state, title, detail, **kwargs)
 
     def _build_state_banner(self) -> QWidget:
         banner = QFrame()

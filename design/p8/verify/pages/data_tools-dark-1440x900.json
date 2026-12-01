@@ -6,13 +6,23 @@
     1440,
     900
   ],
+  "shell": {
+    "sidebar": 192,
+    "titlebar": 38,
+    "rail": 300,
+    "dock": 32,
+    "splitter": [
+      906,
+      300
+    ]
+  },
   "rail_width": 300,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    880,
-    595
+    904,
+    768
   ],
   "tabs": [
     {
@@ -34,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 880,
-      "h": 595,
+      "w": 904,
+      "h": 768,
       "visible": true,
       "text": ""
     },
@@ -44,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 871,
-      "h": 595,
+      "w": 904,
+      "h": 768,
       "visible": true,
       "text": ""
     },
@@ -54,8 +64,8 @@
       "objectName": "P7PageHeader",
       "x": 16,
       "y": 10,
-      "w": 839,
-      "h": 73,
+      "w": 872,
+      "h": 69,
       "visible": true,
       "text": ""
     },
@@ -63,8 +73,8 @@
       "class": "QLabel",
       "objectName": "P7PageEyebrow",
       "x": 13,
-      "y": 9,
-      "w": 772,
+      "y": 7,
+      "w": 805,
       "h": 10,
       "visible": true,
       "text": "工具 · 数据工具"
@@ -73,7 +83,7 @@
       "class": "QLabel",
       "objectName": "P7PageTitle",
       "x": 13,
-      "y": 21,
+      "y": 19,
       "w": 76,
       "h": 26,
       "visible": true,
@@ -93,8 +103,8 @@
       "class": "QLabel",
       "objectName": "P7PageSubtitle",
       "x": 13,
-      "y": 49,
-      "w": 772,
+      "y": 47,
+      "w": 805,
       "h": 15,
       "visible": true,
       "text": "确定性辅助工具，仅提供格式转换与校验，不依赖实时传输。"
@@ -102,8 +112,8 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 797,
-      "y": 21,
+      "x": 830,
+      "y": 19,
       "w": 29,
       "h": 30,
       "visible": true,
@@ -113,9 +123,9 @@
       "class": "PageTabs",
       "objectName": "P7PageTabs",
       "x": 16,
-      "y": 91,
-      "w": 839,
-      "h": 541,
+      "y": 87,
+      "w": 872,
+      "h": 646,
       "visible": true,
       "text": ""
     },
@@ -124,8 +134,8 @@
       "objectName": "P7PageTabWidget",
       "x": 0,
       "y": 0,
-      "w": 839,
-      "h": 541,
+      "w": 872,
+      "h": 646,
       "visible": true,
       "text": ""
     },
@@ -134,8 +144,8 @@
       "objectName": "qt_tabwidget_stackedwidget",
       "x": 1,
       "y": 32,
-      "w": 837,
-      "h": 508,
+      "w": 870,
+      "h": 613,
       "visible": true,
       "text": ""
     },
@@ -344,8 +354,8 @@
       "objectName": "P7PageTab_0",
       "x": 0,
       "y": 0,
-      "w": 837,
-      "h": 508,
+      "w": 870,
+      "h": 613,
       "visible": true,
       "text": ""
     },
@@ -355,7 +365,7 @@
       "x": 0,
       "y": 0,
       "w": 190,
-      "h": 502,
+      "h": 607,
       "visible": true,
       "text": ""
     },
@@ -375,7 +385,7 @@
       "x": 11,
       "y": 32,
       "w": 168,
-      "h": 461,
+      "h": 566,
       "visible": true,
       "text": ""
     },
@@ -385,7 +395,7 @@
       "x": 1,
       "y": 1,
       "w": 166,
-      "h": 459,
+      "h": 564,
       "visible": true,
       "text": ""
     },
@@ -414,7 +424,7 @@
       "objectName": "SectionTitle",
       "x": 0,
       "y": 0,
-      "w": 637,
+      "w": 670,
       "h": 19,
       "visible": true,
       "text": "输入"
@@ -424,8 +434,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 9,
       "y": 9,
-      "w": 619,
-      "h": 191,
+      "w": 652,
+      "h": 244,
       "visible": true,
       "text": ""
     },
@@ -453,8 +463,8 @@
       "class": "QLabel",
       "objectName": "SectionTitle",
       "x": 0,
-      "y": 270,
-      "w": 637,
+      "y": 323,
+      "w": 670,
       "h": 19,
       "visible": true,
       "text": "输出"
@@ -464,8 +474,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 9,
       "y": 9,
-      "w": 619,
-      "h": 191,
+      "w": 652,
+      "h": 243,
       "visible": true,
       "text": ""
     },
@@ -494,7 +504,7 @@
       "objectName": "qt_tabwidget_tabbar",
       "x": 0,
       "y": 0,
-      "w": 839,
+      "w": 872,
       "h": 29,
       "visible": true,
       "text": ""
@@ -523,11 +533,81 @@
       "class": "QLabel",
       "objectName": "MetaLabel",
       "x": 16,
-      "y": 640,
-      "w": 839,
+      "y": 741,
+      "w": 872,
       "h": 15,
       "visible": true,
       "text": "等待操作"
+    },
+    {
+      "class": "PageStateOverlay",
+      "objectName": "P7PageStateOverlay",
+      "x": 0,
+      "y": 79,
+      "w": 904,
+      "h": 689,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 1,
+      "y": 1,
+      "w": 902,
+      "h": 687,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 316,
+      "w": 868,
+      "h": 10,
+      "visible": false,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 331,
+      "w": 868,
+      "h": 20,
+      "visible": false,
+      "text": "暂无内容"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 356,
+      "w": 868,
+      "h": 15,
+      "visible": false,
+      "text": "连接或开始一次操作后，这里会显示结果。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
     },
     {
       "class": "QWidget",
@@ -542,14 +622,14 @@
     {
       "class": "QWidget",
       "objectName": "qt_scrollarea_vcontainer",
-      "x": 871,
+      "x": 895,
       "y": 0,
       "w": 9,
-      "h": 595,
-      "visible": true,
+      "h": 768,
+      "visible": false,
       "text": ""
     }
   ],
   "shot": "design/p8/verify/pages/data_tools-dark-1440x900.png",
-  "timestamp": "2026-12-01T04:27:44.545846+00:00"
+  "timestamp": "2026-12-01T10:52:01.633185+00:00"
 }

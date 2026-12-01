@@ -49,7 +49,7 @@
 
 | 证据 | 路径 | 说明 |
 |---|---|---|
-| 全量回归 | `tests/`（88 个测试文件） | **541 passed, 1 skipped, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
+| 全量回归 | `tests/`（88 个测试文件） | **542 passed, 1 skipped, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
 | UI 页面单测 | `tests/test_ui_*.py` | 16 页 + 原语 + 状态 + 页内 Tab/导入导出 |
 | 工作流验收 | `tests/test_modbus_*_workflow_acceptance.py` | RTU/TCP 端到端 |
 | 传输回环 | `tests/test_*_transport.py`、`test_*_service.py` | serial/tcp/udp/mqtt |
@@ -105,7 +105,11 @@
 | 16 页总览 | `design/p8/set-a/contact-sheet.html` | 1440 暗色逐页 |
 | 生产事件波形 | `src/protolink/core/event_waveform.py`、`src/protolink/ui/event_waveform_panel.py`、`src/protolink/ui/wave_canvas.py` | 数据层 + Qt 面板；6 状态、3 Tab、真实 capture/replay/example 标识 |
 | 波形生产验证 | `design/p8/verify/audit_waveform.py` → `design/p8/verify/waveform/` | 36 组 PNG+JSON（6 状态×2 主题×3 尺寸），summary PASS |
-| 16 页生产契约 | `design/p8/contracts/*.yaml`、`index.json`、`build_contracts.py` | 16 份页面契约 + 模板 + 生成器；每页 3 Tab（合计 48）；页级状态 54/96（56.3%），15 页有状态缺口 |
+| 16 页生产契约 | `design/p8/contracts/*.yaml`、`index.json`、`build_contracts.py` | 16 份页面契约 + 模板 + 生成器；每页 3 Tab（合计 48）；页级状态 **96/96（100%）**，`PageStateOverlay` 已登记 |
+| 96 页级状态矩阵 | `design/p8/verify/audit_states.py` → `design/p8/verify/states/` | 16 页 × 6 状态 = 96 张 PNG+JSON，0 失败；真实状态面可见性已断言 |
+| 壳层几何门 | `design/p8/verify/audit_geometry.py` → `design/p8/verify/geometry/` | 96/96 PASS；1440 `[192,38,300,32,(906,300)]`，1280 `[192,38,278,32,(768,278)]`，1180 `[192,38,278,32,(668,278)]` |
+| 正常态像素基线 | `design/p8/verify/audit_pixel_diff.py` → `design/p8/verify/pixel/summary.json` | 96/96 对；0 通过；mean SSIM 0.19502、MAE 13.065 |
+| 同状态像素基线 | `design/p8/verify/audit_pixel_states.py` → `design/p8/verify/pixel/state_summary.json` | 96/96 对；0 通过；mean SSIM 0.22989、MAE 11.418；原型同状态截图 96/96 |
 | 16 页生产矩阵 | `design/p8/verify/audit_pages.py` → `design/p8/verify/pages/` | 96 组 PNG+JSON（16 页×2 主题×3 尺寸）；0 失败、0 页面级横向溢出 |
 | Claude Code 任务书 | `design/p8/CLAUDE-CODE-PROMPT.md` | 16 页、事件波形数据层、1:1 门槛、测试/对抗审计 |
 | 覆盖对齐 | `design/p8/PROTOTYPE-COVERAGE-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、`contracts/_TEMPLATE.yaml` | 16×20 分母、四道门；当前 L3/L4 与像素门未完成 |
@@ -135,5 +139,5 @@
 ### 5.2 真值边界
 
 - 原型完整度 **100% / 10.0**：148 截图、236 布局、119 交互、16 页、6 状态、完整浮层/动画/异常，作为设计交付物成立。
-- 全链路功能 **84% / 8.4**：14/14 真跑链路 PASS，但状态矩阵只有 54/96，真机/规模未验。
-- 1:1 生产还原 **53% / 5.3**：结构 1:1 成立；逐页像素 diff **0/16 已验收**，不得写成像素 1:1。
+- 全链路功能 **91% / 9.1**：14/14 真跑链路 PASS；页级状态 96/96；真机/规模未验，证据闭环/设置治理仍是主缺口。
+- 1:1 生产还原 **61% / 6.1**：结构 1:1、96/96 状态、96/96 几何门成立；逐页像素门 **0/16 通过**，不得写成像素 1:1。

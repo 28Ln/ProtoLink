@@ -59,7 +59,7 @@ def test_main_window_exposes_packet_console_as_dock(qapp: QApplication, tmp_path
     dock = window.findChild(QDockWidget, "PacketInspectorDock")
 
     assert dock is not None
-    assert dock.windowTitle() == "报文分析台"
+    assert dock.windowTitle().startswith("报文分析台")
     assert dock.widget() is window.packet_console
     labels = [label.text() for label in window.findChildren(QLabel)]
     # v9 dashboard (P7-04) replaces the old "选择模块开始" card + hero for the
@@ -266,7 +266,7 @@ def test_serial_page_rail_widths_and_console_height(qapp: QApplication, tmp_path
     assert 290 <= window.module_context_surface.width() <= 310
     assert window.serial_panel.console.height() == 224
     # serial page compacts the packet console dock to a 34px summary
-    assert window.packet_console_dock.maximumHeight() == 34
+    assert window.packet_console_dock.maximumHeight() == 32
 
     window.resize(1280, 800)
     qapp.processEvents()
@@ -274,10 +274,13 @@ def test_serial_page_rail_widths_and_console_height(qapp: QApplication, tmp_path
     assert 270 <= window.module_context_surface.width() <= 286
     assert window.serial_panel.console.height() == 198
 
-    # leaving serial restores the shared rail + full packet console
+    # leaving serial keeps the shared rail and the compact 34px evidence strip:
+    # every P7 page now matches the prototype's 32px bottom dock instead of
+    # surrendering 132–208px of page height to the packet console.
     window.module_list.setCurrentRow(0)
     qapp.processEvents()
-    assert window.packet_console.isVisible() is True
+    assert window.packet_console_dock.maximumHeight() == 32
+    assert window.packet_console.isVisible() is False
     context.serial_session_service.shutdown()
     window.close()
 

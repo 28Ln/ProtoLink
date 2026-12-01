@@ -6,13 +6,23 @@
     1180,
     760
   ],
+  "shell": {
+    "sidebar": 192,
+    "titlebar": 38,
+    "rail": 278,
+    "dock": 32,
+    "splitter": [
+      668,
+      278
+    ]
+  },
   "rail_width": 278,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    642,
-    455
+    666,
+    628
   ],
   "tabs": [
     {
@@ -34,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 642,
-      "h": 455,
+      "w": 666,
+      "h": 628,
       "visible": true,
       "text": ""
     },
@@ -44,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 633,
-      "h": 446,
+      "w": 666,
+      "h": 628,
       "visible": true,
       "text": ""
     },
@@ -54,18 +64,18 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 644,
-      "h": 538,
+      "w": 666,
+      "h": 628,
       "visible": true,
       "text": ""
     },
     {
       "class": "PageHeader",
       "objectName": "P7PageHeader",
-      "x": 16,
-      "y": 10,
-      "w": 612,
-      "h": 73,
+      "x": 0,
+      "y": 0,
+      "w": 666,
+      "h": 69,
       "visible": true,
       "text": ""
     },
@@ -73,8 +83,8 @@
       "class": "QLabel",
       "objectName": "P7PageEyebrow",
       "x": 13,
-      "y": 9,
-      "w": 449,
+      "y": 7,
+      "w": 503,
       "h": 10,
       "visible": true,
       "text": "传输链路 · MQTT 客户端"
@@ -83,7 +93,7 @@
       "class": "QLabel",
       "objectName": "P7PageTitle",
       "x": 13,
-      "y": 21,
+      "y": 19,
       "w": 115,
       "h": 26,
       "visible": true,
@@ -93,7 +103,7 @@
       "class": "StateChip",
       "objectName": "StateChip",
       "x": 135,
-      "y": 25,
+      "y": 23,
       "w": 54,
       "h": 17,
       "visible": true,
@@ -103,8 +113,8 @@
       "class": "QLabel",
       "objectName": "P7PageSubtitle",
       "x": 13,
-      "y": 49,
-      "w": 449,
+      "y": 47,
+      "w": 503,
       "h": 15,
       "visible": true,
       "text": "Broker 链路常驻；主题树与消息流同屏，发布台常驻底部。"
@@ -112,8 +122,8 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 474,
-      "y": 21,
+      "x": 528,
+      "y": 19,
       "w": 29,
       "h": 30,
       "visible": true,
@@ -122,8 +132,8 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 509,
-      "y": 24,
+      "x": 563,
+      "y": 22,
       "w": 42,
       "h": 25,
       "visible": true,
@@ -132,8 +142,8 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 557,
-      "y": 24,
+      "x": 611,
+      "y": 22,
       "w": 42,
       "h": 25,
       "visible": true,
@@ -142,10 +152,10 @@
     {
       "class": "QStackedWidget",
       "objectName": "P7WorkbenchStack",
-      "x": 16,
-      "y": 91,
-      "w": 612,
-      "h": 407,
+      "x": 0,
+      "y": 75,
+      "w": 666,
+      "h": 527,
       "visible": true,
       "text": ""
     },
@@ -2034,8 +2044,8 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 612,
-      "h": 407,
+      "w": 666,
+      "h": 527,
       "visible": true,
       "text": ""
     },
@@ -2043,8 +2053,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 161,
-      "w": 578,
+      "y": 221,
+      "w": 632,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -2053,8 +2063,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 176,
-      "w": 578,
+      "y": 236,
+      "w": 632,
       "h": 20,
       "visible": true,
       "text": "还没有连接 Broker"
@@ -2063,8 +2073,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 201,
-      "w": 578,
+      "y": 261,
+      "w": 632,
       "h": 15,
       "visible": true,
       "text": "填写 Broker 地址与主题后连接；订阅后消息会出现在流表。"
@@ -2073,7 +2083,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 221,
+      "y": 281,
       "w": 46,
       "h": 25,
       "visible": true,
@@ -2083,7 +2093,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 69,
-      "y": 221,
+      "y": 281,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -2092,9 +2102,9 @@
     {
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
-      "x": 16,
-      "y": 506,
-      "w": 612,
+      "x": 0,
+      "y": 608,
+      "w": 666,
       "h": 20,
       "visible": true,
       "text": ""
@@ -2154,7 +2164,7 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 399,
+      "w": 453,
       "h": 11,
       "visible": true,
       "text": ""
@@ -2163,23 +2173,23 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_hcontainer",
       "x": 0,
-      "y": 446,
-      "w": 633,
+      "y": 0,
+      "w": 100,
       "h": 9,
-      "visible": true,
+      "visible": false,
       "text": ""
     },
     {
       "class": "QWidget",
       "objectName": "qt_scrollarea_vcontainer",
-      "x": 633,
+      "x": 895,
       "y": 0,
       "w": 9,
-      "h": 446,
-      "visible": true,
+      "h": 768,
+      "visible": false,
       "text": ""
     }
   ],
   "shot": "design/p8/verify/pages/mqtt_client-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:27:48.177220+00:00"
+  "timestamp": "2026-12-01T10:52:11.129753+00:00"
 }

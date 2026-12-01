@@ -157,6 +157,13 @@ def main() -> int:
                     "theme": theme,
                     "size": size_label,
                     "window": [window.width(), window.height()],
+                    "shell": {
+                        "sidebar": window._sidebar.width(),
+                        "titlebar": window.title_bar.height(),
+                        "rail": window.module_context_surface.width(),
+                        "dock": window.packet_console_dock.height(),
+                        "splitter": list(window.content_splitter.sizes()),
+                    },
                     "rail_width": window.module_context_surface.width(),
                     "panel_visible": panel.isVisible(),
                     "panel_geometry": [

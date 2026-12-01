@@ -1,0 +1,9 @@
+{
+  "pages": 16,
+  "states_per_page": 6,
+  "combinations": 96,
+  "expected": 96,
+  "failures": [],
+  "passed": true,
+  "generated_at": "2026-12-01T10:54:15.101333+00:00"
+}

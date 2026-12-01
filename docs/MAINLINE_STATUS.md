@@ -27,7 +27,7 @@ Last updated: 2026-12-01
 
 当前已经具备：
 
-- `541 passed, 1 skipped, 0 failed`
+- `542 passed, 1 skipped, 0 failed`
 - `release-staging passed`
 - `dist fresh-install passed`
 - `soak ready gate passed`

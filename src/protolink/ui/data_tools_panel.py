@@ -15,7 +15,13 @@ from PySide6.QtWidgets import (
 from protolink.application.data_tools_service import DataToolMode, DataToolsService, DataToolsSnapshot
 from protolink.core.data_tools import hex_modbus_crc16, pretty_json
 from protolink.ui.text import READY_TEXT
-from protolink.ui.widgets.p7_primitives import DetailPane, EmptyState, PageHeader, PageTabs
+from protolink.ui.widgets.p7_primitives import (
+    DetailPane,
+    EmptyState,
+    PageHeader,
+    PageStateOverlay,
+    PageTabs,
+)
 
 _MODE_LABELS = (
     ("UTF-8 → 十六进制", DataToolMode.UTF8_TO_HEX),
@@ -176,6 +182,17 @@ class DataToolsPanel(QWidget):
         ctx_layout.addWidget(self.state_view)
         ctx_layout.addStretch(1)
         self.context_widget = self.tools_context
+
+        self.state_overlay = PageStateOverlay(self, top_widget=self.header)
+
+    def set_state(
+        self,
+        state: str,
+        title: str = "",
+        detail: str = "",
+        **kwargs,
+    ) -> None:
+        self.state_overlay.set_state(state, title, detail, **kwargs)
 
     def _tool_panel(
         self,

@@ -372,7 +372,7 @@ def test_packet_inspector_has_independent_page(qapp: QApplication, tmp_path: Pat
     qapp.processEvents()
     assert window.packet_inspector_panel.isVisible() is True
     # the page compacts the bottom Dock (same evidence, not duplicated)
-    assert window.packet_console_dock.maximumHeight() == 34
+    assert window.packet_console_dock.maximumHeight() == 32
 
     context.serial_session_service.shutdown()
     window.close()

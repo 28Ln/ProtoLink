@@ -12,7 +12,7 @@ from __future__ import annotations
 from collections.abc import Callable, Iterable, Mapping, Sequence
 from typing import Any
 
-from PySide6.QtCore import QAbstractTableModel, QModelIndex, Qt, Signal
+from PySide6.QtCore import QAbstractTableModel, QEvent, QModelIndex, Qt, Signal
 from PySide6.QtWidgets import (
     QAbstractItemView,
     QApplication,
@@ -32,11 +32,13 @@ from PySide6.QtWidgets import (
 
 from protolink.ui.widgets.state_chip import StateChip
 
-PAGE_STATES = ("normal", "empty", "waiting", "processing", "fault")
+PAGE_STATES = ("normal", "empty", "loading", "waiting", "error", "processing", "fault")
 STATE_MARKS = {
     "normal": "OK",
     "empty": "EMPTY",
+    "loading": "LOAD",
     "waiting": "WAIT",
+    "error": "ERROR",
     "processing": "BUSY",
     "fault": "FAULT",
 }
@@ -66,7 +68,7 @@ class PageHeader(QFrame):
         self.setObjectName("P7PageHeader")
 
         root = QHBoxLayout(self)
-        root.setContentsMargins(12, 8, 12, 8)
+        root.setContentsMargins(12, 6, 12, 6)
         root.setSpacing(12)
 
         copy = QVBoxLayout()
@@ -718,6 +720,84 @@ class EmptyState(QFrame):
         return _state(str(self.property("state") or "empty"))
 
 
+class PageStateOverlay(QFrame):
+    """A real page-level state surface for panels that do not own WorkbenchPage.
+
+    The overlay keeps the page header/link bar visible and covers the body below
+    ``top_widget``. It is used by DataTools, NetworkTools and SerialStudio so the
+    six-state contract is not faked by a toast or a hidden label.
+    """
+
+    def __init__(
+        self,
+        parent: QWidget,
+        *,
+        top_widget: QWidget | None = None,
+        parent_margin: int = 0,
+    ) -> None:
+        super().__init__(parent)
+        self.setObjectName("P7PageStateOverlay")
+        self._top_widget = top_widget
+        self._parent_margin = max(0, parent_margin)
+        root = QVBoxLayout(self)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(0)
+        self.state_view = EmptyState()
+        root.addWidget(self.state_view)
+        self.hide()
+        parent.installEventFilter(self)
+
+    def _fit(self) -> None:
+        parent = self.parentWidget()
+        if parent is None:
+            return
+        top = 0
+        if self._top_widget is not None:
+            top = self._top_widget.geometry().bottom() + 1
+        self.setGeometry(
+            self._parent_margin,
+            top,
+            max(0, parent.width() - self._parent_margin),
+            max(0, parent.height() - top),
+        )
+
+    def set_state(
+        self,
+        state: str,
+        title: str = "",
+        detail: str = "",
+        *,
+        primary_text: str | None = None,
+        primary: Callable[[], None] | None = None,
+        secondary_text: str | None = None,
+        secondary: Callable[[], None] | None = None,
+    ) -> None:
+        normalized = _state(state)
+        if normalized == "normal":
+            self.hide()
+            return
+        self.state_view.set_state(
+            normalized,
+            title,
+            detail,
+            primary_text=primary_text,
+            primary=primary,
+            secondary_text=secondary_text,
+            secondary=secondary,
+        )
+        self._fit()
+        self.show()
+        self.raise_()
+
+    def state(self) -> str:
+        return self.state_view.state()
+
+    def eventFilter(self, watched, event) -> bool:  # noqa: N802
+        if watched is self.parentWidget() and event.type() == QEvent.Type.Resize:
+            self._fit()
+        return super().eventFilter(watched, event)
+
+
 class PageTabs(QFrame):
     """Page-level tab strip shared by every module page.
 
@@ -791,8 +871,8 @@ class WorkbenchPage(QFrame):
         self.setObjectName("P7WorkbenchPage")
 
         root = QVBoxLayout(self)
-        root.setContentsMargins(16, 10, 16, 12)
-        root.setSpacing(8)
+        root.setContentsMargins(0, 0, 0, 0)
+        root.setSpacing(6)
 
         self.header = PageHeader()
         root.addWidget(self.header)

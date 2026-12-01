@@ -1488,7 +1488,9 @@ QLabel#P7LinkDot {{
     border-radius: 3px;
 }}
 QLabel#P7LinkDot[state="empty"] {{ background: {p.dim}; }}
+QLabel#P7LinkDot[state="loading"] {{ background: {p.blue}; }}
 QLabel#P7LinkDot[state="waiting"] {{ background: {p.warn}; }}
+QLabel#P7LinkDot[state="error"] {{ background: {p.red}; }}
 QLabel#P7LinkDot[state="processing"] {{ background: {p.blue}; }}
 QLabel#P7LinkDot[state="fault"] {{ background: {p.red}; }}
 QLabel#P7LinkState {{
@@ -1575,12 +1577,19 @@ QTableView#P7RecordTable QHeaderView::section {{
     font-weight: 600;
 }}
 
+QFrame#P7PageStateOverlay {{
+    background: {p.bg};
+    border: 1px solid {p.line_strong};
+    border-radius: 2px;
+}}
 QFrame#P7EmptyState {{
     background: {p.surface};
     border: 1px solid {p.line};
     border-radius: 2px;
 }}
+QFrame#P7EmptyState[state="loading"] {{ border-color: {p.blue}; }}
 QFrame#P7EmptyState[state="waiting"] {{ border-color: {p.warn_line}; }}
+QFrame#P7EmptyState[state="error"] {{ border-color: {p.bad_line}; background: {p.bad_soft}; }}
 QFrame#P7EmptyState[state="processing"] {{ border-color: {p.accent_line}; }}
 QFrame#P7EmptyState[state="fault"] {{ border-color: {p.bad_line}; background: {p.bad_soft}; }}
 QLabel#P7EmptyMark {{
@@ -1589,7 +1598,9 @@ QLabel#P7EmptyMark {{
     font-size: 9px;
     font-weight: 600;
 }}
+QLabel#P7EmptyMark[state="loading"] {{ color: {p.blue}; }}
 QLabel#P7EmptyMark[state="waiting"] {{ color: {p.warn}; }}
+QLabel#P7EmptyMark[state="error"] {{ color: {p.red}; }}
 QLabel#P7EmptyMark[state="processing"] {{ color: {p.blue}; }}
 QLabel#P7EmptyMark[state="fault"] {{ color: {p.red}; }}
 QLabel#P7EmptyTitle {{

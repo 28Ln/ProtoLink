@@ -135,6 +135,11 @@ def _states_implemented(panel, key: str) -> dict[str, str]:
     """
     if key in FULL_STATE_PAGES:
         return {state: f"set_state('{state}', ...)" for state in REQUIRED_STATES}
+    if getattr(panel, "state_overlay", None) is not None:
+        return {
+            state: f"page_state_overlay.set_state('{state}', ...)"
+            for state in REQUIRED_STATES
+        }
     target = getattr(panel, "page", None) if panel is not None else None
     if isinstance(target, WorkbenchPage) or isinstance(panel, WorkbenchPage):
         supported = [state for state in REQUIRED_STATES if state in PAGE_STATES]

@@ -6,13 +6,23 @@
     1180,
     760
   ],
+  "shell": {
+    "sidebar": 192,
+    "titlebar": 38,
+    "rail": 278,
+    "dock": 32,
+    "splitter": [
+      668,
+      278
+    ]
+  },
   "rail_width": 278,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    642,
-    455
+    666,
+    628
   ],
   "tabs": [
     {
@@ -34,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 642,
-      "h": 455,
+      "w": 666,
+      "h": 628,
       "visible": true,
       "text": ""
     },
@@ -44,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 633,
-      "h": 446,
+      "w": 657,
+      "h": 619,
       "visible": true,
       "text": ""
     },
@@ -55,7 +65,7 @@
       "x": 16,
       "y": 10,
       "w": 629,
-      "h": 73,
+      "h": 69,
       "visible": true,
       "text": ""
     },
@@ -63,7 +73,7 @@
       "class": "QLabel",
       "objectName": "P7PageEyebrow",
       "x": 13,
-      "y": 9,
+      "y": 7,
       "w": 492,
       "h": 10,
       "visible": true,
@@ -73,7 +83,7 @@
       "class": "QLabel",
       "objectName": "P7PageTitle",
       "x": 13,
-      "y": 21,
+      "y": 19,
       "w": 76,
       "h": 26,
       "visible": true,
@@ -93,7 +103,7 @@
       "class": "QLabel",
       "objectName": "P7PageSubtitle",
       "x": 13,
-      "y": 49,
+      "y": 47,
       "w": 492,
       "h": 15,
       "visible": true,
@@ -103,7 +113,7 @@
       "class": "QPushButton",
       "objectName": "HelpButton",
       "x": 517,
-      "y": 21,
+      "y": 19,
       "w": 29,
       "h": 30,
       "visible": true,
@@ -113,7 +123,7 @@
       "class": "QPushButton",
       "objectName": "P7PageAction",
       "x": 552,
-      "y": 24,
+      "y": 22,
       "w": 64,
       "h": 25,
       "visible": true,
@@ -123,7 +133,7 @@
       "class": "PageTabs",
       "objectName": "P7PageTabs",
       "x": 16,
-      "y": 91,
+      "y": 87,
       "w": 629,
       "h": 526,
       "visible": true,
@@ -473,18 +483,88 @@
       "class": "QLabel",
       "objectName": "MetaLabel",
       "x": 16,
-      "y": 625,
+      "y": 621,
       "w": 629,
       "h": 15,
       "visible": true,
       "text": "等待操作"
     },
     {
+      "class": "PageStateOverlay",
+      "objectName": "P7PageStateOverlay",
+      "x": 0,
+      "y": 79,
+      "w": 661,
+      "h": 569,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 1,
+      "y": 1,
+      "w": 659,
+      "h": 567,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 256,
+      "w": 625,
+      "h": 10,
+      "visible": false,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 271,
+      "w": 625,
+      "h": 20,
+      "visible": false,
+      "text": "暂无内容"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 296,
+      "w": 625,
+      "h": 15,
+      "visible": false,
+      "text": "连接或开始一次操作后，这里会显示结果。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
       "class": "QWidget",
       "objectName": "qt_scrollarea_hcontainer",
       "x": 0,
-      "y": 446,
-      "w": 633,
+      "y": 619,
+      "w": 657,
       "h": 9,
       "visible": true,
       "text": ""
@@ -492,14 +572,14 @@
     {
       "class": "QWidget",
       "objectName": "qt_scrollarea_vcontainer",
-      "x": 633,
+      "x": 657,
       "y": 0,
       "w": 9,
-      "h": 446,
+      "h": 619,
       "visible": true,
       "text": ""
     }
   ],
   "shot": "design/p8/verify/pages/network_tools-dark-1180x760.png",
-  "timestamp": "2026-12-01T04:27:49.356089+00:00"
+  "timestamp": "2026-12-01T10:52:14.086344+00:00"
 }

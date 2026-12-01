@@ -6,8 +6,8 @@ Last updated: 2026-12-01
 
 ## 当前验证基线
 
-- `uv run python scripts/run_full_test_suite.py` -> 541 passed
-- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 541` -> passed
+- `uv run python scripts/run_full_test_suite.py` -> 542 passed
+- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 542` -> passed
 - `uv run python scripts/run_targeted_regressions.py --suite all` -> passed
 - `uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest` -> passed
 - `uv run protolink --audit-plugin-manifests` -> passed
@@ -22,18 +22,21 @@ Last updated: 2026-12-01
 - `uv build` -> passed
 - `uv run protolink --headless-summary` -> passed
 - `uv run protolink --smoke-check` -> `smoke-check-ok`
-- 当前 full-suite 快照：`541 passed`（1 skipped, 0 failed）
+- 当前 full-suite 快照：`542 passed`（1 skipped, 0 failed）
 - P8 生产页矩阵：`96` 组，`failures=[]`、`warnings=[]`、`0 页面级横向溢出`
+- P8 页级状态矩阵：`96` 组（16 页 × 6 状态），`failures=[]`
+- P8 壳层几何门：`96/96 PASS`（1440 `[192,38,300,32,(906,300)]`；1280 `[192,38,278,32,(768,278)]`；1180 `[192,38,278,32,(668,278)]`）
 - P8 波形矩阵：`36` 组，`passed=true`
-- P8 页面契约：`16` 份，`48` 个 Tab；页级状态 `54/96`（56.3%）
-- P8 像素 diff：`0/16` 已验收（不得以结构 1:1 代替）
+- P8 页面契约：`16` 份，`48` 个 Tab；页级状态 `96/96`（100%）
+- P8 正常态像素 diff：`96/96` 对，`0` 通过；mean SSIM `0.19502`、MAE `13.065`
+- P8 同状态像素 diff：`96/96` 对，`0` 通过；mean SSIM `0.22989`、MAE `11.418`
 
 ## 本地开发验证
 
 ```powershell
 uv sync --python 3.11 --extra dev
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 541
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 542
 uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest
 uv run protolink --audit-plugin-manifests
 uv run protolink --list-extension-descriptors
