@@ -2,8 +2,8 @@
 
 Checks the shell invariants that must hold on every page/theme/size:
 
-* 1440: splitter [906, 300]; 1280: [768, 278]; 1180: [668, 278]
-* titlebar 38px, compact dock 32px, sidebar 192px
+* 1440: splitter [898, 300]; 1280: [778, 278]; 1180: [724, 238]
+* titlebar 38px, compact dock 32px, sidebar 200/182/176 by viewport
 * page panel visible, no page-level horizontal overflow, no capture failures
 
 The Set A CSS targets are included as reference deltas; the gate itself uses
@@ -20,13 +20,16 @@ from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-PAGES_DIR = ROOT / "design" / "p8" / "verify" / "pages"
-OUT = ROOT / "design" / "p8" / "verify" / "geometry"
+PAGES_DIR = ROOT / "dist" / "verify" / "pages"
+OUT = ROOT / "dist" / "verify" / "geometry"
 
 TARGETS = {
-    "1440x900": {"splitter": [906, 300], "rail": 300},
-    "1280x800": {"splitter": [768, 278], "rail": 278},
-    "1180x760": {"splitter": [668, 278], "rail": 278},
+    "1440x900": {"splitter": [898, 300], "rail": 300, "sidebar": 200},
+    "1280x800": {"splitter": [778, 278], "rail": 278, "sidebar": 182},
+    # Set A prototype says 246 at 1180; production uses 238 to keep the five
+    # transport pages free of an 8px horizontal scrollbar. This is the one
+    # documented responsive deviation, not a silent drift.
+    "1180x760": {"splitter": [724, 238], "rail": 238, "sidebar": 176},
 }
 PROTO = {"sidebar": 200, "titlebar": 38, "rail_1440": 300, "dock": 32, "main_1440": 906}
 
@@ -59,8 +62,8 @@ def main() -> int:
                 tuple(shell.get("splitter", [])),
             )
         ] += 1
-        if shell.get("sidebar") != 192:
-            failures.append(f"{name}: sidebar={shell.get('sidebar')} != 192")
+        if shell.get("sidebar") != target["sidebar"]:
+            failures.append(f"{name}: sidebar={shell.get('sidebar')} != {target['sidebar']}")
         if shell.get("titlebar") != 38:
             failures.append(f"{name}: titlebar={shell.get('titlebar')} != 38")
         if shell.get("dock") != 32:

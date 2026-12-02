@@ -23,9 +23,9 @@ from pathlib import Path
 from PIL import Image, ImageChops, ImageFilter, ImageStat
 
 ROOT = Path(__file__).resolve().parents[3]
-PROD = ROOT / "design" / "p8" / "verify" / "pages"
+PROD = ROOT / "dist" / "verify" / "pages"
 PROTO = ROOT / "design" / "p8" / "set-a" / "shots"
-OUT = ROOT / "design" / "p8" / "verify" / "pixel"
+OUT = ROOT / "dist" / "verify" / "pixel"
 
 PAGES = (
     "dashboard",

@@ -37,7 +37,7 @@ STATE_COPY = {
     "error": ("发生错误", "本次操作失败，错误已写入证据区，可重试或查看日志。"),
     "fault": ("链路故障", "链路不可用，已保留本地证据；检查连接后重试。"),
 }
-OUT = ROOT / "design" / "p8" / "verify" / "states"
+OUT = ROOT / "dist" / "verify" / "states"
 SIZE = (1440, 900)
 
 

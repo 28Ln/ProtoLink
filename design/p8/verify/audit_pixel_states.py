@@ -16,9 +16,9 @@ from pathlib import Path
 
 from audit_pixel_diff import ACCEPT_MAE, ACCEPT_SSIM, PAGES, ROOT, _compare
 
-PROD = ROOT / "design" / "p8" / "verify" / "states"
-PROTO = ROOT / "design" / "p8" / "verify" / "proto-states"
-OUT = ROOT / "design" / "p8" / "verify" / "pixel"
+PROD = ROOT / "dist" / "verify" / "states"
+PROTO = ROOT / "dist" / "verify" / "proto-states"
+OUT = ROOT / "dist" / "verify" / "pixel"
 STATES = ("normal", "empty", "loading", "waiting", "error", "fault")
 
 

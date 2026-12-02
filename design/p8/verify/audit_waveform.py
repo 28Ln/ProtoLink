@@ -46,7 +46,7 @@ from protolink.ui.theme_qt import ThemeManager  # noqa: E402
 
 STATES = ("normal", "empty", "loading", "waiting", "error", "fault")
 SIZES = {"1440x900": (1440, 900), "1280x800": (1280, 800), "1180x760": (1180, 760)}
-OUT = ROOT / "design" / "p8" / "verify" / "waveform"
+OUT = ROOT / "dist" / "verify" / "waveform"
 
 
 def _entries(count: int = 24) -> list[StructuredLogEntry]:

@@ -1,9 +1,0 @@
-dimension,score,evidence,gap
-功能完整,4.0,"catalog.py 15 modules; CROSS-TEST-MATRIX 14/14 chains; test_catalog.py","no real hardware/cloud broker; timing simulated"
-可用性与交互,4.0,"matrix-results keyboard 15/15; Ctrl+K/? ; five states","right rail fully expanded at 1280 (density)"
-稳定性与异常,4.0,"468 passed; FaultCard MODBUS_EX_02; atomic_io; preflight ready (2 cycles)","30min long-run simulated"
-性能与规模,4.0,"P4-TABLE-QA p95 1.8ms/5.72/9.04ms; frame_buffer 50k/24h/500MB","no 8h soak; first-frame 18-20ms; load-earlier blocked"
-设计还原,4.0,"v9+P7 masters; audit_gui_layout@1440 clean; dark/light","audit@1280 module_context_not_collapsed design conflict"
-测试充分性,4.0,"468 tests / 84 files; +4 regression; chain coverage","five-state component-level; hardware simulated; no coverage pct"
-文档与可维护,4.0,"STATUS/BLUEPRINT/LEDGER single-source; seal ledgers","large files: packaging 2659, theme_qt 1828, app 1736"
-交付与安装,3.5,"protolink.exe/-m smoke ok; preflight ready; deliverables scripts","native installer signing/timestamp not done (cert external)"

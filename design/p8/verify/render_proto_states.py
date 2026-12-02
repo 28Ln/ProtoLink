@@ -24,9 +24,9 @@ PAGES = [
     "packet_inspector", "event_waveform", "data_tools", "network_tools",
 ]
 STATES = ("normal", "empty", "loading", "waiting", "error", "fault")
-ROOT = Path(__file__).resolve().parents[1]  # design/p8
-PROTO = ROOT / "set-a"
-OUT = ROOT / "verify" / "proto-states"
+ROOT = Path(__file__).resolve().parents[3]
+PROTO = Path(__file__).resolve().parents[1] / "set-a"
+OUT = ROOT / "dist" / "verify" / "proto-states"
 CHROME_CANDIDATES = [
     r"C:\Program Files\Google\Chrome\Application\chrome.exe",
     r"C:\Program Files (x86)\Google\Chrome\Application\chrome.exe",

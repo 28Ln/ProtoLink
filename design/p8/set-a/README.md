@@ -45,9 +45,8 @@
 
 ## 目录
 
-- `index.html`：Set A 主原型（16 页）。
-- `set-b.html` / `set-c.html` / `set-d.html`：三套换肤的 16 页原型，由 `build_visual_sets.py` 从 Set A 生成。
-- `shots/`：128 张页面截图（16 页 × 暗/亮 × 4 尺寸）+ 组件/边界截图 + 3 张视觉套截图 + `manifest.json`。
+- `index.html`：Set A 主原型（16 页），唯一交互原型入口。
+- `shots/`：145 张页面/状态/组件截图，`manifest.json` 为唯一索引。
 - `render_shots.py`：headless Chrome 批量页面截图，可复现。
 - `render_components.py`：信号波形、空/异常/故障、50k、配置/导出弹框、扩展抽屉、折叠侧栏、命令面板、1920/1180 截图。
 - `audit_layout.py`：236 项布局/状态/Tab/组件断言，结果 `shots/layout-audit.json`（当前 **236/236 PASS**）。
@@ -61,5 +60,4 @@
 - 设置弹框是**产品提案**：`core/settings.py` 目前只有 `active_workspace` 与 `recent_workspaces`，没有 `SettingsDialog`。
 - 事件波形数据是**示例采集**，仅用于原型交互；生产必须接真实 capture / event bus，并保留“示例/回放/真实”标识。
 - 50k 行是 DOM 虚拟滚动原型，不是真实后端分页；生产需接真实索引与取消机制。
-- B/C/D 只换视觉皮肤，页面结构与 Set A 相同；用于选方向，不是三套独立信息架构。
-- 生产 Qt 实现尚未开始；任务书见 `design/p8/CLAUDE-CODE-PROMPT.md`。
+- Set B/C/D 换肤稿不是独立信息架构，已移出 canonical 目录；历史版本见 `design/README.md`。

@@ -1,6 +1,6 @@
 {
   "generated": "2026-12-01",
-  "count": 148,
+  "count": 145,
   "pages": [
     "automation_rules",
     "dashboard",
@@ -927,21 +927,6 @@
       "file": "session-modal-dark-1440.png",
       "bytes": 146255,
       "kind": "component"
-    },
-    {
-      "file": "set-b-dashboard.png",
-      "bytes": 140606,
-      "kind": "visual-direction"
-    },
-    {
-      "file": "set-c-dashboard.png",
-      "bytes": 131304,
-      "kind": "visual-direction"
-    },
-    {
-      "file": "set-d-dashboard.png",
-      "bytes": 199347,
-      "kind": "visual-direction"
     },
     {
       "file": "settings-modal-dark-1440.png",
