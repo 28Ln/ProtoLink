@@ -1,5 +1,9 @@
 # 阶段一 · 封板报告（SEAL-A）
 
+> **历史封板报告（2026-11-30，tag `v9-sealed-a`）。**
+> 其中 `design/a-ultimate*` 已在 2026-12-02 收口轮移出工作树；当前 canonical 设计是 `design/p8/set-a`。
+> 当前真值：`docs/STATUS.md`、`docs/PROGRESS.md`。
+
 > 生成时间：2026-11-30。封板 tag：`v9-sealed-a`。
 > 真值入口：`docs/STATUS.md` / `docs/BLUEPRINT.md` / `docs/seal/LEDGER.md`。
 

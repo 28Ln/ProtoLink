@@ -4,25 +4,23 @@
 >
 > 本文是执行工作流，不是工期计划。只按阶段门禁和实际产物推进，不做人天估算。
 >
-> **当前状态（本轮实际推进）：W0 通过，W1 通过，W2 组件基线已生成但状态矩阵未完成，W3 壳层门禁在 1440/1180/1920 通过，W4 Dashboard 结构已重建但像素门未通过。W5–W8 未开始。按门禁总进度 25%。**
+> **当前状态（2026-12-02 收口轮）：W0/W1/W3 通过，W2 组件基线已生成但状态矩阵未完成，W4 Dashboard 结构已重建但像素门未通过，W5–W8 未完成。按门禁总进度 25%。**
 >
-> 已完成：门禁脚本现在会在 error>0 时非零退出，并新增指标卡拉伸、侧栏溢出、标题栏越界、Dock 浮钮、帮助抽屉宽度断言；Set A token 24 项全覆盖；组件画廊暗/亮落盘；侧栏/右栏宽度按参考 CSS 的 200/182/220/176 与 300/278/360/238 对齐；Dashboard 增加 24h 图、最近会话、模块健康、风险表、事件波形与运行状态。
+> 已完成：门禁脚本 error>0 非零退出；Set A token 24 项全覆盖；双主题 QSS 由 token 重生成；标题栏 logo、导航 icons、16 页页头文案接入生产；侧栏/右栏 200/182/220/176 与 300/278/360/238 对齐；四视口 72/72 clean；96/96 状态、96/96 几何、36/36 波形。
 >
-> 未完成：W2 的 17 类组件全状态矩阵；W4 Dashboard 像素门仍 0/6；W5 其余 15 页逐页布局未开始；W6 弹框/下拉/6 状态业务可达性未补；W7/W8 最终回归和交付未做。当前像素门 mean SSIM 0.22187、MAE 11.659，0/16 页通过；这不是可交付的 1:1。
+> 未完成：W2 17 类组件全状态矩阵；W4 Dashboard 像素门 0/6；W5 其余 15 页逐页布局未重建；W6 弹框/下拉/6 状态业务可达性未补；W7/W8 最终回归和交付未做。当前像素门 mean SSIM 0.21158、MAE 11.933，0/16 页通过；这不是可交付的 1:1。
 
 ## 0. 当前基线
 
 - 项目根：`C:\Users\Administrator\Desktop\ProtoLink`
-- 当前 HEAD：`29f8b7c P8 closeout: 96/96 states, geometry gate, pixel baselines`
+- 收口前基线：`1db1554 P8 Set A baseline`；标签 `pre-hygiene-2026-12-02`
 - 参考原型：`design/p8/set-a/index.html`
-- 参考截图：`design/p8/set-a/shots/`，148 张
+- 参考截图：`design/p8/set-a/shots/`，145 张
 - 参考资源包：`src/protolink/ui/assets/set-a/`
-- 参考资源 zip：`dist/protolink-set-a-reference-assets.zip`
-- 审计报告：`docs/audit/GUI-AUDIT.md`
-- 已知缺陷：P0 4 条、P1 7 条、P2 12 条
-- 当前像素门：0/16 页通过，mean SSIM 0.22187，MAE 11.659（较起点 0.19502 / 13.065 有提升，但仍未过 0.90 / 8）
-- 当前布局门：1440/1180/1920 为 clean；1280 待复跑
-- 当前关键 UI 测试：24 passed（main_window / page_primitives / packet_console）
+- 审计报告：`docs/audit/GUI-AUDIT.md`（历史审计，当前真值见 `docs/STATUS.md`）
+- 当前像素门：0/16 页通过，mean SSIM 0.21158，MAE 11.933
+- 当前布局门：1440/1280/1180/1920 全部 clean（72/72）
+- 当前全量测试：542 passed, 1 skipped
 - 当前“96/96 状态”：loading / error 两类 0/16 有业务触发路径
 
 ### 0.1 不得再使用的口径
@@ -31,7 +29,7 @@
 |---|---|
 | “96/96 几何门 = 对齐” | 只测 sidebar/titlebar/rail/dock/splitter 五个外框数字，96 张只有 3 种 shell |
 | “96/96 状态 = 业务完整” | loading/error 仅审计脚本直调，业务不可达 |
-| “1:1 61% = 基本对齐” | 像素项 35 分得分为 0，逐页像素门 0/16 |
+| “1:1 25% = 基本对齐” | 像素项 35 分得分为 0，逐页像素门 0/16 |
 | “原型 100% = 生产实现完整” | 原型完整度是设计交付物口径，不是生产 UI 质量 |
 
 ### 0.2 当前参考资源事实
@@ -71,7 +69,7 @@ Set A 没有外链图片、外链字体、独立图标文件：
   - 资源抽取脚本与资源包
   - 首屏 P0 临时修复
   - 审计报告 `docs/audit/` 单独提交或保留为证据分支
-- W0-02 将 `src/protolink/ui/assets/set-a/` 纳入版本控制，确认 `manifest.json` 的源哈希与 16 页/48 Tab/16 图标/148 截图计数。
+- W0-02 将 `src/protolink/ui/assets/set-a/` 纳入版本控制，确认 `manifest.json` 的源哈希与 16 页/48 Tab/16 图标/145 截图计数。
 - W0-03 修复 `scripts/audit_gui_layout.py`：
   - `main()` 在 `error > 0` 时返回非零；
   - 增加内容区断言，不再只比 shell 五元组；

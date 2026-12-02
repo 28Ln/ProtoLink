@@ -1,6 +1,6 @@
 # ProtoLink Validation
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 > 当前**唯一状态入口**是 `docs/STATUS.md`；本文件保留门禁命令与通过标准，不维护第二套进度数字。
 
@@ -22,14 +22,15 @@ Last updated: 2026-12-01
 - `uv build` -> passed
 - `uv run protolink --headless-summary` -> passed
 - `uv run protolink --smoke-check` -> `smoke-check-ok`
-- 当前 full-suite 快照：`542 passed`（1 skipped, 0 failed）
+- 当前 full-suite 快照：`542 passed, 1 skipped, 0 failed`（169.68s）
 - P8 生产页矩阵：`96` 组，`failures=[]`、`warnings=[]`、`0 页面级横向溢出`
 - P8 页级状态矩阵：`96` 组（16 页 × 6 状态），`failures=[]`
-- P8 壳层几何门：`96/96 PASS`（1440 `[192,38,300,32,(906,300)]`；1280 `[192,38,278,32,(768,278)]`；1180 `[192,38,278,32,(668,278)]`）
+- P8 壳层几何门：`96/96 PASS`（1440 `[200,38,300,32,(898,300)]`；1280 `[182,38,278,32,(778,278)]`；1180 `[176,38,238,32,(724,238)]`）
 - P8 波形矩阵：`36` 组，`passed=true`
 - P8 页面契约：`16` 份，`48` 个 Tab；页级状态 `96/96`（100%）
-- P8 正常态像素 diff：`96/96` 对，`0` 通过；mean SSIM `0.19502`、MAE `13.065`
-- P8 同状态像素 diff：`96/96` 对，`0` 通过；mean SSIM `0.22989`、MAE `11.418`
+- P8 正常态像素 diff：`96/96` 对，`0` 通过；mean SSIM `0.21158`、MAE `11.933`
+- P8 同状态像素 diff：`96/96` 对，`0` 通过；mean SSIM `0.23853`、MAE `10.884`
+- 四视口布局门：`72/72 clean`（1440/1280/1180/1920 × 16 模块）
 
 ## 本地开发验证
 

@@ -1,15 +1,17 @@
 # B 路：状态与交互审计
 
+> **历史审计分路（HEAD 29f8b7c，2026-12-01）。** 证据目录已归档到 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/`；当前真值见 `docs/STATUS.md`。
+
 ## 0. 审计范围与方法
 
 - **审计对象**：ProtoLink 工业通信工作台（PySide6），工作区 `C:\Users\Administrator\Desktop\ProtoLink`。
 - **审计方式**：全部使用离屏新进程驱动（`QT_QPA_PLATFORM=offscreen`，自有 `QApplication`），未触碰任何实时窗口；未修改 `src/`、`design/`、`tests/`，未执行 git commit/checkout/restore。
-- **驱动脚本**（本路自有，存于 `docs/audit/evidence/B/`）：
+- **驱动脚本**（本路自有，存于 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/`）：
   - `drive_matrix.py`：16 页 × 状态矩阵渲染与几何测量；
   - `drive_interaction.py`：浮层定位、焦点链、切页残留、缩放/最大化测量；
   - `probe_alignment.py` / `probe_block_center.py`：状态表面与文本块居中测量；
   - `probe_owners.py` / `matrix_table.py` / `summarize_matrix.py`：端点枚举与汇总。
-- **证据目录**：`docs/audit/evidence/B/`；截图 `shots/` 与 `shots/overlay/`；测量数据 `matrix.json`、`interaction.json`、`block_center.json`、`alignment.json`。
+- **证据目录**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/`；截图 `shots/` 与 `shots/overlay/`；测量数据 `matrix.json`、`interaction.json`、`block_center.json`、`alignment.json`。
 - **视口**：1440×900（主），缩放档 1180×760 / 1280×800 / 1920×1080；主题 dark（全量）、light（默认态全量 + empty/fault 抽样）。
 - **判定口径**：只认本次离屏重新渲染的结果；历史契约/状态快照的通过与通过率不作为证据。"状态存在于代码分支" 不计为"状态成立"。
 - **状态分类图例**：✅ 可渲染且成立 ｜ ⚠️ 可渲染但有问题 ｜ ❌ 不可达（端点调用失败/表面不可见） ｜ ⬜ 未实现或本次未验证。
@@ -74,9 +76,9 @@
 - **位置**：全局浮层 · 临时交接包对话框（`temp_handoff_dialog.py`，由 `main_window.py::_open_temp_handoff` 打开）。
 - **视口**：1440×900；**主题**：dark；**状态**：浮层打开。
 - **证据**：
-  - `docs/audit/evidence/B/shots/overlay/handoff-widget-dark.png`
-  - `docs/audit/evidence/B/shots/overlay/handoff-context-dark.png`
-  - `docs/audit/evidence/B/interaction.json` → `handoff_dialog.geometry`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/handoff-widget-dark.png`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/handoff-context-dark.png`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/interaction.json` → `handoff_dialog.geometry`
 - **期望**：对话框中心与主窗口客户区中心重合（水平/垂直偏移 ≈ 0）。
 - **实际**：对话框几何 `[300, 290, 500, 320]`，中心 `(549, 449)`；父窗口客户区中心 `(719, 449)`；**offset_x = -170px**，offset_y = 0。垂直方向居中，水平方向整体偏左 170px。对话框构造后未做任何居中定位。
 - **性质**：[布局错]
@@ -89,9 +91,9 @@
 - **位置**：右侧帮助抽屉（`help_drawer.py`，主窗口右 Dock）。
 - **视口**：1440×900；**主题**：dark；**状态**：抽屉展开。
 - **证据**：
-  - `docs/audit/evidence/B/shots/overlay/help-drawer-widget-dark.png`
-  - `docs/audit/evidence/B/shots/overlay/help-drawer-context-dark.png`
-  - `docs/audit/evidence/B/interaction.json` → `help_drawer.geometry` = `[1330, 0, 110, 838]`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/help-drawer-widget-dark.png`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/help-drawer-context-dark.png`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/interaction.json` → `help_drawer.geometry` = `[1330, 0, 110, 838]`
 - **期望**：抽屉具备可读最小宽度（≥280px），说明文本按正常行宽换行。
 - **实际**：抽屉宽仅 110px，正文每行 1–2 个汉字，呈竖排式逐字换行，快捷键/安全边界等段落无法阅读；未设置最小宽度或宽度约束。
 - **性质**：[布局错]
@@ -103,7 +105,7 @@
 - **位置**：16 页状态机（全量）。
 - **视口**：1440×900；**主题**：dark；**状态**：`loading`、`error`。
 - **证据**：
-  - `docs/audit/evidence/B/matrix.json`（16 页 loading/error 直调可渲染记录）
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/matrix.json`（16 页 loading/error 直调可渲染记录）
   - 源码路径：`tcp_client_panel.py:277-330`、`tcp_server_panel.py:310-335`、`udp_panel.py:306-331`、`mqtt_client_panel.py:334-359`、`mqtt_server_panel.py:282-307`、`modbus_rtu_panel.py:347-369`、`modbus_tcp_panel.py:356-378`、`register_monitor_panel.py:343-363`、`automation_rules_panel.py:412-433`、`script_console_panel.py:252-273`、`packet_inspector_panel.py:110-119`
 - **期望**：计入状态覆盖矩阵的状态，应能由真实业务流程触发并被用户看到。
 - **实际**：各面板刷新路径只映射 `empty` / `waiting` / `fault` / `normal`；失败统一落到 `fault`，不存在独立 `error` 分支；`loading` 无任何服务发射。这两类只有在审计/测试脚本直接调用 `set_state` 时才出现画面。
@@ -117,8 +119,8 @@
 - **位置**：命令面板浮层（`command_palette.py`）。
 - **视口**：1440×900；**主题**：dark；**状态**：面板展开。
 - **证据**：
-  - `docs/audit/evidence/B/shots/overlay/palette-widget-dark.png`
-  - `docs/audit/evidence/B/interaction.json` → `palette.geometry`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/palette-widget-dark.png`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/interaction.json` → `palette.geometry`
 - **期望**：面板在父窗口内水平、垂直居中；若为刻意偏上设计，应有明确依据。
 - **实际**：几何 `[449, 229, 540, 274]`，中心 `(718, 365)`，父窗口中心 `(719, 449)`；offset_x = -1px（水平居中），**offset_y = -84px**。定位代码 `command_palette.py:74` 使用 `pos.y() - 220` 固定上移。
 - **性质**：[布局错]
@@ -130,8 +132,8 @@
 - **位置**：传输链路各 `RecordTable`（TCP 客户端/服务端、UDP、MQTT×2、Modbus×2）。
 - **视口**：1440×900；**主题**：dark；**状态**：极端长文本（500 行、220 字符/载荷）。
 - **证据**：
-  - `docs/audit/evidence/B/shots/udp_lab-longtext-dark.png`
-  - `docs/audit/evidence/B/shots/tcp_client-longtext-dark.png`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/udp_lab-longtext-dark.png`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/tcp_client-longtext-dark.png`
 - **期望**：超长摘要/载荷以省略号截断并提供 tooltip 查看全文，或支持横向滚动读取完整内容。
 - **实际**：表格 `wordWrap=False`，末列 stretch；220 字符载荷在视口右缘直接被裁掉，未见省略标记，单元格未配置 tooltip。
 - **性质**：[布局错]
@@ -143,8 +145,8 @@
 - **位置**：全局 Toast（`toast.py`）。
 - **视口**：1440×900；**主题**：dark；**状态**：长文本提示（126 字符）。
 - **证据**：
-  - `docs/audit/evidence/B/shots/overlay/toast-widget-dark.png`
-  - `docs/audit/evidence/B/interaction.json` → `toast.geometry` `[172, 821, 1095, 45]`，label sizeHint `1045×15`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/toast-widget-dark.png`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/interaction.json` → `toast.geometry` `[172, 821, 1095, 45]`，label sizeHint `1045×15`
 - **期望**：超长 Toast 自动换行或按宽度省略，不把内容裁出可视区。
 - **实际**：单标签单行排版，126 字符即占 1045px；更长文本会在右缘裁切，无换行/省略策略。
 - **性质**：[布局错]
@@ -155,7 +157,7 @@
 
 - **位置**：全局焦点导航。
 - **视口**：1440×900；**主题**：dark；**状态**：默认。
-- **证据**：`docs/audit/evidence/B/interaction.json` → `focus`（132 个可焦点控件；123 个不可见、15 个禁用仍在链中）。
+- **证据**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/interaction.json` → `focus`（132 个可焦点控件；123 个不可见、15 个禁用仍在链中）。
 - **期望**：Tab 顺序符合视觉顺序；隐藏/禁用控件不进入可焦点链。
 - **实际**：代码未设置 `setTabOrder`；链中包含大量隐藏页签/表单控件与禁用按钮（如 `TxSend`、`SerialPauseButton`、`FrameDetailNav` 等）。Qt 运行时会跳过不可见/禁用控件，本次离屏无法复现真机逐 Tab 步进，实际 Tab 落点需真机复核。
 - **性质**：[待定]
@@ -166,7 +168,7 @@
 
 - **位置**：各页 `QComboBox` 下拉。
 - **视口**：1440×900；**主题**：dark；**状态**：弹窗展开。
-- **证据**：`docs/audit/evidence/B/shots/overlay/combo-context-dark.png`、`combo-popup-view-dark.png`。
+- **证据**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/combo-context-dark.png`、`combo-popup-view-dark.png`。
 - **期望**：弹窗不被窗口/父容器裁切；右缘下拉完整可见。
 - **实际**：离屏平台下 popup 视图抓取为空白（视图截图约 1.8KB），几何测量显示弹窗未越出窗口右缘，但渲染裁切与否无法在离屏环境判定。
 - **性质**：[待定]
@@ -178,8 +180,8 @@
 - **位置**：主窗口最大化/还原。
 - **视口**：1440×900 起；**主题**：dark。
 - **证据**：
-  - `docs/audit/evidence/B/shots/overlay/maximized-dark.png`、`resize-1920-dark.png`
-  - `docs/audit/evidence/B/interaction.json` → `maximized` / `restored` / `resize_overlap`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/maximized-dark.png`、`resize-1920-dark.png`
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/interaction.json` → `maximized` / `restored` / `resize_overlap`
 - **期望**：最大化后布局按屏幕重算；还原后几何与控件位置正确；1180→1920 拉伸过程无控件重叠。
 - **实际**：离屏平台最大化几何为 `[0,0,800,800]`（平台默认屏尺寸），不能代表真机；还原后回到 1920×1080。缩放四档（1180×760 / 1280×800 / 1440×900 / 1920×1080）同父控件两两重叠检测均为 0 对。
 - **性质**：[待定]
@@ -190,7 +192,7 @@
 
 - **位置**：工作台总览、串口工作台、自动化规则、脚本控制台、报文分析台、事件波形、数据工具、网络诊断（共 8 页）。
 - **视口**：1440×900；**主题**：dark；**状态**：部分数据、极端长文本。
-- **证据**：`docs/audit/evidence/B/matrix.json` → 上述八页 `partial.tables_filled = 0`；截图如 `automation_rules-partial-dark.png`、`script_console-partial-dark.png`、`data_tools-partial-dark.png`、`network_tools-partial-dark.png`、`packet_inspector-partial-dark.png`、`event_waveform-partial-dark.png`、`dashboard-longtext-dark.png`、`serial_studio-partial-dark.png`。
+- **证据**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/matrix.json` → 上述八页 `partial.tables_filled = 0`；截图如 `automation_rules-partial-dark.png`、`script_console-partial-dark.png`、`data_tools-partial-dark.png`、`network_tools-partial-dark.png`、`packet_inspector-partial-dark.png`、`event_waveform-partial-dark.png`、`dashboard-longtext-dark.png`、`serial_studio-partial-dark.png`。
 - **期望**：少量业务数据与超长文本/路径/设备名下，表单、模板树与文本区布局成立。
 - **实际**：这八页的数据容器是自定义规则树、模板树、报文控制台模型、事件采集流或输入/输出文本框，通用 `RecordTable` 注入不生效；本次未构造业务样例填充，矩阵两格标 ⬜，既不判成立也不判失败。
 - **性质**：[待定]

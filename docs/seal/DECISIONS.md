@@ -1,5 +1,9 @@
 # 决策记录 · Decisions
 
+> **历史决策快照（2026-11-30 封板 + 审计轮）。**
+> 其中 `design/a-ultimate*`、`docs/MAINLINE_STATUS.md`、`docs/PROJECT_STATUS.md` 已在 2026-12-02 收口轮移出工作树；
+> 当前路径规则见 `docs/CLEANUP-LEDGER.md`，当前真值见 `docs/STATUS.md`。
+
 > 记录本轮封板 + 审计中的关键判断与理由，便于复核与回溯。
 
 | # | 日期 | 决策 | 理由 | 影响 |

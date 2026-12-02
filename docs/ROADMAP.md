@@ -1,15 +1,15 @@
 # ProtoLink Roadmap
 
-Last updated: 2026-04-14
+Last updated: 2026-12-02
 
 ## Purpose
 
 本文件只保留长期方向，不承载当前任务与状态真值。
 
 当前主线与状态请看：
-- `docs/MAINLINE_STATUS.md`
-- `docs/ENGINEERING_TASKLIST.md`
-- `docs/CURRENT_STATE.md`
+- `docs/STATUS.md`
+- `docs/PROGRESS.md`
+- `docs/BLUEPRINT.md`
 
 长期工程化规划请看：
 - `docs/LONG_TERM_ENGINEERING_PLAN.md`

@@ -1,5 +1,9 @@
 # 续跑入口 · Resume
 
+> **历史续跑快照（2026-11-30）。不要从这里接手当前任务。**
+> 当前入口：`docs/STATUS.md`、`docs/PROGRESS.md`、`docs/INDEX.md`。
+> 文中 `audit/` 路径已迁移：报告在 `docs/audit/seal/`，大证据在 `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/`。
+
 > 新会话读本文件即可继续。最后更新：2026-11-30（审计轮收尾）。
 
 ## 当前状态
@@ -24,10 +28,10 @@
 - 蓝图/门槛/技术债：`docs/BLUEPRINT.md`
 - 模块台账/证据索引：`docs/seal/LEDGER.md`
 - 封板报告：`docs/seal/SEAL-A-REPORT.md`；决策：`DECISIONS.md`；清理：`cleanup-ledger.md`
-- 审计报告：`audit/AUDIT-REPORT.md`；矩阵：`audit/CROSS-TEST-MATRIX.md`；评分：`audit/SCORECARD.md`
-- 取证：`audit/forensic/{manifest.json,EVIDENCE.md}`；校验：`scripts/audit_forensic.py`
-- RSI：`audit/rsi/round-1.md`、`round-2.md`；回归：`audit/REGRESSIONS.md`
-- 演示：`docs/DEMO-SCRIPT.md` + `audit/demo/`
+- 审计报告：`docs/audit/seal/AUDIT-REPORT.md`；矩阵：`docs/audit/seal/CROSS-TEST-MATRIX.md`；评分：`docs/audit/seal/SCORECARD.md`
+- 取证：`dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/forensic/{manifest.json,EVIDENCE.md}`；校验：`scripts/audit_forensic.py`
+- RSI：`dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/rsi/round-1.md`、`round-2.md`；回归：`docs/audit/seal/REGRESSIONS.md`
+- 演示：`docs/DEMO-SCRIPT.md` + `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/demo/`
 - 模拟台账：`docs/simulation-ledger.md`
 
 ## 环境

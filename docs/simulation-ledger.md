@@ -1,7 +1,7 @@
 # 模拟台账 · Simulation Ledger（审计轮汇总）
 
 > 口径（硬约束 4）：**没有实测的写"模拟"**；旧截图不能当新证据。
-> 本文件汇总 v9 阶段的模拟项（源：`design/a-ultimate-v9/simulation-ledger.md`），
+> 本文件汇总 v9 阶段的模拟项（源：`dist/archive/pre-hygiene-2026-12-02/design__a-ultimate-v9/simulation-ledger.md`），
 > 并补记阶段二交叉测试中因无真实硬件而使用的模拟替代。
 > 模拟只替代"外部条件"（硬件/显示器/墙钟/网络对端），**不替代代码正确性**。
 

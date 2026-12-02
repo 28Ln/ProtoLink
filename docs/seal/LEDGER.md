@@ -1,8 +1,8 @@
 # ProtoLink 模块台账与证据索引 · Ledger
 
 > **单一模块台账入口。** 16 模块清单、八维评分归口、全链路台账、技术债摘要、证据索引都在本文件。
-> 数字口径引用 `docs/STATUS.md`；详细评分见 `audit/SCORECARD.md`；技术债全文见 `docs/BLUEPRINT.md` §5。
-> 最后更新：2026-12-01
+> 数字口径引用 `docs/STATUS.md`；详细评分见 `docs/audit/seal/SCORECARD.md`；技术债全文见 `docs/BLUEPRINT.md` §5。
+> 最后更新：2026-12-02（仓库收口轮：canonical Set A、生产主题接入、门禁重跑）
 
 ## 1. 16 个功能模块（源自 `src/protolink/catalog.py`）
 
@@ -30,16 +30,16 @@
 ## 2. 八维评分总览
 
 八维：功能完整 · 可用性与交互 · 稳定性与异常 · 性能与规模 · 设计还原 · 测试充分性 · 文档与可维护 · 交付与安装。
-评分细则、每分证据、gap 指向见 `audit/SCORECARD.md` 与 `audit/scorecard.csv`。
+评分细则、每分证据、gap 指向见 `docs/audit/seal/SCORECARD.md` 与 `docs/audit/seal/scorecard.csv`（2026-11-30 历史快照，不作为当前进度真值）。
 
 | 阶段 | 状态 |
 |---|---|
 | 阶段一（封板） | 模块结构与测试/证据索引在此登记 |
-| 阶段二（审计） | 每模块八维评分回填到 `audit/SCORECARD.md` |
+| 阶段二（审计） | 每模块八维评分回填到 `docs/audit/seal/SCORECARD.md`（历史快照） |
 
 ## 3. 技术债（摘要，全文见 BLUEPRINT §5）
 
-- 大文件集中：`core/packaging.py`(2659) / `ui/theme_qt.py`(1828) / `app.py`(1736) / `ui/main_window.py`(1499) / `ui/serial_panel.py`(1333)。
+- 大文件集中：`core/packaging.py`(2437) / `ui/theme_qt.py`(1860) / `app.py`(1621) / `ui/main_window.py`(1675) / `ui/serial_panel.py`(1224)。
 - 结论：本轮不改（超出 UI 布局/子菜单范围或改动风险高），记下轮。
 - 本轮审计重点：service 层异常吞噬、资源泄漏、线程安全（阶段二取证覆盖）。
 
@@ -58,12 +58,12 @@
 
 | 集合 | 路径 | 数量 |
 |---|---|---|
-| 串口 v9 生产截图 | `design/a-ultimate-v9/production-shots/` | 10（1440/1280 暗亮、配置、序列、文件、暂停、压力） |
-| 串口 v9 五态 | `design/a-ultimate-v9/p7-production-shots/states/` | 8（空/等待/处理/故障 × 暗亮） |
-| P7 14 页生产截图 | `design/a-ultimate-v9/p7-production-shots/` | 42（14 页 × 1440 暗/亮 + 1280 暗） |
-| 串口 v9 设计截图 | `design/a-ultimate-v9/shots/` | 11 |
-| P7 基线截图 | `design/a-ultimate-v9/p7-baseline/` | 42 |
-| P7 母版截图 | `design/a-ultimate-v9/p7-pages/shots/` | 12（设计稿，非生产） |
+| 历史串口 v9 生产截图 | `dist/archive/pre-hygiene-2026-12-02/design__a-ultimate-v9/production-shots/` | 10（已归档） |
+| 历史串口 v9 五态 | `dist/archive/pre-hygiene-2026-12-02/design__a-ultimate-v9/p7-production-shots/states/` | 8（已归档） |
+| 历史 P7 14 页生产截图 | `dist/archive/pre-hygiene-2026-12-02/design__a-ultimate-v9/p7-production-shots/` | 42（已归档） |
+| 当前 16 页生产矩阵 | `dist/verify/pages/` | 96 组 PNG+JSON（16 页×2 主题×3 尺寸） |
+| 当前 96 状态矩阵 | `dist/verify/states/` | 96 张 PNG+JSON（16 页×6 状态） |
+| 当前波形矩阵 | `dist/verify/waveform/` | 36 张（6 状态×2 主题×3 尺寸） |
 
 ### 4.3 文档证据
 
@@ -80,39 +80,36 @@
 
 | 证据 | 路径 |
 |---|---|
-| 交叉矩阵 | `audit/CROSS-TEST-MATRIX.md` |
-| 取证清单 | `audit/forensic/manifest.json` + `EVIDENCE.md` |
-| 取证校验脚本 | `scripts/audit_forensic.py` |
-| 评分卡 | `audit/SCORECARD.md` + `audit/scorecard.csv` |
-| RSI 轮次 | `audit/rsi/round-*.md` |
-| 审计报告 | `audit/AUDIT-REPORT.md` |
-| 演示 | `docs/DEMO-SCRIPT.md` + `audit/demo/` |
+| 交叉矩阵 | `docs/audit/seal/CROSS-TEST-MATRIX.md` |
+| 取证清单 | `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/forensic/manifest.json` + `EVIDENCE.md` |
+| 取证校验脚本 | `dist/archive/pre-hygiene-2026-12-02/scripts/audit_forensic.py` |
+| 评分卡 | `docs/audit/seal/SCORECARD.md` + `scorecard.csv` |
+| RSI 轮次 | `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/rsi/round-*.md` |
+| 审计报告 | `docs/audit/seal/AUDIT-REPORT.md` |
+| 演示 | `docs/DEMO-SCRIPT.md` + `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/demo/` |
 
 ### 4.5 P8 原型证据
 
 | 证据 | 路径 | 数量/说明 |
 |---|---|---|
-| Set A 主原型 | `design/p8/set-a/index.html` | 16 页（含事件波形提案）、6 状态、完整弹框/抽屉/侧边栏、双主题、四尺寸 |
+| Set A 主原型 | `design/p8/set-a/index.html` | 16 页（含事件波形）、6 状态、完整弹框/抽屉/侧边栏、双主题、四尺寸 |
 | Set A 规范 | `design/p8/SET-A-SPEC.md` | token、布局、状态、页面/Tab、事件波形、浮层、验收清单 |
 | Set A 说明 | `design/p8/set-a/README.md` | 页面清单、尺寸、审计、边界 |
-| Set A 截图 | `design/p8/set-a/shots/` | 148 个 PNG：128（16 页 × 暗/亮 × 1440/1280/1920/1180）+ 16 组件/边界 + 3 套视觉 + 1 总览 |
-| 截图清单 | `design/p8/set-a/shots/manifest.json` | 由 `build_manifest.py` 从实际 PNG 重建，含 kind/页 key/尺寸/主题 |
+| Set A 截图 | `design/p8/set-a/shots/` | 145 个 PNG：128（16 页 × 暗/亮 × 1440/1280/1920/1180）+ 16 组件/边界 + 1 总览 |
+| 截图清单 | `design/p8/set-a/shots/manifest.json` | 由实际 PNG 重建，含 kind/页 key/尺寸/主题；count=145 |
 | 截图复现 | `design/p8/set-a/render_shots.py`、`render_components.py` | headless Chrome，可重跑 |
-| 布局审计 | `design/p8/set-a/audit_layout.py` → `shots/layout-audit.json` | 236/236 PASS（layout 96、states 80、tabs 48、components 12） |
-| 交互自测 | `design/p8/set-a/audit_interactions.py` → `shots/interaction-audit.json` | 119/119 PASS |
-| 视觉 B/C/D | `design/p8/set-a/set-b.html`、`set-c.html`、`set-d.html` | 16 页换肤；生成脚本 `build_visual_sets.py` |
-| 四套总览 | `design/p8/index.html` | Set A + B/C/D 入口与缩略图 |
-| 16 页总览 | `design/p8/set-a/contact-sheet.html` | 1440 暗色逐页 |
+| 布局审计 | `design/p8/set-a/shots/layout-audit.json` | 236/236 PASS（layout 96、states 80、tabs 48、components 12） |
+| 交互自测 | `design/p8/set-a/shots/interaction-audit.json` | 119/119 PASS |
 | 生产事件波形 | `src/protolink/core/event_waveform.py`、`src/protolink/ui/event_waveform_panel.py`、`src/protolink/ui/wave_canvas.py` | 数据层 + Qt 面板；6 状态、3 Tab、真实 capture/replay/example 标识 |
-| 波形生产验证 | `design/p8/verify/audit_waveform.py` → `design/p8/verify/waveform/` | 36 组 PNG+JSON（6 状态×2 主题×3 尺寸），summary PASS |
-| 16 页生产契约 | `design/p8/contracts/*.yaml`、`index.json`、`build_contracts.py` | 16 份页面契约 + 模板 + 生成器；每页 3 Tab（合计 48）；页级状态 **96/96（100%）**，`PageStateOverlay` 已登记 |
-| 96 页级状态矩阵 | `design/p8/verify/audit_states.py` → `design/p8/verify/states/` | 16 页 × 6 状态 = 96 张 PNG+JSON，0 失败；真实状态面可见性已断言 |
-| 壳层几何门 | `design/p8/verify/audit_geometry.py` → `design/p8/verify/geometry/` | 96/96 PASS；1440 `[192,38,300,32,(906,300)]`，1280 `[192,38,278,32,(768,278)]`，1180 `[192,38,278,32,(668,278)]` |
-| 正常态像素基线 | `design/p8/verify/audit_pixel_diff.py` → `design/p8/verify/pixel/summary.json` | 96/96 对；0 通过；mean SSIM 0.19502、MAE 13.065 |
-| 同状态像素基线 | `design/p8/verify/audit_pixel_states.py` → `design/p8/verify/pixel/state_summary.json` | 96/96 对；0 通过；mean SSIM 0.22989、MAE 11.418；原型同状态截图 96/96 |
-| 16 页生产矩阵 | `design/p8/verify/audit_pages.py` → `design/p8/verify/pages/` | 96 组 PNG+JSON（16 页×2 主题×3 尺寸）；0 失败、0 页面级横向溢出 |
-| Claude Code 任务书 | `design/p8/CLAUDE-CODE-PROMPT.md` | 16 页、事件波形数据层、1:1 门槛、测试/对抗审计 |
-| 覆盖对齐 | `design/p8/PROTOTYPE-COVERAGE-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、`contracts/_TEMPLATE.yaml` | 16×20 分母、四道门；当前 L3/L4 与像素门未完成 |
+| 波形生产验证 | `design/p8/verify/audit_waveform.py` → `dist/verify/waveform/` | 36 组 PNG+JSON（6 状态×2 主题×3 尺寸），summary PASS |
+| 16 页生产契约 | `design/p8/contracts/*.yaml`、`index.json`、`build_contracts.py` | 16 份页面契约；每页 3 Tab（合计 48）；页级状态 **96/96（100%）** |
+| 96 页级状态矩阵 | `design/p8/verify/audit_states.py` → `dist/verify/states/` | 16 页 × 6 状态 = 96 张 PNG+JSON，0 失败 |
+| 壳层几何门 | `design/p8/verify/audit_geometry.py` → `dist/verify/geometry/` | 96/96 PASS；1440 `[200,38,300,32,(898,300)]`，1280 `[182,38,278,32,(778,278)]`，1180 `[176,38,238,32,(724,238)]` |
+| 正常态像素基线 | `design/p8/verify/audit_pixel_diff.py` → `dist/verify/pixel/summary.json` | 96/96 对；0 通过；mean SSIM **0.21158**、MAE **11.933** |
+| 同状态像素基线 | `design/p8/verify/audit_pixel_states.py` → `dist/verify/pixel/state_summary.json` | 96/96 对；0 通过；mean SSIM **0.23853**、MAE **10.884**；原型同状态截图 96/96 |
+| 16 页生产矩阵 | `design/p8/verify/audit_pages.py` → `dist/verify/pages/` | 96 组 PNG+JSON（16 页×2 主题×3 尺寸）；0 失败、0 页面级横向溢出 |
+| 生产主题生成器 | `src/protolink/ui/theme_qt.py` → `src/protolink/resources/theme_{dark,light}.qss` | 两套 QSS 由 Set A token 生成；生产不再加载旧色板 |
+| 覆盖对齐 | `design/p8/ALIGNMENT-PROTOCOL.md`、`contracts/_TEMPLATE.yaml` | 16×20 分母、四道门；L3/L4 与像素门未完成 |
 
 ## 5. 全链路台账（产品闭环口径）
 
@@ -138,6 +135,6 @@
 
 ### 5.2 真值边界
 
-- 原型完整度 **100% / 10.0**：148 截图、236 布局、119 交互、16 页、6 状态、完整浮层/动画/异常，作为设计交付物成立。
+- 原型完整度 **100% / 10.0**：145 截图、236 布局、119 交互、16 页、6 状态、完整浮层/动画/异常，作为设计交付物成立。
 - 全链路功能 **91% / 9.1**：14/14 真跑链路 PASS；页级状态 96/96；真机/规模未验，证据闭环/设置治理仍是主缺口。
-- 1:1 生产还原 **61% / 6.1**：结构 1:1、96/96 状态、96/96 几何门成立；逐页像素门 **0/16 通过**，不得写成像素 1:1。
+- 1:1 生产还原 **25% / 2.5**：W0/W1/W3 门禁通过；结构 1:1、96/96 状态、96/96 几何门成立；W2/W4/W5/W6/W7 未完成，逐页像素门 **0/16 通过**，不得写成像素 1:1。

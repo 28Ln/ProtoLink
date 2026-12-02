@@ -1,5 +1,9 @@
 # ProtoLink GUI 视觉与布局审计报告
 
+> **历史审计（HEAD `29f8b7c`，2026-12-01）。**
+> 文中“门禁永远返回 0”“96/96 几何门是同义反复”是审计当时的状态；2026-12-02 已修正门禁脚本、重跑 96/96 状态与几何门，并明确像素门仍为 0/16。
+> **当前真值**：`docs/STATUS.md`、`docs/SET_A_GATE_REPORT.md`、`dist/verify/set-a-gates.json`。
+
 - **审计对象**：`C:\Users\Administrator\Desktop\ProtoLink`，HEAD `29f8b7c`（P8 closeout: 96/96 states, geometry gate, pixel baselines）
 - **审计日期**：2026-12-01
 - **审计方式**：三路独立子审计（A 视觉对齐 / B 状态交互 / C 代码根因），全部只读，**未修改任何一行 UI 代码**，未提交。
@@ -85,7 +89,7 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 - 条目规范 `docs/audit/_SCHEMA.md`；每条含页面/视口/主题/证据/期望 vs 实际/性质/根因/最小修复方向。
 - 每条强制标注性质：`[布局错]`（塞真实数据也依然错）/ `[空态]`（仅无数据而空，布局本身对）/ `[待定]`（需数据态或真机才能判定）。**这一栏用来把"界面烂"和"没数据"分开。**
 - 严重度：**P0** 首屏可见且破坏层级/可读性，或跨 ≥3 页普遍存在；**P1** 单页/单视口/单状态的明显错位溢出裁切；**P2** 间距节奏与 token 级偏差。
-- 证据目录 `docs/audit/evidence/A|B|C/`；分路原始报告 `docs/audit/sections/A-visual.md`、`B-state.md`、`C-code.md`。
+- 证据目录 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A|B|C/`；分路原始报告 `docs/audit/sections/A-visual.md`、`B-state.md`、`C-code.md`。
 - 数值来自 `widget.geometry()` / `fontMetrics().horizontalAdvance()` 转储，非目测。
 
 ---
@@ -95,8 +99,8 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 ### [P0-01] Dashboard 四张 KPI 卡被纵向拉成 254–413px，卡内约 80% 空洞
 - **页面 / 视口 / 主题**：工作台总览（dashboard）/ 1180x760、1280x800、1440x900、1920x1080 / dark、light
 - **证据**
-  - 截图：`docs/audit/evidence/A/dashboard-dark-1440x900-A-01.png`（卡区 x=217,y=167,w=902,h=323；卡下空洞 x=217,y=490,w=902,h=386）
-  - 截图：`docs/audit/evidence/A/dashboard-dark-1920x1080-A-01.png`
+  - 截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/dashboard-dark-1440x900-A-01.png`（卡区 x=217,y=167,w=902,h=323；卡下空洞 x=217,y=490,w=902,h=386）
+  - 截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/dashboard-dark-1920x1080-A-01.png`
   - 实测：卡高 **254 / 273 / 323 / 413px**（随窗口高线性增长）；1440x900 下 C 路独立离屏测得 **336px**，`sizeHint` 仅 **42px**（膨胀 8 倍；两次测量差 13px 系边框计入口径不同）
   - 实测：同排 4 卡高度一致、宽度差 ≤1px（**卡内对齐没问题，问题在卡被撑开**）
   - 代码：`src/protolink/ui/widgets/p7_primitives.py:891-893`（`main_layout` 无尾部 `addStretch`）；`main_window.py:727` `metric_layout.addWidget(cell, 1)`
@@ -110,7 +114,7 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 ### [P0-02] 侧栏 16 项导航在 1440 基准视口即溢出 60px，末尾两项被裁，16/16 页复现
 - **页面 / 视口 / 主题**：全部 16 页 / 1180x760、1280x800、1440x900（1920 可容纳）/ dark、light
 - **证据**
-  - 截图：`docs/audit/evidence/A/tcp_client-dark-1440x900-A-02.png`（侧栏 x=15,y=53,w=192,h=770）
+  - 截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/tcp_client-dark-1440x900-A-02.png`（侧栏 x=15,y=53,w=192,h=770）
   - 实测：导航内容总高 **575px**；列表视口高 376 / 415 / 515px → 溢出 **199 / 160 / 60px**；三档小视口 **16/16 页**出现纵向滚动条
   - 实测：1440x900 下「数据工具」「网络诊断」两行不可见
   - 代码：`src/protolink/ui/main_window.py:531-535`（导航列表独占 stretch=1，之后无 `addStretch`）；`:163-167` 分组首行 `height + 19`
@@ -139,7 +143,7 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 ### [P0-04] "96/96 状态"里 loading / error 两类 0/16 有业务触发路径
 - **页面 / 视口 / 主题**：16 页全量 / 1440x900 / dark
 - **证据**
-  - `docs/audit/evidence/B/matrix.json`（16 页 loading/error 直调可渲染记录）
+  - `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/matrix.json`（16 页 loading/error 直调可渲染记录）
   - 源码：`tcp_client_panel.py:277-330`、`tcp_server_panel.py:310-335`、`udp_panel.py:306-331`、`mqtt_client_panel.py:334-359`、`mqtt_server_panel.py:282-307`、`modbus_rtu_panel.py:347-369`、`modbus_tcp_panel.py:356-378`、`register_monitor_panel.py:343-363`、`automation_rules_panel.py:412-433`、`script_console_panel.py:252-273`、`packet_inspector_panel.py:110-119`
 - **期望**：计入覆盖矩阵的状态应能由真实业务流程触发并被用户看到
 - **实际**：业务刷新只发射 `empty / waiting / fault / normal` 四类；**失败统一映射到 `fault`，无独立 `error` 分支；`loading` 无任何服务发射**。这两类只在审计脚本直接 `set_state()` 时出现画面
@@ -155,7 +159,7 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 
 ### [P1-01] 主区普遍缺尾部收口 stretch，剩余高度压给首个 Preferred 子件（系统性）
 - **页面 / 视口**：全部 16 页 / 各视口 / dark、light
-- **证据**：`src/protolink/ui/widgets/p7_primitives.py:891-893`（main_layout 无尾 stretch）、`:897-899`（side_layout 同）；代表 `tcp_client_panel.py:117,135,179,182`（`add_main(self.tabs, 1)` 之后再无收口）；清单 `docs/audit/evidence/C/stretch_policy.tsv`（addStretch 53 处 / setStretchFactor 6 处 / setSizePolicy 14 处）
+- **证据**：`src/protolink/ui/widgets/p7_primitives.py:891-893`（main_layout 无尾 stretch）、`:897-899`（side_layout 同）；代表 `tcp_client_panel.py:117,135,179,182`（`add_main(self.tabs, 1)` 之后再无收口）；清单 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/stretch_policy.tsv`（addStretch 53 处 / setStretchFactor 6 处 / setSizePolicy 14 处）
 - **期望**：内容按 sizeHint 排列，尾部空白由一个显式 `addStretch(1)` 收口；Expanding 只给真正需填满的表格/编辑器
 - **实际**：固定高卡片之上/之下的 Preferred 链逐层吃掉剩余纵向空间，页面下半出现空洞
 - **性质**：**[布局错]**｜**根因**：基类 `WorkbenchPage` 未在 main/side 布局尾部留收口；各 panel 把唯一 stretch=1 交给列表/表格
@@ -164,7 +168,7 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 
 ### [P1-02] 帮助抽屉宽度塌缩到 110px，说明文本逐字换行不可读
 - **页面 / 状态**：全局右抽屉（`help_drawer.py`）/ 抽屉展开 / 1440x900 / dark
-- **证据**：`docs/audit/evidence/B/shots/overlay/help-drawer-widget-dark.png`、`help-drawer-context-dark.png`；`docs/audit/evidence/B/interaction.json` → `help_drawer.geometry = [1330, 0, 110, 838]`
+- **证据**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/help-drawer-widget-dark.png`、`help-drawer-context-dark.png`；`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/interaction.json` → `help_drawer.geometry = [1330, 0, 110, 838]`
 - **期望**：可读最小宽 ≥280px，正文按正常行宽换行
 - **实际**：宽 110px，正文每行 1–2 个汉字，呈竖排式逐字换行；快捷键/安全边界段落完全无法阅读
 - **性质**：**[布局错]**｜**根因**：Dock 内未设最小宽度，宽度被父级压到剩余空间
@@ -172,14 +176,14 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 
 ### [P1-03] 临时交接对话框水平偏左 170px，未相对父窗口居中
 - **页面 / 状态**：全局浮层（`temp_handoff_dialog.py`，`main_window.py::_open_temp_handoff`）/ 对话框打开 / 1440x900 / dark
-- **证据**：`docs/audit/evidence/B/shots/overlay/handoff-context-dark.png`；`interaction.json`：几何 `[300,290,500,320]`，中心 (549,449)，父客户区中心 (719,449)，**offset_x = −170px**，offset_y = 0
+- **证据**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/shots/overlay/handoff-context-dark.png`；`interaction.json`：几何 `[300,290,500,320]`，中心 (549,449)，父客户区中心 (719,449)，**offset_x = −170px**，offset_y = 0
 - **期望**：水平垂直偏移均 ≈0
 - **实际**：垂直居中，水平整块偏左 170px；代码中无任何居中定位逻辑
 - **性质**：**[布局错]**｜**最小修复方向**：`exec()` 前按父窗口 `frameGeometry()` 计算居中｜**置信度**：中（offscreen 定位策略可能与真机不同，但缺居中逻辑是确定的）
 
 ### [P1-04] 顶栏「动效 开」按钮文字被截断，128/128 组合恒现
 - **页面**：全局顶栏 / 全部 4 视口 / dark、light
-- **证据**：`docs/audit/evidence/A/dashboard-dark-1440x900-A-03.png`；实测按钮 `x=1308,y=11,w=29,h=28`，文字 advance **32px > 宽 29px**，`clipped_by_width=True`，128/128 复现
+- **证据**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/dashboard-dark-1440x900-A-03.png`；实测按钮 `x=1308,y=11,w=29,h=28`，文字 advance **32px > 宽 29px**，`clipped_by_width=True`，128/128 复现
 - **期望**：按钮宽随文字放宽（≥36px）
 - **实际**：末字被切，呈「动-开」样态
 - **性质**：**[布局错]**｜**根因**：动效按钮复用 `ThemeToggle` 的 `max-width:28px` 窄样式，但文字比主题按钮长（`theme_qt.py`）
@@ -195,7 +199,7 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 
 ### [P1-06] 1180x760 下 5 个传输链路页「配置」按钮压过右栏分隔线 16px
 - **页面**：tcp_client、tcp_server、udp_lab、mqtt_client、mqtt_server / 1180x760 / dark（light 同构）
-- **证据**：`docs/audit/evidence/A/tcp_client-dark-1180x760.png`；实测「配置」`P7PageAction x=861,w=42` 右缘 903，右栏框架 x=887 → 压过 **16px**
+- **证据**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/tcp_client-dark-1180x760.png`；实测「配置」`P7PageAction x=861,w=42` 右缘 903，右栏框架 x=887 → 压过 **16px**
 - **期望**：标题行按钮组在主区内排布，右缘不越分隔线；窄视口优先压缩主区
 - **实际**：按钮尾部被右栏边缘切压
 - **性质**：**[布局错]**｜**根因**：标题行按钮组无溢出收缩/换行，主区与右栏窄视口下无安全间距
@@ -203,7 +207,7 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 
 ### [P1-07] 左下角残留 Dock 浮动标题按钮，压在侧栏底部与状态栏之间
 - **页面**：全部页面 / 1440x900 与最大化态 / dark、light
-- **证据**：`docs/audit/evidence/A/tcp_client-dark-1440x900-A-04.png`、局部放大 `crop-tcp-bottomleft.png`；实测 `QDockWidget#PacketInspectorDock` 几何 `(0,844,62,32)`，其 `qt_dockwidget_floatbutton` `(43,850,18,14)`，位于侧栏下方、状态栏（y=876）上方
+- **证据**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/tcp_client-dark-1440x900-A-04.png`、局部放大 `crop-tcp-bottomleft.png`；实测 `QDockWidget#PacketInspectorDock` 几何 `(0,844,62,32)`，其 `qt_dockwidget_floatbutton` `(43,850,18,14)`，位于侧栏下方、状态栏（y=876）上方
 - **期望**：未展开的 Dock 不应在窗口角落留下标题条或浮动按钮
 - **实际**：左下角持续出现「…」+ 一个小方块，游离于导航结构之外（截图里那个"来源不明小方块"即此项）
 - **性质**：**[待定]**（若设计上应默认收起 → 属 [布局错]，残余标题条未隐藏；若为刻意停靠手柄 → 需复核落点）
@@ -239,7 +243,7 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 
 - 现象：`dist/gui-latest/protolink-gui.png` 左上角，"ProtoLink" 只显示 "otoLink"，左侧一个红色图标压在文字上。
 - 核实：该 PNG 为 **1920×1032 的完整窗口**（非裁图），所以不是取图裁掉的。
-- 真因：将窗口置于 (0,0)、1920×1032、提到顶层后截取左上角 → `docs/audit/evidence/external-overlay-proof.png`。**屏幕 (0,0) 处有一个外部应用的红色麦克风浮窗（带 × 关闭钮）正压在 ProtoLink 标题栏左侧**，遮住了 "Pr" 两个字符与自绘图标。ProtoLink 自身 `TitleBarTitle` 实测 `w=65 = advance 65`，**无宽度截断**；A 路在 4 视口 × 2 主题 128 组离屏 + 真机 1920/1440 均未复现裁切。
+- 真因：将窗口置于 (0,0)、1920×1032、提到顶层后截取左上角 → `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/external-overlay-proof.png`。**屏幕 (0,0) 处有一个外部应用的红色麦克风浮窗（带 × 关闭钮）正压在 ProtoLink 标题栏左侧**，遮住了 "Pr" 两个字符与自绘图标。ProtoLink 自身 `TitleBarTitle` 实测 `w=65 = advance 65`，**无宽度截断**；A 路在 4 视口 × 2 主题 128 组离屏 + 真机 1920/1440 均未复现裁切。
 - 结论：**A-11 关闭，不作为缺陷。** 需要的是干净取图流程（截图前把目标窗口提到前台、裁到客户区），不是改标题栏。
 - 附带：同一张旧图右下角还有 "激活 Windows" 水印，同属系统层叠加，不属产品缺陷。
 
@@ -329,5 +333,5 @@ SSIM 0.195 ≈ 结构相似度接近无关。**项目自己的真值文档早已
 - `docs/audit/sections/B-state.md` — B 路 10 条，176 张状态截图 + 16×6 覆盖矩阵
 - `docs/audit/sections/C-code.md` — C 路 13 条 + 门禁机制分析 + 补丁规格
 - `docs/audit/_SCHEMA.md` — 三路共用的条目规范与严重度定义
-- `docs/audit/evidence/A|B|C/` — 全部截图、几何转储、频次直方图、可复跑脚本
-- `docs/audit/evidence/external-overlay-proof.png` — §5.1 外部浮窗遮挡的取证
+- `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A|B|C/` — 全部截图、几何转储、频次直方图、可复跑脚本
+- `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/external-overlay-proof.png` — §5.1 外部浮窗遮挡的取证

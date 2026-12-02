@@ -1,7 +1,7 @@
 # ProtoLink 演示脚本 · DEMO SCRIPT
 
 > 时长目标 8–10 分钟；**无硬件可跑**（loop:// / 本地回环 / 本地 broker）。
-> 每步写预期画面与失败兜底。截图证据见 `audit/demo/`（离屏渲染，manifest 记 commit/时间）。
+> 每步写预期画面与失败兜底。截图证据见 `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/demo/`（离屏渲染，manifest 记 commit/时间）。
 > 诚实声明：演示为**离屏渲染 + 回环模拟**，非真机硬件实测（见 `docs/simulation-ledger.md`）。
 
 ## 演示前准备
@@ -71,5 +71,5 @@ cd C:\Users\Administrator\Desktop\ProtoLink
 
 ## 失败兜底总则
 
-- 任一步异常：记录现象 + 截图 + 复现步骤，归入 `audit/rsi/round-N.md` 的 P0/P1/P2。
+- 任一步异常：记录现象 + 截图 + 复现步骤，归入 `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/rsi/round-N.md` 的 P0/P1/P2。
 - 不在演示中修复；演示结束统一进 RSI。

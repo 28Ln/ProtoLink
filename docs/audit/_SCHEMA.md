@@ -5,7 +5,7 @@
 ## 0. 铁律
 
 1. **只审计，不改 UI**。不得修改 `src/`、`design/` 下任何文件；不得 git commit / checkout / restore。
-2. **禁止拿分数当证据**。`docs/STATUS.md`、`docs/BLUEPRINT*.md`、页面契约里的 "原型 100%"、"1:1 61%"、"96/96"、"geometry gate pass" 一律不得作为"已对齐"的依据，也不得作为缺陷证据。只认像素与代码。
+2. **禁止拿分数当证据**。`docs/STATUS.md`、`docs/BLUEPRINT*.md`、页面契约里的 "原型 100%"、"1:1 25%"、"96/96"、"geometry gate pass" 一律不得作为"已对齐"的依据，也不得作为缺陷证据。只认像素与代码。
 3. **每条缺陷必须有可复核证据**，三选一或组合：
    - 截图绝对/仓库相对路径 + 裁剪区域 `x,y,w,h`（若全图即全图）；
    - `file.py:LINE` + 关键代码片段（≤3 行）；
@@ -46,9 +46,9 @@
 
 | 路 | 负责 | 输出文件 | 证据目录 |
 |---|---|---|---|
-| A | 视觉对齐（真实 GUI 3 视口 × 2 主题 × 16 页，对照 Set A 原型） | `docs/audit/sections/A-visual.md` | `docs/audit/evidence/A/` |
-| B | 状态与交互（16 页 × 6 状态、弹框/抽屉/下拉、焦点/键盘/切页残留） | `docs/audit/sections/B-state.md` | `docs/audit/evidence/B/` |
-| C | 代码根因（main_window.py、p7_primitives.py、theme_qt.py、各 panel） | `docs/audit/sections/C-code.md` | `docs/audit/evidence/C/` |
+| A | 视觉对齐（真实 GUI 3 视口 × 2 主题 × 16 页，对照 Set A 原型） | `docs/audit/sections/A-visual.md` | `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/` |
+| B | 状态与交互（16 页 × 6 状态、弹框/抽屉/下拉、焦点/键盘/切页残留） | `docs/audit/sections/B-state.md` | `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/B/` |
+| C | 代码根因（main_window.py、p7_primitives.py、theme_qt.py、各 panel） | `docs/audit/sections/C-code.md` | `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/` |
 
 交付物必须包含：**A/B/C 三路自审结束后，各自在本文件末尾追加"结论摘要"小节**（5 条以内要点 + 各自最严重的 3 条编号），供总控合并。
 

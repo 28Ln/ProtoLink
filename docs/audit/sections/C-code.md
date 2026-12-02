@@ -1,8 +1,12 @@
 # C 路 · 代码根因审计
 
-- **范围**：`src/protolink/ui/main_window.py`、`widgets/p7_primitives.py`、`theme_qt.py`、`widgets/` 其余原语、各 panel、`scripts/audit_gui_layout.py`、`scripts/capture_p7_pages.py`、`scripts/capture_cross_matrix.py`、`design/p8/contracts/`。
-- **方法**：静态扫描（正则全量清单，见 `../evidence/C/*.tsv`）+ 离屏 `widget.geometry()` dump（`../evidence/C/geometry_dump_offscreen.json`，offscreen 平台，未触碰实时窗口）+ 既有采集 JSON 反查。
-- **证据目录**：`docs/audit/evidence/C/`（`scan_layout.py`、`dump_geometry_offscreen.py`、`hardcoded_sizes.tsv`、`spacing_values.tsv`、`stretch_policy.tsv`、`alignment.tsv`、`qss_literals.tsv`、`histogram.md`、`gate_audit_map.md`、`theme_coverage.md`）。
+> **历史审计分路（HEAD `29f8b7c`，2026-12-01）。**
+> `docs/audit/evidence/` 已归档到 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/`；当前验证证据在 `dist/verify/`。
+> 当前真值：`docs/STATUS.md`、`docs/SET_A_GATE_REPORT.md`。
+
+- **范围**：`src/protolink/ui/main_window.py`、`widgets/p7_primitives.py`、`theme_qt.py`、`widgets/` 其余原语、各 panel、`scripts/audit_gui_layout.py`、归档脚本 `dist/archive/pre-hygiene-2026-12-02/scripts/capture_*.py`、`design/p8/contracts/`。
+- **方法**：静态扫描（正则全量清单，见 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/*.tsv`）+ 离屏 `widget.geometry()` dump（`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/geometry_dump_offscreen.json`，offscreen 平台，未触碰实时窗口）+ 既有采集 JSON 反查。
+- **证据目录**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/`（`scan_layout.py`、`dump_geometry_offscreen.py`、`hardcoded_sizes.tsv`、`spacing_values.tsv`、`stretch_policy.tsv`、`alignment.tsv`、`qss_literals.tsv`、`histogram.md`、`gate_audit_map.md`、`theme_coverage.md`）。
 - **口径说明**：本路不引用 `STATUS.md`/`BLUEPRINT*` 的分数作为"已对齐"证据；设计意图对照 `design/p8/set-a/` 原型 CSS。
 
 ---
@@ -15,7 +19,7 @@
   - 代码：`src/protolink/ui/main_window.py:707` `cell = QFrame()`；`:710` `cl = QVBoxLayout(cell)`；`:727` `metric_layout.addWidget(cell, 1)`；`:730` `self.dashboard_tabs.add_tab("总览", self.dashboard_metric_row, stretch=0)`
   - 代码：`src/protolink/ui/widgets/p7_primitives.py:891` `self.main_layout = QVBoxLayout(self.main)`；`:892` `setContentsMargins(0,0,0,0)`；`:893` `setSpacing(10)`——main_layout 末尾无 `addStretch(1)`
   - 代码：`src/protolink/ui/widgets/p7_primitives.py:829` 页内 `QVBoxLayout`；`:838-844` `add_tab` 仅 `layout.addWidget(widget, stretch)`，页内布局末尾同样无收口 stretch
-  - 实测：`geometry_dump_offscreen.json`（1440x900）四张卡 `h=336`，`sizeHint h=42`，sizePolicy `Preferred/Preferred`；`design/p8/verify/pages/dashboard-dark-1180x760.json` 记录 MetricCell `h=253`、卡内 Label `h=118`
+  - 实测：`geometry_dump_offscreen.json`（1440x900）四张卡 `h=336`，`sizeHint h=42`，sizePolicy `Preferred/Preferred`；`dist/verify/pages/dashboard-dark-1180x760.json` 记录 MetricCell `h=253`、卡内 Label `h=118`
 - **期望**：卡片高度随内容收紧（约 96–112px），标签在上、数值在下，纵向剩余空白由页面尾部 `addStretch(1)` 吸收，不进入卡片。
 - **实际**：卡片被拉到 253–336px 高，数字"0"在卡内垂直居中悬停，标签贴顶，卡内大部分为空白；卡片下方到页尾另有大段空洞。
 - **性质**：[布局错]（塞入真实数据也不会消失，是容器被撑开）
@@ -29,7 +33,7 @@
 - **证据**：
   - 代码：`src/protolink/ui/widgets/p7_primitives.py:891-893`（main_layout 无尾 stretch）；`:897-899`（side_layout 无尾 stretch）
   - 代表：`src/protolink/ui/tcp_client_panel.py:117` `self.page = WorkbenchPage()`；`:135` `add_main(self.link_bar, 0)`；`:179` `add_main(self.form, 0)`；`:182` `add_main(self.tabs, 1)`——main_layout 内无尾 stretch
-  - 清单：`../evidence/C/stretch_policy.tsv`（addStretch 53 处、setStretchFactor 6 处、setSizePolicy 14 处）
+  - 清单：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/stretch_policy.tsv`（addStretch 53 处、setStretchFactor 6 处、setSizePolicy 14 处）
 - **期望**：内容按 sizeHint 排列，尾部空白由一个显式 `addStretch(1)` 收口；Expanding 策略只给真正需要填满的表格/编辑器。
 - **实际**：固定高度卡片（控制台、历史表）之上、之下的 Preferred 链把剩余纵向空间逐层吃掉，页面下半出现空洞；与 C-code-01 同源。
 - **性质**：[布局错]
@@ -85,7 +89,7 @@
 - **证据**：
   - 代码：`src/protolink/ui/main_window.py:174` 眉行 `option.rect.adjusted(11, 2, -8, ...)`（眉文 x=11）
   - 代码：`src/protolink/ui/theme_qt.py:640` `::item { padding: 5px 8px 5px 10px }`（条目文 x=10）
-  - 全量对齐调用：`../evidence/C/alignment.tsv`（23 处；导航项上未使用 `AlignRight/AlignCenter`）
+  - 全量对齐调用：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/alignment.tsv`（23 处；导航项上未使用 `AlignRight/AlignCenter`）
 - **期望**：眉文、条目文、选中态指示线左缘对齐到同一 x。
 - **实际**：眉文比条目文右移 1px；用户感知的"整体右偏、左右不齐"在代码层未发现 AlignRight 类误用，除该 1px 外其余需逐条目文本左缘 x 测量。
 - **性质**：[待定]——1px 错位可定；更大范围的右偏观感需 A 路截图量 `visualItemRect` 与文本左缘。
@@ -113,7 +117,7 @@
 - **证据**：
   - 有害代表：`src/protolink/ui/tcp_client_panel.py:217` `console.setFixedHeight(190)`；`tcp_server_panel.py:255` `180`；`udp_panel.py:197` `180`；`mqtt_client_panel.py:276` / `mqtt_server_panel.py:227` `170`
   - 表格固定高：`modbus_rtu_panel.py:242` / `modbus_tcp_panel.py:251` `history_table 88`；`tcp_client_panel.py:208` `96`；`tcp_server_panel.py:185` `96`；`tx_console.py:685` `seq_table 132`
-  - 全量：`../evidence/C/hardcoded_sizes.tsv`（71 处尺寸调用；setFixedHeight 16、setFixedWidth 26）
+  - 全量：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/hardcoded_sizes.tsv`（71 处尺寸调用；setFixedHeight 16、setFixedWidth 26）
 - **期望**：主收发区 Expanding 吃剩余空间；次要条带用 sizeHint/上限高度，不在小视口压垮主视图。
 - **实际**：固定高度条带与 Expanding 主视图争抢纵向预算；大视口下固定区偏矮、小视口下挤压表格。
 - **性质**：[布局错]（个别为可接受特例，见下）
@@ -126,7 +130,7 @@
 ### [P2][C-code]-09 间距未走 4/8/12/16 模数，3/5/7/10/11/13 并存
 - **页面 / 视口 / 主题**：全站 / 各视口
 - **证据**：
-  - 频次直方图：`../evidence/C/histogram.md`。非模数取值：10×109、6×58、3×32、2×13、7×9、1×7、5×7、9×7、14×7、11×4、18×4；模数内：8×98、12×77、4×36、16×16；0×564（flush 边缘，可接受）
+  - 频次直方图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/histogram.md`。非模数取值：10×109、6×58、3×32、2×13、7×9、1×7、5×7、9×7、14×7、11×4、18×4；模数内：8×98、12×77、4×36、16×16；0×564（flush 边缘，可接受）
   - 代表：`src/protolink/ui/fault_card.py:40` `setSpacing(5)`；`serial_primitives.py:95` `setContentsMargins(8, 4, 6, 4)`；`main_window.py:721` `value_row.setSpacing(3)`；`p7_primitives.py` 多处 spacing 1/3
 - **期望**：外边距/间距收敛到 4/8/12/16 模数；半间距只用于行内元素。
 - **实际**：10px 是出现最多的非模数取值（109 次），6px、3px 次之；节奏缺乏统一网格。
@@ -140,7 +144,7 @@
 - **页面 / 视口 / 主题**：serial_panel、tx_console、temp_handoff_dialog / 各视口 / dark、light
 - **证据**：
   - 使用点：`serial_panel.py:122`、`:124`、`:126`；`tx_console.py:790`；`temp_handoff_dialog.py:52`、`:54`
-  - 核实：`theme_qt.py` 全文无 `QCheckBox` 选择器（对照 `../evidence/C/theme_coverage.md` 第 2 节）
+  - 核实：`theme_qt.py` 全文无 `QCheckBox` 选择器（对照 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/theme_coverage.md` 第 2 节）
 - **期望**：勾选框指示器、文字色、hover/checked 态走主题 token，dark/light 一致。
 - **实际**：勾选框使用平台默认绘制，与自绘面板的边框/底色体系脱节。
 - **性质**：[布局错]（主题覆盖缺失）
@@ -151,7 +155,7 @@
 
 ### [P2][C-code]-11 字号出现 17 档，1px 步进字号并存
 - **页面 / 视口 / 主题**：全站 / 各视口
-- **证据**：`../evidence/C/qss_literals.tsv`、`theme_coverage.md` 第 4 节。档位：8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 13 / 14 / 15 / 16 / 17 / 18 / 19 / 20 / 21 共 17 档。
+- **证据**：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/C/qss_literals.tsv`、`theme_coverage.md` 第 4 节。档位：8.5 / 9 / 9.5 / 10 / 10.5 / 11 / 11.5 / 12 / 13 / 14 / 15 / 16 / 17 / 18 / 19 / 20 / 21 共 17 档。
 - **期望**：字号收敛到 ≤6 档（eyebrow / body / body-strong / title / numeric / display）。
 - **实际**：9、9.5、10、10.5、11、11.5 半档步进并存，层级无法一眼区分。
 - **性质**：[布局错]（设计节奏问题）
@@ -232,7 +236,7 @@
 1. **断言对象是外壳矩形，不是内容区**。门只量 sidebar/titlebar/rail/dock/splitter 的外框和滚动条状态；KPI 卡高度、卡片内空洞、导航对齐、文字裁切这类"内容区内部"问题没有任何阈值比较。
 2. **严重度不阻断退出码**。`main()`（832-845）恒返回 0；error 级问题也不改变进程退出码；`_summarize_results`（701-755）只计数、不设失败门槛。
 3. **容忍带宽偏松**：文字宽 +12、高 +4、按钮 +8、Tab +6，余量内裁切不报；offscreen 字体度量偏紧，真机裁切不可复现。
-4. **采集产物自证循环**：`design/p8/verify/pages/*.json` 本身记录了带缺陷的几何（如 MetricCell h=253），但聚合时只比对 shell 五元组（sidebar 192 / titlebar 38 / rail 300 / dock 32 / splitter [906,300]），缺陷几何被序列化后无人判读。
+4. **采集产物自证循环**：`dist/verify/pages/*.json` 本身记录了带缺陷的几何（如 MetricCell h=253），但聚合时只比对 shell 五元组（sidebar 192 / titlebar 38 / rail 300 / dock 32 / splitter [906,300]），缺陷几何被序列化后无人判读。
 5. **"96/96"口径被混用**：96 = 16 模块 × 3 视口 × 2 主题；`verify_canonical_truth.py:98-99` 只校验 STATUS.md 文本含 "96/96" 字样，不重算几何。它证明的是"外壳矩形与参考值相符"，被表述成了"界面已对齐"。
 6. **既有审计实证**：`dist/gui-audit/audit-2026-11-30/gui-layout-audit.json` 中 dashboard 唯一 issue 是 `P7EmptyTitle` 高度文字压力（空态标题 13 vs 20px），336px 卡片膨胀未被记为任何 issue；summary `clean=32, warn=8, error=0`。
 

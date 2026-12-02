@@ -1,5 +1,9 @@
 # ProtoLink 封板 + 取证审计 · 目标与验收门槛
 
+> **历史阶段目标（2026-11-30，464 tests）。**
+> 其中“唯一目标真值”只适用于当轮封板；当前真值已切换到 `docs/STATUS.md`、`docs/PROGRESS.md`、`docs/SET_A_GATE_REPORT.md`。
+> 文中 `docs/prompts/` 已归档到 `dist/archive/pre-hygiene-2026-12-02/docs/prompts/`。
+
 > 本文件是本轮工作的唯一目标真值。每完成一项立即回写状态。
 > 角色：交付负责人 + 审计负责人 + 发布负责人。自主提交、推送、重启、续跑。
 > 开工基线（2026-11-30 复核）：`main` 领先 `origin/main` **7** 个提交；工作区仅 430 个未跟踪截图（0 个已跟踪改动）；测试基线 **464 passed**；`compileall -q src` 通过。
@@ -17,10 +21,10 @@
 在封板基线上做真实链路交叉测试、逐条取证、八维评分、RSI 迭代，产出可复核的审计报告与演示脚本。
 
 - 交叉矩阵：15 模块 × 暗/亮 × 1440/1280 × 五态 × 键盘可达 + 14 条必须真跑的链路。
-- 取证：`audit/forensic/manifest.json` + `EVIDENCE.md` + `scripts/audit_forensic.py`（一键重建 + 校验哈希）。
-- 评分：八维 0–5，每分挂证据；`audit/SCORECARD.md` + `scorecard.csv`；门槛 无 P0、P1 清零或有明确规避、综合 ≥ 4.0/5。
+- 取证：`dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/forensic/manifest.json` + `EVIDENCE.md` + `scripts/audit_forensic.py`（一键重建 + 校验哈希）。
+- 评分：八维 0–5，每分挂证据；`docs/audit/seal/SCORECARD.md` + `scorecard.csv`；门槛 无 P0、P1 清零或有明确规避、综合 ≥ 4.0/5。
 - RSI：每轮测/审/修/验/记；最多 6 轮；连续两轮无净改进停该方向。
-- 演示：`docs/DEMO-SCRIPT.md` + `audit/demo/` 实跑截图；生产检查（启动/退出/持久化/五态/打包/宽度/30 分钟压力）。
+- 演示：`docs/DEMO-SCRIPT.md` + `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/demo/` 实跑截图；生产检查（启动/退出/持久化/五态/打包/宽度/30 分钟压力）。
 
 ## 2. 工作分解（WBS）
 
@@ -38,11 +42,11 @@
 | B4 | 封板 | 收口 tag `v9-sealed-a` + push | tag、`SEAL-A-REPORT.md` | ✅ 已完成 |
 | C1 | 审计 | 交叉矩阵 `CROSS-TEST-MATRIX.md` | audit | ✅ 已完成 |
 | C2 | 审计 | 14 条链路真跑 + 模拟台账 | 证据、`docs/simulation-ledger.md` | ✅ 已完成 |
-| C3 | 审计 | 取证 manifest + EVIDENCE + 校验脚本 | `audit/forensic/`、`scripts/audit_forensic.py` | ✅ 已完成 |
+| C3 | 审计 | 取证 manifest + EVIDENCE + 校验脚本 | `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/forensic/`、`scripts/audit_forensic.py` | ✅ 已完成 |
 | C4 | 审计 | 八维评分 | `SCORECARD.md` + `.csv` | ✅ 已完成（综合 3.94，如实记录） |
-| D1 | RSI | 每轮测/审/修/验/记 | `audit/rsi/round-N.md` | ✅ 已完成（round-1 修复；round-2 收敛） |
+| D1 | RSI | 每轮测/审/修/验/记 | `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/rsi/round-N.md` | ✅ 已完成（round-1 修复；round-2 收敛） |
 | D2 | RSI | 技术债前 10 项与改/不改结论 | `BLUEPRINT.md` 技术债节 | ✅ 已完成 |
-| E1 | 演示 | `DEMO-SCRIPT.md` + 实跑截图 + 重启恢复 | `docs/DEMO-SCRIPT.md`、`audit/demo/` | ✅ 已完成（9 张截图；重启恢复见 RSI） |
+| E1 | 演示 | `DEMO-SCRIPT.md` + 实跑截图 + 重启恢复 | `docs/DEMO-SCRIPT.md`、`dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/demo/` | ✅ 已完成（9 张截图；重启恢复见 RSI） |
 | E2 | 演示 | 生产检查（启动/退出/持久化/五态/打包/1280·1440/30min 压力） | 报告 | ✅ 已完成（1440 clean；打包 CLI ok；30min 加速模拟） |
 | F | 交付 | `AUDIT-REPORT.md` + 全部交付清单核对 | audit | ✅ 已完成 |
 
@@ -74,13 +78,13 @@
 | 状态单一入口 | `docs/STATUS.md` | ✅ |
 | 蓝图单一入口 | `docs/BLUEPRINT.md` | ✅ |
 | 模块台账 | `docs/seal/LEDGER.md` | ✅ |
-| 交叉测试矩阵 | `audit/CROSS-TEST-MATRIX.md` | ✅ |
-| 取证清单 | `audit/forensic/manifest.json` + `EVIDENCE.md` | ✅ |
+| 交叉测试矩阵 | `docs/audit/seal/CROSS-TEST-MATRIX.md` | ✅ |
+| 取证清单 | `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/forensic/manifest.json` + `EVIDENCE.md` | ✅ |
 | 取证校验脚本 | `scripts/audit_forensic.py` | ✅ |
-| 评分卡 | `audit/SCORECARD.md` + `scorecard.csv` | ✅ |
-| RSI 轮次 | `audit/rsi/round-*.md` + `REGRESSIONS.md` | ✅ |
-| 审计报告 | `audit/AUDIT-REPORT.md` | ✅ |
-| 演示脚本 | `docs/DEMO-SCRIPT.md` + `audit/demo/` | ✅ |
+| 评分卡 | `docs/audit/seal/SCORECARD.md` + `scorecard.csv` | ✅ |
+| RSI 轮次 | `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/rsi/round-*.md` + `REGRESSIONS.md` | ✅ |
+| 审计报告 | `docs/audit/seal/AUDIT-REPORT.md` | ✅ |
+| 演示脚本 | `docs/DEMO-SCRIPT.md` + `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/demo/` | ✅ |
 | 模拟台账 | `docs/simulation-ledger.md` | ✅ |
 
 ## 5. 允许停下的三种情况

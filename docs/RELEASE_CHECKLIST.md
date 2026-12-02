@@ -1,6 +1,6 @@
 # ProtoLink Release Checklist
 
-Last updated: 2026-12-01
+Last updated: 2026-12-02
 
 ## 用途
 
@@ -8,7 +8,7 @@ Last updated: 2026-12-01
 
 ## 前置条件
 
-- `docs/MAINLINE_STATUS.md` 与 `docs/ENGINEERING_TASKLIST.md` 已同步
+- `docs/STATUS.md`、`docs/PROGRESS.md`、`docs/seal/LEDGER.md` 已同步
 - `docs/VALIDATION.md` 与 README 中的验证命令已同步
 - 工作区与设置路径明确
 - 本地仓库处于可交接状态
@@ -69,7 +69,7 @@ python scripts/verify_native_installer_lane.py --require-signed
 
 ## 文档与真值检查
 
-- README、`docs/CURRENT_STATE.md`、`docs/PROJECT_STATUS.md`、`docs/VALIDATION.md` 的主线与验证数字一致
+- README、`docs/STATUS.md`、`docs/PROGRESS.md`、`docs/VALIDATION.md` 的主线与验证数字一致
 - `.github/workflows/ci.yml` 与当前验证基线一致
 - 发布手册与冒烟手册只保留当前有效命令
 - 当前 native installer scaffold/toolchain/build/signature 命令为：

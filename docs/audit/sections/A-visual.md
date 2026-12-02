@@ -1,9 +1,11 @@
 # A 路 · 视觉对齐审计（A-visual）
 
+> **历史审计分路（HEAD 29f8b7c，2026-12-01）。** 证据目录已归档到 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/`；当前真值见 `docs/STATUS.md`。
+
 - **审计对象**：`ProtoLink 工业通信工作台`（PySide6），工作副本 HEAD `29f8b7c`。
 - **审计范围**：仅视觉与几何对齐；业务逻辑归 B 路，源码根因归 C 路。
 - **覆盖矩阵**：16 页 × 4 视口 {1180x760, 1280x800, 1440x900, 1920x1080} × 2 主题 {dark, light} = 128 组离屏截图 + 对应控件几何 JSON；另取真机窗口（PID 34936）5 张留证。1920x1080 为本次新补盲区。
-- **取证方式**：离屏复用真实 `ProtoLinkMainWindow` + `ThemeManager` + `bootstrap_app_context`（脚本 `docs/audit/evidence/A/capture_matrix.py`）；几何数值来自 `widget.geometry()` / `fontMetrics().horizontalAdvance()` 转储（`geo/*.json`）；汇总表由 `summarize.py` 生成。真机截图脚本 `capture_live.py`，取证后窗口已还原为 1440x900、dark。
+- **取证方式**：离屏复用真实 `ProtoLinkMainWindow` + `ThemeManager` + `bootstrap_app_context`（脚本 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/capture_matrix.py`）；几何数值来自 `widget.geometry()` / `fontMetrics().horizontalAdvance()` 转储（`geo/*.json`）；汇总表由 `summarize.py` 生成。真机截图脚本 `capture_live.py`，取证后窗口已还原为 1440x900、dark。
 - **对照基准**：`design/p8/set-a/`（Set A 原型 HTML 及其 shots）、`design/p8/SET-A-SPEC.md`、`design/p8/ALIGNMENT-PROTOCOL.md`。未引用 `STATUS.md` / `BLUEPRINT*` / 旧几何门结论作为证据。
 
 ## 0. 实测数值表（可复核）
@@ -78,8 +80,8 @@
 ### [P0][A-visual]-01 Dashboard KPI 卡被纵向拉伸成大面积空洞
 - **页面 / 视口 / 主题**：dashboard / 1180x760、1280x800、1440x900、1920x1080 / dark、light
 - **证据**：
-  - 截图：`docs/audit/evidence/A/dashboard-dark-1440x900-A-01.png`（区域 x=217,y=167,w=902,h=323；下方空洞 x=217,y=490,w=902,h=386）
-  - 截图：`docs/audit/evidence/A/dashboard-dark-1920x1080-A-01.png`（宽视口同问题）
+  - 截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/dashboard-dark-1440x900-A-01.png`（区域 x=217,y=167,w=902,h=323；下方空洞 x=217,y=490,w=902,h=386）
+  - 截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/dashboard-dark-1920x1080-A-01.png`（宽视口同问题）
   - 实测：卡高 254 / 273 / 323 / 413px（随窗口高度增长），卡内仅顶行标签 + 垂直居中的单行数字；卡下到页尾另有约 386px 空白。
   - 代码：`src/protolink/ui/main_window.py:695` `metric_layout.addWidget(cell, 1)`；总览页容器内未用 `addStretch` 吸收剩余高度。
 - **期望**：卡片高度随内容收紧（原型同位置约 96–112px），标签、数字、摘要在卡内正常纵向排布；剩余空间由页面留白/后续图表区吸收，而不是把卡片拉高。
@@ -93,7 +95,7 @@
 ### [P0][A-visual]-02 侧栏 16 项导航在中小视口溢出滚动，末尾两项被下沿裁切
 - **页面 / 视口 / 主题**：全部 16 页 / 1180x760、1280x800、1440x900 / dark、light（1920x1080 可容纳，不触发）
 - **证据**：
-  - 截图：`docs/audit/evidence/A/tcp_client-dark-1440x900-A-02.png`（侧栏整体 x=15,y=53,w=192,h=770）
+  - 截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/tcp_client-dark-1440x900-A-02.png`（侧栏整体 x=15,y=53,w=192,h=770）
   - 实测：导航内容总高 575px；列表视口高 376 / 415 / 515px，溢出 199 / 160 / 60px；16/16 页在三个小视口均出现纵向滚动条，`vbar_range` 最大值 ≥2；1440 视口下「数据工具」「网络诊断」两行不可见。
 - **期望**：16 项导航在 1440x900（基准视口）内完整可见，无需滚动；行高/分组眉高度与侧栏可用高度成比例。
 - **实际**：基准 1440 视口即裁掉末尾两项；更小视口溢出近 200px，滚动条占用列表宽度。
@@ -106,7 +108,7 @@
 ### [P1][A-visual]-03 顶栏「动效 开」按钮文字被宽度截断；窗口按钮越出标题栏高度
 - **页面 / 视口 / 主题**：全部页面 / 全部 4 视口 / dark、light
 - **证据**：
-  - 截图：`docs/audit/evidence/A/dashboard-dark-1440x900-A-03.png`（动效按钮 x=1308,y=11,w=29,h=28；窗口按钮行 x=1337…1433）
+  - 截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/dashboard-dark-1440x900-A-03.png`（动效按钮 x=1308,y=11,w=29,h=28；窗口按钮行 x=1337…1433）
   - 实测：动效按钮文字 advance=32px，控件宽 29px，`clipped_by_width=True`，128/128 组合复现；三个窗口按钮 h=44px，标题栏固定 h=38px，纵向越出 6px。
   - 代码：`src/protolink/ui/main_window.py:304` 窗口按钮 `setFixedSize(32, 44)`；`src/protolink/ui/theme_qt.py` 中 `ThemeToggle` 限定 `max-width:28px`，动效按钮复用该样式。
 - **期望**：按钮宽度随文字内容放宽（≥36px）；窗口按钮高 ≤ 标题栏 38px，垂直居中。
@@ -120,7 +122,7 @@
 ### [P1][A-visual]-04 左下角残留 Dock 浮动标题按钮压在侧栏底部与状态栏之间
 - **页面 / 视口 / 主题**：全部页面 / 1440x900 等 / dark、light；真机 1440 与最大化态同见
 - **证据**：
-  - 截图：`docs/audit/evidence/A/tcp_client-dark-1440x900-A-04.png`；局部放大 `docs/audit/evidence/A/crop-tcp-bottomleft.png`
+  - 截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/tcp_client-dark-1440x900-A-04.png`；局部放大 `dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/crop-tcp-bottomleft.png`
   - 实测：`QDockWidget#PacketInspectorDock` 几何 (0,844,62,32)，其 `qt_dockwidget_floatbutton` (43,850,18,14)；位于侧栏下方、状态栏（y=876）上方。
   - 代码：`src/protolink/ui/main_window.py:1237-1250` 报文分析台 Dock 加入底部停靠区后未隐藏标题条。
 - **期望**：未停靠/未展开的 Dock 不应在主窗口角落留下标题按钮或残余条。
@@ -134,7 +136,7 @@
 ### [P1][A-visual]-05 1180x760 最小视口下，页面标题行「配置」按钮被右栏分隔线裁切
 - **页面 / 视口 / 主题**：tcp_client、tcp_server、udp_lab、mqtt_client、mqtt_server / 1180x760 / dark（light 同构）
 - **证据**：
-  - 截图：`docs/audit/evidence/A/tcp_client-dark-1180x760.png`（标题行右侧区域 x≈813,y=73,w=90,h=30）
+  - 截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/tcp_client-dark-1180x760.png`（标题行右侧区域 x≈813,y=73,w=90,h=30）
   - 实测：「配置」`P7PageAction` x=861,w=42，右缘 903；右栏框架 x=887，按钮压过分隔线约 16px。
 - **期望**：标题行操作按钮组在主内容区内排布，右缘不越过右栏分隔线；视口变窄时优先压缩主区，而非与右栏重叠。
 - **实际**：5 个传输链路页在最小视口下「配置」按钮尾部被右栏边缘切压。
@@ -185,7 +187,7 @@
 ### [P2][A-visual]-09 业务页主区中部大面积空白（空态横幅 + 拉伸表格/编辑器）
 - **页面 / 视口 / 主题**：tcp_server、udp_lab、mqtt_client、mqtt_server、modbus_rtu_lab、modbus_tcp_lab、register_monitor、automation_rules、script_console、packet_inspector、network_tools 等 / 全部视口 / dark、light
 - **证据**：
-  - 截图联系表：`docs/audit/evidence/A/contact-sheet-dark-1440.png`、`contact-sheet-light-1440.png`
+  - 截图联系表：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/contact-sheet-dark-1440.png`、`contact-sheet-light-1440.png`
   - 单页示例：`tcp_client-dark-1440x900.png`（空态横幅位于主区中部，其下记录表/编辑器向下拉伸占满）。
 - **期望**：空态下表格/编辑器按内容高度收口，剩余空白由页面留白统一吸收。
 - **实际**：无数据时主区上半部空态横幅、下半部整块背景空白；记录表与编辑器控件本身被拉伸到满高。
@@ -210,7 +212,7 @@
 ### [P2][A-visual]-11 品牌 logo / 标题被裁切的目击现象本次未复现
 - **页面 / 视口 / 主题**：顶栏 / 1920x1080 与 1440x900 / dark
 - **证据**：
-  - 复测截图：`docs/audit/evidence/A/live-dashboard-dark-1920x1080.png`、`crop-1920-topleft.png`、`crop-1920-topright.png`；离屏 `dashboard-dark-1440x900.png` 等。
+  - 复测截图：`dist/archive/pre-hygiene-2026-12-02/audit-gui-evidence/A/live-dashboard-dark-1920x1080.png`、`crop-1920-topleft.png`、`crop-1920-topright.png`；离屏 `dashboard-dark-1440x900.png` 等。
   - 实测：TitleBarTitle w=65 = advance 65，无宽度截断；LINK w=63 > advance 36，MEM w=57 > advance 30。
   - 旁证旧图：`dist/gui-latest/protolink-gui.png`（旧状态，显示「otoLink」与左侧红色图标），本次未能在当前进程复现。
 - **期望**：品牌 mark + 标题在任何视口左对齐、不被窗口边缘切掉。

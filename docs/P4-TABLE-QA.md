@@ -49,7 +49,7 @@ cd C:\Users\Administrator\Desktop\ProtoLink
 
 ## 暂停/跟随
 
-- 截图：`design/a-ultimate/screenshots/qt-p4-pause.png`（1440×900，Modbus TCP 模块，5,000 行，暂停后后台 +50）。
+- 截图：`dist/archive/pre-hygiene-2026-12-02/design__a-ultimate/screenshots/qt-p4-pause.png`（1440×900，Modbus TCP 模块，5,000 行，暂停后后台 +50）。
 - `PacketConsoleWidget.pause_button`：暂停视图，后台继续采集，banner 显示 `后台累计 +N 条`。
 - `resume_button`：`entry_model.reload()` 后回到最新并滚动到底部。
 - 用户手动选中旧行时 `_follow_latest=False`，后续追加不再抢选择；选中最新行或恢复暂停后重新跟随。

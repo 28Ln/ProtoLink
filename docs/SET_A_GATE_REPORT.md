@@ -1,12 +1,12 @@
 # Set A 1:1 门禁报告
 
-- 生成时间：2026-12-01T17:52:00.356276+00:00
+- 生成时间：2026-12-02T04:25:49.970931+00:00
 - 按门禁总进度：**25%**（仅计已过门禁阶段）
 - 布局门：1440x900=clean / 1280x800=clean / 1180x760=clean / 1920x1080=clean
 - 令牌门：通过，检查 24 项
-- 像素门：0/16 页通过，mean SSIM 0.22187，MAE 11.659
+- 像素门：0/16 页通过，mean SSIM 0.21158，MAE 11.933
 - 状态端点：96/96，loading/error 业务可达 0/16
-- 全量测试：542 passed, 1 skipped in 224.74s (0:03:44)
+- 全量测试：542 passed, 1 skipped in 169.68s (0:02:49)
 
 | 阶段 | 权重 | 状态 | 证据 |
 |---|---:|---|---|
@@ -14,7 +14,7 @@
 | W1 | 10% | passed | tokens checked=24 mismatches=0 |
 | W2 | 15% | partial | component gallery=2 images; 17-component state matrix not implemented |
 | W3 | 10% | passed | sidebar 176/182/200/220; rail 238/278/300/360; nav scroll 0 in all four |
-| W4 | 15% | failed | dashboard pixel pass 0/6; SSIM 0.17885 < 0.90 |
+| W4 | 15% | failed | dashboard pixel pass 0/6; SSIM 0.16749 < 0.90 |
 | W5 | 30% | not_started | 15 non-dashboard pages not rebuilt; pixel gate 0/16 pages |
 | W6 | 10% | partial | state endpoints 96/96, but loading/error business reachability is still 0/16 |
 | W7 | 3% | partial | layout/token/pixel evidence generated; overlay and state-matrix evidence incomplete |

@@ -12,7 +12,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFY = ROOT / "design" / "p8" / "verify"
-AUDIT = ROOT / "dist" / "gui-audit" / "set-a-final"
+OUTPUT = ROOT / "dist" / "verify"
+AUDIT = ROOT / "dist" / "gui-audit" / "set-a-final-hygiene3"
 
 
 def _load(path: Path) -> dict:
@@ -21,28 +22,38 @@ def _load(path: Path) -> dict:
 
 def _layout_gate() -> dict:
     results = {}
+    path = AUDIT / "gui-layout-audit.json"
+    if not path.exists():
+        return {
+            label: {"passed": False, "reason": "missing"}
+            for label in ("1440x900", "1280x800", "1180x760", "1920x1080")
+        }
+    data = _load(path)
+    by_label = {
+        str(item["resolution"]["label"]): item
+        for item in data.get("resolution_results", [])
+    }
     for label in ("1440x900", "1280x800", "1180x760", "1920x1080"):
-        path = AUDIT / label / "gui-layout-audit.json"
-        if not path.exists():
+        item = by_label.get(label)
+        if item is None:
             results[label] = {"passed": False, "reason": "missing"}
             continue
-        data = _load(path)
-        summary = data["summary"]
-        metrics = data["resolution_results"][0]["window_metrics"]
+        metrics = item["window_metrics"]
+        severity = str(item.get("severity", "error"))
         results[label] = {
-            "passed": summary["highest_severity"] == "clean",
-            "highest_severity": summary["highest_severity"],
-            "errors": summary["severity_counts"]["error"],
+            "passed": severity == "clean" and not item.get("window_issues"),
+            "highest_severity": severity,
+            "errors": len(item.get("window_issues", [])),
             "sidebar_width": metrics["sidebar_width"],
             "rail_width": metrics["module_context_width"],
             "nav_scroll_max": metrics["module_nav_scroll_maximum"],
-            "screenshot": f"dist/gui-audit/set-a-final/{label}/screenshots/{label}/dashboard-window.png",
+            "screenshot": f"dist/gui-audit/set-a-final-hygiene3/screenshots/{label}/dashboard-window.png",
         }
     return results
 
 
 def _pytest() -> dict:
-    path = ROOT / "dist" / "pytest-set-a-final.log"
+    path = ROOT / "dist" / "pytest-hygiene-final.log"
     if not path.exists():
         return {"passed": False, "summary": "missing"}
     tail = path.read_text(encoding="utf-8", errors="replace").strip().splitlines()[-1]
@@ -55,8 +66,8 @@ def _pytest() -> dict:
 
 def main() -> int:
     token = _load(VERIFY / "set-a-tokens.json")
-    pixel = _load(VERIFY / "pixel" / "summary.json")
-    states = _load(VERIFY / "states" / "summary.json")
+    pixel = _load(OUTPUT / "pixel" / "summary.json")
+    states = _load(OUTPUT / "states" / "summary.json")
     layout = _layout_gate()
     tests = _pytest()
     gallery = sorted((VERIFY / "set-a" / "components").glob("components-*.png"))
@@ -150,7 +161,8 @@ def main() -> int:
         "tests": tests,
         "w8_conclusion": "BLOCKED: W4/W5/W6 are not complete; do not report W8 as passed.",
     }
-    json_path = VERIFY / "set-a-gates.json"
+    json_path = OUTPUT / "set-a-gates.json"
+    json_path.parent.mkdir(parents=True, exist_ok=True)
     json_path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     layout_text = " / ".join(
