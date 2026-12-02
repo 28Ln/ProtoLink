@@ -1,5 +1,10 @@
 # 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
 page: network_tools
+contract_id: DC-PL-016
+version: 1.0.0
+producer: design/p8/set-a
+consumer: src/protolink/ui/network_tools_panel.py
+compatibility: backward-compatible
 name: 网络诊断
 family: D
 contract_version: 1

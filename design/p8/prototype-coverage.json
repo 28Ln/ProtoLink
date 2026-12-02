@@ -1,0 +1,64 @@
+{
+  "schema_version": "protolink-prototype-coverage-v1",
+  "source_spec": "design/p8/PROTOTYPE-COVERAGE-SPEC.md",
+  "source_manifest": "design/p8/set-a/shots/manifest.json",
+  "items_per_page": 20,
+  "excluded_from_product_denominator": [
+    {
+      "page_key": "event_waveform",
+      "reason": "共享能力提案，单独审计，不混入 15 个产品页分母"
+    }
+  ],
+  "item_matrix": [
+    {
+      "state": "normal",
+      "viewports": ["1440", "1280"],
+      "themes": ["dark", "light"]
+    },
+    {
+      "state": "empty",
+      "viewports": ["1440"],
+      "themes": ["dark", "light"]
+    },
+    {
+      "state": "loading",
+      "viewports": ["1440"],
+      "themes": ["dark", "light"]
+    },
+    {
+      "state": "waiting",
+      "viewports": ["1440"],
+      "themes": ["dark", "light"]
+    },
+    {
+      "state": "processing",
+      "viewports": ["1440"],
+      "themes": ["dark", "light"]
+    },
+    {
+      "state": "error",
+      "viewports": ["1440"],
+      "themes": ["dark", "light"]
+    },
+    {
+      "state": "fault",
+      "viewports": ["1440"],
+      "themes": ["dark", "light"]
+    },
+    {
+      "state": "paused",
+      "viewports": ["1440"],
+      "themes": ["dark", "light"]
+    },
+    {
+      "state": "pressure",
+      "viewports": ["1440"],
+      "themes": ["dark", "light"]
+    }
+  ],
+  "notes": [
+    "normal 只计 1440/1280 × 暗/亮；1180/1920 截图是附加证据，不重复计分。",
+    "状态项按 1440 × 暗/亮计；只有暗色或只有单尺寸的截图只算已存在的那一项。",
+    "截图存在只证明该状态有证据，不自动等于 L3/L4，也不等于生产像素 1:1。"
+  ]
+}

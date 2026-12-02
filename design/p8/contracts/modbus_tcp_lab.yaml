@@ -1,5 +1,10 @@
 # 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
 page: modbus_tcp_lab
+contract_id: DC-PL-009
+version: 1.0.0
+producer: design/p8/set-a
+consumer: src/protolink/ui/modbus_tcp_panel.py
+compatibility: backward-compatible
 name: Modbus TCP 调试台
 family: C
 contract_version: 1

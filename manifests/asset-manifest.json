@@ -1,0 +1,3964 @@
+{
+  "schema_version": "protolink-governance-asset-manifest-v1",
+  "project_id": "PRJ-PROTOLINK-001",
+  "design_version": "set-a-v2",
+  "assets": [
+    {
+      "asset_id": "AST-PL-0001",
+      "filename": "index.html",
+      "asset_type": "prototype",
+      "source_path": "design/p8/set-a/index.html",
+      "file_hash": "sha256:ab93732e6f209ac66d80b9b6ca5ec31c9442bb75e873fe9e1df3b39d90d3ee4a",
+      "size_bytes": 144675,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/set-a",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [
+        "CMP-PL-001"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0002",
+      "filename": "SET-A-SPEC.md",
+      "asset_type": "specification",
+      "source_path": "design/p8/SET-A-SPEC.md",
+      "file_hash": "sha256:2274d3e650961f410ae49304d15cd6700456c11da58ccefeb1bfbd3da84fe01d",
+      "size_bytes": 8049,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0003",
+      "filename": "ALIGNMENT-PROTOCOL.md",
+      "asset_type": "specification",
+      "source_path": "design/p8/ALIGNMENT-PROTOCOL.md",
+      "file_hash": "sha256:f4cd779aae33ab1a8f8452b9a9bd020816eed5b7fa8d2246f666588cfa9b17e8",
+      "size_bytes": 5375,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0004",
+      "filename": "PROTOTYPE-COVERAGE-SPEC.md",
+      "asset_type": "specification",
+      "source_path": "design/p8/PROTOTYPE-COVERAGE-SPEC.md",
+      "file_hash": "sha256:cc6187f728a36f684abc7649ad8d039628897f1ba978de7662b54c148eb07a26",
+      "size_bytes": 6326,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0005",
+      "filename": "dashboard.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/dashboard.yaml",
+      "file_hash": "sha256:aa5982d5f8fb7f9261a9fc40100cc2a78b4151d32f0b0d7634e0f115ea833462",
+      "size_bytes": 1530,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-001"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0006",
+      "filename": "serial_studio.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/serial_studio.yaml",
+      "file_hash": "sha256:2a5391717a479ade75e394889dfd15244e579af5c636bef882df186b8bac0d8d",
+      "size_bytes": 1889,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-002"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0007",
+      "filename": "tcp_client.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/tcp_client.yaml",
+      "file_hash": "sha256:9dfe7ca0d672d6803e76e8f22dbc75ca250b6ea202c3d95d948435c1aa68544f",
+      "size_bytes": 1719,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-003"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0008",
+      "filename": "tcp_server.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/tcp_server.yaml",
+      "file_hash": "sha256:387a80a090c470e74061c68c75a9c7fc4c086877d6c9205205745e6c821a5503",
+      "size_bytes": 1719,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-004"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0009",
+      "filename": "udp_lab.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/udp_lab.yaml",
+      "file_hash": "sha256:65a6007eb8c9ac22f0c57dbc3598729ddcc0bd6a4413a48376a22a91b984c3b2",
+      "size_bytes": 1709,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-005"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0010",
+      "filename": "mqtt_client.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/mqtt_client.yaml",
+      "file_hash": "sha256:2886a403e3ed8bf0292e070720b808b92d8375eb15ad1e3e7fadbbe4b9947acd",
+      "size_bytes": 1723,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-006"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0011",
+      "filename": "mqtt_server.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/mqtt_server.yaml",
+      "file_hash": "sha256:21e89a43fa9f74bfc0a8cd5708a5be43986efd7f1d380787b08b119bfb201bec",
+      "size_bytes": 1727,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-007"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0012",
+      "filename": "modbus_rtu_lab.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/modbus_rtu_lab.yaml",
+      "file_hash": "sha256:91e158139b3a19d256224ab25c7390b1120f6adc1432e5a9abcd66648305c466",
+      "size_bytes": 1679,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-008"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0013",
+      "filename": "modbus_tcp_lab.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/modbus_tcp_lab.yaml",
+      "file_hash": "sha256:3aa31bc8c5031dadf60fd5ca4532262363a8e6af3bd5f499e4bc705482c1e31d",
+      "size_bytes": 1679,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-009"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0014",
+      "filename": "register_monitor.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/register_monitor.yaml",
+      "file_hash": "sha256:f6d37ccec324ad603439ca4c104bc27530ae9f726cb36d8d0c0059a6de4c1e03",
+      "size_bytes": 1629,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-010"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0015",
+      "filename": "automation_rules.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/automation_rules.yaml",
+      "file_hash": "sha256:b654e96bcc78533bded5f2a807eef845522872fd2d9af94b82f84e97d924d80b",
+      "size_bytes": 1728,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-011"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0016",
+      "filename": "script_console.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/script_console.yaml",
+      "file_hash": "sha256:a3f6aa10682c0746aa511a76eb56848a8b8accb476698ff3e7d1ffb768035b44",
+      "size_bytes": 1596,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-012"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0017",
+      "filename": "packet_inspector.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/packet_inspector.yaml",
+      "file_hash": "sha256:651eb9a10812a6f50de4e93e182b6f9dfc095dabfe78b8c52cf9a3db537d418b",
+      "size_bytes": 1654,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0018",
+      "filename": "event_waveform.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/event_waveform.yaml",
+      "file_hash": "sha256:9ab292a617e7a1a69ea8b003455176e6fde687baefd37cadaa631f2a6a5b36d7",
+      "size_bytes": 1700,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0019",
+      "filename": "data_tools.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/data_tools.yaml",
+      "file_hash": "sha256:6c0ff4676711e484c0c963c4010de54b75a8062db3175a4377cd6fe5bb8c2011",
+      "size_bytes": 1584,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-015"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0020",
+      "filename": "network_tools.yaml",
+      "asset_type": "contract",
+      "source_path": "design/p8/contracts/network_tools.yaml",
+      "file_hash": "sha256:c1777674f7b26ffbb0c792031be5a3a55378c61c78919a5e01ca2e4ffbc322eb",
+      "size_bytes": 1629,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "design/p8/contracts",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-016"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0021",
+      "filename": "tokens.json",
+      "asset_type": "design-token",
+      "source_path": "src/protolink/ui/assets/set-a/tokens.json",
+      "file_hash": "sha256:e38c97d386198481630d5cfc1151e97dde2d1bbc1f634980d215d0c8259e26ab",
+      "size_bytes": 696,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "src/protolink/ui/assets/set-a",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [
+        "CMP-PL-001",
+        "CMP-PL-002",
+        "CMP-PL-003",
+        "CMP-PL-004",
+        "CMP-PL-005",
+        "CMP-PL-006",
+        "CMP-PL-007",
+        "CMP-PL-008",
+        "CMP-PL-009",
+        "CMP-PL-010",
+        "CMP-PL-011",
+        "CMP-PL-012",
+        "CMP-PL-013"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0022",
+      "filename": "pages.json",
+      "asset_type": "page-data",
+      "source_path": "src/protolink/ui/assets/set-a/pages.json",
+      "file_hash": "sha256:2286c313205b457b9f3d4c1d438d56282e8f16db83946d6b3d83abd2ade0de3c",
+      "size_bytes": 8347,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "src/protolink/ui/assets/set-a",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0023",
+      "filename": "icons.json",
+      "asset_type": "icon-map",
+      "source_path": "src/protolink/ui/assets/set-a/icons.json",
+      "file_hash": "sha256:55e8742b195983085f49cc1bc22bfdbe7be435bd6724433d50e233be93915115",
+      "size_bytes": 427,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "src/protolink/ui/assets/set-a",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0024",
+      "filename": "set-a.css",
+      "asset_type": "stylesheet",
+      "source_path": "src/protolink/ui/assets/set-a/set-a.css",
+      "file_hash": "sha256:c000c59e49afef8f40b8381c03061802283e1770db3ca105705e517e32f00af3",
+      "size_bytes": 29603,
+      "version": "set-a-v2",
+      "dimensions": null,
+      "source": "src/protolink/ui/assets/set-a",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [
+        "CMP-PL-001",
+        "CMP-PL-002",
+        "CMP-PL-003",
+        "CMP-PL-004",
+        "CMP-PL-005",
+        "CMP-PL-006",
+        "CMP-PL-007",
+        "CMP-PL-008",
+        "CMP-PL-009",
+        "CMP-PL-010",
+        "CMP-PL-011",
+        "CMP-PL-012",
+        "CMP-PL-013"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0025",
+      "filename": "logo-pl.svg",
+      "asset_type": "logo",
+      "source_path": "src/protolink/ui/assets/set-a/logo-pl.svg",
+      "file_hash": "sha256:c5f559c6d399c9a39417fe36845068af05e62b2bcc0c300055ec28f4f8813070",
+      "size_bytes": 372,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 26,
+        "height": 26
+      },
+      "source": "src/protolink/ui/assets/set-a",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [
+        "CMP-PL-001"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0026",
+      "filename": "theme_dark.qss",
+      "asset_type": "theme",
+      "source_path": "src/protolink/resources/theme_dark.qss",
+      "file_hash": "sha256:c41cbf31ce6a1f4e7fa92d303ff053d7415db4139444e551e80934194f7ea25f",
+      "size_bytes": 42636,
+      "version": "0.2.5",
+      "dimensions": null,
+      "source": "repository",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [
+        "CMP-PL-001",
+        "CMP-PL-002",
+        "CMP-PL-003",
+        "CMP-PL-004",
+        "CMP-PL-005",
+        "CMP-PL-006",
+        "CMP-PL-007",
+        "CMP-PL-008",
+        "CMP-PL-009",
+        "CMP-PL-010",
+        "CMP-PL-011",
+        "CMP-PL-012",
+        "CMP-PL-013"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0027",
+      "filename": "theme_light.qss",
+      "asset_type": "theme",
+      "source_path": "src/protolink/resources/theme_light.qss",
+      "file_hash": "sha256:49e22bf15ac8971752a492962a02c3cb3b860beb7cf58936c231c195ad63622b",
+      "size_bytes": 42637,
+      "version": "0.2.5",
+      "dimensions": null,
+      "source": "repository",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [
+        "CMP-PL-001",
+        "CMP-PL-002",
+        "CMP-PL-003",
+        "CMP-PL-004",
+        "CMP-PL-005",
+        "CMP-PL-006",
+        "CMP-PL-007",
+        "CMP-PL-008",
+        "CMP-PL-009",
+        "CMP-PL-010",
+        "CMP-PL-011",
+        "CMP-PL-012",
+        "CMP-PL-013"
+      ],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0028",
+      "filename": "00-contact-sheet.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/00-contact-sheet.png",
+      "file_hash": "sha256:226085dd150ff37f1d715eaccafe8f42a72e9ab34d912aa904048fe8e1bb4547",
+      "size_bytes": 725330,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1600,
+        "height": 2200
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0029",
+      "filename": "automation_rules-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/automation_rules-dark-1180.png",
+      "file_hash": "sha256:9e5f7362d3f7697747a9d0bad54d306ba25a36b53ef967c54bc612e2423bc366",
+      "size_bytes": 113056,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-011"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0030",
+      "filename": "automation_rules-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/automation_rules-dark-1280.png",
+      "file_hash": "sha256:03fdfc8d4584ffe74383e51c8fddc53647a687191dfa159e7aad07a420da18a0",
+      "size_bytes": 124946,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-011"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0031",
+      "filename": "automation_rules-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/automation_rules-dark-1440.png",
+      "file_hash": "sha256:30c9b6793f790a1aacc5f5208547f0467cf9da8eef027bce8ab8973b7f2a01f8",
+      "size_bytes": 132949,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-011"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0032",
+      "filename": "automation_rules-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/automation_rules-dark-1920.png",
+      "file_hash": "sha256:1facdeaf36916850642302b6eca9d51b0207dabf7169bf5243c5e19c318e409e",
+      "size_bytes": 140267,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-011"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0033",
+      "filename": "automation_rules-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/automation_rules-light-1180.png",
+      "file_hash": "sha256:9d015c0d3bff0497b2019f1d12f80f1a05e74728e124da6fbdf356f5be323454",
+      "size_bytes": 113898,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-011"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0034",
+      "filename": "automation_rules-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/automation_rules-light-1280.png",
+      "file_hash": "sha256:00172df3f9c78179ab39284c2e87075ec307e2096958295c100401d2ccb2f862",
+      "size_bytes": 125987,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-011"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0035",
+      "filename": "automation_rules-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/automation_rules-light-1440.png",
+      "file_hash": "sha256:454591916f7cdf178b02f4b954c68b059a7d1612e42f67c2721508e222eb3c12",
+      "size_bytes": 133743,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-011"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0036",
+      "filename": "automation_rules-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/automation_rules-light-1920.png",
+      "file_hash": "sha256:26919186ae6ff29be2a58420cfb9c81ffebccb3fad00d2938b2ddc5d15241238",
+      "size_bytes": 141020,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-011"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0037",
+      "filename": "command-palette-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/command-palette-dark-1440.png",
+      "file_hash": "sha256:5673f97c21cf7143e32a1ff6797819145493f4204960e02720f756c22c0d7dd6",
+      "size_bytes": 153066,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0038",
+      "filename": "config-modal-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/config-modal-dark-1440.png",
+      "file_hash": "sha256:d016990228fb263f2bb88c907c846d405f2f55d8ad3911c0a81a59866fc52a50",
+      "size_bytes": 146651,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0039",
+      "filename": "confirm-modal-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/confirm-modal-dark-1440.png",
+      "file_hash": "sha256:f97ad8fc7569939c9ccf2e2ec5886e711007fd3facdc1124ab80c23685aa3c1b",
+      "size_bytes": 144669,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0040",
+      "filename": "dashboard-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/dashboard-dark-1180.png",
+      "file_hash": "sha256:829f8ef47af29c320cada6de55ad9ab98decdf5aa7846d3c4c714eea32f71b97",
+      "size_bytes": 92777,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-001"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0041",
+      "filename": "dashboard-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/dashboard-dark-1280.png",
+      "file_hash": "sha256:bf75748bccaca0c0441051b65dc600fe10de032180847b3973288271af42a32e",
+      "size_bytes": 109422,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-001"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0042",
+      "filename": "dashboard-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/dashboard-dark-1440.png",
+      "file_hash": "sha256:62394c82bf497d5adbe026bb5cb2b4148e391fdd6b474d5fd8417d6b4564179f",
+      "size_bytes": 137190,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-001"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0043",
+      "filename": "dashboard-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/dashboard-dark-1920.png",
+      "file_hash": "sha256:d0b2132f6c756836c3292549701505d3ba62a4e10d307efd8167e81c6d0948db",
+      "size_bytes": 145125,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-001"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0044",
+      "filename": "dashboard-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/dashboard-light-1180.png",
+      "file_hash": "sha256:db9995cf6d1e8925325046082cdc0c571007d426c4e9690450b8496c040caecb",
+      "size_bytes": 93148,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-001"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0045",
+      "filename": "dashboard-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/dashboard-light-1280.png",
+      "file_hash": "sha256:da0b0a1fad473a24e8cf6d25db73eb20f109e75e1123f6a3b67ca8b6ec58833f",
+      "size_bytes": 110040,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-001"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0046",
+      "filename": "dashboard-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/dashboard-light-1440.png",
+      "file_hash": "sha256:991bae46eec421026a5a3c2d6c8e4f4f250c2bbdb794bf8896c61aed17432855",
+      "size_bytes": 138017,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-001"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0047",
+      "filename": "dashboard-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/dashboard-light-1920.png",
+      "file_hash": "sha256:04b8d57e73cd22e33615a822e5621ef60c3564cbb5d7dfbb918b454efc6dede2",
+      "size_bytes": 146194,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-001"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0048",
+      "filename": "data_tools-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/data_tools-dark-1180.png",
+      "file_hash": "sha256:8ec48d4016fab39a4d34847c8fa61c7dc196e43af1a7f090d4eb735be7854e34",
+      "size_bytes": 99282,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-015"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0049",
+      "filename": "data_tools-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/data_tools-dark-1280.png",
+      "file_hash": "sha256:1b1c47b0a8ce5f3653508e1d6f60df01b3d1c23f34f2c1e25e92045012dd51c6",
+      "size_bytes": 102328,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-015"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0050",
+      "filename": "data_tools-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/data_tools-dark-1440.png",
+      "file_hash": "sha256:c7264998b5e575323715aac9cb38e28f4996074041b49d2bff14b6faf939acd9",
+      "size_bytes": 109099,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-015"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0051",
+      "filename": "data_tools-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/data_tools-dark-1920.png",
+      "file_hash": "sha256:2826c31440ac0748ec624290439ffdc7d7b18b3d70bc348d5c573bdac4540b95",
+      "size_bytes": 116749,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-015"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0052",
+      "filename": "data_tools-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/data_tools-light-1180.png",
+      "file_hash": "sha256:d993a4fe4f510cde5520b246ffeee773f5f24ee5d9d7a529936c1a49967dcb5c",
+      "size_bytes": 99562,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-015"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0053",
+      "filename": "data_tools-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/data_tools-light-1280.png",
+      "file_hash": "sha256:2aa906daf861dbf8ed3a402c4b96f083871e0e5e09ca01f1335b74a90798eef1",
+      "size_bytes": 102858,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-015"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0054",
+      "filename": "data_tools-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/data_tools-light-1440.png",
+      "file_hash": "sha256:d9da311bf68b7f49b03da8cb27661b10a813b46b2c51cbb3620f562bed44a481",
+      "size_bytes": 109527,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-015"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0055",
+      "filename": "data_tools-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/data_tools-light-1920.png",
+      "file_hash": "sha256:761ff836ca7cf2b4cdb3bf9e0e2fd4c67ae1f07cbcd9d720b1910f17817edd24",
+      "size_bytes": 116958,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-015"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0056",
+      "filename": "event_waveform-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-dark-1180.png",
+      "file_hash": "sha256:3286edf08ef0e1ffeed6149b0a37bf1bcf0baaa21d5980a90c133525609f60d8",
+      "size_bytes": 115565,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0057",
+      "filename": "event_waveform-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-dark-1280.png",
+      "file_hash": "sha256:e25dd8eb41debb07ac854328da6975c73f45f5dc9e353d2281a0c2568f23ce93",
+      "size_bytes": 129696,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0058",
+      "filename": "event_waveform-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-dark-1440.png",
+      "file_hash": "sha256:432d2ee8560386293ba07a12aa04f7816fdf3f48a58fd342518af525328d2b55",
+      "size_bytes": 146498,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0059",
+      "filename": "event_waveform-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-dark-1920.png",
+      "file_hash": "sha256:a6ff5f004ef95f99732a27cc1059bec8c6bf4168ef07ca1bbb1714eb92fb5756",
+      "size_bytes": 170207,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0060",
+      "filename": "event_waveform-empty-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-empty-dark-1440.png",
+      "file_hash": "sha256:0d366db0591dc952ebbf0a92d8e28326757a0ae29ec87f944f5b7cf6c29b9d9c",
+      "size_bytes": 90351,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0061",
+      "filename": "event_waveform-error-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-error-dark-1440.png",
+      "file_hash": "sha256:55ffa5c331cd773e4d99c2b5f9f2ad60a80c317aeeba958e36d44e9883b42fda",
+      "size_bytes": 92606,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0062",
+      "filename": "event_waveform-fault-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-fault-dark-1440.png",
+      "file_hash": "sha256:11cf07b9604df2c5d056be1718ab3989464d330a57a9e3e599383608e9a12232",
+      "size_bytes": 93739,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0063",
+      "filename": "event_waveform-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-light-1180.png",
+      "file_hash": "sha256:5e6313f896fe6c8f42186bc0bb04261fe03fd49521cc3792250f62ecf538a891",
+      "size_bytes": 115367,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0064",
+      "filename": "event_waveform-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-light-1280.png",
+      "file_hash": "sha256:78acc7ad1a4f21ff7c2c12b5978b19f6f3cb9801779d81d748f1c13f7f9c8735",
+      "size_bytes": 130000,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0065",
+      "filename": "event_waveform-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-light-1440.png",
+      "file_hash": "sha256:7084a475adaf7fe4b9c6ffd734c79b0564113821c629acb77a21555dfcf755b7",
+      "size_bytes": 145395,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0066",
+      "filename": "event_waveform-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-light-1920.png",
+      "file_hash": "sha256:7ec281e5502109aa5c0caa073ac1d38d70b8e79920b010597a1fb7d9252efa12",
+      "size_bytes": 170922,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0067",
+      "filename": "event_waveform-signal-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-signal-dark-1440.png",
+      "file_hash": "sha256:95b8be53a2e517cbc9ef6d6f38639564519c5c4a5d6ffef805d1e9cf86043292",
+      "size_bytes": 159562,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0068",
+      "filename": "event_waveform-table-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/event_waveform-table-dark-1440.png",
+      "file_hash": "sha256:0faa8d1f4881b0213c81806d420acc9e05c0c65353b72256259e21089c7afcdf",
+      "size_bytes": 134987,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-014"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0069",
+      "filename": "export-modal-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/export-modal-light-1440.png",
+      "file_hash": "sha256:cfe90302827ed301aab1b4281a486bb13fb559f5af0968df313a0b7d6e65fe0c",
+      "size_bytes": 133905,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0070",
+      "filename": "extensions-drawer-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/extensions-drawer-dark-1440.png",
+      "file_hash": "sha256:49ee64705116b69a1cc9ec090565342ec20ffa534180dd83d8e759f559365a37",
+      "size_bytes": 160926,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0071",
+      "filename": "install-modal-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/install-modal-dark-1440.png",
+      "file_hash": "sha256:21732de683c02aca676c84bf38564ba0c2a1512e7a4a1d46c79246586618f785",
+      "size_bytes": 153135,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0072",
+      "filename": "modbus_rtu_lab-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_rtu_lab-dark-1180.png",
+      "file_hash": "sha256:dd6e59b7d66f0414a5a8eb84d9f8cbccccda1ad4168aebcc95c37aa56f512800",
+      "size_bytes": 110324,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-008"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0073",
+      "filename": "modbus_rtu_lab-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_rtu_lab-dark-1280.png",
+      "file_hash": "sha256:220a74752d3ae58b0cee1c62e44cc5acb7d74582471c9bb5097d827e6c28c8a0",
+      "size_bytes": 123673,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-008"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0074",
+      "filename": "modbus_rtu_lab-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_rtu_lab-dark-1440.png",
+      "file_hash": "sha256:b8c6236b5969e0cdb139146edd51512a5b0c21883d62fef741c63ac24efcbf38",
+      "size_bytes": 133082,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-008"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0075",
+      "filename": "modbus_rtu_lab-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_rtu_lab-dark-1920.png",
+      "file_hash": "sha256:43ce6340aee7292930f2593e48892e167fe8a7c83dc2325ed9cd857ad4fb893c",
+      "size_bytes": 141359,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-008"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0076",
+      "filename": "modbus_rtu_lab-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_rtu_lab-light-1180.png",
+      "file_hash": "sha256:550c2568580032843b990e3222842f49b67d60905df3be7f159fd6541fe08718",
+      "size_bytes": 110760,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-008"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0077",
+      "filename": "modbus_rtu_lab-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_rtu_lab-light-1280.png",
+      "file_hash": "sha256:6ee839903c7427cbb1b8a2366341936bb2ede1459d2bd37cbcb2d07ea40235bd",
+      "size_bytes": 123999,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-008"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0078",
+      "filename": "modbus_rtu_lab-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_rtu_lab-light-1440.png",
+      "file_hash": "sha256:d7bb97848bdabe0e4ff4168de00effca6dc2eab72af95432878f7ec40c5f0694",
+      "size_bytes": 133617,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-008"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0079",
+      "filename": "modbus_rtu_lab-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_rtu_lab-light-1920.png",
+      "file_hash": "sha256:0f2ecf0003bbc44a0987aae6c0f99b1bd15aad1fa71a0288cde89fe2ada92ba0",
+      "size_bytes": 141569,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-008"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0080",
+      "filename": "modbus_tcp_lab-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_tcp_lab-dark-1180.png",
+      "file_hash": "sha256:16632f6d5e357d81d949afac37279e6d090af140576d0ebfe31b2d57972cacdb",
+      "size_bytes": 106668,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-009"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0081",
+      "filename": "modbus_tcp_lab-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_tcp_lab-dark-1280.png",
+      "file_hash": "sha256:ecb771a4c08523c45347151861a72ef1758acdcd15e96d2530bacd9442cce080",
+      "size_bytes": 118205,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-009"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0082",
+      "filename": "modbus_tcp_lab-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_tcp_lab-dark-1440.png",
+      "file_hash": "sha256:316a289e3a6347408305ae158bcdb6c2564af885bf5b8d084bee38ff39bc9e69",
+      "size_bytes": 129051,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-009"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0083",
+      "filename": "modbus_tcp_lab-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_tcp_lab-dark-1920.png",
+      "file_hash": "sha256:38e80cb25dd1551d014b79ff97f736ceccd7cb0faa0edfa9e275634ae565d053",
+      "size_bytes": 137017,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-009"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0084",
+      "filename": "modbus_tcp_lab-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_tcp_lab-light-1180.png",
+      "file_hash": "sha256:9ee9be32d43034ae5465ca0f37ec1e668a458e5867c1bda455d421820a1624d8",
+      "size_bytes": 107039,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-009"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0085",
+      "filename": "modbus_tcp_lab-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_tcp_lab-light-1280.png",
+      "file_hash": "sha256:fcd5a9c4822dd10cf909915f05b12f3138759337378047b13639d880f2228b79",
+      "size_bytes": 118637,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-009"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0086",
+      "filename": "modbus_tcp_lab-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_tcp_lab-light-1440.png",
+      "file_hash": "sha256:67ad7c3b7940f43e02457282924f9329838a347ba6c8ad8df44b9c04ddc39ecc",
+      "size_bytes": 129547,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-009"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0087",
+      "filename": "modbus_tcp_lab-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/modbus_tcp_lab-light-1920.png",
+      "file_hash": "sha256:576366ea9f5c0202aeaadac1cf991dd898622496624658b211f793b390e4deb0",
+      "size_bytes": 137407,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-009"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0088",
+      "filename": "mqtt_client-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_client-dark-1180.png",
+      "file_hash": "sha256:d7ce6065dd33196730521e282ac2e86e48193322d676117cdcafbda718977b09",
+      "size_bytes": 113212,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-006"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0089",
+      "filename": "mqtt_client-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_client-dark-1280.png",
+      "file_hash": "sha256:5e5adb4038455e0b149644b130559b21ee95e5786cc256d390dc285db1540287",
+      "size_bytes": 127300,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-006"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0090",
+      "filename": "mqtt_client-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_client-dark-1440.png",
+      "file_hash": "sha256:38404dc738991ba21d50358c6d196394dcef266e39f927507ab02c0806ece896",
+      "size_bytes": 134976,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-006"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0091",
+      "filename": "mqtt_client-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_client-dark-1920.png",
+      "file_hash": "sha256:712b0900e4ae0ebf1cac9a8693ee120394891fda686676ec95d559412368ace6",
+      "size_bytes": 142527,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-006"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0092",
+      "filename": "mqtt_client-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_client-light-1180.png",
+      "file_hash": "sha256:f88a48eaf71032bb2c99c94ec9c5414ec209d961b0c698ac94bed2c0a8d7851d",
+      "size_bytes": 113474,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-006"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0093",
+      "filename": "mqtt_client-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_client-light-1280.png",
+      "file_hash": "sha256:c32426f860adc95ea8350d34092788780aee5d9195bb0c1ce3cb3f3a0e7eb98c",
+      "size_bytes": 127744,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-006"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0094",
+      "filename": "mqtt_client-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_client-light-1440.png",
+      "file_hash": "sha256:f12ac85ead005886129ca1c76433ab2980dbe4c0c980a9d2a06c833b71edd067",
+      "size_bytes": 135512,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-006"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0095",
+      "filename": "mqtt_client-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_client-light-1920.png",
+      "file_hash": "sha256:b5969016742ab70fc9337339dce8ff200f6aa6173fefae7064ec25604f26834a",
+      "size_bytes": 143135,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-006"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0096",
+      "filename": "mqtt_server-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_server-dark-1180.png",
+      "file_hash": "sha256:516826d11dd492d79d3321d45ff97af7de297ed795a92ad393afc81a0abfcb03",
+      "size_bytes": 113738,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-007"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0097",
+      "filename": "mqtt_server-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_server-dark-1280.png",
+      "file_hash": "sha256:f61ad5576690594e59c0dc619888c0a74bcae0dc4880777e8696acc5d56c0ca0",
+      "size_bytes": 127584,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-007"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0098",
+      "filename": "mqtt_server-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_server-dark-1440.png",
+      "file_hash": "sha256:0e5d8ff5e9cb36a16dd0eb9b52a2d9ce3862bba0eac85ad560b6e1311faf1d78",
+      "size_bytes": 135356,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-007"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0099",
+      "filename": "mqtt_server-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_server-dark-1920.png",
+      "file_hash": "sha256:9113827bdcad44b0f7bbb1ae3539696fa1670e1e3b14ad4f962281856c18345f",
+      "size_bytes": 143034,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-007"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0100",
+      "filename": "mqtt_server-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_server-light-1180.png",
+      "file_hash": "sha256:784c40fc074c737c4e22ebc4d851dd432fe7ff8892defb2271f8dccd13e6d8de",
+      "size_bytes": 113992,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-007"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0101",
+      "filename": "mqtt_server-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_server-light-1280.png",
+      "file_hash": "sha256:c468286af50c9865e9524386b6e0126bb1ae055eca89c0da5bfdd8680cfefa6b",
+      "size_bytes": 128080,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-007"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0102",
+      "filename": "mqtt_server-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_server-light-1440.png",
+      "file_hash": "sha256:bffcab80f9c8327511251d2db686a5d3b2288730f251a4450ec260cb34c1506b",
+      "size_bytes": 135718,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-007"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0103",
+      "filename": "mqtt_server-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/mqtt_server-light-1920.png",
+      "file_hash": "sha256:64785f2a32becd5e36acae7b808c02f58ac8c2c9101af89be11569356453929a",
+      "size_bytes": 143475,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-007"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0104",
+      "filename": "nav-collapsed-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/nav-collapsed-dark-1440.png",
+      "file_hash": "sha256:63c6fd1c478fe34472914d7551530f8513c354bbef9b4222d90fcd4949097a49",
+      "size_bytes": 119309,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0105",
+      "filename": "network_tools-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/network_tools-dark-1180.png",
+      "file_hash": "sha256:650bd5a8825d8d74efe6ff85a95fb83fa734b8a357175c7823645e5aeb6f3559",
+      "size_bytes": 103506,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-016"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0106",
+      "filename": "network_tools-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/network_tools-dark-1280.png",
+      "file_hash": "sha256:fb4e5a1e714fc8b83e5b4ceae04dc4783b809359e929c3c75d2543c4cfda340a",
+      "size_bytes": 106808,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-016"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0107",
+      "filename": "network_tools-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/network_tools-dark-1440.png",
+      "file_hash": "sha256:cf67772a7253de1f49da766bfdb096edc29181348815209555630f34bd540774",
+      "size_bytes": 115384,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-016"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0108",
+      "filename": "network_tools-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/network_tools-dark-1920.png",
+      "file_hash": "sha256:f889bfd6ac36d72ae9c7175cd9503822524c921b88b02f6f69d1cbd9233aa015",
+      "size_bytes": 123498,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-016"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0109",
+      "filename": "network_tools-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/network_tools-light-1180.png",
+      "file_hash": "sha256:98625dcf16b3e637114ab8d36cde119ceaf11b9d2a20406dd28b7a462a5f6b75",
+      "size_bytes": 103624,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-016"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0110",
+      "filename": "network_tools-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/network_tools-light-1280.png",
+      "file_hash": "sha256:fbead54f10736745c1c04d240c847c920090dd51da78e79c038777b5b99a88c5",
+      "size_bytes": 106991,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-016"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0111",
+      "filename": "network_tools-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/network_tools-light-1440.png",
+      "file_hash": "sha256:0998a23824e8140fadf764d3960f03a002c4c6b6d24f09d9471c0a323f8ef912",
+      "size_bytes": 115507,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-016"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0112",
+      "filename": "network_tools-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/network_tools-light-1920.png",
+      "file_hash": "sha256:96bf28a0d11a3420c4f4658998dbb89450d6eede7decf107376258c396df5e2e",
+      "size_bytes": 123585,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-016"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0113",
+      "filename": "packet_inspector-50k-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/packet_inspector-50k-dark-1440.png",
+      "file_hash": "sha256:3443bb5848763c775b7ff4673d7137644a680c992e3edadf16b850b38a29835a",
+      "size_bytes": 138420,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0114",
+      "filename": "packet_inspector-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/packet_inspector-dark-1180.png",
+      "file_hash": "sha256:a7e4aa4d47cc6f5a315dbbde0317ef91d2432ab293989d9f74f098859e94b29d",
+      "size_bytes": 113208,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0115",
+      "filename": "packet_inspector-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/packet_inspector-dark-1280.png",
+      "file_hash": "sha256:f99f47a75632afe86b38dae2dde7427a866e9fc8504f6542ca283f1bef7cfb37",
+      "size_bytes": 115212,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0116",
+      "filename": "packet_inspector-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/packet_inspector-dark-1440.png",
+      "file_hash": "sha256:3949d59cf897ccb40ced75a21f7f51915e7fe8b8f778538bab7eae2021bb7640",
+      "size_bytes": 125022,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0117",
+      "filename": "packet_inspector-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/packet_inspector-dark-1920.png",
+      "file_hash": "sha256:9ed88ba3fda31f57fcd852b36d4c3e76f0cd6f503f8ee115645910fd58191808",
+      "size_bytes": 134133,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0118",
+      "filename": "packet_inspector-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/packet_inspector-light-1180.png",
+      "file_hash": "sha256:3cbfb7359e1508a141e573f75c72ba82d4ad974b507179a1c62ff3ee24f6db85",
+      "size_bytes": 113406,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0119",
+      "filename": "packet_inspector-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/packet_inspector-light-1280.png",
+      "file_hash": "sha256:d3920459f885eb27df6094262bbec2478ba95e524f52ec26cb4ea435a3d913fd",
+      "size_bytes": 115855,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0120",
+      "filename": "packet_inspector-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/packet_inspector-light-1440.png",
+      "file_hash": "sha256:b0de5b18cc73cafca2639f478efbceb4e551a27cf0c252aed8d39c3420e3d69a",
+      "size_bytes": 125616,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0121",
+      "filename": "packet_inspector-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/packet_inspector-light-1920.png",
+      "file_hash": "sha256:751f12571c76e02e7e72274fed91ec024271bc05db2fb4ff3fe9eb4d03706940",
+      "size_bytes": 134952,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-013"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0122",
+      "filename": "register_monitor-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/register_monitor-dark-1180.png",
+      "file_hash": "sha256:b2b5ed1c9157519ba702c35ccd2647093423bcd7ba3eea78a5cffcd360f80862",
+      "size_bytes": 105070,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-010"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0123",
+      "filename": "register_monitor-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/register_monitor-dark-1280.png",
+      "file_hash": "sha256:92d55b3215cf5fbc7899a63de996452b26da76001eb554497543fcd85da6b75c",
+      "size_bytes": 116729,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-010"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0124",
+      "filename": "register_monitor-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/register_monitor-dark-1440.png",
+      "file_hash": "sha256:5f79019ab60336851d485ba4f7c35a1397b5c2645f6c23def63fb6db43b7d099",
+      "size_bytes": 126080,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-010"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0125",
+      "filename": "register_monitor-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/register_monitor-dark-1920.png",
+      "file_hash": "sha256:c6c855c0c3bbb7b3525f7bed11f79e82856efdd191d7b761de3038e1adc43d1e",
+      "size_bytes": 133788,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-010"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0126",
+      "filename": "register_monitor-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/register_monitor-light-1180.png",
+      "file_hash": "sha256:b0b22a97fc68ae91d09b2b5c0d56b5a3ddd809d5292604ed4455ca073a055ad0",
+      "size_bytes": 105542,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-010"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0127",
+      "filename": "register_monitor-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/register_monitor-light-1280.png",
+      "file_hash": "sha256:390c3d54ddb63139ed888b4c2fb260518ca40f888415aee166f2a4f4cb6ac6a6",
+      "size_bytes": 117188,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-010"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0128",
+      "filename": "register_monitor-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/register_monitor-light-1440.png",
+      "file_hash": "sha256:f04b05a6da7518632d665d3fb1dbd1725f1891a897a18b888c1705ff147039fd",
+      "size_bytes": 126406,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-010"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0129",
+      "filename": "register_monitor-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/register_monitor-light-1920.png",
+      "file_hash": "sha256:c601c267c2f6f7ed6e2c5014e3cdb773480bc21c48429a4e0206908ac6c07cda",
+      "size_bytes": 134067,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-010"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0130",
+      "filename": "script_console-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/script_console-dark-1180.png",
+      "file_hash": "sha256:ef6d24fde6c8d570e8d65fdb5ed3fb10f3847ce524549095491e34fb87b44693",
+      "size_bytes": 93450,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-012"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0131",
+      "filename": "script_console-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/script_console-dark-1280.png",
+      "file_hash": "sha256:b064e3f5339eef1f081d135f3878bf3b4b62e53dbc04180f0545aa7d28bc081e",
+      "size_bytes": 97129,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-012"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0132",
+      "filename": "script_console-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/script_console-dark-1440.png",
+      "file_hash": "sha256:71ca0c750050fbd827ae5c2e758aebd9bb4915a7ca46fe7bd7ed0508e9a618b0",
+      "size_bytes": 102964,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-012"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0133",
+      "filename": "script_console-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/script_console-dark-1920.png",
+      "file_hash": "sha256:6a243b9eb4565c91999acbabfae79c3816417fbacb788a9eb04e9288aea03085",
+      "size_bytes": 110089,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-012"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0134",
+      "filename": "script_console-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/script_console-light-1180.png",
+      "file_hash": "sha256:b5254b2ddbad339c9bbefcfc718c7e2dfe2998a487ff10b4573eb1832fa5446a",
+      "size_bytes": 93544,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-012"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0135",
+      "filename": "script_console-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/script_console-light-1280.png",
+      "file_hash": "sha256:be72b3e02ac8b13693272ccc87a6ad2e47a0651e49e09f64f1f8abb12e403974",
+      "size_bytes": 96919,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-012"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0136",
+      "filename": "script_console-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/script_console-light-1440.png",
+      "file_hash": "sha256:c6c83de40fb554fc2d325e93a9bc73448209d036f4a296422747aea4f4168530",
+      "size_bytes": 102872,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-012"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0137",
+      "filename": "script_console-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/script_console-light-1920.png",
+      "file_hash": "sha256:e9beeedb729bdbff249202570226599114e261b86e7578e3622090db7a2aaa2e",
+      "size_bytes": 110015,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-012"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0138",
+      "filename": "serial_studio-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/serial_studio-dark-1180.png",
+      "file_hash": "sha256:af5c91927d607248cf0e10e33f340501999f3758c8c235c3c0ab21c2d6ce49da",
+      "size_bytes": 113305,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-002"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0139",
+      "filename": "serial_studio-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/serial_studio-dark-1280.png",
+      "file_hash": "sha256:81c9df0c3f118a37b86436be249b9f78df04bc6a1121028700338811084aa269",
+      "size_bytes": 127995,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-002"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0140",
+      "filename": "serial_studio-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/serial_studio-dark-1440.png",
+      "file_hash": "sha256:3c67cbbc1b5d8eefaa5d4173fc5cb2657ba32457dba49008baf8150f5bed76aa",
+      "size_bytes": 141717,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-002"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0141",
+      "filename": "serial_studio-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/serial_studio-dark-1920.png",
+      "file_hash": "sha256:0ebf70d063915a3474e532025f448fbc9bf05bcadd2f9c48b9b3e538aaf48282",
+      "size_bytes": 149330,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-002"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0142",
+      "filename": "serial_studio-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/serial_studio-light-1180.png",
+      "file_hash": "sha256:eaf4563696cdd5a43da2e656886807ab0648d8634a6842060bc6de19bf9ba1f5",
+      "size_bytes": 113902,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-002"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0143",
+      "filename": "serial_studio-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/serial_studio-light-1280.png",
+      "file_hash": "sha256:853cd035194dd408990fe806dc3a70d45720eeb5915fb56746ce215b3c254016",
+      "size_bytes": 128664,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-002"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0144",
+      "filename": "serial_studio-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/serial_studio-light-1440.png",
+      "file_hash": "sha256:a238d54340fb632290438b36b93c44bc51f8820ec66879eed88e87d1c896d38f",
+      "size_bytes": 142370,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-002"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0145",
+      "filename": "serial_studio-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/serial_studio-light-1920.png",
+      "file_hash": "sha256:f763a51d409265aabf14b45748e6be97973c830ae7ef85e150f1f33abff91a96",
+      "size_bytes": 150086,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-002"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0146",
+      "filename": "session-modal-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/session-modal-dark-1440.png",
+      "file_hash": "sha256:2d786cc18ba9dee09e5021574d8ed2851df05f393739ab157258f313026678c4",
+      "size_bytes": 146255,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0147",
+      "filename": "settings-modal-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/settings-modal-dark-1440.png",
+      "file_hash": "sha256:ced79c07000e8d761962c16aae87e4413cccf385f81b352623b08a2c89001c2c",
+      "size_bytes": 150718,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0148",
+      "filename": "shortcuts-modal-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/shortcuts-modal-dark-1440.png",
+      "file_hash": "sha256:b3dee6b0baa369538e9c7c59bd44fd74c122b1083a5c959756b25555e8b268cc",
+      "size_bytes": 150046,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "shared"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0149",
+      "filename": "tcp_client-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_client-dark-1180.png",
+      "file_hash": "sha256:bea351d72fec9a878104475165777b2ff25674c12e36dd676379b23e7895df14",
+      "size_bytes": 114712,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-003"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0150",
+      "filename": "tcp_client-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_client-dark-1280.png",
+      "file_hash": "sha256:eda9b043825636c4b038e7567c39d5c628b14bf6ee7ef1c3afcfd3aa145963a2",
+      "size_bytes": 128916,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-003"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0151",
+      "filename": "tcp_client-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_client-dark-1440.png",
+      "file_hash": "sha256:cdec066eda7888092763576521dd7cfb61efe3313f329bdc957734d39dd792a4",
+      "size_bytes": 140797,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-003"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0152",
+      "filename": "tcp_client-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_client-dark-1920.png",
+      "file_hash": "sha256:1386a92a94f5f4cbdefe1b2e6cd538aba2b385a1bf0b707aa4ea7cded8e3da3b",
+      "size_bytes": 149325,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-003"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0153",
+      "filename": "tcp_client-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_client-light-1180.png",
+      "file_hash": "sha256:b274e988b711de0b5334570176e08bee6ffc4de8cd3a0d353cfd50eee665e687",
+      "size_bytes": 115448,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-003"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0154",
+      "filename": "tcp_client-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_client-light-1280.png",
+      "file_hash": "sha256:5cf320fb1c8e590c21680d8d970e8571dfb7d35552a18901bfc48eca23fd415e",
+      "size_bytes": 129587,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-003"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0155",
+      "filename": "tcp_client-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_client-light-1440.png",
+      "file_hash": "sha256:4271c000788ff079852f6cc2681b41b95fd669456bd222abe1f53948070566b6",
+      "size_bytes": 141484,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-003"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0156",
+      "filename": "tcp_client-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_client-light-1920.png",
+      "file_hash": "sha256:f19bb77e4d307bc618ed5c5985c94462af8365ea6669d6e5891d7cf38420a2c8",
+      "size_bytes": 150082,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-003"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0157",
+      "filename": "tcp_server-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_server-dark-1180.png",
+      "file_hash": "sha256:29d2ed2e1eeda20b72c88b42b7ce748d6c806e34a44907fa3d6a3a84be6b13f2",
+      "size_bytes": 114355,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-004"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0158",
+      "filename": "tcp_server-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_server-dark-1280.png",
+      "file_hash": "sha256:3200af958bf94c42c4df447f1ea73d96efae752df5761ba01bd0c23c7c98307d",
+      "size_bytes": 128064,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-004"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0159",
+      "filename": "tcp_server-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_server-dark-1440.png",
+      "file_hash": "sha256:85b1fee02749e0a7889c794b9473003da18944a30883d95df18fd74bf54823f9",
+      "size_bytes": 136181,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-004"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0160",
+      "filename": "tcp_server-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_server-dark-1920.png",
+      "file_hash": "sha256:6a2a0e8d0751ea09bd699cd0116242aaa8629624a004bb05d899c1432622db44",
+      "size_bytes": 143838,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-004"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0161",
+      "filename": "tcp_server-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_server-light-1180.png",
+      "file_hash": "sha256:b2107ef047722091b1fe43e83194c3c4864e3433ef4d40a51bdf05714960171f",
+      "size_bytes": 114712,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-004"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0162",
+      "filename": "tcp_server-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_server-light-1280.png",
+      "file_hash": "sha256:537ce5c6c1cf15dfdf0e08fc40461b9db0fd15db30472ad5a3a85cd03ac1fb84",
+      "size_bytes": 128520,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-004"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0163",
+      "filename": "tcp_server-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_server-light-1440.png",
+      "file_hash": "sha256:cf209139a57f6c04536ed62154bb38268290ccbbfe8d66b156410d9a5e604eb5",
+      "size_bytes": 136768,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-004"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0164",
+      "filename": "tcp_server-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/tcp_server-light-1920.png",
+      "file_hash": "sha256:60b2ba735973d5cd7a1fb9a73acd37a6b5c4dcda60b99928781f43f7b8df1592",
+      "size_bytes": 144494,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-004"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0165",
+      "filename": "udp_lab-dark-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/udp_lab-dark-1180.png",
+      "file_hash": "sha256:baae851792b63e91f1aed6acc48e618f3d3f483fedb31632fba35947e4bf913d",
+      "size_bytes": 115688,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-005"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0166",
+      "filename": "udp_lab-dark-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/udp_lab-dark-1280.png",
+      "file_hash": "sha256:83c4de6c63ef0bb643944996449bea9b3b6d67c040532133392b216ba4bb793b",
+      "size_bytes": 129553,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-005"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0167",
+      "filename": "udp_lab-dark-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/udp_lab-dark-1440.png",
+      "file_hash": "sha256:f4a9e751e83a5a953ab01f0ec8e8b13dc732cc2665b54fbf63edd54c50bfa14a",
+      "size_bytes": 137839,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-005"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0168",
+      "filename": "udp_lab-dark-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/udp_lab-dark-1920.png",
+      "file_hash": "sha256:1d8040f72d407c42727fcf758f736e821f22fb4737a95b2fca93d84f8d7f4525",
+      "size_bytes": 145468,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-005"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0169",
+      "filename": "udp_lab-light-1180.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/udp_lab-light-1180.png",
+      "file_hash": "sha256:764de4c0f1613cec4cc220547b686136a7738784c1a61ac3983143547d4f8066",
+      "size_bytes": 115886,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1180,
+        "height": 760
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-005"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0170",
+      "filename": "udp_lab-light-1280.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/udp_lab-light-1280.png",
+      "file_hash": "sha256:30c8ed94f2f942719983abcefb29d9d9409267b5ce6c5f3f7c2c3fa7df1a8523",
+      "size_bytes": 130196,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1280,
+        "height": 800
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-005"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0171",
+      "filename": "udp_lab-light-1440.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/udp_lab-light-1440.png",
+      "file_hash": "sha256:a689200924ea510fa947e98a675a3dfff03c5acf6d1bd141158b8435f2abc777",
+      "size_bytes": 138346,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1440,
+        "height": 900
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-005"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    },
+    {
+      "asset_id": "AST-PL-0172",
+      "filename": "udp_lab-light-1920.png",
+      "asset_type": "screenshot",
+      "source_path": "design/p8/set-a/shots/udp_lab-light-1920.png",
+      "file_hash": "sha256:2f0fdbfc6136b751bea3b0053c229e0c2d0b7fd64f31980543741fbd6f43599b",
+      "size_bytes": 146058,
+      "version": "set-a-v2",
+      "dimensions": {
+        "width": 1920,
+        "height": 1080
+      },
+      "source": "design/p8/set-a/shots",
+      "license": "Proprietary",
+      "license_basis": "pyproject.toml: license = Proprietary; repository-generated",
+      "license_evidence": "docs/ASSET-LICENSE-POLICY.md",
+      "third_party": false,
+      "usage_pages": [
+        "UI-PL-005"
+      ],
+      "usage_components": [],
+      "status": "VERIFIED"
+    }
+  ],
+  "summary": {
+    "total": 172,
+    "by_type": {
+      "contract": 16,
+      "design-token": 1,
+      "icon-map": 1,
+      "logo": 1,
+      "page-data": 1,
+      "prototype": 1,
+      "screenshot": 145,
+      "specification": 3,
+      "stylesheet": 1,
+      "theme": 2
+    },
+    "license_unspecified": 0,
+    "license_declared": 172,
+    "third_party": 0,
+    "license_policy": "docs/ASSET-LICENSE-POLICY.md"
+  }
+}

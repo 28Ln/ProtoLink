@@ -1,5 +1,10 @@
 # 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
 page: mqtt_server
+contract_id: DC-PL-007
+version: 1.0.0
+producer: design/p8/set-a
+consumer: src/protolink/ui/mqtt_server_panel.py
+compatibility: backward-compatible
 name: MQTT 服务端
 family: B
 contract_version: 1

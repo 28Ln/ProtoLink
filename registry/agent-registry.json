@@ -1,0 +1,93 @@
+{
+  "schema_version": "protolink-governance-agent-registry-v1",
+  "project_id": "PRJ-PROTOLINK-001",
+  "agents": [
+    {
+      "agent_id": "AGT-PL-001",
+      "agent_name": "ProtoLink MainAgent",
+      "project_id": "PRJ-PROTOLINK-001",
+      "role": "项目治理、任务协调与交付",
+      "responsibilities": [
+        "维护单一真值与治理注册",
+        "拆分批次并执行技术任务",
+        "运行门禁并提交证据",
+        "向验收方汇报实际进度"
+      ],
+      "not_responsible_for": [
+        "替验收方决定项目目标或范围",
+        "伪造真机、签名或视觉验收证据"
+      ],
+      "capabilities": [
+        "read-repo",
+        "write-repo",
+        "run-tests",
+        "run-gates",
+        "build-registries"
+      ],
+      "permissions": [
+        "repo:read",
+        "repo:write",
+        "tests:run",
+        "gates:run"
+      ],
+      "input_schema": {
+        "type": "object",
+        "required": [
+          "task"
+        ],
+        "properties": {
+          "task": {
+            "type": "string"
+          },
+          "constraints": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "output_schema": {
+        "type": "object",
+        "required": [
+          "summary",
+          "status",
+          "artifacts",
+          "evidence"
+        ],
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "status": {
+            "enum": [
+              "PASS",
+              "PARTIAL",
+              "FAIL",
+              "BLOCKED"
+            ]
+          },
+          "artifacts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "invocation_method": "main_agent_entry",
+      "dependencies": [],
+      "execution_mode": "single-agent",
+      "timeout": "none",
+      "retry_policy": "none",
+      "status": "ACTIVE",
+      "notes": "当前仓库只注册一个主 Agent；没有子 Agent，不允许按自然语言猜测调用。"
+    }
+  ]
+}

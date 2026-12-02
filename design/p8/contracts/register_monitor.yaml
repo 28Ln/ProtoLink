@@ -1,5 +1,10 @@
 # 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
 page: register_monitor
+contract_id: DC-PL-010
+version: 1.0.0
+producer: design/p8/set-a
+consumer: src/protolink/ui/register_monitor_panel.py
+compatibility: backward-compatible
 name: 寄存器监视
 family: C
 contract_version: 1

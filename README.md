@@ -14,14 +14,15 @@ ProtoLink 的目标不是拼接多个调试工具，而是提供一套可长期�
 
 ## 当前阶段基线
 
-> 版本、测试基线、进度、阻塞的**唯一真值**见 `docs/STATUS.md`。本 README 不复述易变数字。
+> 版本、测试基线、进度、阻塞的**唯一真值**见 `docs/STATUS.md`；治理标准映射与唯一治理入口见 `governance/00-START-HERE.md`。本 README 不复述易变数字。
 
 - 产品版本：`0.2.5`
-- 全量回归：`.\.venv\Scripts\python.exe -m pytest -q`
+- 全量回归：`uv run python scripts/run_full_test_suite.py`
 - 编译门禁：`.\.venv\Scripts\python.exe -m compileall -q src`
 - Formal baseline freeze: `PL-012` completed
 - Delivery hardening baseline: `PL-013` completed
 - Current canonical mainline: `PL-014` Native Installer and Signing Path
+- Current execution line: `R1.0` 收口 / 治理 P0–P4；`PL-014` 作为交付工作包，不单独计进度
 - v9 生产改造、P7 14 页统一改造、P8 16 页生产 Tab/矩阵已完成；canonical 设计只保留 `design/p8/set-a`，详见 `docs/STATUS.md` 与 `design/README.md`
 
 ## Native installer scaffold and CLI surface
@@ -67,7 +68,7 @@ uv run protolink
 
 ```powershell
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 542
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 546
 uv run python scripts/run_targeted_regressions.py --suite all
 uv run python scripts/audit_gui_layout.py --output-dir dist\\gui-audit\\latest
 uv run protolink --audit-plugin-manifests
@@ -116,35 +117,33 @@ docs/            正式工程文档、台账、审计与追踪
 dist/            本地产物与历史归档（gitignore，不进入版本库）
 ```
 
-根目录只保留产品入口文件（`pyproject.toml`、`README.md`、`CHANGELOG.md`、启动脚本等）；历史设计、旧审计证据、旧截图与一次性脚本统一归档到 `dist/archive/pre-hygiene-2026-12-02/`。
+根目录只保留产品入口文件（`pyproject.toml`、`README.md`、`CHANGELOG.md`、启动脚本等）；历史设计、旧审计证据、旧截图与一次性脚本统一归档到 `dist/archive/pre-hygiene-2026-12-02/`；2026-12-02 收敛前的历史审计、阶段快照与 2.0 过渡文档归档到 `dist/archive/convergence-2026-12-02/`。
 
 ## 文档入口
 
-- `docs/INDEX.md`：文档索引
-- `docs/STATUS.md`：唯一状态入口（版本/测试/三维进度/阻塞）
+- `docs/INDEX.md`：唯一活动文档索引
+- `docs/STATUS.md`：唯一状态入口（版本/自检/三维进度/阻塞）
 - `docs/PROGRESS.md`：方向百分比与 16 模块真实进度
 - `docs/TRACKING.html`：可视化进度追踪
-- `docs/CLEANUP-LEDGER.md`：仓库收口与清理台账
-- `docs/BLUEPRINT.md`：唯一蓝图入口（全链路/闭环/架构/Gate）
+- `docs/BLUEPRINT.md`：唯一蓝图入口（全链路/闭环/架构/阶段门槛）
 - `docs/seal/LEDGER.md`：唯一模块台账与证据索引
-- `docs/SET_A_GATE_REPORT.md`：W0–W8 门禁报告
-- `design/README.md`：canonical 设计入口
-- `docs/PROJECT_FLOW_2_0.md`：2.0 全链路流程与入口
-- `docs/FEATURES_2_0.md`：2.0 功能说明
-- `docs/ISSUE_REGISTER_2_0.md`：2.0 问题台账
-- `docs/DEPENDENCY_AUDIT_2_0.md`：2.0 依赖与兼容性审计
+- `docs/CLEANUP-LEDGER.md`：仓库收口、历史归档与唯一性规则
+- `governance/00-START-HERE.md`：治理标准映射与唯一治理入口
+- `docs/GOVERNANCE-GAP-ANALYSIS.md`：治理差距
+- `docs/GOVERNANCE-IMPLEMENTATION-PLAN.md`：治理后续 P2b–P4
+- `docs/AUDIT.md`：本轮盘点快照
+- `docs/ASSET-LICENSE-POLICY.md`：素材许可
 - `docs/PROJECT_BRIEF.md`：产品目标、范围与非目标
 - `docs/ARCHITECTURE.md`：入口、分层、状态、数据流、异常流
-- `docs/LONG_TERM_ENGINEERING_PLAN.md`：长期架构、配置、异常、存储、GUI 与演进规划
+- `docs/EXTENSION_CONTRACT.md`：扩展边界与插件契约
 - `docs/ROADMAP.md`：长期演进方向
+- `docs/RISK_REGISTER.md`：风险清单
+- `docs/VALIDATION.md`：验证矩阵与阶段命令
 - `docs/NATIVE_INSTALLER_PLAN.md`：原生安装器与签名路线计划
 - `docs/NATIVE_INSTALLER_CUTOVER_POLICY.json`：原生安装器 cutover policy 机器可读真值
-- `docs/EXTENSION_CONTRACT.md`：扩展边界与插件契约
-- `docs/RISK_REGISTER.md`：风险清单
-- `docs/VALIDATION.md`：验证矩阵与门禁
-- `CHANGELOG.md`：阶段版本变更记录
 - `docs/RELEASE_CHECKLIST.md`：发布运行手册
 - `docs/SMOKE_CHECKLIST.md`：冒烟检查手册
+- `CHANGELOG.md`：阶段版本变更记录
 
 ## 当前交付边界
 

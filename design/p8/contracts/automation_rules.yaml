@@ -1,5 +1,10 @@
 # 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
 page: automation_rules
+contract_id: DC-PL-011
+version: 1.0.0
+producer: design/p8/set-a
+consumer: src/protolink/ui/automation_rules_panel.py
+compatibility: backward-compatible
 name: 自动化规则
 family: D
 contract_version: 1

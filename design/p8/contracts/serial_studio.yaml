@@ -1,5 +1,10 @@
 # 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
 page: serial_studio
+contract_id: DC-PL-002
+version: 1.0.0
+producer: design/p8/set-a
+consumer: src/protolink/ui/serial_panel.py
+compatibility: backward-compatible
 name: 串口工作台
 family: serial
 contract_version: 1

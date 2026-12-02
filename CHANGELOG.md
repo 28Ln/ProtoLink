@@ -1,5 +1,47 @@
 # Changelog
 
+> 历史条目中的数字为当时口径，不作为当前真值；当前进度统一看 `docs/STATUS.md`。
+
+## Unreleased - 2026-12-02 (最终收敛：治理基线唯一化与历史清理)
+
+- 分支：只有 `main`，与 `origin/main` 同一提交；无额外分支需要合并
+- 活动文档收敛：`docs/INDEX.md` 只保留 STATUS / PROGRESS / BLUEPRINT / LEDGER / VALIDATION / RELEASE / SMOKE / NATIVE / WORKFLOW / DEMO / GOVERNANCE / ASSET-LICENSE / AUDIT / CLEANUP-LEDGER / TRACKING 与产品架构文档
+- 历史归档：`docs/audit/`、`docs/seal/` 旧快照、P3/P4 快照、旧 Set A 门禁报告、2.0 过渡文档、旧盘点快照统一移入 `dist/archive/convergence-2026-12-02/`
+- 新增 `docs/AUDIT.md`：当前审计入口；旧 `PROJECT-AUDIT-2026-12-02.md` 转为只读归档
+- 活动口径：`R1.0` 收口 / 治理 P0–P4 为执行线；`PL-014` 为交付工作包；`STATUS` 仍是唯一状态入口
+- 清理 3 个无引用脚本：`extract_set_a_assets.py`、`render_set_a_component_gallery.py`、`verify_set_a_tokens.py`；`stress_serial_ui.py` 仍被测试引用，保留
+- 验证：治理检查 **37 PASS / 0 WARN / 0 FAIL**；全量自检 **546 passed / 89 files**（570.35s）；真值检查通过
+- 未完成：P2b 样式变量单源、P2c 素材重复/字体图标、P3 视觉回归、P4 发布与签名；本批次不把 P2a 写成治理全部完成
+
+## Unreleased - 2026-12-02 (治理 P0：项目身份与注册表)
+
+- 新增 `governance/00-START-HERE.md`：标准 21 章 → 现有文档/注册表映射；不复制 21 份文档
+- 新增 `registry/`：项目 `PRJ-PROTOLINK-001`、16 模块、16 页面、16 数据契约、13 组件、1 个单 Agent
+- 新增 `manifests/`：172 项素材（145 张截图）全部 SHA256；16/16 页面设计与代码映射
+- 新增 `scripts/build_governance_registry.py` 与 `scripts/governance_check.py`；检查结果 32 PASS / 1 WARN / 0 FAIL（WARN：素材许可未登记）
+- CI 增加治理完整性检查步骤
+- 未改业务代码、UI、原型或颜色；未删除/重命名现有文件；未伪造素材许可、真机、签名或像素通过
+
+## Unreleased - 2026-12-02 (治理 P1：契约版本、任务与变更注册)
+
+- 16 份页面契约增加 `contract_id` / `version` / `producer` / `consumer` / `compatibility`；保留 `contract_version: 1` 兼容现有读取
+- `design/p8/contracts/build_contracts.py` 与 `_TEMPLATE.yaml` 同步；新增 `scripts/migrate_contract_metadata.py`（幂等迁移）
+- 新增 `registry/task-registry.json`：6 项真实批次（3 完成、3 待开始）；新增 `registry/change-registry.json`：1 项契约元数据变更
+- `governance_check.py` 增加契约元数据、任务注册、变更注册检查；结果 32 PASS / 1 WARN / 0 FAIL
+- 未改页面布局、样式、交互；契约元数据变更已登记为 `CHG-2026-12-02-001`
+
+## Unreleased - 2026-12-02 (治理 P2a：严格覆盖与素材许可)
+
+- 新增 `design/p8/prototype-coverage.json`：15 个产品页 × 20 项的唯一分母；`event_waveform` 作为提案页单独审计
+- 新增 `scripts/prototype_coverage.py`：从 `shots/manifest.json` 重算覆盖，输出 `dist/governance/prototype-coverage.json`
+- 重算结果：产品页 **60/300 = 20.0%**；`event_waveform` **7/20 = 35.0%**；旧“2–3%”作废
+- `design/p8/set-a/build_manifest.py` 修正状态截图分类：`event_waveform-empty/error/fault` 等从 `component` 改为 `state`，并解析页面/主题/视口
+- 172 项素材按 `pyproject.toml` 的 `Proprietary` 登记为项目自有；新增 `docs/ASSET-LICENSE-POLICY.md`；0 项 `UNSPECIFIED`，第三方 0
+- `registry/task-registry.json` 增至 7 项（4 完成、3 待开始）；`registry/change-registry.json` 增至 2 项（新增 `CHG-2026-12-02-002`，不改 UI）
+- `governance_check.py` 增加 GOV-034/035/073/091/092；结果 **37 PASS / 0 WARN / 0 FAIL**
+- 新增 `tests/test_governance_prototype_coverage.py`（4 项通过）；官方逐文件入口 **546 passed / 89 files**（644.25s）；单次 `pytest -q` **546 passed, 1 skipped, 0 failed**（199.85s）
+- 未改业务代码、UI、布局、样式、交互或颜色
+
 ## Unreleased - 2026-12-01 (P8 状态与布局收口轮)
 
 - 页级状态从 54/96 补齐到 **96/96（100%）**：`PAGE_STATES` 增加 loading/error，新增 `PageStateOverlay`，`DataTools`/`NetworkTools`/`SerialStudio` 接入真实页级状态面
@@ -8,7 +50,7 @@
 - 壳层几何门 **96/96 PASS**：1440 `[192,38,300,32,(906,300)]`、1280 `[192,38,278,32,(768,278)]`、1180 `[192,38,278,32,(668,278)]`
 - 布局对齐：标题栏 44→38、紧凑 Dock 34→32、16 页 P7 页面统一紧凑 Dock、页面/面板边距归零以匹配原型主列 906px
 - 全量回归基线 **542 passed, 1 skipped, 0 failed**
-- 三维真值：原型 100%/10.0；全链路 **91%/9.1**；1:1 生产还原 **61%/6.1**（像素门仍 0/16）
+- 三维真值：原型 100%/10.0；全链路 **91%/9.1**；1:1 生产还原 **61%/6.1**（当时口径；当前值见 `docs/STATUS.md`；像素门仍 0/16）
 
 ## Unreleased - 2026-12-01 (P8 真值统计轮)
 

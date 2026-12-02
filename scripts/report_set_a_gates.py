@@ -194,7 +194,7 @@ def main() -> int:
         "W4 像素门未过，W5 的其余 15 页尚未逐页重建，W6 的 loading/error 业务可达性仍未补齐。",
         "在这种状态下把 0/16 写成 16/16，或用结构门冒充像素门，都是造假。",
     ]
-    md_path = ROOT / "docs" / "SET_A_GATE_REPORT.md"
+    md_path = OUTPUT / "set-a-gates.md"
     md_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     print(json_path)
     print(md_path)

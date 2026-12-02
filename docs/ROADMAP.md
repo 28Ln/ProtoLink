@@ -11,8 +11,9 @@ Last updated: 2026-12-02
 - `docs/PROGRESS.md`
 - `docs/BLUEPRINT.md`
 
-长期工程化规划请看：
-- `docs/LONG_TERM_ENGINEERING_PLAN.md`
+长期工程化与治理后续请看：
+- `docs/GOVERNANCE-IMPLEMENTATION-PLAN.md`
+- `docs/GOVERNANCE-GAP-ANALYSIS.md`
 
 ## Long-term themes
 

@@ -11,7 +11,59 @@ PAGES = {
     "register_monitor", "automation_rules", "script_console",
     "packet_inspector", "event_waveform", "data_tools", "network_tools",
 }
-PAGE_RE = re.compile(r"^(?P<page>[a-z_]+)-(?P<theme>dark|light)-(?P<viewport>1440|1280|1920|1180)\.png$")
+STATES = {
+    "empty", "loading", "waiting", "processing", "error", "fault", "paused", "pressure",
+}
+PAGE_RE = re.compile(
+    r"^(?P<page>[a-z_]+)-(?P<theme>dark|light)-(?P<viewport>1440|1280|1920|1180)\.png$"
+)
+STATE_RE = re.compile(
+    r"^(?P<page>[a-z_]+)-(?P<state>empty|loading|waiting|processing|error|fault|paused|pressure)"
+    r"-(?P<theme>dark|light)-(?P<viewport>1440|1280|1920|1180)\.png$"
+)
+EDGE_RE = re.compile(r"^(?P<name>.+)-(?P<theme>dark|light)-(?P<viewport>1440|1280|1920|1180)\.png$")
+
+
+def classify(path_name: str) -> dict[str, str]:
+    """Classify one screenshot; state shots must not be mislabelled as components."""
+    if path_name == "00-contact-sheet.png":
+        return {"kind": "overview"}
+    if path_name.startswith("set-"):
+        return {"kind": "visual-direction"}
+
+    page_match = PAGE_RE.match(path_name)
+    if page_match and page_match.group("page") in PAGES:
+        return {
+            "kind": "page",
+            "page": page_match.group("page"),
+            "state": "normal",
+            "theme": page_match.group("theme"),
+            "viewport": page_match.group("viewport"),
+        }
+
+    state_match = STATE_RE.match(path_name)
+    if state_match and state_match.group("page") in PAGES:
+        return {
+            "kind": "state",
+            "page": state_match.group("page"),
+            "state": state_match.group("state"),
+            "theme": state_match.group("theme"),
+            "viewport": state_match.group("viewport"),
+        }
+
+    edge_match = EDGE_RE.match(path_name)
+    if edge_match:
+        name = edge_match.group("name")
+        for page in sorted(PAGES, key=len, reverse=True):
+            if name == page or name.startswith(page + "-"):
+                return {
+                    "kind": "edge",
+                    "page": page,
+                    "view": name[len(page) + 1 :] if name.startswith(page + "-") else "root",
+                    "theme": edge_match.group("theme"),
+                    "viewport": edge_match.group("viewport"),
+                }
+    return {"kind": "component"}
 
 
 def main() -> None:
@@ -22,23 +74,14 @@ def main() -> None:
         if path.name.startswith("_"):
             continue
         item = {"file": path.name, "bytes": path.stat().st_size}
-        if path.name == "00-contact-sheet.png":
-            item["kind"] = "overview"
-        elif path.name.startswith("set-"):
-            item["kind"] = "visual-direction"
-        else:
-            match = PAGE_RE.match(path.name)
-            if match and match.group("page") in PAGES:
-                item.update(kind="page", page=match.group("page"),
-                            theme=match.group("theme"), viewport=match.group("viewport"))
-            else:
-                item["kind"] = "component"
+        item.update(classify(path.name))
         items.append(item)
     manifest = {
-        "generated": "2026-12-01",
+        "generated": "2026-12-02",
         "count": len(items),
         "pages": sorted(PAGES),
-        "notes": "16 pages, 6 states, dark/light, 1440/1280 page shots; 1920/1180 and component/edge shots included.",
+        "states": sorted(STATES),
+        "notes": "16 pages; normal 1440/1280/1920/1180 x dark/light; state and edge shots labelled explicitly.",
         "items": items,
     }
     (shots / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding="utf-8")

@@ -1,0 +1,92 @@
+{
+  "schema_version": "protolink-governance-change-registry-v1",
+  "project_id": "PRJ-PROTOLINK-001",
+  "note": "只登记真实设计/契约变更；治理层文档新增不冒充 UI 设计变更。",
+  "changes": [
+    {
+      "change_id": "CHG-2026-12-02-001",
+      "project_id": "PRJ-PROTOLINK-001",
+      "change_type": "data-contract",
+      "ui_page_id": null,
+      "affected_pages": [
+        "UI-PL-001",
+        "UI-PL-002",
+        "UI-PL-003",
+        "UI-PL-004",
+        "UI-PL-005",
+        "UI-PL-006",
+        "UI-PL-007",
+        "UI-PL-008",
+        "UI-PL-009",
+        "UI-PL-010",
+        "UI-PL-011",
+        "UI-PL-012",
+        "UI-PL-013",
+        "UI-PL-014",
+        "UI-PL-015",
+        "UI-PL-016"
+      ],
+      "old_version": "contract_version=1，无身份字段",
+      "new_version": "1.0.0",
+      "changed_components": [],
+      "changed_assets": [
+        "DC-PL-001",
+        "DC-PL-002",
+        "DC-PL-003",
+        "DC-PL-004",
+        "DC-PL-005",
+        "DC-PL-006",
+        "DC-PL-007",
+        "DC-PL-008",
+        "DC-PL-009",
+        "DC-PL-010",
+        "DC-PL-011",
+        "DC-PL-012",
+        "DC-PL-013",
+        "DC-PL-014",
+        "DC-PL-015",
+        "DC-PL-016"
+      ],
+      "changed_tokens": [],
+      "description": "16 份页面契约增加 contract_id、version、producer、consumer、compatibility；不改布局、样式、交互。",
+      "impact_scope": "契约元数据；页面渲染与交互不变",
+      "required_actions": [
+        "重建治理注册表",
+        "运行治理检查",
+        "确认 16 份契约仍可解析"
+      ],
+      "sync_status": "IMPLEMENTED",
+      "implementation_status": "IMPLEMENTED",
+      "created_at": "2026-12-02",
+      "updated_at": "2026-12-02"
+    },
+    {
+      "change_id": "CHG-2026-12-02-002",
+      "project_id": "PRJ-PROTOLINK-001",
+      "change_type": "governance-metric",
+      "ui_page_id": null,
+      "affected_pages": [],
+      "old_version": "严格覆盖未重算；172 项素材许可 UNSPECIFIED",
+      "new_version": "严格覆盖 60/300 + event_waveform 7/20；172 项素材许可 Proprietary",
+      "changed_components": [],
+      "changed_assets": [
+        "design/p8/prototype-coverage.json",
+        "design/p8/set-a/shots/manifest.json",
+        "manifests/asset-manifest.json"
+      ],
+      "changed_tokens": [],
+      "description": "新增机器可读 20 项分母与覆盖报告；修正截图中状态图的分类；按 pyproject 的 Proprietary 声明登记仓库自有素材许可。",
+      "impact_scope": "覆盖计量与素材元数据；不改布局、样式、交互、运行时颜色。",
+      "required_actions": [
+        "重建治理注册表",
+        "运行严格覆盖审计",
+        "运行治理检查",
+        "同步 STATUS/PROGRESS 与差距分析"
+      ],
+      "sync_status": "IMPLEMENTED",
+      "implementation_status": "IMPLEMENTED",
+      "created_at": "2026-12-02",
+      "updated_at": "2026-12-02"
+    }
+  ]
+}

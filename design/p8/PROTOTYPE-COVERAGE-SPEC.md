@@ -5,10 +5,10 @@
 
 ## 0. 先给结论
 
-- Set A 已推进到 v2：**16 页**（15 个产品模块 + 事件波形提案）、6 状态、四尺寸、完整弹框/抽屉/侧边栏、236 布局 + 119 交互审计全过。这不等于 20/20，也不等于像素 1:1。
+- Set A 已推进到 v2：**16 页**（15 个产品模块 + 事件波形提案）、6 状态端点、四尺寸、完整弹框/抽屉/侧边栏、236 布局 + 119 交互审计全过。这不等于 20/20，也不等于像素 1:1。
 - 严格分母仍按 **15 个产品页 × 20 项 = 300 项**；`event_waveform` 是第 16 个共享能力提案，单独审计，不混入产品页分母。
-- 当前等级：15 页至少 **L2+**（normal + 6 状态 + 浮层 + 双主题/双尺寸）；**L3/L4 仍为 0**，因为 `processing`、`paused`、`pressure` 与 20/20 证据尚未齐，几何门也未开始。
-- 浮层已覆盖配置/导出/确认/会话详情/扩展管理/安装扩展/快捷键/设置提案/命令面板；50k 行、1920/1180 已有截图与断言，但仍只是边界覆盖，不是 L3 全量。
+- 2026-12-02 按截图清单重算：15 个产品页 **60/300 = 20.0%**；`event_waveform` **7/20 = 35.0%**。每页目前只有 normal 1440/1280 × 暗/亮的 4 项，8 个状态维度仍未逐页设计。**L3/L4 仍为 0。**
+- 浮层已覆盖配置/导出/确认/会话详情/扩展管理/安装扩展/快捷键/设置提案/命令面板；这些是独立分母，不抵 20 项里的状态缺口。
 - "设置"不是原型缺，是**产品就没有设置界面**：只有 `core/settings.py` 的文件/CLI，没有 `SettingsDialog`。这类要记产品 gap，不能算进原型分母。
 
 ## 1. 分母从代码里来，不靠感觉
@@ -58,17 +58,39 @@
 4. **不存在 ≠ 已覆盖**。功能本身没有（如设置），记产品 gap，不进原型分母。
 5. **内容必须真实**：字段、状态词、错误码取自 `catalog.py`/service，不接受 lorem ipsum。
 
-## 3. 当前实测
+## 3. 当前实测（2026-12-02 重算）
 
-| 页面 | 等级 | 已有 | 缺口 |
-|---|---|---|---|
-| serial_studio | **L2** | normal 1440/1280 暗亮、paused、pressure、配置/序列/文件 3 个浮层 | 空/加载/等待/错误/故障整窗；下拉展开；Tab；1280 亮设计稿；1920 |
-| dashboard | L0 | A 族母版样例 | 本页 20 项全缺 |
-| tcp_client / tcp_server / udp_lab / mqtt_client / mqtt_server | L0 | B 族母版样例 | 本页 20 项全缺 |
-| modbus_rtu_lab / modbus_tcp_lab / register_monitor | L0 | C 族母版样例 | 本页 20 项全缺 |
-| automation_rules / script_console / packet_inspector / data_tools / network_tools | L0 | D 族母版样例 | 本页 20 项全缺；自动化 3 个 Tab 未设计 |
+> 口径：以 `design/p8/set-a/shots/manifest.json` 为唯一截图索引，按本文件第 1 节的 20 项展开；截图必须登记在清单且文件存在。机器可读分母在 `design/p8/prototype-coverage.json`，逐页结果在 `dist/governance/prototype-coverage.json`。
 
-折算：串口 6/20（normal×4、paused、pressure）+ 3 个浮层；其余 0/20。全量约 **6–9 / 300 ≈ 2–3%**。
+| 范围 | 已覆盖 | 分母 | 覆盖率 | 说明 |
+|---|---:|---:|---:|---|
+| 15 个产品页 | **60** | **300** | **20.0%** | 每页 4 项：normal 1440/1280 × 暗/亮 |
+| `event_waveform`（提案页，独立分母） | **7** | **20** | **35.0%** | 4 normal + empty/error/fault 暗色 1440 |
+
+逐页结果：
+
+| 页面 | 覆盖 | 缺口 |
+|---|---:|---|
+| dashboard | 4/20 | empty/loading/waiting/processing/error/fault/paused/pressure 双主题整窗 |
+| serial_studio | 4/20 | 同上；浮层证据另计 |
+| tcp_client | 4/20 | 同上 |
+| tcp_server | 4/20 | 同上 |
+| udp_lab | 4/20 | 同上 |
+| mqtt_client | 4/20 | 同上 |
+| mqtt_server | 4/20 | 同上 |
+| modbus_rtu_lab | 4/20 | 同上 |
+| modbus_tcp_lab | 4/20 | 同上 |
+| register_monitor | 4/20 | 同上 |
+| automation_rules | 4/20 | 同上；3 个页内 Tab 的展开态另计 |
+| script_console | 4/20 | 同上 |
+| packet_inspector | 4/20 | 同上；50k 行边界图另计 |
+| data_tools | 4/20 | 同上 |
+| network_tools | 4/20 | 同上 |
+| `event_waveform`（不计入 300） | 7/20 | 5 个状态 × 暗/亮、3 个已有状态缺亮色 |
+
+- 旧表的“2–3%”作废：那是按串口单页手工折算，不是全量重算。
+- 4 张 normal 截图只证明主态有证据，不把页面升级为 L3/L4；等级仍按 20 项全量判定。
+- 1180/1920、50k 行、弹框、抽屉、命令面板等是附加证据，不重复计入 300 分母。
 
 ## 4. 验收怎么算
 
@@ -76,6 +98,7 @@
 - 全量覆盖率 = Σ 单页 / 300；浮层、下拉、Tab、表格单独报，不混入。
 - 等级 = 满足的最低级；L4 另跑几何/颜色/结构三项脚本。
 - 任何一项没有截图 + HTML 路由 + SHA256，视为未设计。
+- 计数入口只有 `scripts/prototype_coverage.py`：读 `design/p8/prototype-coverage.json` 与 `shots/manifest.json`，输出 `dist/governance/prototype-coverage.json`；不接受手填百分比。
 
 ## 5. 对 P8 的约束
 
@@ -87,4 +110,4 @@
 
 ## 6. 一句话
 
-**"页面能打开"不是完成，"20 项状态 + 全部浮层 + 双档双主题 + 验收阈值"才是完成。** 现在 14 页连 L1 都没有，串口也只到 L2。
+**"页面能打开"不是完成，"20 项状态 + 全部浮层 + 双档双主题 + 验收阈值"才是完成。** 现在 15 个产品页是 60/300，`event_waveform` 是 7/20；L3/L4 仍是 0。

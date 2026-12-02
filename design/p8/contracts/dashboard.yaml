@@ -1,5 +1,10 @@
 # 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
 page: dashboard
+contract_id: DC-PL-001
+version: 1.0.0
+producer: design/p8/set-a
+consumer: src/protolink/ui/main_window.py
+compatibility: backward-compatible
 name: 工作台总览
 family: A
 contract_version: 1

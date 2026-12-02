@@ -1,5 +1,10 @@
 # 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
 page: modbus_rtu_lab
+contract_id: DC-PL-008
+version: 1.0.0
+producer: design/p8/set-a
+consumer: src/protolink/ui/modbus_rtu_panel.py
+compatibility: backward-compatible
 name: Modbus RTU 调试台
 family: C
 contract_version: 1

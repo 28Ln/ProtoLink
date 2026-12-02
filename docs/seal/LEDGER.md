@@ -1,8 +1,8 @@
 # ProtoLink 模块台账与证据索引 · Ledger
 
-> **单一模块台账入口。** 16 模块清单、八维评分归口、全链路台账、技术债摘要、证据索引都在本文件。
-> 数字口径引用 `docs/STATUS.md`；详细评分见 `docs/audit/seal/SCORECARD.md`；技术债全文见 `docs/BLUEPRINT.md` §5。
-> 最后更新：2026-12-02（仓库收口轮：canonical Set A、生产主题接入、门禁重跑）
+> **单一模块台账入口。** 16 模块清单、全链路台账、技术债摘要、证据索引都在本文件。
+> 数字口径引用 `docs/STATUS.md`；历史八维评分卡与阶段二审计已归档，不再作为当前评分入口。技术债全文见 `docs/BLUEPRINT.md` §5。
+> 最后更新：2026-12-02（最终收敛：活动证据与历史归档分列）
 
 ## 1. 16 个功能模块（源自 `src/protolink/catalog.py`）
 
@@ -27,15 +27,16 @@
 
 > 全部 16 页已注册为独立页面；`packet_inspector` 由 `PacketInspectorPanel` 承载，`event_waveform` 由 `EventWaveformPanel` 承载，均不再回落 dashboard。
 
-## 2. 八维评分总览
+## 2. 评分与台账边界
 
-八维：功能完整 · 可用性与交互 · 稳定性与异常 · 性能与规模 · 设计还原 · 测试充分性 · 文档与可维护 · 交付与安装。
-评分细则、每分证据、gap 指向见 `docs/audit/seal/SCORECARD.md` 与 `docs/audit/seal/scorecard.csv`（2026-11-30 历史快照，不作为当前进度真值）。
+历史八维评分卡、阶段二审计、交叉矩阵已归档到 `dist/archive/convergence-2026-12-02/docs/audit/`；本文件不再维护第二套评分总分。
 
-| 阶段 | 状态 |
+| 项 | 当前入口 |
 |---|---|
-| 阶段一（封板） | 模块结构与测试/证据索引在此登记 |
-| 阶段二（审计） | 每模块八维评分回填到 `docs/audit/seal/SCORECARD.md`（历史快照） |
+| 状态与三维进度 | `docs/STATUS.md` §2 |
+| 方向百分比与 16 模块 | `docs/PROGRESS.md` |
+| 模块/页面/组件/素材身份 | `registry/*.json`、`manifests/*.json` |
+| 历史评分快照 | `dist/archive/convergence-2026-12-02/docs/audit/seal/SCORECARD.md`（只读） |
 
 ## 3. 技术债（摘要，全文见 BLUEPRINT §5）
 
@@ -49,7 +50,7 @@
 
 | 证据 | 路径 | 说明 |
 |---|---|---|
-| 全量回归 | `tests/`（88 个测试文件） | **542 passed, 1 skipped, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
+| 全量回归 | `tests/`（89 个测试文件） | **546 passed, 1 skipped, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
 | UI 页面单测 | `tests/test_ui_*.py` | 16 页 + 原语 + 状态 + 页内 Tab/导入导出 |
 | 工作流验收 | `tests/test_modbus_*_workflow_acceptance.py` | RTU/TCP 端到端 |
 | 传输回环 | `tests/test_*_transport.py`、`test_*_service.py` | serial/tcp/udp/mqtt |
@@ -72,21 +73,20 @@
 | 状态 | `docs/STATUS.md` |
 | 蓝图 | `docs/BLUEPRINT.md` |
 | 台账 | `docs/seal/LEDGER.md`（本文件） |
-| 目标/WBS | `docs/seal/GOAL.md` |
-| 清理台账 | `docs/seal/cleanup-ledger.md` |
+| 任务与计划 | `docs/GOVERNANCE-IMPLEMENTATION-PLAN.md`、`registry/task-registry.json` |
+| 清理与归档 | `docs/CLEANUP-LEDGER.md` |
 | 模拟台账 | `docs/simulation-ledger.md` |
 
-### 4.4 阶段二证据（已生成）
+### 4.4 历史阶段证据（只读归档）
 
-| 证据 | 路径 |
+| 证据 | 位置 |
 |---|---|
-| 交叉矩阵 | `docs/audit/seal/CROSS-TEST-MATRIX.md` |
-| 取证清单 | `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/forensic/manifest.json` + `EVIDENCE.md` |
-| 取证校验脚本 | `dist/archive/pre-hygiene-2026-12-02/scripts/audit_forensic.py` |
-| 评分卡 | `docs/audit/seal/SCORECARD.md` + `scorecard.csv` |
-| RSI 轮次 | `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/rsi/round-*.md` |
-| 审计报告 | `docs/audit/seal/AUDIT-REPORT.md` |
-| 演示 | `docs/DEMO-SCRIPT.md` + `dist/archive/pre-hygiene-2026-12-02/audit-seal-evidence/demo/` |
+| 阶段二审计/评分卡/交叉矩阵 | `dist/archive/convergence-2026-12-02/docs/audit/seal/` |
+| GUI 审计 | `dist/archive/convergence-2026-12-02/docs/audit/GUI-AUDIT.md` |
+| 封板目标、续跑、决策、阶段报告 | `dist/archive/convergence-2026-12-02/docs/seal/` |
+| 旧清理台账 | `dist/archive/convergence-2026-12-02/docs/seal/cleanup-ledger.md` |
+
+> 这些文件只用于追溯，不作为当前状态、评分或任务入口；当前只认 `docs/STATUS.md` 与 `docs/VALIDATION.md`。
 
 ### 4.5 P8 原型证据
 
@@ -108,8 +108,8 @@
 | 正常态像素基线 | `design/p8/verify/audit_pixel_diff.py` → `dist/verify/pixel/summary.json` | 96/96 对；0 通过；mean SSIM **0.21158**、MAE **11.933** |
 | 同状态像素基线 | `design/p8/verify/audit_pixel_states.py` → `dist/verify/pixel/state_summary.json` | 96/96 对；0 通过；mean SSIM **0.23853**、MAE **10.884**；原型同状态截图 96/96 |
 | 16 页生产矩阵 | `design/p8/verify/audit_pages.py` → `dist/verify/pages/` | 96 组 PNG+JSON（16 页×2 主题×3 尺寸）；0 失败、0 页面级横向溢出 |
-| 生产主题生成器 | `src/protolink/ui/theme_qt.py` → `src/protolink/resources/theme_{dark,light}.qss` | 两套 QSS 由 Set A token 生成；生产不再加载旧色板 |
-| 覆盖对齐 | `design/p8/ALIGNMENT-PROTOCOL.md`、`contracts/_TEMPLATE.yaml` | 16×20 分母、四道门；L3/L4 与像素门未完成 |
+| 生产主题生成器 | `src/protolink/ui/theme_qt.py` → `src/protolink/resources/theme_{dark,light}.qss` | 两套 QSS 由 `theme_qt.py` 的 Palette 生成；12 个映射字段与 `tokens.json` 一致，尚未单源 |
+| 覆盖对齐 | `design/p8/ALIGNMENT-PROTOCOL.md`、`design/p8/prototype-coverage.json` | 16×20 分母；产品页 60/300，`event_waveform` 7/20；L3/L4 与像素门未完成 |
 
 ## 5. 全链路台账（产品闭环口径）
 
@@ -135,6 +135,7 @@
 
 ### 5.2 真值边界
 
-- 原型完整度 **100% / 10.0**：145 截图、236 布局、119 交互、16 页、6 状态、完整浮层/动画/异常，作为设计交付物成立。
+- 原型结构交付 **100% / 10.0**：145 截图、236 布局、119 交互、16 页、6 状态、完整浮层/动画/异常，作为设计交付物成立；严格 20 项覆盖只有 **60/300（20%）**。
 - 全链路功能 **91% / 9.1**：14/14 真跑链路 PASS；页级状态 96/96；真机/规模未验，证据闭环/设置治理仍是主缺口。
-- 1:1 生产还原 **25% / 2.5**：W0/W1/W3 门禁通过；结构 1:1、96/96 状态、96/96 几何门成立；W2/W4/W5/W6/W7 未完成，逐页像素门 **0/16 通过**，不得写成像素 1:1。
+- 1:1 生产还原 **25% / 2.5**：W0/W1/W3 门禁通过；结构交付、96/96 状态、96/96 几何门成立；W2/W4/W5/W6/W7 未完成，逐页像素门 **0/16 通过**，不得写成像素 1:1。
+- 治理基线：P0/P1/P2a 已完成，37 项检查 0 FAIL；P2b 样式变量单源、P2c 素材重复/字体图标、P3 视觉回归、P4 发布与签名未开始。

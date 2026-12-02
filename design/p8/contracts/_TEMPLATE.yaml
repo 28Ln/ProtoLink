@@ -2,6 +2,11 @@
 # 规则：任何字段为空 -> 该页不得开工；states/overlays 按当前代码实际存在项填，不存在的记 product_gap。
 
 page: <page_key>
+contract_id: DC-PL-<NNN>
+version: 1.0.0
+producer: design/p8/set-a
+consumer: <src/protolink/ui/<panel>.py>
+compatibility: backward-compatible
 name: <中文名>
 family: <A|B|C|D|serial>
 contract_version: 1

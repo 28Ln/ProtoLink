@@ -6,8 +6,8 @@ Last updated: 2026-12-02
 
 ## 当前验证基线
 
-- `uv run python scripts/run_full_test_suite.py` -> 542 passed
-- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 542` -> passed
+- `uv run python scripts/run_full_test_suite.py` -> 546 passed
+- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 546` -> passed
 - `uv run python scripts/run_targeted_regressions.py --suite all` -> passed
 - `uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest` -> passed
 - `uv run protolink --audit-plugin-manifests` -> passed
@@ -22,7 +22,7 @@ Last updated: 2026-12-02
 - `uv build` -> passed
 - `uv run protolink --headless-summary` -> passed
 - `uv run protolink --smoke-check` -> `smoke-check-ok`
-- 当前 full-suite 快照：`542 passed, 1 skipped, 0 failed`（185.73s）
+- 当前 full-suite 快照：`546 passed, 1 skipped, 0 failed`（570.35s）
 - P8 生产页矩阵：`96` 组，`failures=[]`、`warnings=[]`、`0 页面级横向溢出`
 - P8 页级状态矩阵：`96` 组（16 页 × 6 状态），`failures=[]`
 - P8 壳层几何门：`96/96 PASS`（1440 `[200,38,300,32,(898,300)]`；1280 `[182,38,278,32,(778,278)]`；1180 `[176,38,238,32,(724,238)]`）
@@ -37,7 +37,7 @@ Last updated: 2026-12-02
 ```powershell
 uv sync --python 3.11 --extra dev
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 542
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 546
 uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest
 uv run protolink --audit-plugin-manifests
 uv run protolink --list-extension-descriptors
@@ -86,7 +86,7 @@ uv build
 - `audit-plugin-manifests` 会静态审计 `workspace/plugins/*/manifest.json`；任何 invalid manifest 都会进入 `--release-preflight` 阻断。
 - `list-extension-descriptors` 只列出通过静态校验的扩展描述清单；`plan-extension-loading`、`load-enabled-extensions` 与 `release-preflight` 共同解释可装载状态、显式 Class A runtime execution 与正式交付门禁。
 - `audit_gui_layout.py` 当前在目标分辨率下返回 `highest_severity=clean`，dashboard 与报文分析台的已知布局压缩警告已收敛。
-- 2.0 收尾文档应与本文件保持同一真值口径，尤其是 `HANDOFF_2_0` / `PROJECT_FLOW_2_0` / `ISSUE_REGISTER_2_0`。
+- 当前活动文档只认 `docs/INDEX.md` 列出的集合；2.0 过渡文档已归档，不在本文件维护第二套链路说明。
 
 ## Native installer cutover evaluation
 

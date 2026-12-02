@@ -57,6 +57,46 @@ FAMILY = {
     "network_tools": "D",
 }
 
+PAGE_ORDER = [
+    "dashboard",
+    "serial_studio",
+    "tcp_client",
+    "tcp_server",
+    "udp_lab",
+    "mqtt_client",
+    "mqtt_server",
+    "modbus_rtu_lab",
+    "modbus_tcp_lab",
+    "register_monitor",
+    "automation_rules",
+    "script_console",
+    "packet_inspector",
+    "event_waveform",
+    "data_tools",
+    "network_tools",
+]
+
+CONTRACT_ID = {key: f"DC-PL-{index:03d}" for index, key in enumerate(PAGE_ORDER, 1)}
+
+CONSUMER = {
+    "dashboard": "src/protolink/ui/main_window.py",
+    "serial_studio": "src/protolink/ui/serial_panel.py",
+    "tcp_client": "src/protolink/ui/tcp_client_panel.py",
+    "tcp_server": "src/protolink/ui/tcp_server_panel.py",
+    "udp_lab": "src/protolink/ui/udp_panel.py",
+    "mqtt_client": "src/protolink/ui/mqtt_client_panel.py",
+    "mqtt_server": "src/protolink/ui/mqtt_server_panel.py",
+    "modbus_rtu_lab": "src/protolink/ui/modbus_rtu_panel.py",
+    "modbus_tcp_lab": "src/protolink/ui/modbus_tcp_panel.py",
+    "register_monitor": "src/protolink/ui/register_monitor_panel.py",
+    "automation_rules": "src/protolink/ui/automation_rules_panel.py",
+    "script_console": "src/protolink/ui/script_console_panel.py",
+    "packet_inspector": "src/protolink/ui/packet_inspector_panel.py",
+    "event_waveform": "src/protolink/ui/event_waveform_panel.py",
+    "data_tools": "src/protolink/ui/data_tools_panel.py",
+    "network_tools": "src/protolink/ui/network_tools_panel.py",
+}
+
 # What the task book asks for that the code genuinely does not have yet.
 PRODUCT_GAPS = {
     "event_waveform": [
@@ -154,6 +194,11 @@ def _yaml_block(record: dict) -> str:
     lines = [
         "# 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。",
         f"page: {record['page']}",
+        f"contract_id: {record['contract_id']}",
+        "version: 1.0.0",
+        "producer: design/p8/set-a",
+        f"consumer: {record['consumer']}",
+        "compatibility: backward-compatible",
         f"name: {record['name']}",
         f"family: {record['family']}",
         "contract_version: 1",
@@ -239,6 +284,8 @@ def main() -> int:
             gaps.append("缺少页级状态：" + "、".join(missing_states))
         record = {
             "page": key,
+            "contract_id": CONTRACT_ID[key],
+            "consumer": CONSUMER[key],
             "name": module.name,
             "family": FAMILY.get(key, "D"),
             "source_commit": sha,

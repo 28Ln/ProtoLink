@@ -1,7 +1,8 @@
 # Set A reference asset pack
 
-Extracted from `design/p8/set-a/index.html`. Do not hand-edit; rerun
-`scripts/extract_set_a_assets.py` after changing the reference.
+Extracted from `design/p8/set-a/index.html`. Do not hand-edit; the canonical
+source remains `design/p8/set-a/index.html`. The historical extractor is archived
+under `dist/archive/convergence-2026-12-02/scripts/` and is not part of the active toolchain.
 
 ## What is here
 
@@ -31,5 +32,6 @@ must use the same font stack or an approved open-source substitute.
 
 ## Reference screenshots
 
-The 148-shot reference set remains at `design/p8/set-a/shots/` and is listed in
-`docs/audit` evidence. This pack does not duplicate the 18.5 MB screenshot set.
+The 145-shot canonical set remains at `design/p8/set-a/shots/` and is indexed by
+`design/p8/set-a/shots/manifest.json`. Current status is in `docs/STATUS.md`. This pack
+does not duplicate the screenshot set.

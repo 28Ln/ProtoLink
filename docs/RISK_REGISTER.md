@@ -1,6 +1,6 @@
 # ProtoLink Risk Register
 
-Last updated: 2026-04-15
+Last updated: 2026-12-02
 
 ## 风险清单
 
@@ -53,3 +53,13 @@ Last updated: 2026-04-15
 - Evidence: 当前已进入 Class A 显式受控装载阶段，并已纳入 release-preflight / failure evidence；但 Class B / Class C runtime activation、自动激活、生命周期治理与 SDK 化仍未完成
 - Next action: 在 `PL-015` 中推进 runtime governance、Class B review workflow、lifecycle model 与扩展生命周期治理
 - Residual risk: Medium
+
+### R-006 历史文档回潮形成第二真值
+- Level: High
+- Category: Governance
+- Trigger: 旧审计、阶段快照、2.0 过渡文档被重新当作当前入口
+- Impact: 主线、原型分母、1:1 数字再次分叉，对外口径不可复核
+- Current control: `docs/INDEX.md` 只保留活动文档；历史文档归档到 `dist/archive/convergence-2026-12-02/`；治理检查 37 项 PASS
+- Evidence: 2026-12-02 收敛批次；`docs/STATUS.md` 为唯一状态入口，`governance/00-START-HERE.md` 为唯一治理入口
+- Next action: 新文档必须先登记到 `docs/INDEX.md`；不得复制 `STATUS` 的进度数字
+- Residual risk: Low

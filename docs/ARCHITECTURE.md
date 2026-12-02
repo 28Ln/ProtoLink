@@ -1,10 +1,10 @@
 # ProtoLink Architecture
 
-Last updated: 2026-04-14
+Last updated: 2026-12-02
 
 ## 1. 技术基线
 
-- Language: Python 3.11
+- Language: Python 3.11-3.13
 - UI: PySide6
 - Packaging: `uv` + `pyproject.toml`
 - Testing: pytest

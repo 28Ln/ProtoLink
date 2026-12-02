@@ -1,8 +1,8 @@
 # 仓库收口与清理台账
 
-> 日期：2026-12-02
-> 基线：`1db1554 P8 Set A baseline`；本地标签 `pre-hygiene-2026-12-02`
-> 原则：工作树只保留唯一 canonical；历史版本可追溯，但不再作为入口。
+> 日期：2026-12-02（最终收敛）
+> 基线：`main` 与 `origin/main` 同步；收敛前本地备份见 `dist/archive/convergence-2026-12-02/pre-convergence-tracked.patch`
+> 原则：工作树只保留唯一 canonical 与活动文档；历史版本可追溯，但不再作为入口。
 
 ## 1. 保留的 canonical
 
@@ -11,61 +11,47 @@
 | 交互原型 | `design/p8/set-a/index.html` | 唯一原型入口，16 页 |
 | 设计规范 | `design/p8/SET-A-SPEC.md` | token、布局、状态、页面/Tab、浮层 |
 | 对齐协议 | `design/p8/ALIGNMENT-PROTOCOL.md` | 尺寸真值、验收口径 |
+| 严格覆盖分母 | `design/p8/prototype-coverage.json` | 15 个产品页 × 20 项；`event_waveform` 单独 |
 | 页面契约 | `design/p8/contracts/` | 16 份 YAML + index |
 | 参考截图 | `design/p8/set-a/shots/` | 145 张；`manifest.json` 唯一索引 |
 | 生产资产 | `src/protolink/ui/assets/set-a/` | CSS、tokens、pages、icons、logo、waveform |
-| 生产主题 | `src/protolink/resources/theme_{dark,light}.qss` | 由 `theme_qt.py` 生成 |
+| 生产主题 | `src/protolink/resources/theme_{dark,light}.qss` | 由 `theme_qt.py` 的 Palette 生成；12 个字段与 tokens 对齐 |
 | 门禁输出 | `dist/verify/` | pages/states/pixel/geometry/waveform |
 | 布局证据 | `dist/gui-audit/set-a-final-hygiene3/` | 4 视口 × 16 模块，72/72 clean |
 
-## 2. 移出的历史版本
+## 2. 2026-12-02 最终收敛归档
 
-全部移到 `dist/archive/pre-hygiene-2026-12-02/`：
+全部移到 `dist/archive/convergence-2026-12-02/`，不再进入 `docs/` 活动入口：
 
-| 原路径 | 归档名 | 原因 |
+| 原路径 | 归档位置 | 原因 |
 |---|---|---|
-| `design/a-ultimate` ~ `a-ultimate-v9` | `design__a-ultimate*` | 9 个旧设计世代，与 Set A 冲突 |
-| `design/archive` | `design__archive` | 历史设计归档 |
-| `design/ui-variants` | `design__ui-variants` | 早期变体，不再作为入口 |
-| `design/p8/set-a/set-b.html`、`set-c.html`、`set-d.html` | `design-p8/set-a/` | B/C/D 换肤稿，canonical 只留 Set A |
-| `design/p8/index.html`、`preview-hub.png` 等 | `design-p8/` | 四套总览/旧 P8 入口 |
-| `docs/audit/evidence` | `audit-gui-evidence/` | 约 317MB、501 文件的旧证据 |
-| 根 `audit/` 证据目录 | `audit-seal-evidence/` | demo/forensic/matrix/rsi 大文件归档 |
-| 历史状态文档 | `docs/` | CURRENT_STATE / PROJECT_STATUS / HANDOFF 等 |
-| 旧截图/审计脚本 | `scripts/` | capture_p7_*、capture_cross_matrix、audit_forensic 等 |
+| `docs/audit/` | `docs/audit/` | 历史 GUI/阶段二审计与评分卡 |
+| `docs/PROJECT-AUDIT-2026-12-02.md` | `docs/` | 旧盘点快照；当前审计改为 `docs/AUDIT.md` |
+| `docs/seal/GOAL.md`、`RESUME.md`、`SEAL-A-REPORT.md`、`DECISIONS.md`、`cleanup-ledger.md` | `docs/seal/` | 封板期快照与旧清理台账 |
+| `docs/P3-STATE-QA.md`、`docs/P4-TABLE-QA.md` | `docs/` | P3/P4 阶段验收快照 |
+| `docs/SET_A_GATE_REPORT.md` | `docs/` | 542 基线旧门禁报告 |
+| `docs/FEATURES_2_0.md`、`PROJECT_FLOW_2_0.md`、`ISSUE_REGISTER_2_0.md`、`DEPENDENCY_AUDIT_2_0.md` | `docs/` | 2.0 过渡文档 |
+| `docs/LONG_TERM_ENGINEERING_PLAN.md` | `docs/` | 引用已归档任务表，转为历史 |
+| `docs/ProtoLink-项目体检-2026-11-28.xlsx` | `docs/` | 旧体检表 |
+| `scripts/extract_set_a_assets.py`、`render_set_a_component_gallery.py`、`verify_set_a_tokens.py` | `scripts/` | 无引用的一次性脚本；`stress_serial_ui.py` 仍被测试引用，保留 |
 
-## 3. 根目录收口
-
-| 项 | 结果 |
-|---|---|
-| 根 `audit/` | 已删除；5 份报告移到 `docs/audit/seal/` |
-| `docs/audit/` | 只留 `GUI-AUDIT.md`、`_SCHEMA.md`、`sections/`、`seal/` |
-| `design/` | 只留 `p8/` |
-| `dist/verify/` | 当前门禁输出；旧大图在 `dist/verify-archive/` |
-| 根目录 | 不再放临时截图、旧 prompt、旧报告 |
-
-## 4. 路径修复
-
-| 文件 | 修复 |
-|---|---|
-| `design/p8/verify/render_proto_states.py` | `ROOT=parents[3]`，输出到 `dist/verify/proto-states`，不再写进 `design/p8/dist` |
-| `design/p8/verify/audit_pages.py` | 输出 `dist/verify/pages` |
-| `audit_states.py` | 输出 `dist/verify/states` |
-| `audit_pixel_diff.py` / `audit_pixel_states.py` | 输入 `dist/verify`，输出 `dist/verify/pixel` |
-| `audit_geometry.py` | 输入 `dist/verify/pages`，输出 `dist/verify/geometry`；壳层目标改为实际响应式契约 |
-| `audit_waveform.py` | 输出 `dist/verify/waveform` |
-| `scripts/report_set_a_gates.py` | 读 `dist/verify`、`dist/gui-audit/set-a-final-hygiene3`、`dist/pytest-hygiene-final.log` |
-
-## 5. 唯一性规则
+## 3. 唯一性规则
 
 1. 设计只认 `design/p8/set-a`；旧世代只通过 Git 标签和 `dist/archive` 追溯。
 2. 截图只认 `design/p8/set-a/shots/manifest.json` 和 `dist/verify` 当前输出；不再维护第二套数量。
-3. 主题只认 `theme_qt.py` 生成的两份 QSS；不再手改 QSS 色值。
-4. 状态/进度只认 `docs/STATUS.md` 与 `docs/PROGRESS.md`；旧 61% 口径已废弃。
-5. 归档不进 Git 跟踪；需要时从 `dist/archive` 取，不复制回工作树。
+3. 主题只认 `theme_qt.py` 生成的两份 QSS；12 个映射字段与 `tokens.json` 对齐，单源未完成前不得说“改 tokens 就改应用”。
+4. 状态/进度只认 `docs/STATUS.md` 与 `docs/PROGRESS.md`；旧 61%、542、2–3% 口径已废弃。
+5. 文档只认 `docs/INDEX.md` 列出的活动集合；新增文档必须先登记，不得复制 `STATUS` 的进度数字。
+6. 归档不进 Git 跟踪；需要时从 `dist/archive` 或 Git 历史取，不复制回工作树。
 
-## 6. 未完成
+## 4. 分支与提交
 
-- 工作树清理改动尚未提交；按主题分批提交。
+- 分支：只有 `main`，与 `origin/main` 同一提交；无额外分支需要合并。
+- 收敛前未提交改动：已备份为 `dist/archive/convergence-2026-12-02/pre-convergence-tracked.patch`。
+- 收敛批次：按“治理收敛 + 历史清理”一个主题提交，提交后推送 `main`。
+
+## 5. 未完成
+
+- 工作树中的治理增量尚未形成提交；完成验证后统一提交。
 - 145 张原型截图是否继续入 Git，尚未拍板；当前保留。
-- 旧审计报告内的路径引用未逐条重写；报告本身已移到 `docs/audit/seal/`，以文件位置为准。
+- P2b 样式变量单源、P2c 素材重复/字体图标、P3 视觉回归、P4 发布与签名仍未开始；本台账不把它们写成完成。

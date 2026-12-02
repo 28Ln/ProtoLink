@@ -1,0 +1,219 @@
+{
+  "schema_version": "protolink-governance-task-registry-v1",
+  "project_id": "PRJ-PROTOLINK-001",
+  "note": "机器可读任务台账；对外进度仍以 docs/STATUS.md 为唯一入口。",
+  "tasks": [
+    {
+      "task_id": "TASK-2026-12-02-001",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "治理第一阶段：项目身份与注册表",
+      "owner_agent": "AGT-PL-001",
+      "status": "COMPLETED",
+      "scope": [
+        "project identity",
+        "module/page/component/asset registry",
+        "governance checker"
+      ],
+      "inputs": [
+        "src/protolink/catalog.py",
+        "src/protolink/ui/assets/set-a/pages.json",
+        "design/p8/contracts/*.yaml",
+        "design/p8/set-a/shots/manifest.json"
+      ],
+      "outputs": [
+        "governance/00-START-HERE.md",
+        "registry/project-manifest.json",
+        "registry/module-registry.json",
+        "registry/ui-registry.json",
+        "registry/component-registry.json",
+        "registry/agent-registry.json",
+        "manifests/asset-manifest.json",
+        "manifests/design-to-code-map.json",
+        "scripts/build_governance_registry.py",
+        "scripts/governance_check.py"
+      ],
+      "evidence": [
+        "dist/governance/governance-report.json"
+      ],
+      "depends_on": [],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "task_id": "TASK-2026-12-02-002",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P1：16 份页面契约版本化",
+      "owner_agent": "AGT-PL-001",
+      "status": "COMPLETED",
+      "scope": [
+        "contract_id/version/producer/consumer/compatibility",
+        "keep existing contract parsing",
+        "update contract generator and template"
+      ],
+      "inputs": [
+        "design/p8/contracts/*.yaml",
+        "registry/ui-registry.json"
+      ],
+      "outputs": [
+        "design/p8/contracts/*.yaml",
+        "design/p8/contracts/build_contracts.py",
+        "design/p8/contracts/_TEMPLATE.yaml",
+        "scripts/migrate_contract_metadata.py"
+      ],
+      "evidence": [
+        "governance_check.py GOV-027",
+        "governance_check.py GOV-028"
+      ],
+      "depends_on": [
+        "TASK-2026-12-02-001"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "task_id": "TASK-2026-12-02-003",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P1：任务与设计变更注册",
+      "owner_agent": "AGT-PL-001",
+      "status": "COMPLETED",
+      "scope": [
+        "task registry",
+        "design change registry",
+        "checker rules for both"
+      ],
+      "inputs": [
+        "AGENTS.md",
+        "registry/agent-registry.json",
+        "registry/ui-registry.json"
+      ],
+      "outputs": [
+        "registry/task-registry.json",
+        "registry/change-registry.json",
+        "scripts/governance_check.py"
+      ],
+      "evidence": [
+        "governance_check.py GOV-061",
+        "governance_check.py GOV-062"
+      ],
+      "depends_on": [
+        "TASK-2026-12-02-001"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "task_id": "TASK-2026-12-02-007",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P2a：严格覆盖重算与素材许可登记",
+      "owner_agent": "AGT-PL-001",
+      "status": "COMPLETED",
+      "scope": [
+        "machine-readable 20-item denominator",
+        "recompute 15 product pages + event_waveform separately",
+        "label state screenshots in manifest",
+        "declare repository-owned asset license"
+      ],
+      "inputs": [
+        "design/p8/PROTOTYPE-COVERAGE-SPEC.md",
+        "design/p8/set-a/shots/manifest.json",
+        "src/protolink/ui/assets/set-a/pages.json",
+        "pyproject.toml"
+      ],
+      "outputs": [
+        "design/p8/prototype-coverage.json",
+        "scripts/prototype_coverage.py",
+        "dist/governance/prototype-coverage.json",
+        "design/p8/set-a/shots/manifest.json",
+        "docs/ASSET-LICENSE-POLICY.md",
+        "manifests/asset-manifest.json"
+      ],
+      "evidence": [
+        "governance_check.py GOV-091",
+        "governance_check.py GOV-092",
+        "governance_check.py GOV-034",
+        "governance_check.py GOV-035",
+        "tests/test_governance_prototype_coverage.py"
+      ],
+      "depends_on": [
+        "TASK-2026-12-02-002",
+        "TASK-2026-12-02-003"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "task_id": "TASK-2026-12-02-004",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P2b：样式变量单源与演示数据统一",
+      "owner_agent": "AGT-PL-001",
+      "status": "PENDING",
+      "scope": [
+        "make runtime palette traceable to design tokens or declare two-source mapping",
+        "align production/prototype demo data"
+      ],
+      "inputs": [
+        "src/protolink/ui/assets/set-a/tokens.json",
+        "src/protolink/ui/theme_qt.py",
+        "src/protolink/ui/assets/set-a/pages.json"
+      ],
+      "outputs": [
+        "token mapping or generation path",
+        "unified demo fixture"
+      ],
+      "evidence": [],
+      "depends_on": [
+        "TASK-2026-12-02-002",
+        "TASK-2026-12-02-003",
+        "TASK-2026-12-02-007"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "task_id": "TASK-2026-12-02-005",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P3：逐页视觉回归与自动化清单",
+      "owner_agent": "AGT-PL-001",
+      "status": "PENDING",
+      "scope": [
+        "unify visual fixtures",
+        "run 16-page visual comparison",
+        "register automation scripts"
+      ],
+      "inputs": [
+        "dist/verify/pixel/summary.json",
+        "design/p8/set-a/shots/"
+      ],
+      "outputs": [
+        "dist/verify/pixel/",
+        "registry/automation-registry.json"
+      ],
+      "evidence": [],
+      "depends_on": [
+        "TASK-2026-12-02-004"
+      ],
+      "updated_at": "2026-12-02"
+    },
+    {
+      "task_id": "TASK-2026-12-02-006",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P4：发布记录、签名与恢复演练",
+      "owner_agent": "AGT-PL-001",
+      "status": "PENDING",
+      "scope": [
+        "release record binding code/design/assets/contracts",
+        "installer and signing path",
+        "archive restore drill"
+      ],
+      "inputs": [
+        "docs/NATIVE_INSTALLER_PLAN.md",
+        "docs/RELEASE_CHECKLIST.md",
+        "dist/archive/pre-hygiene-2026-12-02/"
+      ],
+      "outputs": [
+        "registry/release-registry.json",
+        "restore drill record"
+      ],
+      "evidence": [],
+      "depends_on": [
+        "TASK-2026-12-02-005"
+      ],
+      "updated_at": "2026-12-02"
+    }
+  ]
+}

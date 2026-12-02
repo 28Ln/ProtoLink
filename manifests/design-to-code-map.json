@@ -1,0 +1,685 @@
+{
+  "schema_version": "protolink-governance-design-to-code-map-v1",
+  "project_id": "PRJ-PROTOLINK-001",
+  "design_version": "set-a-v2",
+  "implementation_version": "0.2.5",
+  "design_tokens": {
+    "path": "src/protolink/ui/assets/set-a/tokens.json",
+    "version": "set-a-v2:sha256:e38c97d38619"
+  },
+  "common_tests": [
+    "tests/test_ui_page_tabs.py",
+    "tests/test_ui_page_primitives.py",
+    "tests/test_ui_p7_primitives.py",
+    "tests/test_ui_state_primitives.py",
+    "tests/test_ui_owner_surface_consistency.py"
+  ],
+  "pages": [
+    {
+      "ui_page_id": "UI-PL-001",
+      "page_key": "dashboard",
+      "route": "module:dashboard",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-001",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/dashboard.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/main_window.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/dashboard-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/dashboard-dark-1180.png",
+          "design/p8/set-a/shots/dashboard-dark-1280.png",
+          "design/p8/set-a/shots/dashboard-dark-1440.png",
+          "design/p8/set-a/shots/dashboard-dark-1920.png",
+          "design/p8/set-a/shots/dashboard-light-1180.png",
+          "design/p8/set-a/shots/dashboard-light-1280.png",
+          "design/p8/set-a/shots/dashboard-light-1440.png",
+          "design/p8/set-a/shots/dashboard-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/main_window.py",
+        "panel_class": "ProtoLinkMainWindow._build_dashboard_panel",
+        "tests": [
+          "tests/test_ui_main_window.py",
+          "tests/test_catalog.py",
+          "tests/test_product_copy.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-002",
+      "page_key": "serial_studio",
+      "route": "module:serial_studio",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-002",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/serial_studio.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/serial_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/serial_studio-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/serial_studio-dark-1180.png",
+          "design/p8/set-a/shots/serial_studio-dark-1280.png",
+          "design/p8/set-a/shots/serial_studio-dark-1440.png",
+          "design/p8/set-a/shots/serial_studio-dark-1920.png",
+          "design/p8/set-a/shots/serial_studio-light-1180.png",
+          "design/p8/set-a/shots/serial_studio-light-1280.png",
+          "design/p8/set-a/shots/serial_studio-light-1440.png",
+          "design/p8/set-a/shots/serial_studio-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/serial_panel.py",
+        "panel_class": "SerialStudioPanel",
+        "tests": [
+          "tests/test_ui_serial_panel.py",
+          "tests/test_ui_serial_context.py",
+          "tests/test_serial_service.py",
+          "tests/test_serial_transport.py",
+          "tests/test_serial_profiles.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-003",
+      "page_key": "tcp_client",
+      "route": "module:tcp_client",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-003",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/tcp_client.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/tcp_client_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/tcp_client-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/tcp_client-dark-1180.png",
+          "design/p8/set-a/shots/tcp_client-dark-1280.png",
+          "design/p8/set-a/shots/tcp_client-dark-1440.png",
+          "design/p8/set-a/shots/tcp_client-dark-1920.png",
+          "design/p8/set-a/shots/tcp_client-light-1180.png",
+          "design/p8/set-a/shots/tcp_client-light-1280.png",
+          "design/p8/set-a/shots/tcp_client-light-1440.png",
+          "design/p8/set-a/shots/tcp_client-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/tcp_client_panel.py",
+        "panel_class": "TcpClientPanel",
+        "tests": [
+          "tests/test_ui_tcp_client_panel.py",
+          "tests/test_tcp_client_service.py",
+          "tests/test_tcp_client_transport.py",
+          "tests/test_tcp_client_profiles.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-004",
+      "page_key": "tcp_server",
+      "route": "module:tcp_server",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-004",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/tcp_server.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/tcp_server_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/tcp_server-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/tcp_server-dark-1180.png",
+          "design/p8/set-a/shots/tcp_server-dark-1280.png",
+          "design/p8/set-a/shots/tcp_server-dark-1440.png",
+          "design/p8/set-a/shots/tcp_server-dark-1920.png",
+          "design/p8/set-a/shots/tcp_server-light-1180.png",
+          "design/p8/set-a/shots/tcp_server-light-1280.png",
+          "design/p8/set-a/shots/tcp_server-light-1440.png",
+          "design/p8/set-a/shots/tcp_server-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/tcp_server_panel.py",
+        "panel_class": "TcpServerPanel",
+        "tests": [
+          "tests/test_ui_tcp_server_panel.py",
+          "tests/test_tcp_server_service.py",
+          "tests/test_tcp_server_transport.py",
+          "tests/test_tcp_server_profiles.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-005",
+      "page_key": "udp_lab",
+      "route": "module:udp_lab",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-005",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/udp_lab.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/udp_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/udp_lab-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/udp_lab-dark-1180.png",
+          "design/p8/set-a/shots/udp_lab-dark-1280.png",
+          "design/p8/set-a/shots/udp_lab-dark-1440.png",
+          "design/p8/set-a/shots/udp_lab-dark-1920.png",
+          "design/p8/set-a/shots/udp_lab-light-1180.png",
+          "design/p8/set-a/shots/udp_lab-light-1280.png",
+          "design/p8/set-a/shots/udp_lab-light-1440.png",
+          "design/p8/set-a/shots/udp_lab-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/udp_panel.py",
+        "panel_class": "UdpPanel",
+        "tests": [
+          "tests/test_ui_udp_panel.py",
+          "tests/test_udp_service.py",
+          "tests/test_udp_transport.py",
+          "tests/test_udp_profiles.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-006",
+      "page_key": "mqtt_client",
+      "route": "module:mqtt_client",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-006",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/mqtt_client.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/mqtt_client_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/mqtt_client-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/mqtt_client-dark-1180.png",
+          "design/p8/set-a/shots/mqtt_client-dark-1280.png",
+          "design/p8/set-a/shots/mqtt_client-dark-1440.png",
+          "design/p8/set-a/shots/mqtt_client-dark-1920.png",
+          "design/p8/set-a/shots/mqtt_client-light-1180.png",
+          "design/p8/set-a/shots/mqtt_client-light-1280.png",
+          "design/p8/set-a/shots/mqtt_client-light-1440.png",
+          "design/p8/set-a/shots/mqtt_client-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/mqtt_client_panel.py",
+        "panel_class": "MqttClientPanel",
+        "tests": [
+          "tests/test_ui_mqtt_client_panel.py",
+          "tests/test_mqtt_client_service.py",
+          "tests/test_mqtt_client_transport.py",
+          "tests/test_mqtt_client_profiles.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-007",
+      "page_key": "mqtt_server",
+      "route": "module:mqtt_server",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-007",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/mqtt_server.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/mqtt_server_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/mqtt_server-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/mqtt_server-dark-1180.png",
+          "design/p8/set-a/shots/mqtt_server-dark-1280.png",
+          "design/p8/set-a/shots/mqtt_server-dark-1440.png",
+          "design/p8/set-a/shots/mqtt_server-dark-1920.png",
+          "design/p8/set-a/shots/mqtt_server-light-1180.png",
+          "design/p8/set-a/shots/mqtt_server-light-1280.png",
+          "design/p8/set-a/shots/mqtt_server-light-1440.png",
+          "design/p8/set-a/shots/mqtt_server-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/mqtt_server_panel.py",
+        "panel_class": "MqttServerPanel",
+        "tests": [
+          "tests/test_ui_mqtt_server_panel.py",
+          "tests/test_mqtt_server_service.py",
+          "tests/test_mqtt_server_transport.py",
+          "tests/test_mqtt_server_profiles.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-008",
+      "page_key": "modbus_rtu_lab",
+      "route": "module:modbus_rtu_lab",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-008",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/modbus_rtu_lab.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/modbus_rtu_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/modbus_rtu_lab-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/modbus_rtu_lab-dark-1180.png",
+          "design/p8/set-a/shots/modbus_rtu_lab-dark-1280.png",
+          "design/p8/set-a/shots/modbus_rtu_lab-dark-1440.png",
+          "design/p8/set-a/shots/modbus_rtu_lab-dark-1920.png",
+          "design/p8/set-a/shots/modbus_rtu_lab-light-1180.png",
+          "design/p8/set-a/shots/modbus_rtu_lab-light-1280.png",
+          "design/p8/set-a/shots/modbus_rtu_lab-light-1440.png",
+          "design/p8/set-a/shots/modbus_rtu_lab-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/modbus_rtu_panel.py",
+        "panel_class": "ModbusRtuLabPanel",
+        "tests": [
+          "tests/test_ui_modbus_rtu_panel.py",
+          "tests/test_modbus_rtu_parser.py",
+          "tests/test_modbus_rtu_workflow_acceptance.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-009",
+      "page_key": "modbus_tcp_lab",
+      "route": "module:modbus_tcp_lab",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-009",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/modbus_tcp_lab.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/modbus_tcp_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/modbus_tcp_lab-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/modbus_tcp_lab-dark-1180.png",
+          "design/p8/set-a/shots/modbus_tcp_lab-dark-1280.png",
+          "design/p8/set-a/shots/modbus_tcp_lab-dark-1440.png",
+          "design/p8/set-a/shots/modbus_tcp_lab-dark-1920.png",
+          "design/p8/set-a/shots/modbus_tcp_lab-light-1180.png",
+          "design/p8/set-a/shots/modbus_tcp_lab-light-1280.png",
+          "design/p8/set-a/shots/modbus_tcp_lab-light-1440.png",
+          "design/p8/set-a/shots/modbus_tcp_lab-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/modbus_tcp_panel.py",
+        "panel_class": "ModbusTcpLabPanel",
+        "tests": [
+          "tests/test_ui_modbus_tcp_panel.py",
+          "tests/test_modbus_tcp_parser.py",
+          "tests/test_modbus_tcp_workflow_acceptance.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-010",
+      "page_key": "register_monitor",
+      "route": "module:register_monitor",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-010",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/register_monitor.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/register_monitor_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/register_monitor-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/register_monitor-dark-1180.png",
+          "design/p8/set-a/shots/register_monitor-dark-1280.png",
+          "design/p8/set-a/shots/register_monitor-dark-1440.png",
+          "design/p8/set-a/shots/register_monitor-dark-1920.png",
+          "design/p8/set-a/shots/register_monitor-light-1180.png",
+          "design/p8/set-a/shots/register_monitor-light-1280.png",
+          "design/p8/set-a/shots/register_monitor-light-1440.png",
+          "design/p8/set-a/shots/register_monitor-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/register_monitor_panel.py",
+        "panel_class": "RegisterMonitorPanel",
+        "tests": [
+          "tests/test_ui_register_monitor_panel.py",
+          "tests/test_ui_register_monitor_exchange.py",
+          "tests/test_register_monitor.py",
+          "tests/test_register_monitor_service.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-011",
+      "page_key": "automation_rules",
+      "route": "module:automation_rules",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-011",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/automation_rules.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/automation_rules_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/automation_rules-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/automation_rules-dark-1180.png",
+          "design/p8/set-a/shots/automation_rules-dark-1280.png",
+          "design/p8/set-a/shots/automation_rules-dark-1440.png",
+          "design/p8/set-a/shots/automation_rules-dark-1920.png",
+          "design/p8/set-a/shots/automation_rules-light-1180.png",
+          "design/p8/set-a/shots/automation_rules-light-1280.png",
+          "design/p8/set-a/shots/automation_rules-light-1440.png",
+          "design/p8/set-a/shots/automation_rules-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/automation_rules_panel.py",
+        "panel_class": "AutomationRulesPanel",
+        "tests": [
+          "tests/test_ui_automation_rules_panel.py",
+          "tests/test_rule_engine_service.py",
+          "tests/test_auto_response.py",
+          "tests/test_auto_response_runtime_service.py",
+          "tests/test_automation_rule_profiles.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-012",
+      "page_key": "script_console",
+      "route": "module:script_console",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-012",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/script_console.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/script_console_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/script_console-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/script_console-dark-1180.png",
+          "design/p8/set-a/shots/script_console-dark-1280.png",
+          "design/p8/set-a/shots/script_console-dark-1440.png",
+          "design/p8/set-a/shots/script_console-dark-1920.png",
+          "design/p8/set-a/shots/script_console-light-1180.png",
+          "design/p8/set-a/shots/script_console-light-1280.png",
+          "design/p8/set-a/shots/script_console-light-1440.png",
+          "design/p8/set-a/shots/script_console-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/script_console_panel.py",
+        "panel_class": "ScriptConsolePanel",
+        "tests": [
+          "tests/test_ui_script_console_panel.py",
+          "tests/test_script_console_service.py",
+          "tests/test_script_host_service.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-013",
+      "page_key": "packet_inspector",
+      "route": "module:packet_inspector",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-013",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/packet_inspector.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/packet_inspector_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/packet_inspector-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/packet_inspector-dark-1180.png",
+          "design/p8/set-a/shots/packet_inspector-dark-1280.png",
+          "design/p8/set-a/shots/packet_inspector-dark-1440.png",
+          "design/p8/set-a/shots/packet_inspector-dark-1920.png",
+          "design/p8/set-a/shots/packet_inspector-light-1180.png",
+          "design/p8/set-a/shots/packet_inspector-light-1280.png",
+          "design/p8/set-a/shots/packet_inspector-light-1440.png",
+          "design/p8/set-a/shots/packet_inspector-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/packet_inspector_panel.py",
+        "panel_class": "PacketInspectorPanel",
+        "tests": [
+          "tests/test_ui_packet_console.py",
+          "tests/test_packet_inspector.py",
+          "tests/test_packet_replay.py",
+          "tests/test_packet_replay_service.py",
+          "tests/test_packet_table_model.py",
+          "tests/test_raw_packet_composer.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-014",
+      "page_key": "event_waveform",
+      "route": "module:event_waveform",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-014",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/event_waveform.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/event_waveform_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/event_waveform-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/event_waveform-dark-1180.png",
+          "design/p8/set-a/shots/event_waveform-dark-1280.png",
+          "design/p8/set-a/shots/event_waveform-dark-1440.png",
+          "design/p8/set-a/shots/event_waveform-dark-1920.png",
+          "design/p8/set-a/shots/event_waveform-light-1180.png",
+          "design/p8/set-a/shots/event_waveform-light-1280.png",
+          "design/p8/set-a/shots/event_waveform-light-1440.png",
+          "design/p8/set-a/shots/event_waveform-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/event_waveform_panel.py",
+        "panel_class": "EventWaveformPanel",
+        "tests": [
+          "tests/test_ui_event_waveform_panel.py",
+          "tests/test_event_waveform.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-015",
+      "page_key": "data_tools",
+      "route": "module:data_tools",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-015",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/data_tools.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/data_tools_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/data_tools-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/data_tools-dark-1180.png",
+          "design/p8/set-a/shots/data_tools-dark-1280.png",
+          "design/p8/set-a/shots/data_tools-dark-1440.png",
+          "design/p8/set-a/shots/data_tools-dark-1920.png",
+          "design/p8/set-a/shots/data_tools-light-1180.png",
+          "design/p8/set-a/shots/data_tools-light-1280.png",
+          "design/p8/set-a/shots/data_tools-light-1440.png",
+          "design/p8/set-a/shots/data_tools-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/data_tools_panel.py",
+        "panel_class": "DataToolsPanel",
+        "tests": [
+          "tests/test_ui_data_tools_panel.py",
+          "tests/test_data_tools_service.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    },
+    {
+      "ui_page_id": "UI-PL-016",
+      "page_key": "network_tools",
+      "route": "module:network_tools",
+      "design": {
+        "prototype_source": "design/p8/set-a/index.html",
+        "contract_id": "DC-PL-016",
+        "contract_version": "1.0.0",
+        "contract_file": "design/p8/contracts/network_tools.yaml",
+        "contract_producer": "design/p8/set-a",
+        "contract_consumer": "src/protolink/ui/network_tools_panel.py",
+        "contract_compatibility": "backward-compatible",
+        "screenshot": "design/p8/set-a/shots/network_tools-dark-1440.png",
+        "screenshot_set": [
+          "design/p8/set-a/shots/network_tools-dark-1180.png",
+          "design/p8/set-a/shots/network_tools-dark-1280.png",
+          "design/p8/set-a/shots/network_tools-dark-1440.png",
+          "design/p8/set-a/shots/network_tools-dark-1920.png",
+          "design/p8/set-a/shots/network_tools-light-1180.png",
+          "design/p8/set-a/shots/network_tools-light-1280.png",
+          "design/p8/set-a/shots/network_tools-light-1440.png",
+          "design/p8/set-a/shots/network_tools-light-1920.png"
+        ]
+      },
+      "code": {
+        "panel_file": "src/protolink/ui/network_tools_panel.py",
+        "panel_class": "NetworkToolsPanel",
+        "tests": [
+          "tests/test_ui_network_tools_panel.py",
+          "tests/test_network_tools_service.py"
+        ]
+      },
+      "status": {
+        "implementation": "PARTIAL",
+        "visual": "FAIL",
+        "functional": "PARTIAL",
+        "responsive": "PARTIAL",
+        "acceptance": "PARTIAL"
+      }
+    }
+  ]
+}

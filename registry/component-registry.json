@@ -1,0 +1,189 @@
+{
+  "schema_version": "protolink-governance-component-registry-v1",
+  "project_id": "PRJ-PROTOLINK-001",
+  "design_version": "set-a-v2",
+  "components": [
+    {
+      "component_id": "CMP-PL-001",
+      "name": "应用壳层 Shell",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/main_window.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "窗口、顶栏、内容区、Dock 的组合边界"
+    },
+    {
+      "component_id": "CMP-PL-002",
+      "name": "侧边栏 Sidebar",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/main_window.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "模块导航、分组、折叠为 56px"
+    },
+    {
+      "component_id": "CMP-PL-003",
+      "name": "顶栏 Topbar",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/main_window.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "窗口标题、主题切换、窗口按钮"
+    },
+    {
+      "component_id": "CMP-PL-004",
+      "name": "模块导航 ModuleNav",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/main_window.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "16 模块入口、当前页高亮"
+    },
+    {
+      "component_id": "CMP-PL-005",
+      "name": "页内 Tab PageTabs",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/widgets/p7_primitives.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "每页 3 个真实 Tab"
+    },
+    {
+      "component_id": "CMP-PL-006",
+      "name": "表格 RecordTable",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/widgets/p7_primitives.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "表头、行、虚拟滚动入口"
+    },
+    {
+      "component_id": "CMP-PL-007",
+      "name": "对话框 Dialog",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/serial_panel.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "串口配置等 QDialog 变体"
+    },
+    {
+      "component_id": "CMP-PL-008",
+      "name": "抽屉 Drawer",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/widgets/help_drawer.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "帮助抽屉、表单抽屉"
+    },
+    {
+      "component_id": "CMP-PL-009",
+      "name": "命令面板 CommandPalette",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/command_palette.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "Ctrl+K 命令入口"
+    },
+    {
+      "component_id": "CMP-PL-010",
+      "name": "Toast",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/widgets/toast.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "轻提示、错误提示"
+    },
+    {
+      "component_id": "CMP-PL-011",
+      "name": "状态浮层 PageStateOverlay",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/widgets/p7_primitives.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "空/加载/等待/错误/故障状态面"
+    },
+    {
+      "component_id": "CMP-PL-012",
+      "name": "波形画布 WaveCanvas",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/wave_canvas.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "事件轨、信号波形、游标"
+    },
+    {
+      "component_id": "CMP-PL-013",
+      "name": "证据条 Dock",
+      "design_source": "design/p8/set-a/index.html",
+      "design_version": "set-a-v2",
+      "code_location": "src/protolink/ui/main_window.py",
+      "properties": [],
+      "states": [
+        "default"
+      ],
+      "responsive": "4 viewports",
+      "acceptance_status": "PARTIAL",
+      "notes": "底部证据与状态条"
+    }
+  ]
+}

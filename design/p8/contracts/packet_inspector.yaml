@@ -1,5 +1,10 @@
 # 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
 page: packet_inspector
+contract_id: DC-PL-013
+version: 1.0.0
+producer: design/p8/set-a
+consumer: src/protolink/ui/packet_inspector_panel.py
+compatibility: backward-compatible
 name: 报文分析台
 family: D
 contract_version: 1

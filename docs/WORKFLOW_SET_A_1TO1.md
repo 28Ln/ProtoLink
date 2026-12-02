@@ -17,10 +17,10 @@
 - 参考原型：`design/p8/set-a/index.html`
 - 参考截图：`design/p8/set-a/shots/`，145 张
 - 参考资源包：`src/protolink/ui/assets/set-a/`
-- 审计报告：`docs/audit/GUI-AUDIT.md`（历史审计，当前真值见 `docs/STATUS.md`）
+- 审计报告：历史 GUI 审计已归档；当前真值见 `docs/STATUS.md`，证据入口见 `docs/VALIDATION.md`
 - 当前像素门：0/16 页通过，mean SSIM 0.21158，MAE 11.933
 - 当前布局门：1440/1280/1180/1920 全部 clean（72/72）
-- 当前全量测试：542 passed, 1 skipped
+- 当前全量测试：546 passed, 1 skipped
 - 当前“96/96 状态”：loading / error 两类 0/16 有业务触发路径
 
 ### 0.1 不得再使用的口径
@@ -68,7 +68,7 @@ Set A 没有外链图片、外链字体、独立图标文件：
 - W0-01 建分支 `ui/set-a-alignment`，工作区改动分组提交：
   - 资源抽取脚本与资源包
   - 首屏 P0 临时修复
-  - 审计报告 `docs/audit/` 单独提交或保留为证据分支
+  - 历史审计已归档，不进入主分支；当前证据只写 `dist/verify/` 与 `docs/VALIDATION.md`
 - W0-02 将 `src/protolink/ui/assets/set-a/` 纳入版本控制，确认 `manifest.json` 的源哈希与 16 页/48 Tab/16 图标/145 截图计数。
 - W0-03 修复 `scripts/audit_gui_layout.py`：
   - `main()` 在 `error > 0` 时返回非零；
@@ -324,7 +324,7 @@ Set A 没有外链图片、外链字体、独立图标文件：
 - W2 可与 W3 并行；
 - W4 dashboard 未过 G4，A3 不开 W5；
 - 每个 agent 独立 worktree/分支，按页/组件小提交，A0 合并；
-- 任何 agent 不得修改 `docs/audit/GUI-AUDIT.md` 的结论，只能追加自己的证据。
+- 历史审计文件只读，不再修改；新证据只追加到 `dist/verify/` 或 `docs/VALIDATION.md`。
 
 ## 12. 进度计算公式
 
