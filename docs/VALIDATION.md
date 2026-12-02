@@ -22,7 +22,7 @@ Last updated: 2026-12-02
 - `uv build` -> passed
 - `uv run protolink --headless-summary` -> passed
 - `uv run protolink --smoke-check` -> `smoke-check-ok`
-- 当前 full-suite 快照：`542 passed, 1 skipped, 0 failed`（169.68s）
+- 当前 full-suite 快照：`542 passed, 1 skipped, 0 failed`（185.73s）
 - P8 生产页矩阵：`96` 组，`failures=[]`、`warnings=[]`、`0 页面级横向溢出`
 - P8 页级状态矩阵：`96` 组（16 页 × 6 状态），`failures=[]`
 - P8 壳层几何门：`96/96 PASS`（1440 `[200,38,300,32,(898,300)]`；1280 `[182,38,278,32,(778,278)]`；1180 `[176,38,238,32,(724,238)]`）

@@ -14,7 +14,7 @@
 | 分支 | `main` |
 | 收口前基线 | `1db1554 P8 Set A baseline: assets, gate fixes, dashboard structure`；标签 `pre-hygiene-2026-12-02` |
 | 本轮收口批次 | `cd86051` 清理旧设计/审计 → `288e50c` 生产接入 Set A → `1c15a43` 文档/台账/追踪 |
-| 测试基线 | **542 passed, 1 skipped, 0 failed**（2026-12-02 清理后全量复跑，169.68s；跳过项为环境依赖，不是失败） |
+| 测试基线 | **542 passed, 1 skipped, 0 failed**（2026-12-02 清理后全量复跑，185.73s；跳过项为环境依赖，不是失败） |
 | 测试命令 | `.\.venv\Scripts\python.exe -m pytest -q` |
 | 编译门禁 | `.\.venv\Scripts\python.exe -m compileall -q src` → OK |
 | 布局门禁 | 4 视口 × 16 模块 = **72/72 clean，0 error**（1440/1280/1180/1920） |
@@ -37,7 +37,7 @@
 
 | 门禁 | 结果 | 入口 |
 |---|---|---|
-| 全量测试 | **542 passed, 1 skipped, 0 failed**，169.68s | `dist/pytest-hygiene-final.log` |
+| 全量测试 | **542 passed, 1 skipped, 0 failed**，185.73s | `dist/pytest-hygiene-final.log` |
 | 编译 | `compileall` OK | 本机 `.venv` |
 | 四视口布局 | **72/72 clean**；侧栏 200/182/176/220，右栏 300/278/238/360；导航滚动 0 | `dist/gui-audit/set-a-final-hygiene3/gui-layout-audit.json` |
 | 16 页生产矩阵 | **96/96**，0 失败、0 页面级横向溢出 | `dist/verify/pages/`、`audit_pages.py` |
