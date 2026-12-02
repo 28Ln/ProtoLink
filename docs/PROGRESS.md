@@ -19,7 +19,7 @@
 | Set A token | **100%** | 24/24，0 mismatch | `dist/verify/set-a-tokens.json` |
 | 四视口布局门 | **100%** | 72/72 clean | `dist/gui-audit/set-a-final-hygiene3/` |
 | 全量测试 | **100%** | 542 passed / 543 collected，1 skip | `dist/pytest-hygiene-final.log` |
-| 全链路真跑 | **100%** | 14/14 PASS | `CROSS-TEST-MATRIX.md` |
+| 全链路真跑 | **100%** | 14/14 PASS | `docs/audit/seal/CROSS-TEST-MATRIX.md` |
 | 历史审计口径全链路功能 | **91%** | 官方加权 9.1/10 | `docs/STATUS.md` §2.1 |
 | 正常态像素页通过 | **0%** | 0/16 页 | `dist/verify/pixel/summary.json` |
 | 正常态像素对通过 | **0%** | 0/96 对 | 同上 |
