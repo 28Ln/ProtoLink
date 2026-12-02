@@ -12,10 +12,28 @@ from typing import Final
 
 ASSET_DIR: Final[Path] = Path(__file__).resolve().parent / "assets" / "set-a"
 TOKENS_FILE: Final[Path] = ASSET_DIR / "tokens.json"
+PAGES_FILE: Final[Path] = ASSET_DIR / "pages.json"
+ICONS_FILE: Final[Path] = ASSET_DIR / "icons.json"
+LOGO_FILE: Final[Path] = ASSET_DIR / "logo-pl.svg"
 
 
 def load_tokens() -> dict[str, dict[str, str]]:
     return json.loads(TOKENS_FILE.read_text(encoding="utf-8"))
+
+
+def load_pages() -> list[dict]:
+    return json.loads(PAGES_FILE.read_text(encoding="utf-8"))
+
+
+def load_icons() -> dict[str, str]:
+    return json.loads(ICONS_FILE.read_text(encoding="utf-8"))
+
+
+def asset_path(name: str) -> Path:
+    path = (ASSET_DIR / name).resolve()
+    if ASSET_DIR.resolve() not in path.parents:
+        raise ValueError(f"asset escapes Set A directory: {name}")
+    return path
 
 
 SET_A_TOKENS: Final[dict[str, dict[str, str]]] = load_tokens()

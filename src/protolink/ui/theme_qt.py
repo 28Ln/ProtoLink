@@ -649,7 +649,7 @@ QListWidget#ModuleList {{
     padding: 4px 0;
 }}
 QListWidget#ModuleList::item {{
-    padding: 1px 8px 1px 10px;
+    padding: 2px 4px 2px 6px;
     margin: 0;
     border-radius: 0;
     border: 1px solid transparent;
@@ -1455,7 +1455,7 @@ QLabel#P7PageEyebrow {{
 }}
 QLabel#P7PageTitle {{
     color: {p.text};
-    font-size: 19px;
+    font-size: 21px;
     font-weight: 650;
 }}
 QLabel#P7PageSubtitle {{

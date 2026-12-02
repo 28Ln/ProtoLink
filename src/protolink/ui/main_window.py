@@ -4,7 +4,7 @@ from collections import Counter
 from datetime import datetime, timedelta
 
 from PySide6.QtCore import QEvent, QPoint, QTimer, Qt
-from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QPalette, QShortcut
+from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QPalette, QPixmap, QShortcut
 from PySide6.QtWidgets import (
     QDockWidget,
     QFrame,
@@ -20,6 +20,7 @@ from PySide6.QtWidgets import (
     QSplitter,
     QStackedWidget,
     QStatusBar,
+    QStyle,
     QStyledItemDelegate,
     QStyleOptionViewItem,
     QTabWidget,
@@ -58,6 +59,7 @@ from protolink.presentation import (
 from protolink.ui.automation_rules_panel import AutomationRulesPanel
 from protolink.ui.command_palette import CommandPalette, PaletteCommand
 from protolink.ui.data_tools_panel import DataToolsPanel
+from protolink.ui.design_tokens import asset_path, load_icons, load_pages
 from protolink.ui.event_waveform_panel import EventWaveformPanel
 from protolink.ui.modbus_rtu_panel import ModbusRtuLabPanel
 from protolink.ui.modbus_tcp_panel import ModbusTcpLabPanel
@@ -151,21 +153,25 @@ NAV_ORDER = tuple(
 
 
 class ModuleNavDelegate(QStyledItemDelegate):
-    """Draw group eyebrows without adding non-module rows.
+    """Draw group eyebrows and Set A icon glyphs without extra rows.
 
     The 15 module rows must stay index-compatible with ``self.modules`` so
     existing selection and acceptance tests remain valid. Group headings are
     painted into the first row of each group instead of becoming list items.
+    Icon glyphs come from ``assets/set-a/icons.json`` and are drawn with a
+    symbol-capable font so the original prototype characters do not degrade
+    into tofu boxes in the UI font.
     """
 
     def __init__(self, parent=None) -> None:  # noqa: ANN001
         super().__init__(parent)
         self._group_labels = NAV_FIRST_BY_GROUP
+        self._icons = load_icons()
 
     def sizeHint(self, option: QStyleOptionViewItem, index) -> object:  # noqa: N802
         size = super().sizeHint(option, index)
         if index.data(Qt.ItemDataRole.UserRole) in self._group_labels:
-            size.setHeight(size.height() + 12)
+            size.setHeight(size.height() + 8)
         return size
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index) -> None:  # noqa: N802
@@ -173,7 +179,7 @@ class ModuleNavDelegate(QStyledItemDelegate):
         group_name = self._group_labels.get(module_key)
         if group_name:
             painter.save()
-            header = option.rect.adjusted(11, 2, -8, -(option.rect.height() - 16))
+            header = option.rect.adjusted(11, 1, -8, -(option.rect.height() - 13))
             font = QFont(option.font)
             font.setPixelSize(9)
             font.setBold(True)
@@ -182,8 +188,41 @@ class ModuleNavDelegate(QStyledItemDelegate):
             painter.drawText(header, int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), group_name)
             painter.restore()
             option = QStyleOptionViewItem(option)
-            option.rect = option.rect.adjusted(0, 14, 0, 0)
-        super().paint(painter, option, index)
+            option.rect = option.rect.adjusted(0, 10, 0, 0)
+
+        # Draw the item background ourselves so icon and text share one
+        # predictable content box; QSS padding is not applied to delegate text.
+        opt = QStyleOptionViewItem(option)
+        style = opt.widget.style() if opt.widget is not None else QApplication.style()
+        style.drawPrimitive(QStyle.PrimitiveElement.PE_PanelItemViewItem, opt, painter, opt.widget)
+
+        selected = bool(opt.state & QStyle.StateFlag.State_Selected)
+        color = opt.palette.color(QPalette.ColorRole.Text)
+        icon = self._icons.get(str(module_key), "")
+        text = str(index.data(Qt.ItemDataRole.DisplayRole) or "")
+
+        painter.save()
+        painter.setPen(color)
+        icon_font = QFont("Segoe UI Symbol")
+        icon_font.setPixelSize(12)
+        painter.setFont(icon_font)
+        icon_rect = opt.rect.adjusted(8, 0, 0, 0)
+        icon_rect.setWidth(18)
+        painter.drawText(
+            icon_rect,
+            int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
+            icon,
+        )
+
+        painter.setFont(QFont(opt.font))
+        text_rect = opt.rect.adjusted(32, 0, -8, 0)
+        metrics = painter.fontMetrics()
+        painter.drawText(
+            text_rect,
+            int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter),
+            metrics.elidedText(text, Qt.TextElideMode.ElideRight, text_rect.width()),
+        )
+        painter.restore()
 
 
 def order_modules_for_nav(modules: list[FeatureModule]) -> list[FeatureModule]:
@@ -218,6 +257,18 @@ class WindowTitleBar(QFrame):
         self.brand_mark.setObjectName("TitleBarMark")
         self.brand_mark.setAlignment(Qt.AlignmentFlag.AlignCenter)
         self.brand_mark.setFixedSize(24, 24)
+        logo = QPixmap(str(asset_path("logo-pl.svg")))
+        if not logo.isNull():
+            self.brand_mark.setText("")
+            self.brand_mark.setPixmap(
+                logo.scaled(
+                    20,
+                    20,
+                    Qt.AspectRatioMode.KeepAspectRatio,
+                    Qt.TransformationMode.SmoothTransformation,
+                )
+            )
+            self.brand_mark.setToolTip("ProtoLink · Set A")
         self.subtitle_label = QLabel("LOCAL WORKBENCH")
         self.subtitle_label.setObjectName("TitleBarSubtitle")
         self.context_label = QLabel()
@@ -384,6 +435,7 @@ class ProtoLinkMainWindow(QMainWindow):
         self.modules = order_modules_for_nav(build_module_catalog())
         self._panel_pages: dict[str, QWidget] = {}
         self._module_context_pages: dict[str, QWidget] = {}
+        self._set_a_pages = {page["key"]: page for page in load_pages()}
         self._initial_layout_applied = False
         self._module_context_visible = True
         self._module_context_auto_collapsed = False
@@ -535,6 +587,8 @@ class ProtoLinkMainWindow(QMainWindow):
 
         self.module_list = QListWidget()
         self.module_list.setObjectName("ModuleList")
+        self.module_list.setTextElideMode(Qt.TextElideMode.ElideRight)
+        self.module_list.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
         self.module_list.setItemDelegate(ModuleNavDelegate(self.module_list))
         self.module_list.currentRowChanged.connect(self._on_module_changed)
 
@@ -1314,10 +1368,25 @@ class ProtoLinkMainWindow(QMainWindow):
     ) -> None:
         self.panel_stack.addWidget(widget)
         self._panel_pages[module_name] = widget
+        self._apply_set_a_header(module_name, widget)
         if context_widget is not None:
             wrapped = self._wrap_context(context_widget)
             self._module_context_pages[module_name] = wrapped
             self.module_context_stack.addWidget(wrapped)
+
+    def _apply_set_a_header(self, module_name: str, widget: QWidget) -> None:
+        """Use the Set A page metadata as the canonical page copy."""
+        spec = self._set_a_pages.get(module_name)
+        if not spec:
+            return
+        page = widget if isinstance(widget, WorkbenchPage) else widget.findChild(WorkbenchPage)
+        if page is None or not hasattr(page, "header"):
+            return
+        page.header.set_page(
+            eyebrow=str(spec.get("eyebrow", "")),
+            title=str(spec.get("title", "")),
+            subtitle=str(spec.get("sub", "")),
+        )
 
     def _wrap_context(self, context_widget: QWidget) -> QWidget:
         scroll = QScrollArea()
