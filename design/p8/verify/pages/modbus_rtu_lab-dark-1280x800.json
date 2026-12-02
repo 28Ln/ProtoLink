@@ -7,12 +7,12 @@
     800
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 182,
     "titlebar": 38,
     "rail": 278,
     "dock": 32,
     "splitter": [
-      768,
+      778,
       278
     ]
   },
@@ -21,8 +21,8 @@
   "panel_geometry": [
     0,
     0,
-    766,
-    668
+    776,
+    669
   ],
   "tabs": [
     {
@@ -44,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 668,
+      "w": 776,
+      "h": 669,
       "visible": true,
       "text": ""
     },
@@ -54,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 668,
+      "w": 776,
+      "h": 669,
       "visible": true,
       "text": ""
     },
@@ -64,8 +64,8 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 668,
+      "w": 776,
+      "h": 669,
       "visible": true,
       "text": ""
     },
@@ -74,7 +74,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 766,
+      "w": 776,
       "h": 69,
       "visible": true,
       "text": ""
@@ -84,7 +84,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 629,
+      "w": 639,
       "h": 10,
       "visible": true,
       "text": "协议调试 · Modbus RTU"
@@ -114,7 +114,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 629,
+      "w": 639,
       "h": 15,
       "visible": true,
       "text": "请求组装 → 响应/寄存器 → 请求历史同屏；原始字节不被中文映射改写。"
@@ -122,7 +122,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 654,
+      "x": 664,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -132,7 +132,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 689,
+      "x": 699,
       "y": 22,
       "w": 64,
       "h": 25,
@@ -144,8 +144,8 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 766,
-      "h": 567,
+      "w": 776,
+      "h": 568,
       "visible": true,
       "text": ""
     },
@@ -375,7 +375,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 162,
+      "h": 161,
       "visible": false,
       "text": "从站地址"
     },
@@ -385,7 +385,7 @@
       "x": 9,
       "y": 6,
       "w": 167,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "1"
     },
@@ -415,7 +415,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "功能码"
     },
@@ -475,7 +475,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 162,
+      "h": 161,
       "visible": false,
       "text": "起始地址"
     },
@@ -485,7 +485,7 @@
       "x": 9,
       "y": 6,
       "w": 167,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": ""
     },
@@ -515,7 +515,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 162,
+      "h": 161,
       "visible": false,
       "text": "数量"
     },
@@ -525,7 +525,7 @@
       "x": 9,
       "y": 6,
       "w": 167,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "2"
     },
@@ -555,7 +555,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 162,
+      "h": 161,
       "visible": false,
       "text": "响应超时"
     },
@@ -565,7 +565,7 @@
       "x": 9,
       "y": 6,
       "w": 166,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "500 ms"
     },
@@ -653,9 +653,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -685,7 +685,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -715,7 +715,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -913,9 +913,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -945,7 +945,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -975,7 +975,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1104,8 +1104,8 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 567,
+      "w": 776,
+      "h": 568,
       "visible": true,
       "text": ""
     },
@@ -1113,8 +1113,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 241,
-      "w": 732,
+      "y": 242,
+      "w": 742,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -1123,8 +1123,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 256,
-      "w": 732,
+      "y": 257,
+      "w": 742,
       "h": 20,
       "visible": true,
       "text": "还没有打开串口"
@@ -1133,8 +1133,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 281,
-      "w": 732,
+      "y": 282,
+      "w": 742,
       "h": 15,
       "visible": true,
       "text": "打开串口会话后即可组装并发送 Modbus RTU 请求；原始字节不会被改写。"
@@ -1143,7 +1143,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 301,
+      "y": 302,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -1153,7 +1153,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 93,
-      "y": 301,
+      "y": 302,
       "w": 46,
       "h": 25,
       "visible": true,
@@ -1163,8 +1163,8 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 0,
-      "y": 648,
-      "w": 766,
+      "y": 649,
+      "w": 776,
       "h": 20,
       "visible": true,
       "text": ""
@@ -1224,7 +1224,7 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 553,
+      "w": 563,
       "h": 11,
       "visible": true,
       "text": ""
@@ -1244,12 +1244,12 @@
       "objectName": "qt_scrollarea_hcontainer",
       "x": 0,
       "y": 759,
-      "w": 904,
+      "w": 896,
       "h": 9,
       "visible": false,
       "text": ""
     }
   ],
   "shot": "design/p8/verify/pages/modbus_rtu_lab-dark-1280x800.png",
-  "timestamp": "2026-12-01T10:52:06.402611+00:00"
+  "timestamp": "2026-12-01T17:51:07.382749+00:00"
 }

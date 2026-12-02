@@ -7,12 +7,12 @@
     800
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 182,
     "titlebar": 38,
     "rail": 278,
     "dock": 32,
     "splitter": [
-      768,
+      778,
       278
     ]
   },
@@ -21,8 +21,8 @@
   "panel_geometry": [
     0,
     0,
-    766,
-    668
+    776,
+    669
   ],
   "tabs": [
     {
@@ -44,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 668,
+      "w": 776,
+      "h": 669,
       "visible": true,
       "text": ""
     },
@@ -54,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 668,
+      "w": 776,
+      "h": 669,
       "visible": true,
       "text": ""
     },
@@ -64,8 +64,8 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 668,
+      "w": 776,
+      "h": 669,
       "visible": true,
       "text": ""
     },
@@ -74,7 +74,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 766,
+      "w": 776,
       "h": 69,
       "visible": true,
       "text": ""
@@ -84,7 +84,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 603,
+      "w": 613,
       "h": 10,
       "visible": true,
       "text": "传输链路 · UDP"
@@ -114,7 +114,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 603,
+      "w": 613,
       "h": 15,
       "visible": true,
       "text": "绑定地址与远端目标常驻；数据报流与发送台同屏。UDP 无连接，状态用已绑定/未绑定。"
@@ -122,7 +122,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 628,
+      "x": 638,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -132,7 +132,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 663,
+      "x": 673,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -142,7 +142,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 711,
+      "x": 721,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -154,8 +154,8 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 766,
-      "h": 567,
+      "w": 776,
+      "h": 568,
       "visible": true,
       "text": ""
     },
@@ -325,7 +325,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "本地主机"
     },
@@ -355,7 +355,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 94,
+      "h": 93,
       "visible": false,
       "text": "本地端口"
     },
@@ -365,7 +365,7 @@
       "x": 9,
       "y": 6,
       "w": 166,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": ""
     },
@@ -395,7 +395,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "远端主机"
     },
@@ -425,7 +425,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 95,
+      "h": 94,
       "visible": false,
       "text": "远端端口"
     },
@@ -435,7 +435,7 @@
       "x": 9,
       "y": 6,
       "w": 167,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "502"
     },
@@ -465,7 +465,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 98,
+      "h": 97,
       "visible": false,
       "text": "编码"
     },
@@ -525,7 +525,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 98,
+      "h": 97,
       "visible": false,
       "text": "行尾"
     },
@@ -585,7 +585,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "预设"
     },
@@ -645,7 +645,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "预设名称"
     },
@@ -743,9 +743,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -775,7 +775,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -805,7 +805,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -943,9 +943,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -975,7 +975,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1005,7 +1005,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1143,9 +1143,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1175,7 +1175,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1205,7 +1205,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1923,9 +1923,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 636,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1945,7 +1945,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1975,7 +1975,7 @@
       "x": 0,
       "y": 0,
       "w": 636,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -2154,8 +2154,8 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 567,
+      "w": 776,
+      "h": 568,
       "visible": true,
       "text": ""
     },
@@ -2163,8 +2163,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 241,
-      "w": 732,
+      "y": 242,
+      "w": 742,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -2173,8 +2173,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 256,
-      "w": 732,
+      "y": 257,
+      "w": 742,
       "h": 20,
       "visible": true,
       "text": "还没有绑定本地端口"
@@ -2183,8 +2183,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 281,
-      "w": 732,
+      "y": 282,
+      "w": 742,
       "h": 15,
       "visible": true,
       "text": "设置本地与远端地址后点击绑定；数据报会出现在下方流表。"
@@ -2193,7 +2193,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 301,
+      "y": 302,
       "w": 46,
       "h": 25,
       "visible": true,
@@ -2203,7 +2203,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 69,
-      "y": 301,
+      "y": 302,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -2213,8 +2213,8 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 0,
-      "y": 648,
-      "w": 766,
+      "y": 649,
+      "w": 776,
       "h": 20,
       "visible": true,
       "text": ""
@@ -2274,7 +2274,7 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 553,
+      "w": 563,
       "h": 11,
       "visible": true,
       "text": ""
@@ -2292,7 +2292,7 @@
     {
       "class": "QWidget",
       "objectName": "qt_scrollarea_vcontainer",
-      "x": 895,
+      "x": 887,
       "y": 0,
       "w": 9,
       "h": 768,
@@ -2301,5 +2301,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/udp_lab-dark-1280x800.png",
-  "timestamp": "2026-12-01T10:52:05.333859+00:00"
+  "timestamp": "2026-12-01T17:51:06.881193+00:00"
 }

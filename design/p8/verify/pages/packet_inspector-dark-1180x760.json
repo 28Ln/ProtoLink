@@ -7,22 +7,22 @@
     760
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 176,
     "titlebar": 38,
-    "rail": 278,
+    "rail": 238,
     "dock": 32,
     "splitter": [
-      668,
-      278
+      724,
+      238
     ]
   },
-  "rail_width": 278,
+  "rail_width": 238,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    666,
-    628
+    722,
+    629
   ],
   "tabs": [
     {
@@ -55,8 +55,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -65,8 +65,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -75,8 +75,8 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -85,7 +85,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 666,
+      "w": 722,
       "h": 69,
       "visible": true,
       "text": ""
@@ -95,7 +95,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 551,
+      "w": 607,
       "h": 10,
       "visible": true,
       "text": "工具 · 报文分析台"
@@ -125,7 +125,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 551,
+      "w": 607,
       "h": 15,
       "visible": true,
       "text": "筛选 → 全宽报文表 → 选中报文详情；与底部 Dock 共用同一份证据。"
@@ -133,7 +133,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 576,
+      "x": 632,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -143,7 +143,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 611,
+      "x": 667,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -155,8 +155,8 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 666,
-      "h": 527,
+      "w": 722,
+      "h": 528,
       "visible": true,
       "text": ""
     },
@@ -294,7 +294,7 @@
       "class": "QLabel",
       "objectName": "MetaLabel",
       "x": 0,
-      "y": 137,
+      "y": 140,
       "w": 640,
       "h": 15,
       "visible": false,
@@ -396,7 +396,7 @@
       "x": 9,
       "y": 9,
       "w": 300,
-      "h": 379,
+      "h": 378,
       "visible": false,
       "text": ""
     },
@@ -426,7 +426,7 @@
       "x": 9,
       "y": 9,
       "w": 300,
-      "h": 379,
+      "h": 378,
       "visible": false,
       "text": ""
     },
@@ -794,9 +794,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -826,7 +826,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -856,7 +856,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -995,8 +995,8 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 527,
+      "w": 722,
+      "h": 528,
       "visible": true,
       "text": ""
     },
@@ -1004,8 +1004,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 221,
-      "w": 632,
+      "y": 222,
+      "w": 688,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -1014,8 +1014,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 236,
-      "w": 632,
+      "y": 237,
+      "w": 688,
       "h": 20,
       "visible": true,
       "text": "还没有报文"
@@ -1024,8 +1024,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 261,
-      "w": 632,
+      "y": 262,
+      "w": 688,
       "h": 15,
       "visible": true,
       "text": "任一链路收发后，报文会自动汇入这里；底部 Dock 与页面共用同一份证据。"
@@ -1034,7 +1034,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 281,
+      "y": 282,
       "w": 46,
       "h": 25,
       "visible": true,
@@ -1054,8 +1054,8 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 0,
-      "y": 608,
-      "w": 666,
+      "y": 609,
+      "w": 722,
       "h": 20,
       "visible": true,
       "text": ""
@@ -1115,7 +1115,7 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 453,
+      "w": 509,
       "h": 11,
       "visible": true,
       "text": ""
@@ -1142,5 +1142,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/packet_inspector-dark-1180x760.png",
-  "timestamp": "2026-12-01T10:52:13.167214+00:00"
+  "timestamp": "2026-12-01T17:51:10.515729+00:00"
 }

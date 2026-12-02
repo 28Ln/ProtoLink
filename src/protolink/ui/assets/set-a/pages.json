@@ -1,0 +1,322 @@
+[
+  {
+    "key": "dashboard",
+    "name": "工作台总览",
+    "group": "工作台",
+    "fam": "A",
+    "icon": "▦",
+    "eyebrow": "WORKBENCH · OVERVIEW",
+    "title": "工作台总览",
+    "sub": "一屏判断：链路是否健康、最近会话发生了什么、下一步该点哪里。",
+    "tabs": [
+      "总览",
+      "最近会话",
+      "模块健康"
+    ],
+    "link": "LOCAL · 本机优先 · 无云同步",
+    "actions": [
+      "刷新",
+      "新建会话"
+    ]
+  },
+  {
+    "key": "serial_studio",
+    "name": "串口工作台",
+    "group": "传输链路",
+    "fam": "S",
+    "icon": "⌁",
+    "eyebrow": "TRANSPORT · SERIAL",
+    "title": "串口工作台",
+    "sub": "统一串口生命周期、收发控制、原始字节留痕与预设管理。",
+    "tabs": [
+      "收发记录",
+      "发送历史",
+      "链路证据"
+    ],
+    "link": "loop:// · 9600 8N1 · 已连接 · RX 18,240 / TX 842",
+    "actions": [
+      "会话配置",
+      "暂停接收"
+    ]
+  },
+  {
+    "key": "tcp_client",
+    "name": "TCP 客户端",
+    "group": "传输链路",
+    "fam": "B",
+    "icon": "⌁",
+    "eyebrow": "TRANSPORT · TCP",
+    "title": "TCP 客户端",
+    "sub": "连接、收发与证据共用一条链路；发送台不离开视口。",
+    "tabs": [
+      "收发记录",
+      "发送历史",
+      "链路证据"
+    ],
+    "link": "127.0.0.1:502 · 已连接 · RTT 0.4 ms · TX 92,120 / RX 92,200",
+    "actions": [
+      "断开",
+      "发送"
+    ]
+  },
+  {
+    "key": "tcp_server",
+    "name": "TCP 服务端",
+    "group": "传输链路",
+    "fam": "B",
+    "icon": "▤",
+    "eyebrow": "TRANSPORT · LISTEN",
+    "title": "TCP 服务端",
+    "sub": "监听管理、客户端统计、广播发送与共享报文分析。",
+    "tabs": [
+      "会话",
+      "广播记录",
+      "链路证据"
+    ],
+    "link": "监听 0.0.0.0:9000 · 3 客户端 · 运行 02:14:36",
+    "actions": [
+      "停止监听",
+      "广播"
+    ]
+  },
+  {
+    "key": "udp_lab",
+    "name": "UDP 工作台",
+    "group": "传输链路",
+    "fam": "B",
+    "icon": "◌",
+    "eyebrow": "TRANSPORT · DATAGRAM",
+    "title": "UDP 工作台",
+    "sub": "无连接报文收发：绑定、远端目标控制与共享报文分析。",
+    "tabs": [
+      "数据报流",
+      "绑定记录",
+      "链路证据"
+    ],
+    "link": "本地 0.0.0.0:9000 · 远端 192.168.1.20:9000 · 已绑定",
+    "actions": [
+      "解绑",
+      "发送"
+    ]
+  },
+  {
+    "key": "mqtt_client",
+    "name": "MQTT 客户端",
+    "group": "传输链路",
+    "fam": "B",
+    "icon": "◈",
+    "eyebrow": "TRANSPORT · MQTT",
+    "title": "MQTT 客户端",
+    "sub": "Broker 连接、订阅发布、负载格式转换与报文分析共享链路。",
+    "tabs": [
+      "消息流",
+      "订阅",
+      "链路证据"
+    ],
+    "link": "broker.local:1883 · 已连接 · QoS 1 · 订阅 3",
+    "actions": [
+      "断开",
+      "发布"
+    ]
+  },
+  {
+    "key": "mqtt_server",
+    "name": "MQTT 服务端",
+    "group": "传输链路",
+    "fam": "B",
+    "icon": "◫",
+    "eyebrow": "TRANSPORT · BROKER",
+    "title": "MQTT 服务端",
+    "sub": "本地 Broker：启动停止、消息发布、认证配置与报文留痕。",
+    "tabs": [
+      "客户端",
+      "消息流",
+      "认证"
+    ],
+    "link": "本地 Broker 0.0.0.0:1883 · 运行中 · 5 客户端",
+    "actions": [
+      "停止 Broker",
+      "发布"
+    ]
+  },
+  {
+    "key": "modbus_rtu_lab",
+    "name": "Modbus RTU 调试台",
+    "group": "协议调试",
+    "fam": "C",
+    "icon": "⌗",
+    "eyebrow": "PROTOCOL · MODBUS RTU",
+    "title": "Modbus RTU 调试台",
+    "sub": "请求组装、串口发送、寄存器监视与报文分析联动。",
+    "tabs": [
+      "响应寄存器",
+      "请求历史",
+      "帧证据"
+    ],
+    "link": "COM3 · 9600 8N1 · 从站 01 · 轮询 1,000 ms",
+    "actions": [
+      "轮询",
+      "单次发送"
+    ]
+  },
+  {
+    "key": "modbus_tcp_lab",
+    "name": "Modbus TCP 调试台",
+    "group": "协议调试",
+    "fam": "C",
+    "icon": "⌗",
+    "eyebrow": "PROTOCOL · MODBUS TCP",
+    "title": "Modbus TCP 调试台",
+    "sub": "MBAP / PDU 详情、事务配对、轮询启停与寄存器联动。",
+    "tabs": [
+      "响应寄存器",
+      "事务历史",
+      "帧证据"
+    ],
+    "link": "127.0.0.1:502 · 单元 01 · 事务 #129 · 轮询 1,000 ms",
+    "actions": [
+      "轮询",
+      "单次发送"
+    ]
+  },
+  {
+    "key": "register_monitor",
+    "name": "寄存器监视",
+    "group": "协议调试",
+    "fam": "C",
+    "icon": "▥",
+    "eyebrow": "PROTOCOL · REGISTERS",
+    "title": "寄存器监视",
+    "sub": "点位模型、字节序、缩放与导入导出；刷新不打断采集。",
+    "tabs": [
+      "点位表",
+      "字节序",
+      "导入导出"
+    ],
+    "link": "COM3 · 从站 01 · 20 点位 · 刷新 500 ms",
+    "actions": [
+      "刷新",
+      "导出"
+    ]
+  },
+  {
+    "key": "automation_rules",
+    "name": "自动化规则",
+    "group": "自动化",
+    "fam": "D",
+    "icon": "⚙",
+    "eyebrow": "AUTOMATION · RULES",
+    "title": "自动化规则",
+    "sub": "跨传输的规则匹配、转换与响应流水线，带运行期安全控制。",
+    "tabs": [
+      "规则",
+      "运行日志",
+      "安全边界"
+    ],
+    "link": "3 条规则运行中 · 最近命中 14:32:11 · 单次最大 8 动作",
+    "actions": [
+      "新建规则",
+      "暂停全部"
+    ]
+  },
+  {
+    "key": "script_console",
+    "name": "脚本控制台",
+    "group": "自动化",
+    "fam": "D",
+    "icon": "▷",
+    "eyebrow": "AUTOMATION · SCRIPT",
+    "title": "脚本控制台",
+    "sub": "受限脚本宿主的执行面：输出、错误与证据留存。",
+    "tabs": [
+      "编辑器",
+      "输出",
+      "错误证据"
+    ],
+    "link": "受限宿主 · 无网络 · 无文件写入 · 超时 5s",
+    "actions": [
+      "运行",
+      "停止"
+    ]
+  },
+  {
+    "key": "packet_inspector",
+    "name": "报文分析台",
+    "group": "共享能力",
+    "fam": "D",
+    "icon": "▤",
+    "eyebrow": "CAPABILITY · TRACE",
+    "title": "报文分析台",
+    "sub": "全产品会话的原始证据在此汇合；筛选不改字节，导出保留顺序。",
+    "tabs": [
+      "报文流",
+      "详情",
+      "导出"
+    ],
+    "link": "LIVE · 184,320 条 · 保留 24h · 1000 帧/秒",
+    "actions": [
+      "暂停",
+      "导出"
+    ]
+  },
+  {
+    "key": "event_waveform",
+    "name": "事件波形",
+    "group": "共享能力",
+    "fam": "W",
+    "icon": "∿",
+    "eyebrow": "CAPABILITY · EVENT WAVEFORM",
+    "title": "事件波形",
+    "sub": "把离散事件与寄存器采样放回同一条时间轴：先看因果，再下钻到帧。",
+    "tabs": [
+      "事件波形",
+      "信号波形",
+      "事件表"
+    ],
+    "link": "共享证据 · 184,320 事件 · 24h · 降采样 1:10",
+    "actions": [
+      "暂停",
+      "导出波形"
+    ]
+  },
+  {
+    "key": "data_tools",
+    "name": "数据工具",
+    "group": "共享能力",
+    "fam": "D",
+    "icon": "◇",
+    "eyebrow": "CAPABILITY · DATA",
+    "title": "数据工具",
+    "sub": "确定性的编码、校验、格式转换与 JSON 辅助；不依赖链路状态。",
+    "tabs": [
+      "编码",
+      "校验",
+      "JSON"
+    ],
+    "link": "本地计算 · 无网络 · 结果可直接回填发送台",
+    "actions": [
+      "清空",
+      "复制结果"
+    ]
+  },
+  {
+    "key": "network_tools",
+    "name": "网络诊断",
+    "group": "运维诊断",
+    "fam": "D",
+    "icon": "◎",
+    "eyebrow": "OPS · DIAGNOSTICS",
+    "title": "网络诊断",
+    "sub": "只读优先的连通性验证：成功、拒绝、超时三态分明。",
+    "tabs": [
+      "诊断",
+      "结果",
+      "导出"
+    ],
+    "link": "只读边界 · 不修改系统网络配置 · 超时 3s",
+    "actions": [
+      "开始诊断",
+      "导出"
+    ]
+  }
+]

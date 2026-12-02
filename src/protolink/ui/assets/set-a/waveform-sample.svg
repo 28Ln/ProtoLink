@@ -1,0 +1,25 @@
+<svg class="wave-svg" id="waveSvg" viewBox="0 0 1000 300" role="img" aria-label="事件波形" onclick="waveClick(event)"><rect x="0" y="0" width="1000" height="300" fill="transparent"></rect><line class="grid" x1="82" y1="38" x2="82" y2="266"></line><text x="74" y="282">0s</text><line class="grid" x1="229.66666666666666" y1="38" x2="229.66666666666666" y2="266"></line><text x="221.66666666666666" y="282">10s</text><line class="grid" x1="377.3333333333333" y1="38" x2="377.3333333333333" y2="266"></line><text x="369.3333333333333" y="282">20s</text><line class="grid" x1="525" y1="38" x2="525" y2="266"></line><text x="517" y="282">30s</text><line class="grid" x1="672.6666666666666" y1="38" x2="672.6666666666666" y2="266"></line><text x="664.6666666666666" y="282">40s</text><line class="grid" x1="820.3333333333334" y1="38" x2="820.3333333333334" y2="266"></line><text x="812.3333333333334" y="282">50s</text><line class="grid" x1="968" y1="38" x2="968" y2="266"></line><text x="960" y="282">1m</text><line class="grid" x1="82" y1="38" x2="968" y2="38"></line><line class="grid" x1="82" y1="95" x2="968" y2="95"></line><line class="grid" x1="82" y1="152" x2="968" y2="152"></line><line class="grid" x1="82" y1="209" x2="968" y2="209"></line><line class="grid" x1="82" y1="266" x2="968" y2="266"></line><line class="axis" x1="82" y1="266" x2="968" y2="266"></line><line class="axis" x1="82" y1="38" x2="82" y2="266"></line><text class="lane-label" x="8" y="70.5">链路</text><line class="lane" x1="82" y1="88.5" x2="968" y2="88.5"></line><text class="lane-label" x="8" y="127.5">错误</text><line class="lane" x1="82" y1="145.5" x2="968" y2="145.5"></line><text class="lane-label" x="8" y="184.5">规则</text><line class="lane" x1="82" y1="202.5" x2="968" y2="202.5"></line><text class="lane-label" x="8" y="241.5">脚本</text><line class="lane" x1="82" y1="259.5" x2="968" y2="259.5"></line><rect class="ev info " x="109.53333333333333" y="58.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(0)"><title>请求 #127 · 读保持寄存器 · 14:32:02.000
+TCP-C-01 · ΔT -0.4s
+00 01 00 00 00 06 01 03 00 00 00</title></rect><rect class="ev info sel" x="115.44" y="58.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(1)"><title>响应 #127 · 10 寄存器 · 14:32:02.400
+TCP-C-01 · ΔT 0.0s
+00 01 00 00 00 14 01 03 14 00 …</title></rect><rect class="ev err " x="201.08666666666664" y="115.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(2)"><title>异常 #128 · 非法数据地址 EX 02 · 14:32:08.200
+TCP-C-01 · ΔT 5.8s
+00 04 00 00 00 03 01 83 02</title></rect><rect class="ev rule " x="212.9" y="172.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(3)"><title>EX_02 自动重试 · 命中 · 14:32:09.000
+rule/retry · ΔT 6.6s
+retry=1 · delay=800ms</title></rect><rect class="ev info " x="224.71333333333337" y="58.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(4)"><title>重试响应 #129 · 写确认 · 14:32:09.800
+TCP-C-01 · ΔT 7.4s
+00 05 00 00 00 06 01 06 00 01 00</title></rect><rect class="ev info " x="286.73333333333335" y="229.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(5)"><title>脚本 run · 1.8 ms · 14:32:14.000
+script/console · ΔT 11.6s
+len=7 hex=01 03 00 00 00 0A C5 C</title></rect><rect class="ev warn " x="390.09999999999997" y="115.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(6)"><title>心跳延迟 1.2s · 接近阈值 · 14:32:21.000
+RTU-03 · ΔT 18.6s
+heartbeat=1200ms / limit=1500ms</title></rect><rect class="ev rule " x="463.93333333333334" y="172.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(7)"><title>温度超限 · 发布 alert · 14:32:26.000
+rule/temp · ΔT 23.6s
+plant/line1/temp=31.2 > 30</title></rect><rect class="ev info " x="537.7666666666667" y="58.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(8)"><title>恢复 · 链路重新同步 · 14:32:31.000
+RTU-03 · ΔT 28.6s
+SYNC 0x01 · 20 B</title></rect><rect class="ev err " x="641.1333333333333" y="229.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(9)"><title>脚本超时 · TIMEOUT_5S · 14:32:38.000
+script/console · ΔT 35.6s
+exec aborted at 5.001s</title></rect><rect class="ev rule " x="729.7333333333332" y="172.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(10)"><title>原始帧归档 · 1,000 帧 · 14:32:44.000
+rule/archive · ΔT 41.6s
+exported 1000 frames → JSONL</title></rect><rect class="ev info " x="847.8666666666667" y="58.5" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(11)"><title>广播探测 · 6 B · 14:32:52.000
+UDP-L-02 · ΔT 49.6s
+AA BB CC DD EE FF</title></rect><text x="8" y="24" class="mini">事件轨 · 点击标记选中</text><rect class="sel-band" x="111.44" y="38" width="12" height="228" opacity=".5"></rect><line class="playhead" id="wavePlayhead" x1="117.44" y1="38" x2="117.44" y2="266"></line><circle class="playhead-dot" id="wavePlayheadDot" cx="117.44" cy="38" r="3"></circle><rect class="hit" x="82" y="38" width="886" height="228"></rect></svg>

@@ -76,14 +76,14 @@ class Palette:
 
 
 DARK = Palette(
-    bg="#090C0F", top="#0C1014", side="#0B0F13", surface="#10151A",
-    surface2="#0E1318", surface3="#161D24",
-    line="#1D252D", line_strong="#2A343E",
-    text="#E7EDF3", muted="#8D9AA7", dim="#6E7C89",
-    accent="#D7A05C", accent_hi="#E4B274", accent_ink="#1A1207",
-    accent_soft="#3A2A18", accent_line="#4A3A24",
-    blue="#6FA7C7", green="#57A982", red="#D06D6D",
-    warn="#D7A05C", warn_line="#3A2F20", warn_soft="#241A0F",
+    bg="#0C1116", top="#0F151B", side="#0F151B", surface="#131A21",
+    surface2="#0F151B", surface3="#161F27",
+    line="#24303B", line_strong="#2D3B49",
+    text="#DDE6EF", muted="#8B9AAB", dim="#5F6F80",
+    accent="#E0A33E", accent_hi="#F0BD6A", accent_ink="#1A1408",
+    accent_soft="#2A2114", accent_line="#4A3A24",
+    blue="#5AA9E6", green="#3ECF8E", red="#E05C5C",
+    warn="#E0A33E", warn_line="#3A2F20", warn_soft="#241A0F",
     ok_soft="#0E1512", ok_line="#26332C",
     bad_soft="#151011", bad_line="#4A2A2C",
     hover="#10161C", active_bg="#12181E", input_bg="#0A0F14",
@@ -92,14 +92,14 @@ DARK = Palette(
 )
 
 LIGHT = Palette(
-    bg="#F3F0E8", top="#FAF7F0", side="#EFEBE1", surface="#FCFAF4",
-    surface2="#F6F2E9", surface3="#ECE6D9",
-    line="#DDD6C7", line_strong="#C6BDA9",
-    text="#1E241F", muted="#566257", dim="#5D6A60",
-    accent="#8A5B1E", accent_hi="#A56C24", accent_ink="#FFFAF0",
+    bg="#F2EFE7", top="#FBF9F3", side="#F6F3EA", surface="#FBF9F3",
+    surface2="#F6F3EA", surface3="#ECE6D9",
+    line="#D9D2C2", line_strong="#C6BDA9",
+    text="#1E262E", muted="#6B746F", dim="#98A09A",
+    accent="#B4781C", accent_hi="#C98F2E", accent_ink="#FFFAF0",
     accent_soft="#F2E5CB", accent_line="#D9BE8E",
-    blue="#3E6F8F", green="#3F7A5B", red="#B03B36",
-    warn="#8A5B1E", warn_line="#DEC18D", warn_soft="#F4E7CD",
+    blue="#2F6F9F", green="#1F8A5B", red="#B83B3B",
+    warn="#B4781C", warn_line="#DEC18D", warn_soft="#F4E7CD",
     ok_soft="#E9F1EA", ok_line="#C9DCCB",
     bad_soft="#F8E8E5", bad_line="#E3B8B2",
     hover="#F1ECE1", active_bg="#EEE6D5", input_bg="#FFFDF7",
@@ -137,7 +137,7 @@ QWidget {{
     background: {p.bg};
     color: {p.text};
     font-family: {UI_FONT};
-    font-size: 12px;
+    font-size: 13px;
 }}
 
 QMainWindow {{
@@ -147,7 +147,7 @@ QMainWindow {{
 QFrame#WindowSurface {{
     background: {p.surface};
     border: 1px solid {p.line_strong};
-    border-radius: 3px;
+    border-radius: 6px;
 }}
 
 QFrame#TitleBar {{
@@ -162,6 +162,14 @@ QLabel#TitleBarTitle {{
     font-weight: 700;
     color: {p.text};
 }}
+QLabel#TitleBarMark {{
+    border: 1px solid {p.accent};
+    border-radius: 6px;
+    color: {p.accent};
+    font-family: {MONO_FONT};
+    font-size: 11px;
+    font-weight: 700;
+}}
 
 QLabel#TitleBarSubtitle {{
     color: {p.dim};
@@ -173,7 +181,7 @@ QLabel#TitleBarContext {{
     background: {p.surface2};
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 2px 8px;
     font-family: {MONO_FONT};
     font-size: 10px;
@@ -229,6 +237,10 @@ QToolButton#ThemeToggle:checked {{
     color: {p.accent};
     background: {p.accent_soft};
 }}
+QToolButton#ThemeToggle[motion="true"] {{
+    min-width: 42px;
+    max-width: 42px;
+}}
 QStatusBar#StatusBar {{
     background: {p.top};
     color: {p.dim};
@@ -255,7 +267,7 @@ QToolButton#SubtleButton {{
     background: {p.surface2};
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 4px 9px;
     font-size: 11.5px;
     font-weight: 600;
@@ -273,7 +285,7 @@ QFrame#Hero,
 QDockWidget {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 3px;
+    border-radius: 6px;
 }}
 QFrame#Hero {{
     background: {p.surface2};
@@ -282,7 +294,7 @@ QFrame#Hero {{
 QFrame#ModuleHeader {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#ModuleKicker {{
     color: {p.dim};
@@ -304,7 +316,7 @@ QPushButton#ModuleAction {{
     background: {p.surface2};
     color: {p.text};
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     font-size: 11px;
 }}
 QPushButton#ModuleAction:hover {{
@@ -324,7 +336,7 @@ QFrame#MetricCell {{
     background: {p.surface2};
     border: 1px solid {p.line};
     border-left: 2px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QFrame#MetricCell[state="normal"] {{
     border-left-color: {p.green};
@@ -356,7 +368,7 @@ QLabel#MetricStripUnit {{
 QFrame#FoldPanel {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QFrame#FoldHeader {{
     background: {p.surface2};
@@ -392,7 +404,7 @@ QWidget#FoldContent {{
 QFrame#TxConsole {{
     background: {p.surface2};
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#TxStatus {{
     color: {p.muted};
@@ -419,7 +431,7 @@ QToolButton#TxPresetSave {{
     background: {p.surface};
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 4px 7px;
     font-family: {MONO_FONT};
     font-size: 9.5px;
@@ -433,7 +445,7 @@ QPlainTextEdit#TxEditor {{
     background: {p.input_bg};
     color: {p.text};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 6px;
     font-family: {MONO_FONT};
     font-size: 11px;
@@ -442,7 +454,7 @@ QPlainTextEdit#TxEditor {{
 QFrame#SerialLinkBar {{
     background: {p.surface2};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#LinkDot {{
     color: {p.dim};
@@ -474,7 +486,7 @@ QToolButton#SerialPauseButton {{
     background: {p.surface};
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 3px 8px;
     font-size: 10px;
 }}
@@ -486,13 +498,13 @@ QToolButton#SerialPauseButton:checked {{
 QFrame#RxToolbar {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QToolButton#RxChip {{
     background: {p.surface2};
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 3px 7px;
     font-family: {MONO_FONT};
     font-size: 9px;
@@ -506,7 +518,7 @@ QToolButton#RxAction {{
     background: transparent;
     color: {p.muted};
     border: 1px solid transparent;
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 3px 6px;
     font-size: 9.5px;
 }}
@@ -549,7 +561,7 @@ QLabel#RxEmpty {{
 QFrame#PresetStrip {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#PresetStripLabel {{
     color: {p.muted};
@@ -560,7 +572,7 @@ QToolButton#QuickPreset {{
     background: {p.surface2};
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 2px 6px;
     font-size: 9px;
 }}
@@ -637,12 +649,13 @@ QListWidget#ModuleList {{
     padding: 4px 0;
 }}
 QListWidget#ModuleList::item {{
-    padding: 5px 8px 5px 10px;
-    margin: 1px 0;
+    padding: 1px 8px 1px 10px;
+    margin: 0;
     border-radius: 0;
     border: 1px solid transparent;
     border-left: 2px solid transparent;
     color: {p.muted};
+    font-size: 12px;
 }}
 QListWidget#ModuleList::item:hover {{
     background: {p.hover};
@@ -683,7 +696,7 @@ QLabel#MetaLabel {{
 QFrame#WorkspaceCard {{
     background: {p.surface2};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#WorkspaceEyebrow {{
     color: {p.dim};
@@ -698,7 +711,7 @@ QLabel#WorkspaceTitle {{
 QLabel#PathLabel {{
     background: {p.input_bg};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 7px 9px;
     color: {p.text};
     font-family: {MONO_FONT};
@@ -728,7 +741,7 @@ QDockWidget::title {{
 QTextEdit {{
     background: {p.input_bg};
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 8px;
     font-family: {MONO_FONT};
     font-size: 11.5px;
@@ -739,7 +752,7 @@ QTextEdit {{
 QTabWidget::pane {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     margin-top: 2px;
 }}
 QTabBar::tab {{
@@ -781,7 +794,7 @@ QSpinBox,
 QDoubleSpinBox {{
     background: {p.input_bg};
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 5px 8px;
     min-height: 18px;
     color: {p.text};
@@ -817,7 +830,7 @@ QPushButton {{
     background: {p.surface2};
     color: {p.text};
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 6px 11px;
     font-size: 11.5px;
     font-weight: 600;
@@ -858,7 +871,7 @@ QToolButton#HelpButton {{
     background: transparent;
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     min-width: 26px;
     min-height: 26px;
     font-family: {MONO_FONT};
@@ -873,7 +886,7 @@ QToolButton#PauseToggle {{
     background: transparent;
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 4px 8px;
     font-family: {MONO_FONT};
     font-size: 10px;
@@ -890,7 +903,7 @@ QToolButton#PauseToggle:checked {{
 QFrame#PauseBanner {{
     background: {p.warn_soft};
     border: 1px solid {p.warn_line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#PauseText {{
     color: {p.warn};
@@ -932,7 +945,7 @@ QLabel#StateChip[state="fault"] {{
 QFrame#FaultCard {{
     background: {p.bad_soft};
     border: 1px solid {p.bad_line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#FaultCode {{
     color: {p.red};
@@ -959,7 +972,7 @@ QLabel#MetricValue[state="fault"] {{
 QFrame#Toast {{
     background: {p.surface3};
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 7px 12px;
 }}
 QLabel#ToastText {{
@@ -993,7 +1006,7 @@ QLabel#HelpSectionMark {{
 QFrame#StateView {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QFrame#StateView[state="waiting"] {{
     border-color: {p.warn_line};
@@ -1024,7 +1037,7 @@ QPushButton#StateViewAction {{
     min-height: 26px;
     padding: 0 10px;
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     background: {p.surface2};
     color: {p.text};
 }}
@@ -1036,7 +1049,7 @@ QPushButton#StateViewAction:hover {{
 QFrame#CommandPalette {{
     background: {p.surface3};
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#CommandEyebrow {{
     color: {p.accent};
@@ -1048,7 +1061,7 @@ QLineEdit#CommandInput {{
     background: {p.surface2};
     color: {p.text};
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 7px 9px;
     selection-background-color: {p.accent};
 }}
@@ -1101,7 +1114,7 @@ QFrame#InlineNotice {{
     background: {p.surface2};
     border: 1px solid {p.line};
     border-left: 2px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QFrame#InlineNotice[tone="info"] {{
     background: {p.surface2};
@@ -1128,7 +1141,7 @@ QToolButton#NoticeAction {{
     background: transparent;
     color: {p.accent};
     border: 1px solid {p.accent_line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 2px 8px;
     font-size: 10px;
 }}
@@ -1151,7 +1164,7 @@ QToolButton#NoticeClose:hover {{
 QFrame#PauseNote {{
     background: {p.warn_soft};
     border: 1px solid {p.warn_line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#PauseNoteText {{
     color: {p.warn};
@@ -1161,7 +1174,7 @@ QLabel#PauseNoteText {{
 QFrame#PressureBanner {{
     background: {p.warn_soft};
     border: 1px solid {p.warn_line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#PressureBannerText {{
     color: {p.warn};
@@ -1172,7 +1185,7 @@ QLabel#PressureBannerText {{
 QFrame#FrameDetail {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#FrameDetailHeader {{
     color: {p.text};
@@ -1187,7 +1200,7 @@ QLabel#FrameDetailMeta {{
 QLabel#FrameDetailRaw {{
     background: {p.input_bg};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 6px 8px;
     color: {p.code};
     font-family: {MONO_FONT};
@@ -1206,7 +1219,7 @@ QToolButton#FrameDetailNav {{
     background: {p.surface2};
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 3px 5px;
     font-size: 9.5px;
 }}
@@ -1243,7 +1256,7 @@ QTableView {{
     alternate-background-color: {p.stripe};
     gridline-color: {p.line};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     selection-background-color: {p.active_bg};
     selection-color: {p.text};
     font-family: {MONO_FONT};
@@ -1300,7 +1313,7 @@ QScrollBar::handle:horizontal {{
 QProgressBar {{
     background: {p.surface2};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     text-align: center;
     color: {p.muted};
     font-family: {MONO_FONT};
@@ -1337,7 +1350,7 @@ QToolButton#SerialLineToggle {{
     background: {p.surface};
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 2px 7px;
     font-family: {MONO_FONT};
     font-size: 9px;
@@ -1356,7 +1369,7 @@ QFrame#SerialStateBanner {{
     background: {p.surface2};
     border: 1px solid {p.line};
     border-left: 2px solid {p.accent};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#StateBannerTitle {{
     color: {p.text};
@@ -1372,7 +1385,7 @@ QToolButton#TxFileDrawerToggle {{
     background: {p.surface};
     color: {p.muted};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 3px 8px;
     font-size: 9.5px;
 }}
@@ -1386,7 +1399,7 @@ QFrame#TxSequenceDrawer,
 QFrame#TxFileDrawer {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QTableWidget#TxSeqTable {{
     background: {p.input_bg};
@@ -1432,7 +1445,7 @@ QTabWidget#SerialRailTabs QTabBar::tab {{
 QFrame#P7PageHeader {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#P7PageEyebrow {{
     color: {p.accent};
@@ -1453,7 +1466,7 @@ QPushButton#P7PageAction {{
     min-height: 23px;
     padding: 0 9px;
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     background: {p.surface2};
     color: {p.text};
     font-size: 10.5px;
@@ -1481,11 +1494,11 @@ QStackedWidget#P7WorkbenchStack {{
 QFrame#P7LinkBar {{
     background: {p.surface2};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#P7LinkDot {{
     background: {p.green};
-    border-radius: 3px;
+    border-radius: 6px;
 }}
 QLabel#P7LinkDot[state="empty"] {{ background: {p.dim}; }}
 QLabel#P7LinkDot[state="loading"] {{ background: {p.blue}; }}
@@ -1512,7 +1525,7 @@ QPushButton#P7LinkAction {{
     min-height: 18px;
     padding: 0 7px;
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     background: {p.surface};
     color: {p.muted};
     font-size: 9.5px;
@@ -1547,7 +1560,7 @@ QTableView#P7RecordTable {{
     alternate-background-color: {p.stripe};
     gridline-color: {p.line};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     selection-background-color: {p.active_bg};
     selection-color: {p.text};
     font-family: {MONO_FONT};
@@ -1580,12 +1593,12 @@ QTableView#P7RecordTable QHeaderView::section {{
 QFrame#P7PageStateOverlay {{
     background: {p.bg};
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QFrame#P7EmptyState {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QFrame#P7EmptyState[state="loading"] {{ border-color: {p.blue}; }}
 QFrame#P7EmptyState[state="waiting"] {{ border-color: {p.warn_line}; }}
@@ -1616,7 +1629,7 @@ QPushButton#P7EmptyPrimary {{
     min-height: 23px;
     padding: 0 10px;
     border: 1px solid {p.accent_line};
-    border-radius: 2px;
+    border-radius: 6px;
     background: {p.accent_soft};
     color: {p.accent};
 }}
@@ -1628,7 +1641,7 @@ QPushButton#P7EmptySecondary {{
     min-height: 23px;
     padding: 0 10px;
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     background: {p.surface2};
     color: {p.muted};
 }}
@@ -1636,7 +1649,7 @@ QPushButton#P7EmptySecondary {{
 /* ---- event waveform page ---- */
 QWidget#WavePage, QWidget#WaveToolbar, QWidget#WaveLegend {{ background: transparent; }}
 QTabWidget#WaveTabs QTabBar::tab {{ font-size: 10.5px; }}
-QFrame#Panel {{ background: {p.surface}; border: 1px solid {p.line}; border-radius: 2px; }}
+QFrame#Panel {{ background: {p.surface}; border: 1px solid {p.line}; border-radius: 6px; }}
 QLabel#WaveProposalChip {{
     border: 1px solid {p.warn_line};
     border-radius: 9px;
@@ -1679,7 +1692,7 @@ QTableView#WaveEventTable {{
 QFrame#P7DetailPane {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#P7DetailTitle {{
     color: {p.text};
@@ -1694,7 +1707,7 @@ QLabel#P7DetailBadge {{
 QLabel#P7DetailRaw {{
     background: {p.input_bg};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     padding: 6px;
     color: {p.code};
     font-family: {MONO_FONT};
@@ -1714,7 +1727,7 @@ QToolButton#P7DetailCopy {{
     min-height: 21px;
     padding: 0 8px;
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
     background: {p.surface2};
     color: {p.muted};
     font-size: 9.5px;
@@ -1727,7 +1740,7 @@ QToolButton#P7DetailCopy:hover {{
 QFrame#P7FormDrawer {{
     background: {p.surface};
     border: 1px solid {p.line};
-    border-radius: 2px;
+    border-radius: 6px;
 }}
 QLabel#P7FormTitle {{
     color: {p.text};
@@ -1767,7 +1780,7 @@ QPushButton#P7FormSave {{
     min-height: 23px;
     padding: 0 11px;
     border: 1px solid {p.accent_line};
-    border-radius: 2px;
+    border-radius: 6px;
     background: {p.accent_soft};
     color: {p.accent};
 }}
@@ -1779,18 +1792,67 @@ QPushButton#P7FormCancel {{
     min-height: 23px;
     padding: 0 11px;
     border: 1px solid {p.line_strong};
-    border-radius: 2px;
+    border-radius: 6px;
     background: {p.surface2};
     color: {p.muted};
 }}
 
-/* Native dialogs stay readable in both themes. */
-QMenu {{    background: {p.surface};
+/* ---- Set A selection / menu primitives ---- */
+QCheckBox, QRadioButton {{
+    color: {p.text};
+    spacing: 7px;
+    font-size: 11.5px;
+}}
+QCheckBox::indicator, QRadioButton::indicator {{
+    width: 15px;
+    height: 15px;
+    border: 1px solid {p.line_strong};
+    background: {p.surface2};
+}}
+QCheckBox::indicator {{
+    border-radius: 4px;
+}}
+QRadioButton::indicator {{
+    border-radius: 8px;
+}}
+QCheckBox::indicator:checked {{
+    background: {p.accent};
+    border-color: {p.accent};
+}}
+QRadioButton::indicator:checked {{
+    background: {p.accent};
+    border: 4px solid {p.surface2};
+    outline: 1px solid {p.accent};
+}}
+QCheckBox::indicator:disabled, QRadioButton::indicator:disabled {{
+    background: {p.surface3};
+    border-color: {p.line};
+}}
+QMenu {{
+    background: {p.surface};
     color: {p.text};
     border: 1px solid {p.line_strong};
+    border-radius: 8px;
+    padding: 5px;
+}}
+QMenu::item {{
+    padding: 6px 14px 6px 10px;
+    border-radius: 5px;
 }}
 QMenu::item:selected {{
     background: {p.active_bg};
+}}
+QMenu::separator {{
+    height: 1px;
+    background: {p.line};
+    margin: 4px 6px;
+}}
+
+/* Native dialogs stay readable in both themes. */
+/* Set A reference geometry: main surfaces use the 8px card radius. */
+QFrame#Panel, QFrame#Sidebar, QFrame#Hero, QFrame#WorkspaceCard,
+QFrame#MetricCell, QFrame#P7PageHeader, QFrame#P7LinkBar {{
+    border-radius: 8px;
 }}
 """
 

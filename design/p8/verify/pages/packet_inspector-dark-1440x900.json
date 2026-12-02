@@ -7,12 +7,12 @@
     900
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 200,
     "titlebar": 38,
     "rail": 300,
     "dock": 32,
     "splitter": [
-      906,
+      898,
       300
     ]
   },
@@ -21,7 +21,7 @@
   "panel_geometry": [
     0,
     0,
-    904,
+    896,
     768
   ],
   "tabs": [
@@ -55,7 +55,7 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -65,7 +65,7 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -75,7 +75,7 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -85,7 +85,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 69,
       "visible": true,
       "text": ""
@@ -95,7 +95,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 789,
+      "w": 781,
       "h": 10,
       "visible": true,
       "text": "工具 · 报文分析台"
@@ -125,7 +125,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 789,
+      "w": 781,
       "h": 15,
       "visible": true,
       "text": "筛选 → 全宽报文表 → 选中报文详情；与底部 Dock 共用同一份证据。"
@@ -133,7 +133,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 814,
+      "x": 806,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -143,7 +143,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 849,
+      "x": 841,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -155,7 +155,7 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 904,
+      "w": 896,
       "h": 667,
       "visible": true,
       "text": ""
@@ -294,7 +294,7 @@
       "class": "QLabel",
       "objectName": "MetaLabel",
       "x": 0,
-      "y": 137,
+      "y": 140,
       "w": 640,
       "h": 15,
       "visible": false,
@@ -396,7 +396,7 @@
       "x": 9,
       "y": 9,
       "w": 300,
-      "h": 379,
+      "h": 378,
       "visible": false,
       "text": ""
     },
@@ -426,7 +426,7 @@
       "x": 9,
       "y": 9,
       "w": 300,
-      "h": 379,
+      "h": 378,
       "visible": false,
       "text": ""
     },
@@ -794,9 +794,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -826,7 +826,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -856,7 +856,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -995,7 +995,7 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 667,
       "visible": true,
       "text": ""
@@ -1005,7 +1005,7 @@
       "objectName": "P7EmptyMark",
       "x": 17,
       "y": 291,
-      "w": 870,
+      "w": 862,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -1015,7 +1015,7 @@
       "objectName": "P7EmptyTitle",
       "x": 17,
       "y": 306,
-      "w": 870,
+      "w": 862,
       "h": 20,
       "visible": true,
       "text": "还没有报文"
@@ -1025,7 +1025,7 @@
       "objectName": "P7EmptyDetail",
       "x": 17,
       "y": 331,
-      "w": 870,
+      "w": 862,
       "h": 15,
       "visible": true,
       "text": "任一链路收发后，报文会自动汇入这里；底部 Dock 与页面共用同一份证据。"
@@ -1055,7 +1055,7 @@
       "objectName": "P7EvidenceStrip",
       "x": 0,
       "y": 748,
-      "w": 904,
+      "w": 896,
       "h": 20,
       "visible": true,
       "text": ""
@@ -1115,7 +1115,7 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 691,
+      "w": 683,
       "h": 11,
       "visible": true,
       "text": ""
@@ -1142,5 +1142,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/packet_inspector-dark-1440x900.png",
-  "timestamp": "2026-12-01T10:52:00.630678+00:00"
+  "timestamp": "2026-12-01T17:51:05.201877+00:00"
 }

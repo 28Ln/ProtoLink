@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+from PySide6.QtCore import Qt
 from PySide6.QtWidgets import (
     QComboBox,
     QFrame,
@@ -91,6 +92,8 @@ class DataToolsPanel(QWidget):
         ll.addWidget(module_title)
         self.tool_list = QListWidget()
         self.tool_list.setObjectName("DataToolList")
+        self.tool_list.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff)
+        self.tool_list.setTextElideMode(Qt.ElideRight)
         for label, mode in _MODE_LABELS:
             self.tool_list.addItem(label)
             self.tool_list.item(self.tool_list.count() - 1).setData(0x0100, mode)

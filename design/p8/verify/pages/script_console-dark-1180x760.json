@@ -7,22 +7,22 @@
     760
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 176,
     "titlebar": 38,
-    "rail": 278,
+    "rail": 238,
     "dock": 32,
     "splitter": [
-      668,
-      278
+      724,
+      238
     ]
   },
-  "rail_width": 278,
+  "rail_width": 238,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    666,
-    628
+    722,
+    629
   ],
   "tabs": [
     {
@@ -44,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -54,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -64,8 +64,8 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -74,7 +74,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 666,
+      "w": 722,
       "h": 69,
       "visible": true,
       "text": ""
@@ -84,7 +84,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 599,
+      "w": 655,
       "h": 10,
       "visible": true,
       "text": "工具 · 脚本控制台"
@@ -114,7 +114,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 599,
+      "w": 655,
       "h": 15,
       "visible": true,
       "text": "左侧模板 → 中间编辑器与输出 → 右侧错误/耗时/工作区路径。"
@@ -122,7 +122,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 624,
+      "x": 680,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -134,8 +134,8 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 666,
-      "h": 527,
+      "w": 722,
+      "h": 528,
       "visible": true,
       "text": ""
     },
@@ -214,7 +214,7 @@
       "objectName": "qt_spinbox_lineedit",
       "x": 9,
       "y": 6,
-      "w": 40,
+      "w": 45,
       "h": 18,
       "visible": false,
       "text": "2.00"
@@ -514,8 +514,8 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 527,
+      "w": 722,
+      "h": 528,
       "visible": true,
       "text": ""
     },
@@ -523,8 +523,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 221,
-      "w": 632,
+      "y": 222,
+      "w": 688,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -533,8 +533,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 236,
-      "w": 632,
+      "y": 237,
+      "w": 688,
       "h": 20,
       "visible": true,
       "text": "还没有脚本"
@@ -543,8 +543,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 261,
-      "w": 632,
+      "y": 262,
+      "w": 688,
       "h": 15,
       "visible": true,
       "text": "从左侧模板选择一个开始，或直接输入代码后运行。"
@@ -553,7 +553,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 281,
+      "y": 282,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -563,7 +563,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 93,
-      "y": 281,
+      "y": 282,
       "w": 46,
       "h": 25,
       "visible": true,
@@ -573,8 +573,8 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 0,
-      "y": 608,
-      "w": 666,
+      "y": 609,
+      "w": 722,
       "h": 20,
       "visible": true,
       "text": ""
@@ -634,7 +634,7 @@
       "objectName": "P7EvidenceNote",
       "x": 181,
       "y": 5,
-      "w": 477,
+      "w": 533,
       "h": 11,
       "visible": true,
       "text": ""
@@ -661,5 +661,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/script_console-dark-1180x760.png",
-  "timestamp": "2026-12-01T10:52:12.890196+00:00"
+  "timestamp": "2026-12-01T17:51:10.399141+00:00"
 }

@@ -7,22 +7,22 @@
     760
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 176,
     "titlebar": 38,
-    "rail": 278,
+    "rail": 238,
     "dock": 32,
     "splitter": [
-      668,
-      278
+      724,
+      238
     ]
   },
-  "rail_width": 278,
+  "rail_width": 238,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    666,
-    628
+    722,
+    629
   ],
   "tabs": [
     {
@@ -44,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -54,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -64,8 +64,8 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -74,7 +74,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 666,
+      "w": 722,
       "h": 69,
       "visible": true,
       "text": ""
@@ -84,7 +84,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 481,
+      "w": 537,
       "h": 10,
       "visible": true,
       "text": "传输链路 · TCP 服务端"
@@ -114,7 +114,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 481,
+      "w": 537,
       "h": 15,
       "visible": true,
       "text": "监听状态常驻；客户端会话表与消息流同屏，广播/单会话可切换。"
@@ -122,7 +122,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 506,
+      "x": 562,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -132,7 +132,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 541,
+      "x": 597,
       "y": 22,
       "w": 64,
       "h": 25,
@@ -142,7 +142,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 611,
+      "x": 667,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -154,8 +154,8 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 666,
-      "h": 527,
+      "w": 722,
+      "h": 528,
       "visible": true,
       "text": ""
     },
@@ -325,7 +325,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 82,
+      "h": 81,
       "visible": false,
       "text": "主机"
     },
@@ -375,7 +375,7 @@
       "x": 9,
       "y": 6,
       "w": 166,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "502"
     },
@@ -383,9 +383,9 @@
       "class": "QLabel",
       "objectName": "P7FormHint",
       "x": 0,
-      "y": 117,
+      "y": 118,
       "w": 198,
-      "h": 80,
+      "h": 79,
       "visible": false,
       "text": "0 = 随机端口"
     },
@@ -415,7 +415,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "编码"
     },
@@ -475,7 +475,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "行尾"
     },
@@ -535,7 +535,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "预设"
     },
@@ -595,7 +595,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "预设名称"
     },
@@ -693,9 +693,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -725,7 +725,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -755,7 +755,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -865,7 +865,7 @@
       "x": 0,
       "y": 33,
       "w": 640,
-      "h": 221,
+      "h": 220,
       "visible": false,
       "text": ""
     },
@@ -875,7 +875,7 @@
       "x": 0,
       "y": 0,
       "w": 640,
-      "h": 221,
+      "h": 220,
       "visible": false,
       "text": ""
     },
@@ -893,9 +893,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -925,7 +925,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -955,7 +955,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -985,7 +985,7 @@
       "x": 0,
       "y": 0,
       "w": 640,
-      "h": 221,
+      "h": 220,
       "visible": false,
       "text": ""
     },
@@ -1045,7 +1045,7 @@
       "x": 0,
       "y": 0,
       "w": 40,
-      "h": 30,
+      "h": 31,
       "visible": false,
       "text": "发送目标"
     },
@@ -1094,7 +1094,7 @@
       "objectName": "TxMode",
       "x": 11,
       "y": 9,
-      "w": 66,
+      "w": 68,
       "h": 30,
       "visible": false,
       "text": ""
@@ -1132,9 +1132,9 @@
     {
       "class": "QComboBox",
       "objectName": "TxEncoding",
-      "x": 83,
+      "x": 85,
       "y": 9,
-      "w": 72,
+      "w": 75,
       "h": 30,
       "visible": false,
       "text": ""
@@ -1172,9 +1172,9 @@
     {
       "class": "QComboBox",
       "objectName": "TxLineEnding",
-      "x": 161,
+      "x": 166,
       "y": 9,
-      "w": 76,
+      "w": 75,
       "h": 30,
       "visible": false,
       "text": ""
@@ -1212,9 +1212,9 @@
     {
       "class": "QComboBox",
       "objectName": "TxChecksum",
-      "x": 243,
+      "x": 247,
       "y": 9,
-      "w": 77,
+      "w": 75,
       "h": 30,
       "visible": false,
       "text": ""
@@ -1252,7 +1252,7 @@
     {
       "class": "QToolButton",
       "objectName": "TxTimerToggle",
-      "x": 326,
+      "x": 328,
       "y": 12,
       "w": 67,
       "h": 24,
@@ -1302,9 +1302,9 @@
     {
       "class": "QComboBox",
       "objectName": "TxPreset",
-      "x": 399,
+      "x": 401,
       "y": 9,
-      "w": 77,
+      "w": 75,
       "h": 30,
       "visible": false,
       "text": ""
@@ -1713,9 +1713,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 636,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1735,7 +1735,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1765,7 +1765,7 @@
       "x": 0,
       "y": 0,
       "w": 636,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1953,9 +1953,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1985,7 +1985,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -2015,7 +2015,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -2143,9 +2143,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -2175,7 +2175,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -2205,7 +2205,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -2334,8 +2334,8 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 527,
+      "w": 722,
+      "h": 528,
       "visible": true,
       "text": ""
     },
@@ -2343,8 +2343,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 221,
-      "w": 632,
+      "y": 222,
+      "w": 688,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -2353,8 +2353,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 236,
-      "w": 632,
+      "y": 237,
+      "w": 688,
       "h": 20,
       "visible": true,
       "text": "还没有开始监听"
@@ -2363,8 +2363,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 261,
-      "w": 632,
+      "y": 262,
+      "w": 688,
       "h": 15,
       "visible": true,
       "text": "设置监听地址与端口后点击开始；客户端连接后会出现在会话表。"
@@ -2373,7 +2373,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 281,
+      "y": 282,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -2383,7 +2383,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 93,
-      "y": 281,
+      "y": 282,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -2393,8 +2393,8 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 0,
-      "y": 608,
-      "w": 666,
+      "y": 609,
+      "w": 722,
       "h": 20,
       "visible": true,
       "text": ""
@@ -2454,7 +2454,7 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 453,
+      "w": 509,
       "h": 11,
       "visible": true,
       "text": ""
@@ -2472,14 +2472,14 @@
     {
       "class": "QWidget",
       "objectName": "qt_scrollarea_vcontainer",
-      "x": 895,
+      "x": 887,
       "y": 0,
       "w": 9,
-      "h": 768,
+      "h": 769,
       "visible": false,
       "text": ""
     }
   ],
   "shot": "design/p8/verify/pages/tcp_server-dark-1180x760.png",
-  "timestamp": "2026-12-01T10:52:10.577895+00:00"
+  "timestamp": "2026-12-01T17:51:09.255910+00:00"
 }

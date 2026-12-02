@@ -1,0 +1,17 @@
+<svg class="wave-svg" id="waveSvg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isSignal?'信号波形':'事件波形'}" onclick="waveClick(event)">`;
+  out+=`<rect x="0" y="0" width="${W}" height="${H}" fill="transparent"></rect>`;
+  for(let i=0;i<=6;i++){const xx=L+i*(R-L)/6;out+=`<line class="grid" x1="${xx}" y1="${T}" x2="${xx}" y2="${B}"></line><text x="${xx-8}" y="${B+16}">${i*waveWindow/6<60?(i*waveWindow/6).toFixed(0)+'s':((i*waveWindow/6)/60).toFixed(0)+'m'}</text>`}
+  for(let i=0;i<=4;i++){const yy=T+i*(B-T)/4;out+=`<line class="grid" x1="${L}" y1="${yy}" x2="${R}" y2="${yy}"></line>`}
+  out+=`<line class="axis" x1="${L}" y1="${B}" x2="${R}" y2="${B}"></line><line class="axis" x1="${L}" y1="${T}" x2="${L}" y2="${B}"></line>`;
+  if(!isSignal){
+    lanes.forEach((lane,li)=>{const y=yFor(li);out+=`<text class="lane-label" x="8" y="${y+4}">${lane.label}</text><line class="lane" x1="${L}" y1="${y+22}" x2="${R}" y2="${y+22}"></line>`});
+    WAVE.events.forEach((e,i)=>{if(!waveLanes[e.lane]||e.t>waveWindow)return;const li=lanes.findIndex(l=>l.id===e.lane);if(li<0)return;const x1=x(e.t),y=yFor(li);const cls=e.sev==='err'?'err':e.sev==='warn'?'warn':e.sev==='rule'?'rule':'info';out+=`<rect class="ev ${cls} ${i===waveSelected?'sel':''}" x="${x1-2}" y="${y-8}" width="5" height="18" rx="1" onclick="event.stopPropagation();selectWaveEvent(${i})"><title>${esc(e.label)} · ${waveTimePrecise(e.t)}\n${esc(e.session)} · ΔT ${(e.t-WAVE.events[waveSelected].t).toFixed(1)}s\n${esc(e.frame.slice(0,32))}</title></rect>`});
+    out+=`<text x="8" y="${T-14}" class="mini">事件轨 · 点击标记选中</text>`;
+  }else{
+    lanes.forEach((s,li)=>{const y=yFor(li);const vals=s.points;const min=Math.min(...vals),max=Math.max(...vals);const pad=(max-min)||1;const pts=vals.map((v,i)=>{const xx=L+(i/(vals.length-1))*(R-L);const yy=y+22-((v-min)/pad)*44;return `${xx.toFixed(1)},${yy.toFixed(1)}`}).join(" ");out+=`<text class="lane-label" x="8" y="${y+4}">${s.name}</text><text x="8" y="${y+15}" style="font-size:8px;fill:var(--dim)">${s.unit}</text><polyline class="tr" points="${pts}" style="stroke:${s.color}"></polyline>`;if(s.id===WAVE.threshold.signal){const ty=y+22-((WAVE.threshold.value-min)/pad)*44;out+=`<line class="thr" x1="${L}" y1="${ty}" x2="${R}" y2="${ty}"></line><text x="${R-62}" y="${ty-3}" style="fill:var(--red)">${WAVE.threshold.label}</text>`}});
+    out+=`<text x="8" y="${T-14}" class="mini">寄存器采样 · 60s / 5s 间隔</text>`;
+  }
+  const px=x(waveCursor*waveWindow);
+  out+=`<rect class="sel-band" x="${px-6}" y="${T}" width="12" height="${B-T}" opacity=".5"></rect><line class="playhead" id="wavePlayhead" x1="${px}" y1="${T}" x2="${px}" y2="${B}"></line><circle class="playhead-dot" id="wavePlayheadDot" cx="${px}" cy="${T}" r="3"></circle>`;
+  out+=`<rect class="hit" x="${L}" y="${T}" width="${R-L}" height="${B-T}"></rect>`;
+  out+=`</svg>

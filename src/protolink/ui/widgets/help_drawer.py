@@ -10,6 +10,7 @@ class HelpDrawer(QDockWidget):
     def __init__(self, parent=None) -> None:
         super().__init__("帮助", parent)
         self.setObjectName("HelpDrawer")
+        self.setMinimumWidth(320)
         self.setAllowedAreas(Qt.DockWidgetArea.RightDockWidgetArea)
         self.text = QTextEdit()
         self.text.setObjectName("HelpDrawerText")

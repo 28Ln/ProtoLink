@@ -7,12 +7,12 @@
     900
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 200,
     "titlebar": 38,
     "rail": 300,
     "dock": 32,
     "splitter": [
-      906,
+      898,
       300
     ]
   },
@@ -21,7 +21,7 @@
   "panel_geometry": [
     0,
     0,
-    904,
+    896,
     768
   ],
   "tabs": [
@@ -44,7 +44,7 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -54,7 +54,7 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -64,7 +64,7 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -74,7 +74,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 69,
       "visible": true,
       "text": ""
@@ -84,7 +84,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 767,
+      "w": 759,
       "h": 10,
       "visible": true,
       "text": "协议调试 · 寄存器监视"
@@ -114,7 +114,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 767,
+      "w": 759,
       "h": 15,
       "visible": true,
       "text": "以寄存器表为主；点位定义降级为工具条与抽屉，原始值与解码值可对照。"
@@ -122,7 +122,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 792,
+      "x": 784,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -132,7 +132,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 827,
+      "x": 819,
       "y": 22,
       "w": 64,
       "h": 25,
@@ -144,7 +144,7 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 904,
+      "w": 896,
       "h": 667,
       "visible": true,
       "text": ""
@@ -405,7 +405,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "名称"
     },
@@ -435,7 +435,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 94,
+      "h": 93,
       "visible": false,
       "text": "地址"
     },
@@ -445,7 +445,7 @@
       "x": 9,
       "y": 6,
       "w": 166,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": ""
     },
@@ -475,7 +475,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "类型"
     },
@@ -535,7 +535,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 98,
+      "h": 97,
       "visible": false,
       "text": "字节序"
     },
@@ -595,7 +595,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 98,
+      "h": 97,
       "visible": false,
       "text": "缩放"
     },
@@ -625,7 +625,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 98,
+      "h": 97,
       "visible": false,
       "text": "偏移"
     },
@@ -655,7 +655,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "单位"
     },
@@ -783,9 +783,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -815,7 +815,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -845,7 +845,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -984,7 +984,7 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 667,
       "visible": true,
       "text": ""
@@ -994,7 +994,7 @@
       "objectName": "P7EmptyMark",
       "x": 17,
       "y": 291,
-      "w": 870,
+      "w": 862,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -1004,7 +1004,7 @@
       "objectName": "P7EmptyTitle",
       "x": 17,
       "y": 306,
-      "w": 870,
+      "w": 862,
       "h": 20,
       "visible": true,
       "text": "还没有寄存器点位"
@@ -1014,7 +1014,7 @@
       "objectName": "P7EmptyDetail",
       "x": 17,
       "y": 331,
-      "w": 870,
+      "w": 862,
       "h": 15,
       "visible": true,
       "text": "打开点位定义保存一个点位，或在 Modbus 调试台发送请求后自动采集。"
@@ -1044,7 +1044,7 @@
       "objectName": "P7EvidenceStrip",
       "x": 0,
       "y": 748,
-      "w": 904,
+      "w": 896,
       "h": 20,
       "visible": true,
       "text": ""
@@ -1104,7 +1104,7 @@
       "objectName": "P7EvidenceNote",
       "x": 256,
       "y": 5,
-      "w": 640,
+      "w": 632,
       "h": 11,
       "visible": true,
       "text": ""
@@ -1131,5 +1131,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/register_monitor-light-1440x900.png",
-  "timestamp": "2026-12-01T10:52:40.555459+00:00"
+  "timestamp": "2026-12-01T17:51:35.484153+00:00"
 }

@@ -411,7 +411,7 @@ def _collect_visible_splitters(root_widget) -> list[dict[str, object]]:
 
 
 def _collect_window_metrics(window) -> tuple[dict[str, object], list[dict[str, object]]]:
-    from PySide6.QtWidgets import QWidget
+    from PySide6.QtWidgets import QToolButton, QWidget
 
     hero = window.findChild(QWidget, "Hero")
     sidebar = window.findChild(QWidget, "Sidebar")
@@ -448,7 +448,7 @@ def _collect_window_metrics(window) -> tuple[dict[str, object], list[dict[str, o
                 "detail": f"dock_height={metrics['packet_console_dock_height']}",
             }
         )
-    if window.width() <= 1366 and metrics["module_context_visible"]:
+    if window.width() < 1180 and metrics["module_context_visible"]:
         issues.append(
             {
                 "severity": "warn",
@@ -456,6 +456,83 @@ def _collect_window_metrics(window) -> tuple[dict[str, object], list[dict[str, o
                 "detail": f"module_context_width={metrics['module_context_width']}",
             }
         )
+
+    # Content assertions: the old gate only measured the shell five-tuple.
+    metric_strip = window.findChild(QWidget, "MetricStrip")
+    if metric_strip is not None:
+        metric_cells = [
+            child for child in metric_strip.findChildren(QWidget)
+            if child.objectName() == "MetricCell"
+        ]
+        max_metric_height = max((cell.height() for cell in metric_cells), default=0)
+        metrics["metric_cell_max_height"] = int(max_metric_height)
+        if max_metric_height > 140:
+            issues.append(
+                {
+                    "severity": "error",
+                    "kind": "metric_cell_stretched",
+                    "detail": f"metric_cell_max_height={max_metric_height}",
+                }
+            )
+
+    module_list = getattr(window, "module_list", None)
+    if module_list is not None:
+        vbar = module_list.verticalScrollBar()
+        metrics["module_nav_scroll_maximum"] = int(vbar.maximum())
+        if window.width() >= 1180 and vbar.maximum() > 0:
+            issues.append(
+                {
+                    "severity": "error",
+                    "kind": "module_nav_overflow",
+                    "detail": f"scroll_maximum={vbar.maximum()} viewport={module_list.viewport().height()}",
+                }
+            )
+
+    title_bar = getattr(window, "title_bar", None)
+    if title_bar is not None:
+        overflow_children = []
+        for child in title_bar.findChildren(QWidget):
+            if not child.isVisible():
+                continue
+            if child.height() > title_bar.height() + 1:
+                overflow_children.append(
+                    {
+                        "object_name": child.objectName(),
+                        "height": int(child.height()),
+                    }
+                )
+        metrics["titlebar_overflow_children"] = overflow_children
+        if overflow_children:
+            issues.append(
+                {
+                    "severity": "error",
+                    "kind": "titlebar_child_overflow",
+                    "detail": overflow_children[:8],
+                }
+            )
+
+    float_button = window.packet_console_dock.findChild(
+        QToolButton, "qt_dockwidget_floatbutton"
+    )
+    if float_button is not None and float_button.isVisible():
+        issues.append(
+            {
+                "severity": "error",
+                "kind": "dock_float_button_visible",
+                "detail": _rect_payload(float_button.geometry()),
+            }
+        )
+
+    help_drawer = getattr(window, "help_drawer", None)
+    if help_drawer is not None and help_drawer.isVisible() and help_drawer.width() < 280:
+        issues.append(
+            {
+                "severity": "error",
+                "kind": "help_drawer_too_narrow",
+                "detail": f"width={help_drawer.width()}",
+            }
+        )
+
     return metrics, issues
 
 
@@ -842,7 +919,12 @@ def main() -> int:
         keep_artifacts=args.keep_artifacts,
     )
     print(json.dumps(result, ensure_ascii=False, indent=2))
-    return 0
+    errors = int(
+        result.get("summary", {})
+        .get("severity_counts", {})
+        .get("error", 0)
+    )
+    return 1 if errors else 0
 
 
 if __name__ == "__main__":

@@ -7,12 +7,12 @@
     800
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 182,
     "titlebar": 38,
     "rail": 278,
     "dock": 32,
     "splitter": [
-      768,
+      778,
       278
     ]
   },
@@ -21,8 +21,8 @@
   "panel_geometry": [
     0,
     0,
-    766,
-    587
+    776,
+    588
   ],
   "tabs": [
     {
@@ -85,7 +85,7 @@
       "x": 0,
       "y": 0,
       "w": 20,
-      "h": 14,
+      "h": 15,
       "visible": false,
       "text": "端口"
     },
@@ -445,7 +445,7 @@
       "x": 9,
       "y": 6,
       "w": 176,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "100 ms"
     },
@@ -465,7 +465,7 @@
       "x": 0,
       "y": 0,
       "w": 40,
-      "h": 25,
+      "h": 31,
       "visible": false,
       "text": "自动重连"
     },
@@ -485,7 +485,7 @@
       "x": 0,
       "y": 0,
       "w": 20,
-      "h": 25,
+      "h": 31,
       "visible": false,
       "text": "DTR"
     },
@@ -495,7 +495,7 @@
       "x": 24,
       "y": 0,
       "w": 36,
-      "h": 25,
+      "h": 31,
       "visible": false,
       "text": "实际电平"
     },
@@ -515,7 +515,7 @@
       "x": 0,
       "y": 0,
       "w": 18,
-      "h": 25,
+      "h": 31,
       "visible": false,
       "text": "RTS"
     },
@@ -525,7 +525,7 @@
       "x": 22,
       "y": 0,
       "w": 36,
-      "h": 25,
+      "h": 31,
       "visible": false,
       "text": "实际电平"
     },
@@ -565,7 +565,7 @@
       "x": 9,
       "y": 6,
       "w": 176,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "50000 帧"
     },
@@ -634,7 +634,7 @@
       "objectName": "SerialLinkBar",
       "x": 0,
       "y": 0,
-      "w": 766,
+      "w": 776,
       "h": 30,
       "visible": true,
       "text": ""
@@ -682,7 +682,7 @@
     {
       "class": "QLabel",
       "objectName": "SerialLinkMetrics",
-      "x": 440,
+      "x": 450,
       "y": 4,
       "w": 55,
       "h": 22,
@@ -692,7 +692,7 @@
     {
       "class": "QToolButton",
       "objectName": "SerialLineToggle",
-      "x": 503,
+      "x": 513,
       "y": 5,
       "w": 63,
       "h": 19,
@@ -702,7 +702,7 @@
     {
       "class": "QToolButton",
       "objectName": "SerialLineToggle",
-      "x": 574,
+      "x": 584,
       "y": 5,
       "w": 63,
       "h": 19,
@@ -712,7 +712,7 @@
     {
       "class": "QToolButton",
       "objectName": "SerialPauseButton",
-      "x": 645,
+      "x": 655,
       "y": 4,
       "w": 52,
       "h": 22,
@@ -722,7 +722,7 @@
     {
       "class": "QToolButton",
       "objectName": "SerialConfigButton",
-      "x": 705,
+      "x": 715,
       "y": 4,
       "w": 52,
       "h": 22,
@@ -734,7 +734,7 @@
       "objectName": "SerialStateBanner",
       "x": 0,
       "y": 33,
-      "w": 766,
+      "w": 776,
       "h": 44,
       "visible": true,
       "text": ""
@@ -744,7 +744,7 @@
       "objectName": "StateBannerTitle",
       "x": 12,
       "y": 6,
-      "w": 573,
+      "w": 583,
       "h": 16,
       "visible": true,
       "text": "还没有打开串口"
@@ -754,7 +754,7 @@
       "objectName": "StateBannerDetail",
       "x": 12,
       "y": 23,
-      "w": 573,
+      "w": 583,
       "h": 15,
       "visible": true,
       "text": "选择一个端口或从模板恢复；串口只在本机打开；关闭工作区不会自动删除历史配置。"
@@ -762,7 +762,7 @@
     {
       "class": "QPushButton",
       "objectName": "StateViewAction",
-      "x": 595,
+      "x": 605,
       "y": 8,
       "w": 70,
       "h": 28,
@@ -772,7 +772,7 @@
     {
       "class": "QPushButton",
       "objectName": "StateViewAction",
-      "x": 675,
+      "x": 685,
       "y": 8,
       "w": 82,
       "h": 28,
@@ -784,7 +784,7 @@
       "objectName": "RxToolbar",
       "x": 0,
       "y": 80,
-      "w": 766,
+      "w": 776,
       "h": 28,
       "visible": true,
       "text": ""
@@ -812,7 +812,7 @@
     {
       "class": "WindowCountChip",
       "objectName": "RxWindowChip",
-      "x": 119,
+      "x": 124,
       "y": 3,
       "w": 71,
       "h": 22,
@@ -832,7 +832,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxChip",
-      "x": 201,
+      "x": 206,
       "y": 3,
       "w": 44,
       "h": 21,
@@ -842,7 +842,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxChip",
-      "x": 250,
+      "x": 255,
       "y": 3,
       "w": 44,
       "h": 21,
@@ -852,7 +852,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxChip",
-      "x": 299,
+      "x": 304,
       "y": 3,
       "w": 44,
       "h": 21,
@@ -862,7 +862,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxChip",
-      "x": 348,
+      "x": 353,
       "y": 3,
       "w": 44,
       "h": 21,
@@ -872,7 +872,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxChip",
-      "x": 397,
+      "x": 402,
       "y": 3,
       "w": 44,
       "h": 21,
@@ -882,7 +882,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxAction",
-      "x": 446,
+      "x": 451,
       "y": 3,
       "w": 44,
       "h": 22,
@@ -892,7 +892,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxAction",
-      "x": 495,
+      "x": 500,
       "y": 3,
       "w": 44,
       "h": 22,
@@ -902,7 +902,7 @@
     {
       "class": "QLineEdit",
       "objectName": "RxFind",
-      "x": 544,
+      "x": 549,
       "y": 3,
       "w": 80,
       "h": 26,
@@ -912,7 +912,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxAction",
-      "x": 623,
+      "x": 633,
       "y": 3,
       "w": 38,
       "h": 22,
@@ -922,7 +922,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxAction",
-      "x": 666,
+      "x": 676,
       "y": 3,
       "w": 44,
       "h": 22,
@@ -932,7 +932,7 @@
     {
       "class": "QToolButton",
       "objectName": "RxAction",
-      "x": 715,
+      "x": 725,
       "y": 3,
       "w": 44,
       "h": 22,
@@ -1024,8 +1024,8 @@
       "objectName": "P7PageTabs",
       "x": 0,
       "y": 111,
-      "w": 766,
-      "h": 476,
+      "w": 776,
+      "h": 477,
       "visible": true,
       "text": ""
     },
@@ -1034,8 +1034,8 @@
       "objectName": "P7PageTabWidget",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 476,
+      "w": 776,
+      "h": 477,
       "visible": true,
       "text": ""
     },
@@ -1043,8 +1043,8 @@
       "class": "QStackedWidget",
       "objectName": "qt_tabwidget_stackedwidget",
       "x": 1,
-      "y": 32,
-      "w": 764,
+      "y": 33,
+      "w": 774,
       "h": 443,
       "visible": true,
       "text": ""
@@ -1154,7 +1154,7 @@
       "objectName": "P7PageTab_0",
       "x": 0,
       "y": 0,
-      "w": 764,
+      "w": 774,
       "h": 443,
       "visible": true,
       "text": ""
@@ -1173,9 +1173,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1205,7 +1205,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1235,7 +1235,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1264,7 +1264,7 @@
       "objectName": "RxEmpty",
       "x": 0,
       "y": 0,
-      "w": 764,
+      "w": 774,
       "h": 240,
       "visible": true,
       "text": "还没有收到数据。打开串口后，接收帧会出现在这里。"
@@ -1274,7 +1274,7 @@
       "objectName": "TxConsole",
       "x": 0,
       "y": 245,
-      "w": 764,
+      "w": 774,
       "h": 198,
       "visible": true,
       "text": ""
@@ -1284,7 +1284,7 @@
       "objectName": "TxMode",
       "x": 11,
       "y": 9,
-      "w": 66,
+      "w": 68,
       "h": 30,
       "visible": true,
       "text": ""
@@ -1322,9 +1322,9 @@
     {
       "class": "QComboBox",
       "objectName": "TxEncoding",
-      "x": 83,
+      "x": 85,
       "y": 9,
-      "w": 72,
+      "w": 75,
       "h": 30,
       "visible": true,
       "text": ""
@@ -1362,9 +1362,9 @@
     {
       "class": "QComboBox",
       "objectName": "TxLineEnding",
-      "x": 161,
+      "x": 166,
       "y": 9,
-      "w": 95,
+      "w": 100,
       "h": 30,
       "visible": true,
       "text": ""
@@ -1402,9 +1402,9 @@
     {
       "class": "QComboBox",
       "objectName": "TxChecksum",
-      "x": 262,
+      "x": 272,
       "y": 9,
-      "w": 102,
+      "w": 110,
       "h": 30,
       "visible": true,
       "text": ""
@@ -1442,7 +1442,7 @@
     {
       "class": "QToolButton",
       "objectName": "TxTimerToggle",
-      "x": 370,
+      "x": 388,
       "y": 12,
       "w": 67,
       "h": 24,
@@ -1542,7 +1542,7 @@
     {
       "class": "QToolButton",
       "objectName": "TxSequenceDrawerToggle",
-      "x": 443,
+      "x": 461,
       "y": 11,
       "w": 47,
       "h": 25,
@@ -1552,7 +1552,7 @@
     {
       "class": "QToolButton",
       "objectName": "TxFileDrawerToggle",
-      "x": 496,
+      "x": 514,
       "y": 11,
       "w": 47,
       "h": 25,
@@ -1564,7 +1564,7 @@
       "objectName": "TxEditorStack",
       "x": 11,
       "y": 45,
-      "w": 742,
+      "w": 752,
       "h": 108,
       "visible": true,
       "text": ""
@@ -1724,7 +1724,7 @@
       "objectName": "TxEditor",
       "x": 0,
       "y": 0,
-      "w": 742,
+      "w": 752,
       "h": 108,
       "visible": true,
       "text": ""
@@ -1734,7 +1734,7 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 7,
       "y": 7,
-      "w": 728,
+      "w": 738,
       "h": 94,
       "visible": true,
       "text": ""
@@ -1764,7 +1764,7 @@
       "objectName": "TxFinalBytes",
       "x": 11,
       "y": 159,
-      "w": 380,
+      "w": 387,
       "h": 30,
       "visible": true,
       "text": "最终 —"
@@ -1772,9 +1772,9 @@
     {
       "class": "QLabel",
       "objectName": "TxStatus",
-      "x": 397,
+      "x": 404,
       "y": 159,
-      "w": 190,
+      "w": 193,
       "h": 30,
       "visible": true,
       "text": "格式未完成 · 已发送 0 次"
@@ -1782,7 +1782,7 @@
     {
       "class": "QPushButton",
       "objectName": "TxCopy",
-      "x": 593,
+      "x": 603,
       "y": 159,
       "w": 48,
       "h": 30,
@@ -1792,7 +1792,7 @@
     {
       "class": "QPushButton",
       "objectName": "TxStop",
-      "x": 647,
+      "x": 657,
       "y": 160,
       "w": 46,
       "h": 28,
@@ -1802,7 +1802,7 @@
     {
       "class": "QPushButton",
       "objectName": "TxSend",
-      "x": 699,
+      "x": 709,
       "y": 160,
       "w": 54,
       "h": 28,
@@ -1903,9 +1903,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 636,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1925,7 +1925,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1955,7 +1955,7 @@
       "x": 0,
       "y": 0,
       "w": 636,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -2094,8 +2094,8 @@
       "objectName": "qt_tabwidget_tabbar",
       "x": 0,
       "y": 0,
-      "w": 766,
-      "h": 29,
+      "w": 776,
+      "h": 30,
       "visible": true,
       "text": ""
     },
@@ -2124,8 +2124,8 @@
       "objectName": "P7PageStateOverlay",
       "x": 0,
       "y": 30,
-      "w": 766,
-      "h": 557,
+      "w": 776,
+      "h": 558,
       "visible": false,
       "text": ""
     },
@@ -2134,8 +2134,8 @@
       "objectName": "P7EmptyState",
       "x": 1,
       "y": 1,
-      "w": 764,
-      "h": 555,
+      "w": 774,
+      "h": 556,
       "visible": false,
       "text": ""
     },
@@ -2143,8 +2143,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 250,
-      "w": 730,
+      "y": 251,
+      "w": 740,
       "h": 10,
       "visible": false,
       "text": "EMPTY"
@@ -2153,8 +2153,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 265,
-      "w": 730,
+      "y": 266,
+      "w": 740,
       "h": 20,
       "visible": false,
       "text": "暂无内容"
@@ -2163,8 +2163,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 290,
-      "w": 730,
+      "y": 291,
+      "w": 740,
       "h": 15,
       "visible": false,
       "text": "连接或开始一次操作后，这里会显示结果。"
@@ -2191,5 +2191,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/serial_studio-dark-1280x800.png",
-  "timestamp": "2026-12-01T10:52:04.241874+00:00"
+  "timestamp": "2026-12-01T17:51:06.395798+00:00"
 }

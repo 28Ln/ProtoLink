@@ -1,0 +1,23 @@
+{
+  "tokens_file": "src\\protolink\\ui\\assets\\set-a\\tokens.json",
+  "checked": 24,
+  "mismatches": [],
+  "typography": {
+    "body": "13px/1.5",
+    "h1": "21px",
+    "h2": "18px",
+    "card_title": "11.5px",
+    "body_small": "11px",
+    "meta": "10.5px",
+    "mono": "10.5px",
+    "eyebrow": "9.5px"
+  },
+  "radii": {
+    "card": 8,
+    "button": 6,
+    "input": 5,
+    "modal": 10,
+    "pill": 20
+  },
+  "passed": true
+}

@@ -7,22 +7,22 @@
     760
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 176,
     "titlebar": 38,
-    "rail": 278,
+    "rail": 238,
     "dock": 32,
     "splitter": [
-      668,
-      278
+      724,
+      238
     ]
   },
-  "rail_width": 278,
+  "rail_width": 238,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    666,
-    629
+    722,
+    630
   ],
   "tabs": [
     {
@@ -44,8 +44,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 629,
+      "w": 722,
+      "h": 630,
       "visible": true,
       "text": ""
     },
@@ -54,8 +54,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 620,
+      "w": 722,
+      "h": 630,
       "visible": true,
       "text": ""
     },
@@ -64,8 +64,8 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 700,
-      "h": 620,
+      "w": 722,
+      "h": 630,
       "visible": true,
       "text": ""
     },
@@ -74,7 +74,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 700,
+      "w": 722,
       "h": 69,
       "visible": true,
       "text": ""
@@ -84,7 +84,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 537,
+      "w": 559,
       "h": 10,
       "visible": true,
       "text": "传输链路 · TCP 客户端"
@@ -114,7 +114,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 537,
+      "w": 559,
       "h": 15,
       "visible": true,
       "text": "链路状态常驻；接收流与发送台同屏，证据不跨页。"
@@ -122,7 +122,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 562,
+      "x": 584,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -132,7 +132,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 597,
+      "x": 619,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -142,7 +142,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 645,
+      "x": 667,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -154,8 +154,8 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 700,
-      "h": 519,
+      "w": 722,
+      "h": 529,
       "visible": true,
       "text": ""
     },
@@ -325,7 +325,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 82,
+      "h": 81,
       "visible": false,
       "text": "主机"
     },
@@ -365,7 +365,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 162,
+      "h": 161,
       "visible": false,
       "text": "端口"
     },
@@ -375,7 +375,7 @@
       "x": 9,
       "y": 6,
       "w": 166,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "502"
     },
@@ -405,7 +405,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "编码"
     },
@@ -465,7 +465,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "行尾"
     },
@@ -525,7 +525,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "预设"
     },
@@ -585,7 +585,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "预设名称"
     },
@@ -683,9 +683,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -715,7 +715,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -745,7 +745,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -883,9 +883,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -915,7 +915,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -945,7 +945,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1073,9 +1073,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1105,7 +1105,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1135,7 +1135,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1853,9 +1853,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 636,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1875,7 +1875,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1905,7 +1905,7 @@
       "x": 0,
       "y": 0,
       "w": 636,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -2084,8 +2084,8 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 700,
-      "h": 519,
+      "w": 722,
+      "h": 529,
       "visible": true,
       "text": ""
     },
@@ -2093,8 +2093,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 217,
-      "w": 666,
+      "y": 222,
+      "w": 688,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -2103,8 +2103,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 232,
-      "w": 666,
+      "y": 237,
+      "w": 688,
       "h": 20,
       "visible": true,
       "text": "还没有打开 TCP 连接"
@@ -2113,8 +2113,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 257,
-      "w": 666,
+      "y": 262,
+      "w": 688,
       "h": 15,
       "visible": true,
       "text": "填写主机与端口后点击连接；串口/网络只在本机打开，不会上传。"
@@ -2123,7 +2123,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 277,
+      "y": 282,
       "w": 46,
       "h": 25,
       "visible": true,
@@ -2133,7 +2133,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 69,
-      "y": 277,
+      "y": 282,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -2143,8 +2143,8 @@
       "class": "EvidenceStrip",
       "objectName": "P7EvidenceStrip",
       "x": 0,
-      "y": 600,
-      "w": 700,
+      "y": 610,
+      "w": 722,
       "h": 20,
       "visible": true,
       "text": ""
@@ -2204,9 +2204,19 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 487,
+      "w": 509,
       "h": 11,
       "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
       "text": ""
     },
     {
@@ -2218,18 +2228,8 @@
       "h": 30,
       "visible": false,
       "text": ""
-    },
-    {
-      "class": "QWidget",
-      "objectName": "qt_scrollarea_hcontainer",
-      "x": 0,
-      "y": 620,
-      "w": 666,
-      "h": 9,
-      "visible": true,
-      "text": ""
     }
   ],
   "shot": "design/p8/verify/pages/tcp_client-light-1180x760.png",
-  "timestamp": "2026-12-01T10:52:46.178589+00:00"
+  "timestamp": "2026-12-01T17:51:39.406044+00:00"
 }

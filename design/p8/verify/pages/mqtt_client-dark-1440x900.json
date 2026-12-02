@@ -7,12 +7,12 @@
     900
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 200,
     "titlebar": 38,
     "rail": 300,
     "dock": 32,
     "splitter": [
-      906,
+      898,
       300
     ]
   },
@@ -21,7 +21,7 @@
   "panel_geometry": [
     0,
     0,
-    904,
+    896,
     768
   ],
   "tabs": [
@@ -44,7 +44,7 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -54,7 +54,7 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -64,7 +64,7 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -74,7 +74,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 69,
       "visible": true,
       "text": ""
@@ -84,7 +84,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 741,
+      "w": 733,
       "h": 10,
       "visible": true,
       "text": "传输链路 · MQTT 客户端"
@@ -114,7 +114,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 741,
+      "w": 733,
       "h": 15,
       "visible": true,
       "text": "Broker 链路常驻；主题树与消息流同屏，发布台常驻底部。"
@@ -122,7 +122,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 766,
+      "x": 758,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -132,7 +132,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 801,
+      "x": 793,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -142,7 +142,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 849,
+      "x": 841,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -154,7 +154,7 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 904,
+      "w": 896,
       "h": 667,
       "visible": true,
       "text": ""
@@ -325,7 +325,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 48,
+      "h": 47,
       "visible": false,
       "text": "主机"
     },
@@ -365,7 +365,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 94,
+      "h": 93,
       "visible": false,
       "text": "端口"
     },
@@ -375,7 +375,7 @@
       "x": 9,
       "y": 6,
       "w": 166,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "1883"
     },
@@ -405,7 +405,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "客户端 ID"
     },
@@ -435,7 +435,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 98,
+      "h": 97,
       "visible": false,
       "text": "发布主题"
     },
@@ -495,7 +495,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 98,
+      "h": 97,
       "visible": false,
       "text": "编码"
     },
@@ -555,7 +555,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "预设"
     },
@@ -615,7 +615,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 97,
+      "h": 96,
       "visible": false,
       "text": "预设名称"
     },
@@ -723,9 +723,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -755,7 +755,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -785,7 +785,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1033,9 +1033,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1065,7 +1065,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -1095,7 +1095,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1813,9 +1813,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 636,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1835,7 +1835,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 101,
+      "h": 100,
       "visible": false,
       "text": ""
     },
@@ -1865,7 +1865,7 @@
       "x": 0,
       "y": 0,
       "w": 636,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -2044,7 +2044,7 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 667,
       "visible": true,
       "text": ""
@@ -2054,7 +2054,7 @@
       "objectName": "P7EmptyMark",
       "x": 17,
       "y": 291,
-      "w": 870,
+      "w": 862,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -2064,7 +2064,7 @@
       "objectName": "P7EmptyTitle",
       "x": 17,
       "y": 306,
-      "w": 870,
+      "w": 862,
       "h": 20,
       "visible": true,
       "text": "还没有连接 Broker"
@@ -2074,7 +2074,7 @@
       "objectName": "P7EmptyDetail",
       "x": 17,
       "y": 331,
-      "w": 870,
+      "w": 862,
       "h": 15,
       "visible": true,
       "text": "填写 Broker 地址与主题后连接；订阅后消息会出现在流表。"
@@ -2104,7 +2104,7 @@
       "objectName": "P7EvidenceStrip",
       "x": 0,
       "y": 748,
-      "w": 904,
+      "w": 896,
       "h": 20,
       "visible": true,
       "text": ""
@@ -2164,7 +2164,7 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 691,
+      "w": 683,
       "h": 11,
       "visible": true,
       "text": ""
@@ -2182,7 +2182,7 @@
     {
       "class": "QWidget",
       "objectName": "qt_scrollarea_vcontainer",
-      "x": 895,
+      "x": 887,
       "y": 0,
       "w": 9,
       "h": 768,
@@ -2191,5 +2191,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/mqtt_client-dark-1440x900.png",
-  "timestamp": "2026-12-01T10:51:55.984414+00:00"
+  "timestamp": "2026-12-01T17:51:03.873963+00:00"
 }

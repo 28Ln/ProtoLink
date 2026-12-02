@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from collections import Counter
+from datetime import datetime, timedelta
 
 from PySide6.QtCore import QEvent, QPoint, QTimer, Qt
 from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QPalette, QShortcut
@@ -82,6 +83,7 @@ from protolink.ui.widgets.p7_primitives import (
     RecordTable,
     WorkbenchPage,
 )
+from protolink.ui.widgets.set_a_dashboard import MiniBars, ThroughputChart, chart_card
 from protolink.ui.widgets.state_chip import StateChip
 from protolink.ui.widgets.toast import Toast
 
@@ -163,7 +165,7 @@ class ModuleNavDelegate(QStyledItemDelegate):
     def sizeHint(self, option: QStyleOptionViewItem, index) -> object:  # noqa: N802
         size = super().sizeHint(option, index)
         if index.data(Qt.ItemDataRole.UserRole) in self._group_labels:
-            size.setHeight(size.height() + 19)
+            size.setHeight(size.height() + 12)
         return size
 
     def paint(self, painter: QPainter, option: QStyleOptionViewItem, index) -> None:  # noqa: N802
@@ -171,7 +173,7 @@ class ModuleNavDelegate(QStyledItemDelegate):
         group_name = self._group_labels.get(module_key)
         if group_name:
             painter.save()
-            header = option.rect.adjusted(11, 2, -8, -(option.rect.height() - 18))
+            header = option.rect.adjusted(11, 2, -8, -(option.rect.height() - 16))
             font = QFont(option.font)
             font.setPixelSize(9)
             font.setBold(True)
@@ -180,7 +182,7 @@ class ModuleNavDelegate(QStyledItemDelegate):
             painter.drawText(header, int(Qt.AlignmentFlag.AlignLeft | Qt.AlignmentFlag.AlignVCenter), group_name)
             painter.restore()
             option = QStyleOptionViewItem(option)
-            option.rect = option.rect.adjusted(0, 19, 0, 0)
+            option.rect = option.rect.adjusted(0, 14, 0, 0)
         super().paint(painter, option, index)
 
 
@@ -212,6 +214,10 @@ class WindowTitleBar(QFrame):
 
         self.title_label = QLabel("ProtoLink")
         self.title_label.setObjectName("TitleBarTitle")
+        self.brand_mark = QLabel("PL")
+        self.brand_mark.setObjectName("TitleBarMark")
+        self.brand_mark.setAlignment(Qt.AlignmentFlag.AlignCenter)
+        self.brand_mark.setFixedSize(24, 24)
         self.subtitle_label = QLabel("LOCAL WORKBENCH")
         self.subtitle_label.setObjectName("TitleBarSubtitle")
         self.context_label = QLabel()
@@ -219,6 +225,7 @@ class WindowTitleBar(QFrame):
         self.context_label.setVisible(False)
         self.context_label.setMaximumWidth(260)
 
+        brand_layout.addWidget(self.brand_mark)
         brand_layout.addWidget(self.title_label)
         brand_layout.addWidget(self.subtitle_label)
         brand_layout.addWidget(self.context_label)
@@ -241,6 +248,7 @@ class WindowTitleBar(QFrame):
 
         self.motion_button = QToolButton(self)
         self.motion_button.setObjectName("ThemeToggle")
+        self.motion_button.setProperty("motion", True)
         self.motion_button.setCheckable(True)
         self.motion_button.setToolTip("减少动效：关闭页面/折叠/提示/行高亮/状态点动画，保留状态色")
         self._sync_motion_button()
@@ -301,7 +309,7 @@ class WindowTitleBar(QFrame):
         button.setToolTip(tooltip)
         button.setCursor(Qt.CursorShape.PointingHandCursor)
         button.setObjectName("WindowCloseButton" if close_button else "WindowButton")
-        button.setFixedSize(32, 44)
+        button.setFixedSize(32, 30)
         button.clicked.connect(callback)
         return button
 
@@ -484,9 +492,11 @@ class ProtoLinkMainWindow(QMainWindow):
         subtitle = QLabel("按业务链路切换模块。")
         subtitle.setObjectName("MetaLabel")
         subtitle.setWordWrap(True)
+        self.nav_subtitle = subtitle
 
         workspace_card = QFrame()
         workspace_card.setObjectName("WorkspaceCard")
+        self.workspace_card = workspace_card
         workspace_layout = QVBoxLayout(workspace_card)
         workspace_layout.setContentsMargins(12, 12, 12, 12)
         workspace_layout.setSpacing(4)
@@ -676,11 +686,11 @@ class ProtoLinkMainWindow(QMainWindow):
         page = WorkbenchPage()
         page.set_side_visible(False)  # host owns the rail
         page.header.set_page(
-            eyebrow="工作台总览",
-            title="连接、调试与分析",
-            subtitle="一屏判断工作区、连接、异常与下一步。",
+            eyebrow="WORKBENCH · OVERVIEW",
+            title="工作台总览",
+            subtitle="一屏判断：链路是否健康、最近会话发生了什么、下一步该点哪里。",
         )
-        page.header.set_state("normal", "本地就绪")
+        page.header.set_state("normal", "可用")
         help_button = page.header.add_action(
             "?", tooltip="打开帮助：状态、长数据、快捷键与安全边界", callback=self.toggle_help_drawer
         )
@@ -691,9 +701,41 @@ class ProtoLinkMainWindow(QMainWindow):
         self.dashboard_tabs = PageTabs(("总览", "最近会话", "模块健康"))
         page.add_main(self.dashboard_tabs, 1)
 
+        overview = QWidget()
+        overview_layout = QVBoxLayout(overview)
+        overview_layout.setContentsMargins(0, 0, 0, 0)
+        overview_layout.setSpacing(8)
+
+        status_strip = QFrame()
+        status_strip.setObjectName("P7LinkBar")
+        status_strip.setFixedHeight(24)
+        status_layout = QHBoxLayout(status_strip)
+        status_layout.setContentsMargins(10, 0, 10, 0)
+        status_layout.setSpacing(6)
+        local_dot = QLabel("●")
+        local_dot.setObjectName("P7LinkDot")
+        local_dot.setProperty("state", "normal")
+        local_text = QLabel("LOCAL · 本机优先 · 无云同步")
+        local_text.setObjectName("P7LinkState")
+        status_layout.addWidget(local_dot)
+        status_layout.addWidget(local_text)
+        status_layout.addStretch(1)
+        legend = QLabel("状态")
+        legend.setObjectName("MetaLabel")
+        status_layout.addWidget(legend)
+        for state in ("正常", "空态", "等待", "加载", "异常", "故障"):
+            chip = QLabel(state)
+            chip.setObjectName("HeroBadge")
+            status_layout.addWidget(chip)
+        overview_layout.addWidget(status_strip)
+
         # 4 metric cards -------------------------------------------------------
         self.dashboard_metric_row = QFrame()
         self.dashboard_metric_row.setObjectName("MetricStrip")
+        self.dashboard_metric_row.setSizePolicy(
+            QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed
+        )
+        self.dashboard_metric_row.setFixedHeight(104)
         metric_layout = QHBoxLayout(self.dashboard_metric_row)
         metric_layout.setContentsMargins(0, 0, 0, 0)
         metric_layout.setSpacing(8)
@@ -707,6 +749,9 @@ class ProtoLinkMainWindow(QMainWindow):
             cell = QFrame()
             cell.setObjectName("MetricCell")
             cell.setProperty("state", "normal")
+            cell.setSizePolicy(
+                QSizePolicy.Policy.Preferred, QSizePolicy.Policy.Fixed
+            )
             cl = QVBoxLayout(cell)
             cl.setContentsMargins(10, 7, 10, 7)
             cl.setSpacing(1)
@@ -727,7 +772,79 @@ class ProtoLinkMainWindow(QMainWindow):
             metric_layout.addWidget(cell, 1)
             self._dashboard_metrics[key] = value
             setattr(self, f"_metric_cell_{key}", cell)
-        self.dashboard_tabs.add_tab("总览", self.dashboard_metric_row, stretch=0)
+        overview_layout.addWidget(self.dashboard_metric_row)
+
+        # 24h throughput chart -------------------------------------------------
+        self.dashboard_chart = ThroughputChart()
+        self.dashboard_chart_card = chart_card(
+            self.dashboard_chart,
+            subtitle="按分钟聚合 · 峰值 — · 合计 —",
+        )
+        overview_layout.addWidget(self.dashboard_chart_card)
+
+        # preview row: recent sessions 2fr + module health 1fr ---------------
+        preview_row = QWidget()
+        preview_layout = QHBoxLayout(preview_row)
+        preview_layout.setContentsMargins(0, 0, 0, 0)
+        preview_layout.setSpacing(8)
+
+        recent_col = QWidget()
+        recent_layout = QVBoxLayout(recent_col)
+        recent_layout.setContentsMargins(0, 0, 0, 0)
+        recent_layout.setSpacing(4)
+        recent_heading = QLabel("最近会话")
+        recent_heading.setObjectName("SectionTitle")
+        recent_layout.addWidget(recent_heading)
+        self.dashboard_recent_preview = RecordTable()
+        self.dashboard_recent_preview.set_columns(
+            [
+                {"key": "target", "label": "会话 / 目标"},
+                {"key": "state", "label": "状态", "width": 64},
+                {"key": "time", "label": "最近", "width": 76},
+                {"key": "frames", "label": "帧", "width": 52},
+            ]
+        )
+        self.dashboard_recent_preview.setMinimumHeight(168)
+        self.dashboard_recent_preview.record_selected.connect(
+            self._on_dashboard_session_selected
+        )
+        recent_layout.addWidget(self.dashboard_recent_preview, 1)
+
+        health_col = QWidget()
+        health_layout = QVBoxLayout(health_col)
+        health_layout.setContentsMargins(0, 0, 0, 0)
+        health_layout.setSpacing(4)
+        health_heading = QLabel("模块健康")
+        health_heading.setObjectName("SectionTitle")
+        health_layout.addWidget(health_heading)
+        self.dashboard_health_preview = QFrame()
+        self.dashboard_health_preview.setObjectName("Panel")
+        self._health_preview_grid = QGridLayout(self.dashboard_health_preview)
+        self._health_preview_grid.setContentsMargins(10, 7, 10, 7)
+        self._health_preview_grid.setHorizontalSpacing(8)
+        self._health_preview_grid.setVerticalSpacing(2)
+        self.dashboard_health_preview.setMinimumHeight(168)
+        health_layout.addWidget(self.dashboard_health_preview, 1)
+
+        preview_layout.addWidget(recent_col, 2)
+        preview_layout.addWidget(health_col, 1)
+        overview_layout.addWidget(preview_row)
+
+        # risk table -----------------------------------------------------------
+        risk_heading = QLabel("待处理风险")
+        risk_heading.setObjectName("SectionTitle")
+        overview_layout.addWidget(risk_heading)
+        self.dashboard_risk_preview = RecordTable()
+        self.dashboard_risk_preview.set_columns(
+            [
+                {"key": "time", "label": "时间", "width": 82},
+                {"key": "category", "label": "类别", "width": 92},
+                {"key": "detail", "label": "事件"},
+            ]
+        )
+        self.dashboard_risk_preview.setMinimumHeight(126)
+        overview_layout.addWidget(self.dashboard_risk_preview, 1)
+        self.dashboard_tabs.add_tab("总览", overview, stretch=1)
 
         # recent sessions (1fr) -----------------------------------------------
         recent_title = QLabel("最近会话")
@@ -757,12 +874,6 @@ class ProtoLinkMainWindow(QMainWindow):
         self._health_grid.setVerticalSpacing(4)
         self.dashboard_tabs.add_tab("模块健康", self.dashboard_health, stretch=0)
 
-        # 24h throughput summary ---------------------------------------------
-        self.dashboard_throughput = QLabel("近 24h 吞吐趋势 · 采样：按分钟聚合 · 峰值 —")
-        self.dashboard_throughput.setObjectName("MetaLabel")
-        self.dashboard_throughput.setWordWrap(True)
-        self.dashboard_tabs.add_tab("总览", self.dashboard_throughput, stretch=0)
-
         # right rail context --------------------------------------------------
         self.dashboard_context = QWidget()
         self.dashboard_context.setObjectName("DashboardContext")
@@ -772,6 +883,7 @@ class ProtoLinkMainWindow(QMainWindow):
 
         quick = QFrame()
         quick.setObjectName("WorkspaceCard")
+        self.dashboard_quick_card = quick
         quick_layout = QVBoxLayout(quick)
         quick_layout.setContentsMargins(12, 10, 12, 10)
         quick_layout.setSpacing(6)
@@ -790,8 +902,74 @@ class ProtoLinkMainWindow(QMainWindow):
             quick_layout.addWidget(button)
         ctx_layout.addWidget(quick)
 
+        waveform_card = QFrame()
+        waveform_card.setObjectName("Panel")
+        self.dashboard_waveform_card = waveform_card
+        waveform_layout = QVBoxLayout(waveform_card)
+        waveform_layout.setContentsMargins(12, 10, 12, 10)
+        waveform_layout.setSpacing(5)
+        waveform_head = QHBoxLayout()
+        waveform_head.setContentsMargins(0, 0, 0, 0)
+        waveform_head.setSpacing(6)
+        waveform_title = QLabel("事件波形")
+        waveform_title.setObjectName("SectionTitle")
+        waveform_meta = QLabel("最近 60s")
+        waveform_meta.setObjectName("MetaLabel")
+        waveform_open = QPushButton("打开")
+        waveform_open.setObjectName("ModuleAction")
+        waveform_open.clicked.connect(
+            lambda _c=False: self._select_module_by_key("event_waveform")
+        )
+        waveform_head.addWidget(waveform_title)
+        waveform_head.addWidget(waveform_meta)
+        waveform_head.addStretch(1)
+        waveform_head.addWidget(waveform_open)
+        waveform_layout.addLayout(waveform_head)
+        self.dashboard_mini_bars = MiniBars()
+        waveform_layout.addWidget(self.dashboard_mini_bars)
+        ctx_layout.addWidget(waveform_card)
+
+        runtime_card = QFrame()
+        runtime_card.setObjectName("Panel")
+        self.dashboard_runtime_card = runtime_card
+        runtime_layout = QVBoxLayout(runtime_card)
+        runtime_layout.setContentsMargins(12, 10, 12, 10)
+        runtime_layout.setSpacing(4)
+        runtime_head = QHBoxLayout()
+        runtime_head.setContentsMargins(0, 0, 0, 0)
+        runtime_title = QLabel("运行状态")
+        runtime_title.setObjectName("SectionTitle")
+        runtime_badge = QLabel("LIVE")
+        runtime_badge.setObjectName("HeroBadge")
+        runtime_head.addWidget(runtime_title)
+        runtime_head.addStretch(1)
+        runtime_head.addWidget(runtime_badge)
+        runtime_layout.addLayout(runtime_head)
+        self.dashboard_link_value = QLabel("—")
+        self.dashboard_rtt_value = QLabel("—")
+        self.dashboard_rx_tx_value = QLabel("0 / 0")
+        self.dashboard_last_error = QLabel("—")
+        for label, value in (
+            ("链路", self.dashboard_link_value),
+            ("RTT", self.dashboard_rtt_value),
+            ("RX / TX", self.dashboard_rx_tx_value),
+            ("最后错误", self.dashboard_last_error),
+        ):
+            row = QHBoxLayout()
+            row.setContentsMargins(0, 0, 0, 0)
+            key = QLabel(label)
+            key.setObjectName("ContextKey")
+            value.setObjectName("ContextValue")
+            value.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            row.addWidget(key)
+            row.addStretch(1)
+            row.addWidget(value)
+            runtime_layout.addLayout(row)
+        ctx_layout.addWidget(runtime_card)
+
         state_card = QFrame()
         state_card.setObjectName("Panel")
+        self.dashboard_state_card = state_card
         state_layout = QVBoxLayout(state_card)
         state_layout.setContentsMargins(12, 10, 12, 10)
         state_layout.setSpacing(4)
@@ -814,6 +992,7 @@ class ProtoLinkMainWindow(QMainWindow):
 
         evidence_card = QFrame()
         evidence_card.setObjectName("Panel")
+        self.dashboard_evidence_card = evidence_card
         ev_layout = QVBoxLayout(evidence_card)
         ev_layout.setContentsMargins(12, 10, 12, 10)
         ev_layout.setSpacing(3)
@@ -852,6 +1031,37 @@ class ProtoLinkMainWindow(QMainWindow):
                 style.unpolish(cell)
                 style.polish(cell)
 
+        # 24h throughput: real timestamps, no synthetic bars.
+        now = datetime.now()
+        buckets = [0] * 24
+        for row in rows:
+            timestamp = getattr(row, "timestamp", None)
+            if timestamp is None:
+                continue
+            if timestamp.tzinfo is not None:
+                timestamp = timestamp.replace(tzinfo=None)
+            age = now - timestamp
+            if timedelta(0) <= age < timedelta(hours=24):
+                index = 23 - int(age.total_seconds() // 3600)
+                if 0 <= index < 24:
+                    buckets[index] += 1
+        self.dashboard_chart.set_buckets(buckets, total=sum(buckets))
+        if hasattr(self.dashboard_chart_card, "meta_label"):
+            self.dashboard_chart_card.meta_label.setText(
+                f"按分钟聚合 · 峰值 {max(buckets):,} · 合计 {sum(buckets):,}"
+            )
+        if hasattr(self, "dashboard_mini_bars"):
+            self.dashboard_mini_bars.set_values(buckets[-12:])
+        if hasattr(self, "dashboard_link_value"):
+            self.dashboard_link_value.setText("已连接" if sessions else "未连接")
+            self.dashboard_rtt_value.setText("—")
+            self.dashboard_rx_tx_value.setText(f"{len(rows):,} / 0")
+            last_error = next(
+                (row.message for row in reversed(rows) if row.level == LogLevel.ERROR),
+                "—",
+            )
+            self.dashboard_last_error.setText(last_error[:22])
+
         # recent sessions from real inspector rows (last 6 sessions)
         recent = []
         seen_sessions = set()
@@ -872,6 +1082,7 @@ class ProtoLinkMainWindow(QMainWindow):
                 break
         if recent:
             self.dashboard_sessions.set_rows(recent)
+            self.dashboard_recent_preview.set_rows(recent[:4])
         else:
             self.dashboard_sessions.set_empty(
                 True,
@@ -879,6 +1090,32 @@ class ProtoLinkMainWindow(QMainWindow):
                 "在左侧选择模块并开始一次连接，最近的会话会出现在这里。",
                 action_text="新建会话",
                 action=lambda: self._select_module_by_key("serial_studio"),
+            )
+            self.dashboard_recent_preview.set_empty(
+                True,
+                "还没有会话记录",
+                "连接一个端点后，最近会话会出现在这里。",
+                action_text="新建会话",
+                action=lambda: self._select_module_by_key("serial_studio"),
+            )
+
+        # risk preview: real warnings/errors only, never invented incidents.
+        risk_rows = [
+            {
+                "time": row.timestamp.strftime("%H:%M:%S"),
+                "category": row.category,
+                "detail": row.message,
+            }
+            for row in rows
+            if row.level in (LogLevel.ERROR, LogLevel.WARNING)
+        ][-6:]
+        if risk_rows:
+            self.dashboard_risk_preview.set_rows(risk_rows)
+        else:
+            self.dashboard_risk_preview.set_empty(
+                True,
+                "暂无待处理风险",
+                "出现异常帧、解析失败或链路告警后会进入这里。",
             )
 
         # module health grouped by catalog area, status from module.status
@@ -904,6 +1141,23 @@ class ProtoLinkMainWindow(QMainWindow):
             self._health_grid.addWidget(values, row, 1)
             self._health_grid.setColumnStretch(1, 1)
             row += 1
+
+        while self._health_preview_grid.count():
+            item = self._health_preview_grid.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
+        for index, (area, mods) in enumerate(list(area_groups.items())[:7]):
+            label = QLabel(f"●  {area}")
+            label.setObjectName("ContextKey")
+            count = QLabel(f"{len(mods)} 项")
+            count.setObjectName("ContextValue")
+            count.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            self._health_preview_grid.addWidget(label, index, 0)
+            self._health_preview_grid.addWidget(count, index, 1)
+            self._health_preview_grid.setColumnStretch(1, 1)
+        self._health_preview_grid.setRowStretch(len(area_groups), 1)
+
         self.dashboard_runtime.setText(
             f"本地优先 · 无账号 · 无云同步\n会话 {len(sessions)} · 帧 {len(rows):,} · 异常 {errors}"
         )
@@ -1192,9 +1446,27 @@ class ProtoLinkMainWindow(QMainWindow):
             return
         compact = self.width() < 1366
         if active:
-            rail = 278 if compact else 300
+            width = self.width()
+            if width >= 1920:
+                rail = 360
+            elif width >= 1440:
+                rail = 300
+            elif width >= 1280:
+                rail = 278
+            else:
+                rail = 238
             self.module_context_surface.setMinimumWidth(rail)
             self.module_context_surface.setMaximumWidth(rail)
+            if getattr(self, "_current_module_key", None) == "dashboard":
+                show_extra = self.width() >= 1280
+                for name in (
+                    "dashboard_runtime_card",
+                    "dashboard_state_card",
+                    "dashboard_evidence_card",
+                ):
+                    card = getattr(self, name, None)
+                    if card is not None:
+                        card.setVisible(show_extra)
         else:
             self.module_context_surface.setMinimumWidth(340)
             self.module_context_surface.setMaximumWidth(430)
@@ -1363,6 +1635,11 @@ class ProtoLinkMainWindow(QMainWindow):
             return
 
         self._initial_layout_applied = True
+        compact_nav = self.height() < 800
+        if hasattr(self, "workspace_card"):
+            self.workspace_card.setVisible(not compact_nav)
+        if hasattr(self, "nav_subtitle"):
+            self.nav_subtitle.setVisible(not compact_nav)
         splitter_width = max(self.content_splitter.width(), 960)
         detail_width = min(CONTENT_SPLITTER_DETAIL_WIDTH, max(340, splitter_width // 3))
         self.content_splitter.setSizes([splitter_width - detail_width, detail_width])
@@ -1372,7 +1649,7 @@ class ProtoLinkMainWindow(QMainWindow):
             [max(132, min(target_dock_height, int(self.height() * 0.28)))],
             Qt.Orientation.Vertical,
         )
-        if self.width() < 1280 and self._module_context_visible:
+        if self.width() < 1180 and self._module_context_visible:
             self._set_module_context_visible(False, manual=False)
         if getattr(self, "_current_module_key", None) in (P7_HEADER_PAGES | {"serial_studio"}):
             self._apply_compact_rail(True)
@@ -1396,9 +1673,16 @@ class ProtoLinkMainWindow(QMainWindow):
 
     def resizeEvent(self, event) -> None:  # noqa: N802
         super().resizeEvent(event)
+        if hasattr(self, "_sidebar") and self._sidebar.width() != self._sidebar_width():
+            self._sidebar.setFixedWidth(self._sidebar_width())
         if not self._initial_layout_applied:
             return
-        if self.width() >= 1280 and self._module_context_auto_collapsed and not self._module_context_visible:
+        compact_nav = self.height() < 800
+        if hasattr(self, "workspace_card"):
+            self.workspace_card.setVisible(not compact_nav)
+        if hasattr(self, "nav_subtitle"):
+            self.nav_subtitle.setVisible(not compact_nav)
+        if self.width() >= 1180 and self._module_context_auto_collapsed and not self._module_context_visible:
             self._set_module_context_visible(True, manual=False)
         if getattr(self, "_current_module_key", None) in (P7_HEADER_PAGES | {"serial_studio"}):
             self._apply_compact_rail(True)
@@ -1488,14 +1772,15 @@ class ProtoLinkMainWindow(QMainWindow):
         self._module_context_auto_collapsed = False
 
     def _sidebar_width(self) -> int:
-        """DPI-aware nav width: 192 at 100%+, 200 at 125% on narrow windows."""
-        try:
-            ratio = self.screen().devicePixelRatio() if self.screen() is not None else 1.0
-        except Exception:
-            ratio = 1.0
-        if ratio >= 1.2 and self.width() < 1366:
+        """Set A CSS widths: 200@1440, 182@1280, 220@1920, 176@1180."""
+        width = self.width()
+        if width >= 1920:
+            return 220
+        if width >= 1440:
             return 200
-        return 192
+        if width >= 1280:
+            return 182
+        return 176
 
     def _format_workspace_name(self, path) -> str:
         return path.name or str(path)

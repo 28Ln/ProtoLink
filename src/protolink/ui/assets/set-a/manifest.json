@@ -1,0 +1,37 @@
+{
+  "source": "design\\p8\\set-a\\index.html",
+  "source_sha256": "ab93732e6f209ac66d80b9b6ca5ec31c9442bb75e873fe9e1df3b39d90d3ee4a",
+  "extracted_at": "2026-12-01T22:33:40",
+  "counts": {
+    "pages": 16,
+    "tabs": 48,
+    "icons": 16,
+    "inline_svg": 0,
+    "svg_templates": 1,
+    "screenshots": 148
+  },
+  "external_assets": {
+    "images": 0,
+    "font_files": 0,
+    "note": "Set A has no <img>, no url(...) assets and no @font-face. It uses system Segoe UI / Microsoft YaHei / Cascadia Mono and CSS/SVG only."
+  },
+  "fonts": [
+    "Segoe UI",
+    "Microsoft YaHei",
+    "Cascadia Mono",
+    "Consolas"
+  ],
+  "files": {
+    "css": "set-a.css",
+    "tokens": "tokens.json",
+    "pages": "pages.json",
+    "icons": "icons.json",
+    "logo": "logo-pl.svg",
+    "waveform_sample": "waveform-sample.svg",
+    "inline_svgs": [],
+    "svg_templates": [
+      "waveform-template-01.txt"
+    ]
+  },
+  "reference_screenshots": "design/p8/set-a/shots/"
+}

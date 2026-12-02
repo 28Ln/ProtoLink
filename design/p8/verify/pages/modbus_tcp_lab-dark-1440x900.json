@@ -7,12 +7,12 @@
     900
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 200,
     "titlebar": 38,
     "rail": 300,
     "dock": 32,
     "splitter": [
-      906,
+      898,
       300
     ]
   },
@@ -21,7 +21,7 @@
   "panel_geometry": [
     0,
     0,
-    904,
+    896,
     768
   ],
   "tabs": [
@@ -44,7 +44,7 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -54,7 +54,7 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -64,7 +64,7 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -74,7 +74,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 69,
       "visible": true,
       "text": ""
@@ -84,7 +84,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 767,
+      "w": 759,
       "h": 10,
       "visible": true,
       "text": "协议调试 · Modbus TCP"
@@ -114,7 +114,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 767,
+      "w": 759,
       "h": 15,
       "visible": true,
       "text": "请求组装 → 响应寄存器 → 请求历史同屏；右栏显示 MBAP/PDU。"
@@ -122,7 +122,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 792,
+      "x": 784,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -132,7 +132,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 827,
+      "x": 819,
       "y": 22,
       "w": 64,
       "h": 25,
@@ -144,7 +144,7 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 904,
+      "w": 896,
       "h": 667,
       "visible": true,
       "text": ""
@@ -375,7 +375,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 162,
+      "h": 161,
       "visible": false,
       "text": "事务号"
     },
@@ -385,7 +385,7 @@
       "x": 9,
       "y": 6,
       "w": 167,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "1"
     },
@@ -415,7 +415,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 162,
+      "h": 161,
       "visible": false,
       "text": "从站地址"
     },
@@ -425,7 +425,7 @@
       "x": 9,
       "y": 6,
       "w": 166,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "1"
     },
@@ -455,7 +455,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 165,
+      "h": 164,
       "visible": false,
       "text": "功能码"
     },
@@ -515,7 +515,7 @@
       "x": 0,
       "y": 0,
       "w": 199,
-      "h": 162,
+      "h": 161,
       "visible": false,
       "text": "起始地址"
     },
@@ -525,7 +525,7 @@
       "x": 9,
       "y": 6,
       "w": 167,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": ""
     },
@@ -555,7 +555,7 @@
       "x": 0,
       "y": 0,
       "w": 198,
-      "h": 162,
+      "h": 161,
       "visible": false,
       "text": "数量"
     },
@@ -565,7 +565,7 @@
       "x": 9,
       "y": 6,
       "w": 166,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "2"
     },
@@ -653,9 +653,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -685,7 +685,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -715,7 +715,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -913,9 +913,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -945,7 +945,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -975,7 +975,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -1104,7 +1104,7 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 667,
       "visible": true,
       "text": ""
@@ -1114,7 +1114,7 @@
       "objectName": "P7EmptyMark",
       "x": 17,
       "y": 291,
-      "w": 870,
+      "w": 862,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -1124,7 +1124,7 @@
       "objectName": "P7EmptyTitle",
       "x": 17,
       "y": 306,
-      "w": 870,
+      "w": 862,
       "h": 20,
       "visible": true,
       "text": "还没有连接 TCP 目标"
@@ -1134,7 +1134,7 @@
       "objectName": "P7EmptyDetail",
       "x": 17,
       "y": 331,
-      "w": 870,
+      "w": 862,
       "h": 15,
       "visible": true,
       "text": "连接 TCP 客户端后即可组装并发送 Modbus TCP 请求；MBAP 头保留原始字节。"
@@ -1164,7 +1164,7 @@
       "objectName": "P7EvidenceStrip",
       "x": 0,
       "y": 748,
-      "w": 904,
+      "w": 896,
       "h": 20,
       "visible": true,
       "text": ""
@@ -1224,7 +1224,7 @@
       "objectName": "P7EvidenceNote",
       "x": 205,
       "y": 5,
-      "w": 691,
+      "w": 683,
       "h": 11,
       "visible": true,
       "text": ""
@@ -1244,12 +1244,12 @@
       "objectName": "qt_scrollarea_hcontainer",
       "x": 0,
       "y": 759,
-      "w": 904,
+      "w": 896,
       "h": 9,
       "visible": false,
       "text": ""
     }
   ],
   "shot": "design/p8/verify/pages/modbus_tcp_lab-dark-1440x900.png",
-  "timestamp": "2026-12-01T10:51:57.785457+00:00"
+  "timestamp": "2026-12-01T17:51:04.479742+00:00"
 }

@@ -7,22 +7,22 @@
     760
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 176,
     "titlebar": 38,
-    "rail": 278,
+    "rail": 238,
     "dock": 32,
     "splitter": [
-      668,
-      278
+      724,
+      238
     ]
   },
-  "rail_width": 278,
+  "rail_width": 238,
   "panel_visible": true,
   "panel_geometry": [
     0,
     0,
-    666,
-    628
+    722,
+    629
   ],
   "tabs": [
     {
@@ -54,8 +54,8 @@
       "objectName": "PanelScrollArea",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -64,8 +64,8 @@
       "objectName": "qt_scrollarea_viewport",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -74,8 +74,8 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 628,
+      "w": 722,
+      "h": 629,
       "visible": true,
       "text": ""
     },
@@ -84,7 +84,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 666,
+      "w": 722,
       "h": 69,
       "visible": true,
       "text": ""
@@ -94,7 +94,7 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 599,
+      "w": 655,
       "h": 10,
       "visible": true,
       "text": "工具 · 自动化规则"
@@ -124,7 +124,7 @@
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 599,
+      "w": 655,
       "h": 15,
       "visible": true,
       "text": "左侧规则列表 → 中间编辑器 → 右侧运行日志；受控自动化，仅在明确停止/禁用边界内开放。"
@@ -132,7 +132,7 @@
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 624,
+      "x": 680,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -144,8 +144,8 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 666,
-      "h": 553,
+      "w": 722,
+      "h": 554,
       "visible": true,
       "text": ""
     },
@@ -495,7 +495,7 @@
       "x": 9,
       "y": 6,
       "w": 185,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "1"
     },
@@ -505,7 +505,7 @@
       "x": 9,
       "y": 6,
       "w": 185,
-      "h": 21,
+      "h": 22,
       "visible": false,
       "text": "16"
     },
@@ -644,8 +644,8 @@
       "objectName": "P7EmptyState",
       "x": 0,
       "y": 0,
-      "w": 666,
-      "h": 553,
+      "w": 722,
+      "h": 554,
       "visible": true,
       "text": ""
     },
@@ -653,8 +653,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyMark",
       "x": 17,
-      "y": 234,
-      "w": 632,
+      "y": 235,
+      "w": 688,
       "h": 10,
       "visible": true,
       "text": "EMPTY"
@@ -663,8 +663,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyTitle",
       "x": 17,
-      "y": 249,
-      "w": 632,
+      "y": 250,
+      "w": 688,
       "h": 20,
       "visible": true,
       "text": "还没有自动化规则"
@@ -673,8 +673,8 @@
       "class": "QLabel",
       "objectName": "P7EmptyDetail",
       "x": 17,
-      "y": 274,
-      "w": 632,
+      "y": 275,
+      "w": 688,
       "h": 15,
       "visible": true,
       "text": "在中间编辑器填写名称与动作后保存；运行日志会显示在右栏。"
@@ -683,7 +683,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptyPrimary",
       "x": 17,
-      "y": 294,
+      "y": 295,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -693,7 +693,7 @@
       "class": "QPushButton",
       "objectName": "P7EmptySecondary",
       "x": 93,
-      "y": 294,
+      "y": 295,
       "w": 70,
       "h": 25,
       "visible": true,
@@ -712,7 +712,7 @@
     {
       "class": "QWidget",
       "objectName": "qt_scrollarea_vcontainer",
-      "x": 895,
+      "x": 887,
       "y": 0,
       "w": 9,
       "h": 768,
@@ -721,5 +721,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/automation_rules-dark-1180x760.png",
-  "timestamp": "2026-12-01T10:52:12.614099+00:00"
+  "timestamp": "2026-12-01T17:51:10.280181+00:00"
 }

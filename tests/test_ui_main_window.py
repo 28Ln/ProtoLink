@@ -66,7 +66,7 @@ def test_main_window_exposes_packet_console_as_dock(qapp: QApplication, tmp_path
     # dashboard; it carries its own PageHeader and 4 metric cards. The hero is
     # hidden on P7 pages to avoid a double title.
     assert window.hero.isVisible() is False
-    assert window.dashboard_page.header.title_label.text() == "连接、调试与分析"
+    assert window.dashboard_page.header.title_label.text() == "工作台总览"
     metric_labels = [label.text() for label in window.findChildren(QLabel) if label.objectName() == "MetricStripLabel"]
     assert "活跃会话" in metric_labels and "今日帧" in metric_labels
     assert "今日帧" in metric_labels and "证据完整度" in metric_labels
@@ -214,8 +214,9 @@ def test_main_window_exposes_packet_console_as_dock(qapp: QApplication, tmp_path
     compact_window.resize(1200, 760)
     compact_window.show()
     qapp.processEvents()
-    assert compact_window.module_context_surface.isVisible() is False
-    assert compact_window.context_toggle_button.text() == "显示"
+    assert compact_window.module_context_surface.isVisible() is True
+    assert 220 <= compact_window.module_context_surface.width() <= 250
+    assert compact_window.context_toggle_button.text() == "隐藏"
     context.serial_session_service.shutdown()
     context.mqtt_client_service.shutdown()
     context.mqtt_server_service.shutdown()
@@ -262,7 +263,7 @@ def test_serial_page_rail_widths_and_console_height(qapp: QApplication, tmp_path
     # four-row serial shell: rail is a 状态/帧详情 tab pair, default 帧详情
     assert window.serial_rail_tabs.count() == 2
     assert window.serial_rail_tabs.currentIndex() == 1
-    # 1440: rail 300, send workbench 224
+    # 1440: Set A rail 300, send workbench 224
     assert 290 <= window.module_context_surface.width() <= 310
     assert window.serial_panel.console.height() == 224
     # serial page compacts the packet console dock to a 34px summary
@@ -331,8 +332,8 @@ def test_sidebar_width_scales_for_dpi(qapp: QApplication, tmp_path: Path) -> Non
     window.resize(1280, 800)
     window.show()
     qapp.processEvents()
-    # 100% DPI: 192; the helper is deterministic for the current screen
-    assert window._sidebar_width() in {192, 200}
+    # Set A sidebar widths track the 1180/1280/1440/1920 prototypes
+    assert window._sidebar_width() in {176, 182, 200, 220}
     assert window._sidebar.width() == window._sidebar_width()
     context.serial_session_service.shutdown()
     window.close()

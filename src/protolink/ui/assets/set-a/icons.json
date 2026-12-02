@@ -1,0 +1,18 @@
+{
+  "dashboard": "▦",
+  "serial_studio": "⌁",
+  "tcp_client": "⌁",
+  "tcp_server": "▤",
+  "udp_lab": "◌",
+  "mqtt_client": "◈",
+  "mqtt_server": "◫",
+  "modbus_rtu_lab": "⌗",
+  "modbus_tcp_lab": "⌗",
+  "register_monitor": "▥",
+  "automation_rules": "⚙",
+  "script_console": "▷",
+  "packet_inspector": "▤",
+  "event_waveform": "∿",
+  "data_tools": "◇",
+  "network_tools": "◎"
+}

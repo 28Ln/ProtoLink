@@ -7,12 +7,12 @@
     900
   ],
   "shell": {
-    "sidebar": 192,
+    "sidebar": 200,
     "titlebar": 38,
     "rail": 300,
     "dock": 32,
     "splitter": [
-      906,
+      898,
       300
     ]
   },
@@ -21,7 +21,7 @@
   "panel_geometry": [
     0,
     0,
-    904,
+    896,
     768
   ],
   "tabs": [
@@ -44,7 +44,7 @@
       "objectName": "P7WorkbenchPage",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 768,
       "visible": true,
       "text": ""
@@ -54,7 +54,7 @@
       "objectName": "P7PageHeader",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 69,
       "visible": true,
       "text": ""
@@ -64,45 +64,45 @@
       "objectName": "P7PageEyebrow",
       "x": 13,
       "y": 7,
-      "w": 789,
+      "w": 781,
       "h": 10,
       "visible": true,
-      "text": "工作台总览"
+      "text": "WORKBENCH · OVERVIEW"
     },
     {
       "class": "QLabel",
       "objectName": "P7PageTitle",
       "x": 13,
       "y": 19,
-      "w": 152,
+      "w": 95,
       "h": 26,
       "visible": true,
-      "text": "连接、调试与分析"
+      "text": "工作台总览"
     },
     {
       "class": "StateChip",
       "objectName": "StateChip",
-      "x": 172,
+      "x": 115,
       "y": 23,
-      "w": 64,
+      "w": 44,
       "h": 17,
       "visible": true,
-      "text": "本地就绪"
+      "text": "可用"
     },
     {
       "class": "QLabel",
       "objectName": "P7PageSubtitle",
       "x": 13,
       "y": 47,
-      "w": 789,
+      "w": 781,
       "h": 15,
       "visible": true,
-      "text": "一屏判断工作区、连接、异常与下一步。"
+      "text": "一屏判断：链路是否健康、最近会话发生了什么、下一步该点哪里。"
     },
     {
       "class": "QPushButton",
       "objectName": "HelpButton",
-      "x": 814,
+      "x": 806,
       "y": 19,
       "w": 29,
       "h": 30,
@@ -112,7 +112,7 @@
     {
       "class": "QPushButton",
       "objectName": "P7PageAction",
-      "x": 849,
+      "x": 841,
       "y": 22,
       "w": 42,
       "h": 25,
@@ -124,7 +124,7 @@
       "objectName": "P7WorkbenchStack",
       "x": 0,
       "y": 75,
-      "w": 904,
+      "w": 896,
       "h": 693,
       "visible": true,
       "text": ""
@@ -194,7 +194,7 @@
       "objectName": "P7WorkbenchBody",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 693,
       "visible": true,
       "text": ""
@@ -204,7 +204,7 @@
       "objectName": "P7WorkbenchMain",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 693,
       "visible": true,
       "text": ""
@@ -214,7 +214,7 @@
       "objectName": "P7PageTabs",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 693,
       "visible": true,
       "text": ""
@@ -224,7 +224,7 @@
       "objectName": "P7PageTabWidget",
       "x": 0,
       "y": 0,
-      "w": 904,
+      "w": 896,
       "h": 693,
       "visible": true,
       "text": ""
@@ -233,9 +233,9 @@
       "class": "QStackedWidget",
       "objectName": "qt_tabwidget_stackedwidget",
       "x": 1,
-      "y": 32,
-      "w": 902,
-      "h": 660,
+      "y": 33,
+      "w": 894,
+      "h": 659,
       "visible": true,
       "text": ""
     },
@@ -423,9 +423,9 @@
       "class": "QWidget",
       "objectName": "qt_scrollarea_viewport",
       "x": 1,
-      "y": 30,
+      "y": 31,
       "w": 638,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -455,7 +455,7 @@
       "x": 0,
       "y": 0,
       "w": 0,
-      "h": 449,
+      "h": 448,
       "visible": false,
       "text": ""
     },
@@ -485,7 +485,7 @@
       "x": 0,
       "y": 0,
       "w": 638,
-      "h": 29,
+      "h": 30,
       "visible": false,
       "text": ""
     },
@@ -574,18 +574,118 @@
       "objectName": "P7PageTab_0",
       "x": 0,
       "y": 0,
-      "w": 902,
-      "h": 660,
+      "w": 894,
+      "h": 659,
       "visible": true,
       "text": ""
     },
     {
       "class": "QFrame",
+      "objectName": "P7LinkBar",
+      "x": 0,
+      "y": 0,
+      "w": 894,
+      "h": 24,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7LinkDot",
+      "x": 11,
+      "y": 1,
+      "w": 8,
+      "h": 22,
+      "visible": true,
+      "text": "●"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7LinkState",
+      "x": 25,
+      "y": 1,
+      "w": 138,
+      "h": 22,
+      "visible": true,
+      "text": "LOCAL · 本机优先 · 无云同步"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 573,
+      "y": 1,
+      "w": 22,
+      "h": 22,
+      "visible": true,
+      "text": "状态"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "HeroBadge",
+      "x": 601,
+      "y": 1,
+      "w": 42,
+      "h": 22,
+      "visible": true,
+      "text": "正常"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "HeroBadge",
+      "x": 649,
+      "y": 1,
+      "w": 42,
+      "h": 22,
+      "visible": true,
+      "text": "空态"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "HeroBadge",
+      "x": 697,
+      "y": 1,
+      "w": 42,
+      "h": 22,
+      "visible": true,
+      "text": "等待"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "HeroBadge",
+      "x": 745,
+      "y": 1,
+      "w": 42,
+      "h": 22,
+      "visible": true,
+      "text": "加载"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "HeroBadge",
+      "x": 793,
+      "y": 1,
+      "w": 42,
+      "h": 22,
+      "visible": true,
+      "text": "异常"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "HeroBadge",
+      "x": 841,
+      "y": 1,
+      "w": 42,
+      "h": 22,
+      "visible": true,
+      "text": "故障"
+    },
+    {
+      "class": "QFrame",
       "objectName": "MetricStrip",
       "x": 0,
-      "y": 6,
-      "w": 902,
-      "h": 323,
+      "y": 32,
+      "w": 894,
+      "h": 104,
       "visible": true,
       "text": ""
     },
@@ -593,9 +693,9 @@
       "class": "QFrame",
       "objectName": "MetricCell",
       "x": 0,
-      "y": 0,
-      "w": 220,
-      "h": 323,
+      "y": 27,
+      "w": 218,
+      "h": 50,
       "visible": true,
       "text": ""
     },
@@ -604,8 +704,8 @@
       "objectName": "MetricStripLabel",
       "x": 12,
       "y": 8,
-      "w": 197,
-      "h": 153,
+      "w": 195,
+      "h": 12,
       "visible": true,
       "text": "活跃会话"
     },
@@ -613,9 +713,9 @@
       "class": "QLabel",
       "objectName": "MetricStripValue",
       "x": 12,
-      "y": 162,
+      "y": 21,
       "w": 11,
-      "h": 153,
+      "h": 21,
       "visible": true,
       "text": "0"
     },
@@ -623,19 +723,19 @@
       "class": "QLabel",
       "objectName": "MetricStripUnit",
       "x": 26,
-      "y": 162,
+      "y": 21,
       "w": 5,
-      "h": 153,
+      "h": 21,
       "visible": true,
       "text": ""
     },
     {
       "class": "QFrame",
       "objectName": "MetricCell",
-      "x": 228,
-      "y": 0,
-      "w": 219,
-      "h": 323,
+      "x": 226,
+      "y": 27,
+      "w": 217,
+      "h": 50,
       "visible": true,
       "text": ""
     },
@@ -644,8 +744,8 @@
       "objectName": "MetricStripLabel",
       "x": 12,
       "y": 8,
-      "w": 196,
-      "h": 153,
+      "w": 194,
+      "h": 12,
       "visible": true,
       "text": "今日帧"
     },
@@ -653,9 +753,9 @@
       "class": "QLabel",
       "objectName": "MetricStripValue",
       "x": 12,
-      "y": 162,
+      "y": 21,
       "w": 11,
-      "h": 153,
+      "h": 21,
       "visible": true,
       "text": "0"
     },
@@ -663,19 +763,19 @@
       "class": "QLabel",
       "objectName": "MetricStripUnit",
       "x": 26,
-      "y": 162,
+      "y": 21,
       "w": 5,
-      "h": 153,
+      "h": 21,
       "visible": true,
       "text": ""
     },
     {
       "class": "QFrame",
       "objectName": "MetricCell",
-      "x": 455,
-      "y": 0,
-      "w": 220,
-      "h": 323,
+      "x": 451,
+      "y": 27,
+      "w": 218,
+      "h": 50,
       "visible": true,
       "text": ""
     },
@@ -684,8 +784,8 @@
       "objectName": "MetricStripLabel",
       "x": 12,
       "y": 8,
-      "w": 197,
-      "h": 153,
+      "w": 195,
+      "h": 12,
       "visible": true,
       "text": "异常"
     },
@@ -693,9 +793,9 @@
       "class": "QLabel",
       "objectName": "MetricStripValue",
       "x": 12,
-      "y": 162,
+      "y": 21,
       "w": 11,
-      "h": 153,
+      "h": 21,
       "visible": true,
       "text": "0"
     },
@@ -703,19 +803,19 @@
       "class": "QLabel",
       "objectName": "MetricStripUnit",
       "x": 26,
-      "y": 162,
+      "y": 21,
       "w": 5,
-      "h": 153,
+      "h": 21,
       "visible": true,
       "text": ""
     },
     {
       "class": "QFrame",
       "objectName": "MetricCell",
-      "x": 683,
-      "y": 0,
-      "w": 219,
-      "h": 323,
+      "x": 677,
+      "y": 27,
+      "w": 217,
+      "h": 50,
       "visible": true,
       "text": ""
     },
@@ -724,8 +824,8 @@
       "objectName": "MetricStripLabel",
       "x": 12,
       "y": 8,
-      "w": 196,
-      "h": 153,
+      "w": 194,
+      "h": 12,
       "visible": true,
       "text": "证据完整度"
     },
@@ -733,9 +833,9 @@
       "class": "QLabel",
       "objectName": "MetricStripValue",
       "x": 12,
-      "y": 162,
+      "y": 21,
       "w": 11,
-      "h": 153,
+      "h": 21,
       "visible": true,
       "text": "—"
     },
@@ -743,29 +843,559 @@
       "class": "QLabel",
       "objectName": "MetricStripUnit",
       "x": 26,
-      "y": 162,
+      "y": 21,
       "w": 5,
-      "h": 153,
+      "h": 21,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 144,
+      "w": 894,
+      "h": 131,
       "visible": true,
       "text": ""
     },
     {
       "class": "QLabel",
-      "objectName": "MetaLabel",
+      "objectName": "SectionTitle",
       "x": 0,
-      "y": 337,
-      "w": 902,
-      "h": 323,
+      "y": 0,
+      "w": 74,
+      "h": 19,
       "visible": true,
-      "text": "近 24h 吞吐趋势 · 采样：按分钟聚合 · 峰值 —"
+      "text": "近 24h 吞吐"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "MetaLabel",
+      "x": 735,
+      "y": 0,
+      "w": 133,
+      "h": 19,
+      "visible": true,
+      "text": "按分钟聚合 · 峰值 0 · 合计 0"
+    },
+    {
+      "class": "ThroughputChart",
+      "objectName": "ThroughputChart",
+      "x": 13,
+      "y": 34,
+      "w": 868,
+      "h": 86,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 0,
+      "y": 0,
+      "w": 591,
+      "h": 19,
+      "visible": true,
+      "text": "最近会话"
+    },
+    {
+      "class": "RecordTable",
+      "objectName": "P7RecordTableHost",
+      "x": 0,
+      "y": 23,
+      "w": 591,
+      "h": 168,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "P7RecordStack",
+      "x": 0,
+      "y": 0,
+      "w": 591,
+      "h": 168,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QTableView",
+      "objectName": "P7RecordTable",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 31,
+      "w": 638,
+      "h": 448,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 448,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 638,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 0,
+      "y": 0,
+      "w": 591,
+      "h": 168,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 42,
+      "w": 557,
+      "h": 10,
+      "visible": true,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 57,
+      "w": 557,
+      "h": 20,
+      "visible": true,
+      "text": "还没有会话记录"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 82,
+      "w": 557,
+      "h": 15,
+      "visible": true,
+      "text": "连接一个端点后，最近会话会出现在这里。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 17,
+      "y": 102,
+      "w": 70,
+      "h": 25,
+      "visible": true,
+      "text": "新建会话"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 0,
+      "y": 0,
+      "w": 295,
+      "h": 19,
+      "visible": true,
+      "text": "模块健康"
+    },
+    {
+      "class": "QFrame",
+      "objectName": "Panel",
+      "x": 0,
+      "y": 23,
+      "w": 295,
+      "h": 168,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextKey",
+      "x": 11,
+      "y": 8,
+      "w": 52,
+      "h": 14,
+      "visible": true,
+      "text": "●  传输链路"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextValue",
+      "x": 71,
+      "y": 8,
+      "w": 213,
+      "h": 14,
+      "visible": true,
+      "text": "6 项"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextKey",
+      "x": 11,
+      "y": 24,
+      "w": 52,
+      "h": 14,
+      "visible": true,
+      "text": "●  协议调试"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextValue",
+      "x": 71,
+      "y": 24,
+      "w": 213,
+      "h": 14,
+      "visible": true,
+      "text": "2 项"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextKey",
+      "x": 11,
+      "y": 40,
+      "w": 52,
+      "h": 14,
+      "visible": true,
+      "text": "●  共享能力"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextValue",
+      "x": 71,
+      "y": 40,
+      "w": 213,
+      "h": 14,
+      "visible": true,
+      "text": "4 项"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextKey",
+      "x": 11,
+      "y": 56,
+      "w": 52,
+      "h": 14,
+      "visible": true,
+      "text": "●  自动化"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextValue",
+      "x": 71,
+      "y": 56,
+      "w": 213,
+      "h": 14,
+      "visible": true,
+      "text": "2 项"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextKey",
+      "x": 11,
+      "y": 72,
+      "w": 52,
+      "h": 14,
+      "visible": true,
+      "text": "●  运维诊断"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "ContextValue",
+      "x": 71,
+      "y": 72,
+      "w": 213,
+      "h": 14,
+      "visible": true,
+      "text": "1 项"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "SectionTitle",
+      "x": 0,
+      "y": 482,
+      "w": 894,
+      "h": 19,
+      "visible": true,
+      "text": "待处理风险"
+    },
+    {
+      "class": "RecordTable",
+      "objectName": "P7RecordTableHost",
+      "x": 0,
+      "y": 509,
+      "w": 894,
+      "h": 144,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QStackedWidget",
+      "objectName": "P7RecordStack",
+      "x": 0,
+      "y": 0,
+      "w": 894,
+      "h": 144,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QTableView",
+      "objectName": "P7RecordTable",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 1,
+      "y": 31,
+      "w": 638,
+      "h": 448,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 0,
+      "h": 448,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_viewport",
+      "x": 0,
+      "y": 0,
+      "w": 638,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_hcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 100,
+      "h": 9,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QWidget",
+      "objectName": "qt_scrollarea_vcontainer",
+      "x": 0,
+      "y": 0,
+      "w": 9,
+      "h": 30,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "EmptyState",
+      "objectName": "P7EmptyState",
+      "x": 0,
+      "y": 0,
+      "w": 894,
+      "h": 144,
+      "visible": true,
+      "text": ""
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyMark",
+      "x": 17,
+      "y": 45,
+      "w": 860,
+      "h": 10,
+      "visible": true,
+      "text": "EMPTY"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyTitle",
+      "x": 17,
+      "y": 60,
+      "w": 860,
+      "h": 20,
+      "visible": true,
+      "text": "暂无待处理风险"
+    },
+    {
+      "class": "QLabel",
+      "objectName": "P7EmptyDetail",
+      "x": 17,
+      "y": 85,
+      "w": 860,
+      "h": 15,
+      "visible": true,
+      "text": "出现异常帧、解析失败或链路告警后会进入这里。"
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptyPrimary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
+    },
+    {
+      "class": "QPushButton",
+      "objectName": "P7EmptySecondary",
+      "x": 0,
+      "y": 0,
+      "w": 640,
+      "h": 480,
+      "visible": false,
+      "text": ""
     },
     {
       "class": "QTabBar",
       "objectName": "qt_tabwidget_tabbar",
       "x": 0,
       "y": 0,
-      "w": 904,
-      "h": 29,
+      "w": 896,
+      "h": 30,
       "visible": true,
       "text": ""
     },
@@ -801,5 +1431,5 @@
     }
   ],
   "shot": "design/p8/verify/pages/dashboard-dark-1440x900.png",
-  "timestamp": "2026-12-01T10:51:53.588896+00:00"
+  "timestamp": "2026-12-01T17:51:02.645009+00:00"
 }
