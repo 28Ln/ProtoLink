@@ -32,6 +32,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Literal
 
+from protolink.ui.design_tokens import PALETTE_TOKEN_MAP, load_tokens
+
 ThemeName = Literal["dark", "light"]
 
 
@@ -75,38 +77,26 @@ class Palette:
     shadow: str
 
 
-DARK = Palette(
-    bg="#0C1116", top="#0F151B", side="#0F151B", surface="#131A21",
-    surface2="#0F151B", surface3="#161F27",
-    line="#24303B", line_strong="#2D3B49",
-    text="#DDE6EF", muted="#8B9AAB", dim="#5F6F80",
-    accent="#E0A33E", accent_hi="#F0BD6A", accent_ink="#1A1408",
-    accent_soft="#2A2114", accent_line="#4A3A24",
-    blue="#5AA9E6", green="#3ECF8E", red="#E05C5C",
-    warn="#E0A33E", warn_line="#3A2F20", warn_soft="#241A0F",
-    ok_soft="#0E1512", ok_line="#26332C",
-    bad_soft="#151011", bad_line="#4A2A2C",
-    hover="#10161C", active_bg="#12181E", input_bg="#0A0F14",
-    table_head="#0D1217", stripe="#0D1216", row_hover="#151D25",
-    code="#B9C8D6", icon="#6F7D8B", danger="#5A2525", shadow="none",
-)
+def _palette_from_tokens(theme: str) -> Palette:
+    """Build the Qt palette from the canonical Set A token map.
 
-LIGHT = Palette(
-    bg="#F2EFE7", top="#FBF9F3", side="#F6F3EA", surface="#FBF9F3",
-    surface2="#F6F3EA", surface3="#ECE6D9",
-    line="#D9D2C2", line_strong="#C6BDA9",
-    text="#1E262E", muted="#6B746F", dim="#98A09A",
-    accent="#B4781C", accent_hi="#C98F2E", accent_ink="#FFFAF0",
-    accent_soft="#F2E5CB", accent_line="#D9BE8E",
-    blue="#2F6F9F", green="#1F8A5B", red="#B83B3B",
-    warn="#B4781C", warn_line="#DEC18D", warn_soft="#F4E7CD",
-    ok_soft="#E9F1EA", ok_line="#C9DCCB",
-    bad_soft="#F8E8E5", bad_line="#E3B8B2",
-    hover="#F1ECE1", active_bg="#EEE6D5", input_bg="#FFFDF7",
-    table_head="#F2EEE4", stripe="#F8F5EC", row_hover="#EEE8DB",
-    code="#2F4438", icon="#6F7A70", danger="#8E2F2A",
-    shadow="none",
-)
+    ``tokens.json`` is the single value source; this function owns only the
+    field-name bridge. Hex values are normalized to upper case so generated
+    QSS stays byte-stable with the existing resource files.
+    """
+    values = load_tokens()[theme]
+    missing = sorted({key for key in PALETTE_TOKEN_MAP.values() if key not in values})
+    if missing:
+        raise ValueError(f"Set A token map is missing keys for {theme}: {missing}")
+    payload = {
+        field: str(values[token]).upper() if field != "shadow" else str(values[token])
+        for field, token in PALETTE_TOKEN_MAP.items()
+    }
+    return Palette(**payload)
+
+
+DARK = _palette_from_tokens("dark")
+LIGHT = _palette_from_tokens("light")
 
 PALETTES = {"dark": DARK, "light": LIGHT}
 

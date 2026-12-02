@@ -48,6 +48,15 @@ jobs:
       - name: Audit strict prototype coverage
         run: uv run python scripts/prototype_coverage.py
 
+      - name: Verify theme token single source
+        run: uv run python scripts/verify_theme_tokens.py --check
+
+      - name: Audit asset health
+        run: uv run python scripts/audit_assets.py
+
+      - name: Scan tracked files for secrets
+        run: uv run python scripts/scan_secrets.py
+
       - name: Verify governance integrity
         run: uv run python scripts/governance_check.py
 

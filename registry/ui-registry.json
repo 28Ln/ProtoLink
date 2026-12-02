@@ -28,7 +28,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -49,7 +49,7 @@
         "dashboard-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/dashboard.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/main_window.py",
       "panel_class": "ProtoLinkMainWindow._build_dashboard_panel",
@@ -70,7 +70,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0040",
         "AST-PL-0041",
@@ -103,7 +103,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -124,7 +124,7 @@
         "serial_studio-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/serial_studio.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/serial_panel.py",
       "panel_class": "SerialStudioPanel",
@@ -145,7 +145,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0138",
         "AST-PL-0139",
@@ -178,7 +178,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -199,7 +199,7 @@
         "tcp_client-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/tcp_client.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/tcp_client_panel.py",
       "panel_class": "TcpClientPanel",
@@ -220,7 +220,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0149",
         "AST-PL-0150",
@@ -253,7 +253,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -274,7 +274,7 @@
         "tcp_server-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/tcp_server.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/tcp_server_panel.py",
       "panel_class": "TcpServerPanel",
@@ -295,7 +295,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0157",
         "AST-PL-0158",
@@ -328,7 +328,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -349,7 +349,7 @@
         "udp_lab-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/udp_lab.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/udp_panel.py",
       "panel_class": "UdpPanel",
@@ -370,7 +370,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0165",
         "AST-PL-0166",
@@ -403,7 +403,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -424,7 +424,7 @@
         "mqtt_client-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/mqtt_client.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/mqtt_client_panel.py",
       "panel_class": "MqttClientPanel",
@@ -445,7 +445,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0088",
         "AST-PL-0089",
@@ -478,7 +478,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -499,7 +499,7 @@
         "mqtt_server-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/mqtt_server.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/mqtt_server_panel.py",
       "panel_class": "MqttServerPanel",
@@ -520,7 +520,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0096",
         "AST-PL-0097",
@@ -553,7 +553,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -574,7 +574,7 @@
         "modbus_rtu_lab-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/modbus_rtu_lab.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/modbus_rtu_panel.py",
       "panel_class": "ModbusRtuLabPanel",
@@ -595,7 +595,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0072",
         "AST-PL-0073",
@@ -628,7 +628,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -649,7 +649,7 @@
         "modbus_tcp_lab-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/modbus_tcp_lab.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/modbus_tcp_panel.py",
       "panel_class": "ModbusTcpLabPanel",
@@ -670,7 +670,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0080",
         "AST-PL-0081",
@@ -703,7 +703,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -724,7 +724,7 @@
         "register_monitor-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/register_monitor.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/register_monitor_panel.py",
       "panel_class": "RegisterMonitorPanel",
@@ -745,7 +745,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0122",
         "AST-PL-0123",
@@ -778,7 +778,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -799,7 +799,7 @@
         "automation_rules-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/automation_rules.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/automation_rules_panel.py",
       "panel_class": "AutomationRulesPanel",
@@ -820,7 +820,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0029",
         "AST-PL-0030",
@@ -853,7 +853,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -874,7 +874,7 @@
         "script_console-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/script_console.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/script_console_panel.py",
       "panel_class": "ScriptConsolePanel",
@@ -895,7 +895,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0130",
         "AST-PL-0131",
@@ -928,7 +928,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -949,7 +949,7 @@
         "packet_inspector-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/packet_inspector.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/packet_inspector_panel.py",
       "panel_class": "PacketInspectorPanel",
@@ -970,7 +970,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0114",
         "AST-PL-0115",
@@ -1024,7 +1024,7 @@
         "event_waveform-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/event_waveform.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/event_waveform_panel.py",
       "panel_class": "EventWaveformPanel",
@@ -1045,7 +1045,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "提案页，未进 15 页产品分母；像素门 0/16",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0056",
         "AST-PL-0057",
@@ -1078,7 +1078,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -1099,7 +1099,7 @@
         "data_tools-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/data_tools.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/data_tools_panel.py",
       "panel_class": "DataToolsPanel",
@@ -1120,7 +1120,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0048",
         "AST-PL-0049",
@@ -1153,7 +1153,7 @@
       "design_version": "set-a-v2",
       "prototype_status": "APPROVED",
       "approved_by": "docs/CLEANUP-LEDGER.md（canonical Set A 决策）",
-      "approved_at": "2026-12-02",
+      "approved_at": "2026-12-03",
       "approval_evidence": "docs/CLEANUP-LEDGER.md",
       "coverage_status": "PARTIAL",
       "coverage": {
@@ -1174,7 +1174,7 @@
         "network_tools-light-1920.png"
       ],
       "contract_file": "design/p8/contracts/network_tools.yaml",
-      "design_tokens_version": "set-a-v2:sha256:e38c97d38619",
+      "design_tokens_version": "set-a-v2:sha256:a718e756df67",
       "implementation_version": "0.2.5",
       "panel_file": "src/protolink/ui/network_tools_panel.py",
       "panel_class": "NetworkToolsPanel",
@@ -1195,7 +1195,7 @@
       "assigned_agent": "AGT-PL-001",
       "current_task": "Batch 0 真值收口 / 原型分母重算",
       "blocker": "像素门 0/16；生产与原型 fixture 不一致",
-      "updated_at": "2026-12-02",
+      "updated_at": "2026-12-03",
       "asset_ids": [
         "AST-PL-0105",
         "AST-PL-0106",

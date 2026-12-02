@@ -13,7 +13,7 @@
   "project_description": "Windows 本地工业通信 / 协议调试 / 自动化工作台，主对象是一次现场通信的可解释、可复现、可自动化证据链。",
   "project_created_at": "2026-04-14",
   "created_at_source": "docs/PROJECT_BRIEF.md（推断，非精确创建时间）",
-  "project_updated_at": "2026-12-02",
+  "project_updated_at": "2026-12-03",
   "governance_version": "1.0.0",
   "architecture": "Python 3.11-3.13 + PySide6 6.8.3 local desktop; 16 modules; 3 closed loops; 7 chain stages",
   "modules": [
@@ -66,6 +66,11 @@
   "prototype_coverage_definition": "design/p8/prototype-coverage.json",
   "asset_manifest": "manifests/asset-manifest.json",
   "asset_license_policy": "docs/ASSET-LICENSE-POLICY.md",
+  "asset_health_report": "dist/governance/asset-health.json",
+  "automation_registry": "registry/automation-registry.json",
+  "ui_progress_registry": "registry/ui-progress-registry.json",
+  "release_registry": "registry/release-registry.json",
+  "visual_repair_queue": "dist/verify/pixel/repair-queue.json",
   "design_to_code_map": "manifests/design-to-code-map.json",
   "data_contracts": [
     "DC-PL-001",

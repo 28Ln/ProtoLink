@@ -50,7 +50,7 @@
 
 | 证据 | 路径 | 说明 |
 |---|---|---|
-| 全量回归 | `tests/`（89 个测试文件） | **546 passed, 1 skipped, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
+| 全量回归 | `tests/`（92 个测试文件） | **556 passed, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
 | UI 页面单测 | `tests/test_ui_*.py` | 16 页 + 原语 + 状态 + 页内 Tab/导入导出 |
 | 工作流验收 | `tests/test_modbus_*_workflow_acceptance.py` | RTU/TCP 端到端 |
 | 传输回环 | `tests/test_*_transport.py`、`test_*_service.py` | serial/tcp/udp/mqtt |

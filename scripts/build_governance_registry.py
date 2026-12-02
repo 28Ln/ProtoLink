@@ -33,7 +33,7 @@ PROJECT_ID = "PRJ-PROTOLINK-001"
 GOVERNANCE_VERSION = "1.0.0"
 DESIGN_VERSION = "set-a-v2"
 IMPLEMENTATION_VERSION = "0.2.5"
-UPDATED_AT = "2026-12-02"
+UPDATED_AT = "2026-12-03"
 PROTOTYPE_SOURCE = "design/p8/set-a/index.html"
 TOKENS_FILE = "src/protolink/ui/assets/set-a/tokens.json"
 SHOTS_MANIFEST = "design/p8/set-a/shots/manifest.json"
@@ -516,6 +516,11 @@ def main() -> int:
         "prototype_coverage_definition": "design/p8/prototype-coverage.json",
         "asset_manifest": "manifests/asset-manifest.json",
         "asset_license_policy": LICENSE_POLICY,
+        "asset_health_report": "dist/governance/asset-health.json",
+        "automation_registry": "registry/automation-registry.json",
+        "ui_progress_registry": "registry/ui-progress-registry.json",
+        "release_registry": "registry/release-registry.json",
+        "visual_repair_queue": "dist/verify/pixel/repair-queue.json",
         "design_to_code_map": "manifests/design-to-code-map.json",
         "data_contracts": [page["data_contract_id"] for page in page_records],
     }

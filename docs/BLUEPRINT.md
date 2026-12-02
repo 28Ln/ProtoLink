@@ -72,7 +72,7 @@ ProtoLink = 面向 Windows 本地场景的工业通信 / 协议调试 / 自动�
 全部满足即视为封板 `v9-sealed-a`：
 
 1. `git status` 干净（仅 `.gitignore` 覆盖项不显示）。
-2. 全量测试全绿，当前基线 **546 passed, 1 skipped, 0 failed**；未通过 skip 换绿色。
+2. 全量测试全绿，当前基线以 `docs/STATUS.md` §1 为准；未通过 skip 换绿色。
 3. 新增内容 ≤ 40 MB，单文件 < 50 MB。
 4. `docs/STATUS.md` / `docs/BLUEPRINT.md` / `docs/seal/LEDGER.md` 三入口一致。
 5. 进度数字 / 任务状态 / 产物路径 / 测试基线 四处一致。
@@ -113,10 +113,10 @@ ProtoLink = 面向 Windows 本地场景的工业通信 / 协议调试 / 自动�
 - HIL 与长稳回归。
 - 详细路线：`docs/ROADMAP.md`、`docs/NATIVE_INSTALLER_PLAN.md`、`docs/GOVERNANCE-IMPLEMENTATION-PLAN.md`。
 
-## 7. 治理基线（2026-12-02 收敛后）
+## 7. 治理基线（2026-12-03 P2b–P4 后）
 
 - 唯一治理入口：`governance/00-START-HERE.md`；标准 21 章映射到现有文档与注册表，不复制 21 份文档。
 - 唯一身份与清单：`registry/*.json`、`manifests/*.json`；项目 `PRJ-PROTOLINK-001`，16 模块、16 页、16 契约、13 组件、172 项素材。
 - 唯一严格覆盖分母：`design/p8/prototype-coverage.json`；产品页 60/300，`event_waveform` 7/20。
-- 当前治理阶段：P0/P1/P2a 已完成，37 项检查 0 FAIL；P2b 样式变量单源、P2c 素材重复/字体图标、P3 视觉回归、P4 发布与签名未开始。
+- 当前治理阶段：P0–P4 结构层已完成，43 项检查 0 FAIL；P2b 令牌单源、P2c 素材健康、P3 自动化/UI 矩阵/修复队列、P4 发布登记/密钥扫描/恢复演练均已落地。产品级 W4/W5/W6 与正式签名仍未完成。
 - 历史审计、阶段快照、2.0 过渡文档已归档到 `dist/archive/convergence-2026-12-02/`，不再作为活动入口。

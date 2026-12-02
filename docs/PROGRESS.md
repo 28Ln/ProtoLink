@@ -1,7 +1,7 @@
 # ProtoLink 进度与模块百分比
 
 > 只列可复算的数字。**不把功能通过率、结构覆盖、像素 1:1 合成一个分数**——那正是上一轮口径冲突的根源。
-> 最后更新：2026-12-02（治理 P2a：严格覆盖重算）
+> 最后更新：2026-12-03（P2b–P4：令牌单源、素材健康、自动化/UI/发布登记、恢复演练）
 > 真值入口：`docs/STATUS.md`、`dist/verify/set-a-gates.json`、`dist/verify/pixel/summary.json`
 
 ## 1. 方向百分比（分子/分母可直接复核）
@@ -18,11 +18,15 @@
 | 壳层几何门 | **100%** | 96/96 | `dist/verify/geometry/summary.json` |
 | 生产页面注册 | **100%** | 16/16 | `src/protolink/catalog.py` |
 | 页内 Tab | **100%** | 48/48 | `design/p8/contracts/*.yaml` |
-| Set A token | **100%** | 24/24，0 mismatch | `dist/verify/set-a-tokens.json` |
+| Set A token | **100%** | 36 字段 × 2 主题 = 72/72，0 mismatch | `design/p8/verify/set-a-tokens.json` |
 | 四视口布局门 | **100%** | 72/72 clean | `dist/gui-audit/set-a-final-hygiene3/` |
-| 全量测试 | **100%** | 546 passed / 547 collected，1 skip | `dist/pytest-convergence-final.log` |
+| 全量测试 | **100%** | 556 passed / 92 files，0 failed，872.7s | `dist/pytest-p2b-p3-p4.log` |
 | 全链路真跑 | **100%** | 14/14 PASS | `docs/STATUS.md` §2.1（历史加权口径） |
-| 治理完整性检查 | **100%** | 37/37 PASS，0 WARN/FAIL | `dist/governance/governance-report.json` |
+| 治理完整性检查 | **100%** | 43/43 PASS，0 WARN/FAIL | `dist/governance/governance-report.json` |
+| 素材健康 | **100%** | 172/172 唯一哈希；0 重复、0 未引用、0 字体/图标缺口；截图 145 一致 | `dist/governance/asset-health.json` |
+| 自动化注册 | **100%** | 13/13 项（业务 6、治理 7） | `registry/automation-registry.json` |
+| UI 进度矩阵 | **100%** | 16 页 × 9 阶段，0 缺列 | `registry/ui-progress-registry.json` |
+| 归档恢复演练 | **100%** | 30/30 文件，0 哈希不符 | `dist/governance/restore-drill.json` |
 | 历史审计口径全链路功能 | **91%** | 官方加权 9.1/10 | `docs/STATUS.md` §2.1 |
 | 正常态像素页通过 | **0%** | 0/16 页 | `dist/verify/pixel/summary.json` |
 | 正常态像素对通过 | **0%** | 0/96 对 | 同上 |
@@ -78,7 +82,11 @@
 | canonical | 只保留 `design/p8/set-a`、`contracts`、`SET-A-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、145 张截图 |
 | 生产主题 | `theme_dark.qss` / `theme_light.qss` 由 `theme_qt.py` 从 Set A token 重生成；旧色板 `#090C0F/#E7EDF3/#D7A05C` 退出 |
 | 生产资产 | 标题栏接入 `logo-pl.svg`；导航接入 `icons.json` 16 个图标；16 页页头文案由 `pages.json` 覆盖 |
-| 验证 | 546 passed / 1 skipped；96/96 页、96/96 状态、96/96 几何、36/36 波形；四视口 72/72 clean |
-| 治理 P2a | 严格覆盖 60/300；`event_waveform` 7/20；172 项素材许可 Proprietary；治理检查 37 PASS / 0 WARN / 0 FAIL |
+| 验证 | 全量自检见 `docs/STATUS.md` §1；96/96 页、96/96 状态、96/96 几何、36/36 波形；四视口 72/72 clean |
+| 治理 P2a | 严格覆盖 60/300；`event_waveform` 7/20；172 项素材许可 Proprietary |
+| 治理 P2b | `tokens.json` 成为 36 字段运行时色板唯一源；`theme_qt.py` 只做映射；QSS 与生成结果一致 |
+| 治理 P2c | 素材健康 172 项、0 重复、0 未引用、0 字体/图标缺口；资产包截图 145 与 canonical 一致 |
+| 治理 P3 | 自动化注册 13 项；UI 16×9 矩阵；视觉修复队列 16 页全 OPEN，附差异图 |
+| 治理 P4 | 发布登记 `NOT_READY`；密钥扫描 0 高置信；归档恢复 30/30 哈希一致 |
 | 最终收敛 | 历史审计、阶段快照、2.0 过渡文档归档；`INDEX` 只留活动文档；`main` 与 `origin/main` 同步 |
 | 未完成 | 像素 0/16；W2/W4/W5/W6/W7 未闭环；W8 blocked |

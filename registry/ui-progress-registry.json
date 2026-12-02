@@ -1,0 +1,406 @@
+{
+  "schema_version": "protolink-ui-progress-registry-v1",
+  "project_id": "PRJ-PROTOLINK-001",
+  "generated_at": "2026-12-02T16:55:25.188447+00:00",
+  "source_status": "docs/STATUS.md",
+  "source_pages": "registry/ui-registry.json",
+  "stage_order": [
+    "W0",
+    "W1",
+    "W2",
+    "W3",
+    "W4",
+    "W5",
+    "W6",
+    "W7",
+    "W8"
+  ],
+  "stages": [
+    {
+      "id": "W0",
+      "label": "基线/布局",
+      "weight": 5,
+      "status": "PASS",
+      "evidence": "4 视口布局门 clean"
+    },
+    {
+      "id": "W1",
+      "label": "token",
+      "weight": 10,
+      "status": "PASS",
+      "evidence": "36 个映射字段 × 2 主题 = 72 次检查，0 mismatch；Palette 来自 `tokens.json`，QSS 与生成结果逐字符一致"
+    },
+    {
+      "id": "W2",
+      "label": "组件状态矩阵",
+      "weight": 15,
+      "status": "PARTIAL",
+      "evidence": "组件画廊 2 张；17 组件状态矩阵未实现"
+    },
+    {
+      "id": "W3",
+      "label": "壳层",
+      "weight": 10,
+      "status": "PASS",
+      "evidence": "侧栏/右栏/导航滚动四视口通过"
+    },
+    {
+      "id": "W4",
+      "label": "Dashboard 像素",
+      "weight": 15,
+      "status": "FAIL",
+      "evidence": "0/6；SSIM 0.16749 < 0.90"
+    },
+    {
+      "id": "W5",
+      "label": "其余 15 页",
+      "weight": 30,
+      "status": "NOT_STARTED",
+      "evidence": "15 页未逐页重建；像素门 0/16"
+    },
+    {
+      "id": "W6",
+      "label": "状态可达性",
+      "weight": 10,
+      "status": "PARTIAL",
+      "evidence": "状态端点 96/96；loading/error 业务可达 0/16"
+    },
+    {
+      "id": "W7",
+      "label": "证据",
+      "weight": 3,
+      "status": "PARTIAL",
+      "evidence": "布局/token/像素/素材/发布证据已生成；浮层与组件状态矩阵证据未闭环"
+    },
+    {
+      "id": "W8",
+      "label": "最终验收",
+      "weight": 2,
+      "status": "BLOCKED",
+      "evidence": "W4/W5/W6 未完成，不能宣称 W8 通过"
+    }
+  ],
+  "pages": [
+    {
+      "page_key": "dashboard",
+      "ui_page_id": "UI-PL-001",
+      "name": "工作台总览",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "FAIL",
+        "W5": "N/A",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "serial_studio",
+      "ui_page_id": "UI-PL-002",
+      "name": "串口工作台",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "tcp_client",
+      "ui_page_id": "UI-PL-003",
+      "name": "TCP 客户端",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "tcp_server",
+      "ui_page_id": "UI-PL-004",
+      "name": "TCP 服务端",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "udp_lab",
+      "ui_page_id": "UI-PL-005",
+      "name": "UDP 工作台",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "mqtt_client",
+      "ui_page_id": "UI-PL-006",
+      "name": "MQTT 客户端",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "mqtt_server",
+      "ui_page_id": "UI-PL-007",
+      "name": "MQTT 服务端",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "modbus_rtu_lab",
+      "ui_page_id": "UI-PL-008",
+      "name": "Modbus RTU 调试台",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "modbus_tcp_lab",
+      "ui_page_id": "UI-PL-009",
+      "name": "Modbus TCP 调试台",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "register_monitor",
+      "ui_page_id": "UI-PL-010",
+      "name": "寄存器监视",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "automation_rules",
+      "ui_page_id": "UI-PL-011",
+      "name": "自动化规则",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "script_console",
+      "ui_page_id": "UI-PL-012",
+      "name": "脚本控制台",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "packet_inspector",
+      "ui_page_id": "UI-PL-013",
+      "name": "报文分析台",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "event_waveform",
+      "ui_page_id": "UI-PL-014",
+      "name": "事件波形",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "data_tools",
+      "ui_page_id": "UI-PL-015",
+      "name": "数据工具",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    },
+    {
+      "page_key": "network_tools",
+      "ui_page_id": "UI-PL-016",
+      "name": "网络诊断",
+      "stages": {
+        "W0": "PASS",
+        "W1": "PASS",
+        "W2": "PARTIAL",
+        "W3": "PASS",
+        "W4": "N/A",
+        "W5": "NOT_STARTED",
+        "W6": "PARTIAL",
+        "W7": "PARTIAL",
+        "W8": "BLOCKED"
+      },
+      "applicable": 8,
+      "passed": 3,
+      "visual_status": "FAIL"
+    }
+  ],
+  "summary": {
+    "pages": 16,
+    "stages": 9,
+    "pages_all_applicable_passed": 0,
+    "pages_with_visual_fail": 16,
+    "stage_status": {
+      "W0": "PASS",
+      "W1": "PASS",
+      "W2": "PARTIAL",
+      "W3": "PASS",
+      "W4": "FAIL",
+      "W5": "NOT_STARTED",
+      "W6": "PARTIAL",
+      "W7": "PARTIAL",
+      "W8": "BLOCKED"
+    }
+  }
+}

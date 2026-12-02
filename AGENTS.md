@@ -219,7 +219,7 @@ API、endpoint、schema、E2E、pytest、compileall、SSIM、MAE、QSS、fixture
 **生产**
 - 资产：`src/protolink/ui/assets/set-a/`（`set-a.css`、`tokens.json`、`pages.json`、`icons.json`、`logo-pl.svg`）。
 - 主题由 `src/protolink/ui/theme_qt.py` 的 Palette 生成 `resources/theme_{dark,light}.qss`；不手改 QSS，不在页面里写死颜色。
-- **注意**：`tokens.json` 与 Palette 只有 12 个字段对齐，改 `tokens.json` 不会自动改应用；W1 只校验这 12 个字段。完成 token 单源前，不许声称“tokens 驱动运行时”。
+- **令牌单源**：`tokens.json` 是运行时色板唯一值源；`design_tokens.py` 的 `PALETTE_TOKEN_MAP` 覆盖 Qt Palette 36 字段，`theme_qt.py` 只做字段映射与 QSS 生成。改 tokens 后必须跑 `scripts/verify_theme_tokens.py` 重生成并提交 QSS；W1 校验 36 字段 × 2 主题。
 - 16 页注册在 `src/protolink/catalog.py`；页头文案由 `pages.json` 覆盖。
 
 **技术栈**
@@ -254,6 +254,18 @@ API、endpoint、schema、E2E、pytest、compileall、SSIM、MAE、QSS、fixture
 # 治理注册表重建 + 完整性检查
 .\.venv\Scripts\python.exe scripts\build_governance_registry.py
 .\.venv\Scripts\python.exe scripts\governance_check.py
+
+# 令牌单源 / 素材健康 / 密钥扫描 / 归档恢复
+.\.venv\Scripts\python.exe scripts\verify_theme_tokens.py --check
+.\.venv\Scripts\python.exe scripts\audit_assets.py
+.\.venv\Scripts\python.exe scripts\scan_secrets.py
+.\.venv\Scripts\python.exe scripts\run_restore_drill.py
+
+# 自动化 / UI 矩阵 / 视觉队列 / 发布登记生成
+.\.venv\Scripts\python.exe scripts\build_automation_registry.py
+.\.venv\Scripts\python.exe scripts\build_ui_progress.py
+.\.venv\Scripts\python.exe scripts\build_visual_repair_queue.py
+.\.venv\Scripts\python.exe scripts\build_release_registry.py
 
 # 四视口布局门
 .\.venv\Scripts\python.exe scripts\audit_gui_layout.py --output-dir dist\gui-audit\latest

@@ -1,6 +1,6 @@
 # ProtoLink Release Checklist
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ## 用途
 
@@ -18,7 +18,11 @@ Last updated: 2026-12-02
 ```powershell
 uv sync --python 3.11 --extra dev --extra ui
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 546
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 556
+uv run python scripts/verify_theme_tokens.py --check
+uv run python scripts/audit_assets.py
+uv run python scripts/scan_secrets.py
+uv run python scripts/governance_check.py
 uv run python scripts/run_targeted_regressions.py --suite all
 uv run protolink --smoke-check
 uv run python scripts/verify_release_staging.py --name local

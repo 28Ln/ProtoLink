@@ -20,13 +20,20 @@
 - `../registry/module-registry.json`：16 模块 ID 与页面/面板映射
 - `../registry/ui-registry.json`：16 页面 ID、版本、状态、截图、契约（标准名 `prototype-manifest.json`）
 - `../registry/component-registry.json`：13 个公共组件 ID 与代码位置
-- `../registry/task-registry.json`：7 项真实批次、负责人、状态、依赖
+- `../registry/task-registry.json`：11 项真实批次（8 完成、3 进行中）、负责人、状态、依赖
 - `../registry/change-registry.json`：设计/契约/计量变更 ID、影响页面、同步状态
+- `../registry/automation-registry.json`：13 项业务自动化/治理门禁入口、触发、测试与证据
+- `../registry/ui-progress-registry.json`：16 页 × W0–W8 进度矩阵（状态镜像）
+- `../registry/release-registry.json`：发布候选、产物、签名与干净机证据（当前 NOT_READY）
 - `../manifests/asset-manifest.json`：172 项素材哈希、尺寸、引用、许可状态（全部项目自有）
 - `../manifests/design-to-code-map.json`：16/16 页面设计与代码映射
 - `../design/p8/prototype-coverage.json`：15 个产品页 × 20 项的唯一分母
 - `../design/p8/PROTOTYPE-COVERAGE-SPEC.md`：20 项定义、等级与当前覆盖
 - `ASSET-LICENSE-POLICY.md`：素材许可依据与第三方边界
+- `AUTOMATION-REGISTRY.md`：自动化注册表的人类可读视图（生成物）
+- `UI-PROGRESS-MATRIX.md`：16 页 × 9 阶段矩阵（生成物）
+- `VISUAL-REPAIR-QUEUE.md`：像素修复队列与差异图入口（生成物）
+- `RELEASE-REGISTRY.md`：发布登记的人类可读视图（生成物）
 - `../scripts/governance_check.py`：治理完整性 CLI；报告写入 `../dist/governance/`
 - `../scripts/prototype_coverage.py`：严格覆盖计数；报告 `../dist/governance/prototype-coverage.json`
 

@@ -1,7 +1,14 @@
 {
-  "tokens_file": "src\\protolink\\ui\\assets\\set-a\\tokens.json",
-  "checked": 24,
+  "generated_at": "2026-12-02T17:00:25.200199+00:00",
+  "tokens_file": "src/protolink/ui/assets/set-a/tokens.json",
+  "palette_fields": 36,
+  "themes": 2,
+  "checked": 72,
   "mismatches": [],
+  "qss": {
+    "dark": true,
+    "light": true
+  },
   "typography": {
     "body": "13px/1.5",
     "h1": "21px",

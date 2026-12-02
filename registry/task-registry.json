@@ -142,7 +142,7 @@
       "project_id": "PRJ-PROTOLINK-001",
       "title": "P2b：样式变量单源与演示数据统一",
       "owner_agent": "AGT-PL-001",
-      "status": "PENDING",
+      "status": "RUNNING",
       "scope": [
         "make runtime palette traceable to design tokens or declare two-source mapping",
         "align production/prototype demo data"
@@ -162,14 +162,15 @@
         "TASK-2026-12-02-003",
         "TASK-2026-12-02-007"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-03",
+      "note": "结构层已推进；产品级 fixture/像素/签名仍未闭环。"
     },
     {
       "task_id": "TASK-2026-12-02-005",
       "project_id": "PRJ-PROTOLINK-001",
       "title": "P3：逐页视觉回归与自动化清单",
       "owner_agent": "AGT-PL-001",
-      "status": "PENDING",
+      "status": "RUNNING",
       "scope": [
         "unify visual fixtures",
         "run 16-page visual comparison",
@@ -187,14 +188,15 @@
       "depends_on": [
         "TASK-2026-12-02-004"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-03",
+      "note": "结构层已推进；产品级 fixture/像素/签名仍未闭环。"
     },
     {
       "task_id": "TASK-2026-12-02-006",
       "project_id": "PRJ-PROTOLINK-001",
       "title": "P4：发布记录、签名与恢复演练",
       "owner_agent": "AGT-PL-001",
-      "status": "PENDING",
+      "status": "RUNNING",
       "scope": [
         "release record binding code/design/assets/contracts",
         "installer and signing path",
@@ -213,7 +215,137 @@
       "depends_on": [
         "TASK-2026-12-02-005"
       ],
-      "updated_at": "2026-12-02"
+      "updated_at": "2026-12-03",
+      "note": "结构层已推进；产品级 fixture/像素/签名仍未闭环。"
+    },
+    {
+      "task_id": "TASK-2026-12-03-001",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P2b：设计令牌单源与生产 Palette 生成",
+      "owner_agent": "AGT-PL-001",
+      "status": "COMPLETED",
+      "scope": [
+        "tokens.json 扩展为 36 个 Palette 字段",
+        "theme_qt 从 tokens 构建 Palette",
+        "QSS 生成校验与测试"
+      ],
+      "inputs": [
+        "src/protolink/ui/assets/set-a/tokens.json",
+        "src/protolink/ui/theme_qt.py",
+        "src/protolink/ui/design_tokens.py"
+      ],
+      "outputs": [
+        "scripts/verify_theme_tokens.py",
+        "tests/test_theme_token_single_source.py",
+        "design/p8/verify/set-a-tokens.json"
+      ],
+      "evidence": [
+        "72/72 palette checks",
+        "theme_dark.qss / theme_light.qss 与生成结果一致"
+      ],
+      "depends_on": [
+        "TASK-2026-12-02-002",
+        "TASK-2026-12-02-007"
+      ],
+      "updated_at": "2026-12-03"
+    },
+    {
+      "task_id": "TASK-2026-12-03-002",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P2c：素材重复/未引用/字体/图标审计",
+      "owner_agent": "AGT-PL-001",
+      "status": "COMPLETED",
+      "scope": [
+        "SHA256 重复检测",
+        "引用覆盖",
+        "字体/图标缺口",
+        "资产包截图计数修正 148→145"
+      ],
+      "inputs": [
+        "manifests/asset-manifest.json",
+        "design/p8/set-a/shots/manifest.json",
+        "src/protolink/ui/assets/set-a/manifest.json"
+      ],
+      "outputs": [
+        "scripts/audit_assets.py",
+        "tests/test_asset_manifest_health.py",
+        "dist/governance/asset-health.json"
+      ],
+      "evidence": [
+        "172 assets / 172 unique hashes / 0 duplicate / 0 unused / 0 font gaps / 0 icon gaps"
+      ],
+      "depends_on": [
+        "TASK-2026-12-02-001"
+      ],
+      "updated_at": "2026-12-03"
+    },
+    {
+      "task_id": "TASK-2026-12-03-003",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P3：自动化注册、16×9 进度矩阵、视觉修复队列",
+      "owner_agent": "AGT-PL-001",
+      "status": "COMPLETED",
+      "scope": [
+        "automation registry",
+        "UI progress matrix",
+        "pixel repair queue and diff images"
+      ],
+      "inputs": [
+        "docs/STATUS.md",
+        "registry/ui-registry.json",
+        "dist/verify/pixel/summary.json"
+      ],
+      "outputs": [
+        "registry/automation-registry.json",
+        "registry/ui-progress-registry.json",
+        "docs/UI-PROGRESS-MATRIX.md",
+        "docs/VISUAL-REPAIR-QUEUE.md",
+        "scripts/build_automation_registry.py",
+        "scripts/build_ui_progress.py",
+        "scripts/build_visual_repair_queue.py"
+      ],
+      "evidence": [
+        "13 automation entries",
+        "16 pages × 9 stages",
+        "16 open repair items with diff images"
+      ],
+      "depends_on": [
+        "TASK-2026-12-03-001"
+      ],
+      "updated_at": "2026-12-03"
+    },
+    {
+      "task_id": "TASK-2026-12-03-004",
+      "project_id": "PRJ-PROTOLINK-001",
+      "title": "P4：发布登记、密钥扫描、归档恢复演练",
+      "owner_agent": "AGT-PL-001",
+      "status": "COMPLETED",
+      "scope": [
+        "release registry without fake release",
+        "tracked-file secret scan",
+        "archive restore hash drill"
+      ],
+      "inputs": [
+        "pyproject.toml",
+        "dist/archive/convergence-2026-12-02/",
+        "git tracked files"
+      ],
+      "outputs": [
+        "registry/release-registry.json",
+        "docs/RELEASE-REGISTRY.md",
+        "scripts/build_release_registry.py",
+        "scripts/scan_secrets.py",
+        "scripts/run_restore_drill.py"
+      ],
+      "evidence": [
+        "release NOT_READY / UNSIGNED",
+        "0 high-confidence secrets",
+        "30/30 restored files hash-identical"
+      ],
+      "depends_on": [
+        "TASK-2026-12-03-003"
+      ],
+      "updated_at": "2026-12-03"
     }
   ]
 }

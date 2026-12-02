@@ -68,6 +68,9 @@ def main() -> int:
         "changes": "registry/change-registry.json",
         "assets": "manifests/asset-manifest.json",
         "map": "manifests/design-to-code-map.json",
+        "automation": "registry/automation-registry.json",
+        "ui_progress": "registry/ui-progress-registry.json",
+        "release": "registry/release-registry.json",
     }
     missing = [relative for relative in required_files.values() if not (ROOT / relative).exists()]
     if missing:
@@ -393,6 +396,156 @@ def main() -> int:
             add("GOV-081", "FAIL", "设计 token 版本与素材哈希不一致", evidence={"version": token_version, "hash": token_asset.get("file_hash")})
     else:
         add("GOV-081", "FAIL", "缺少设计 token 版本或素材记录")
+
+    # 9b. Runtime palette is generated from the token file, not a second map.
+    try:
+        from dataclasses import fields
+
+        from protolink.ui.design_tokens import PALETTE_TOKEN_MAP, load_tokens
+        from protolink.ui.theme_qt import DARK, LIGHT, build_stylesheet
+
+        token_drift: list[dict[str, object]] = []
+        palette_fields = {field.name for field in fields(DARK)}
+        if set(PALETTE_TOKEN_MAP) != palette_fields:
+            token_drift.append(
+                {
+                    "field": "mapping",
+                    "missing": sorted(palette_fields - set(PALETTE_TOKEN_MAP)),
+                    "extra": sorted(set(PALETTE_TOKEN_MAP) - palette_fields),
+                }
+            )
+        tokens = load_tokens()
+        for theme, palette in (("dark", DARK), ("light", LIGHT)):
+            for field, token in PALETTE_TOKEN_MAP.items():
+                expected = str(tokens[theme].get(token, ""))
+                actual = str(getattr(palette, field))
+                if actual.lower() != expected.lower():
+                    token_drift.append(
+                        {
+                            "theme": theme,
+                            "field": field,
+                            "token": token,
+                            "palette": actual,
+                            "token_value": expected,
+                        }
+                    )
+            resource = ROOT / "src" / "protolink" / "resources" / f"theme_{theme}.qss"
+            if not resource.exists():
+                token_drift.append({"theme": theme, "field": "qss", "value": "missing"})
+            elif resource.read_text(encoding="utf-8") != build_stylesheet(theme):
+                token_drift.append({"theme": theme, "field": "qss", "value": "drift"})
+        add(
+            "GOV-082",
+            "PASS" if not token_drift else "FAIL",
+            f"令牌单源：Palette {len(PALETTE_TOKEN_MAP)} 字段全部来自 tokens.json，QSS 与生成结果一致",
+            evidence=token_drift[:10] or f"{len(PALETTE_TOKEN_MAP)} fields",
+            fix="以 tokens.json 为准重建 Palette 与 QSS，禁止在 theme_qt.py 再维护第二套颜色",
+        )
+    except Exception as exc:  # pragma: no cover - diagnostic path
+        add(
+            "GOV-082",
+            "FAIL",
+            f"令牌单源检查无法执行：{exc}",
+            fix="运行 scripts/verify_theme_tokens.py --check 并修复导入/资源问题",
+        )
+
+    # 9c. Automation, UI progress, release and asset-health registries.
+    automation = read_json(required_files["automation"])
+    automation_entries = automation.get("automations", [])
+    automation_ids = [str(item.get("automation_id", "")) for item in automation_entries]
+    automation_missing = [
+        str(item.get("automation_id", ""))
+        for item in automation_entries
+        if not item.get("entrypoint_exists", (ROOT / str(item.get("entrypoint", ""))).exists())
+    ]
+    add(
+        "GOV-093",
+        "PASS"
+        if automation_entries and len(set(automation_ids)) == len(automation_ids) and not automation_missing
+        else "FAIL",
+        f"自动化注册表：{len(automation_entries)} 项，业务/治理分列，入口与 ID 唯一",
+        evidence={
+            "total": len(automation_entries),
+            "business": automation.get("summary", {}).get("business"),
+            "governance": automation.get("summary", {}).get("governance"),
+            "missing_entrypoints": automation_missing,
+        },
+        fix="运行 scripts/build_automation_registry.py；新增入口必须登记且存在",
+    )
+
+    ui_progress = read_json(required_files["ui_progress"])
+    progress_pages = ui_progress.get("pages", [])
+    expected_stages = [f"W{index}" for index in range(9)]
+    stage_order = ui_progress.get("stage_order", [])
+    matrix_valid = (
+        len(progress_pages) == 16
+        and stage_order == expected_stages
+        and all(set(page.get("stages", {})) == set(expected_stages) for page in progress_pages)
+    )
+    add(
+        "GOV-094",
+        "PASS" if matrix_valid else "FAIL",
+        f"UI 进度矩阵：{len(progress_pages)} 页 × {len(stage_order)} 阶段，W0–W8 无缺列",
+        evidence={
+            "pages": len(progress_pages),
+            "stage_order": stage_order,
+            "pages_all_applicable_passed": ui_progress.get("summary", {}).get("pages_all_applicable_passed"),
+        },
+        fix="运行 scripts/build_ui_progress.py；每页必须有 W0–W8 九列",
+    )
+
+    release = read_json(required_files["release"])
+    release_rows = release.get("releases", [])
+    bad_releases = [
+        row.get("release_id")
+        for row in release_rows
+        if row.get("status") == "READY"
+        and (
+            row.get("signature", {}).get("status") != "SIGNED"
+            or int(row.get("artifact_count", 0)) == 0
+        )
+    ]
+    add(
+        "GOV-095",
+        "PASS" if release_rows and not bad_releases else "FAIL",
+        f"发布登记：{len(release_rows)} 条；READY 必须同时有签名与产物，当前不伪造发布",
+        evidence={
+            "version": release.get("current_version"),
+            "statuses": [row.get("status") for row in release_rows],
+            "bad_ready": bad_releases,
+        },
+        fix="没有签名/干净机/产物时只能登记 NOT_READY；不要改状态冒充发布",
+    )
+
+    asset_summary = read_json(required_files["assets"]).get("summary", {})
+    screenshot_count = int(asset_summary.get("by_type", {}).get("screenshot", 0))
+    hashes = [str(item.get("file_hash", "")) for item in read_json(required_files["assets"]).get("assets", [])]
+    pack_count = read_json("src/protolink/ui/assets/set-a/manifest.json").get("counts", {}).get("screenshots")
+    add(
+        "GOV-096",
+        "PASS"
+        if screenshot_count == int(pack_count or -1) and len(hashes) == len(set(hashes))
+        else "FAIL",
+        f"素材唯一性：{len(hashes)} 项、{len(set(hashes))} 个唯一哈希；截图 {screenshot_count} 与资产包 {pack_count} 一致",
+        evidence={"assets": len(hashes), "unique_hashes": len(set(hashes)), "screenshot_count": screenshot_count, "pack_count": pack_count},
+        fix="重跑 scripts/build_governance_registry.py 与 scripts/audit_assets.py；修正资产包计数",
+    )
+
+    secret_path = ROOT / "dist" / "governance" / "secret-scan.json"
+    restore_path = ROOT / "dist" / "governance" / "restore-drill.json"
+    secret_status = "MISSING"
+    restore_status = "MISSING"
+    if secret_path.exists():
+        secret_status = str(json.loads(secret_path.read_text(encoding="utf-8")).get("summary", {}).get("status", "UNKNOWN"))
+    if restore_path.exists():
+        restore_status = str(json.loads(restore_path.read_text(encoding="utf-8")).get("status", "UNKNOWN"))
+    add(
+        "GOV-097",
+        "PASS" if secret_status == "PASS" and restore_status == "PASS" else "WARN",
+        f"安全与恢复证据：密钥扫描 {secret_status}，归档恢复 {restore_status}",
+        evidence={"secret_scan": secret_status, "restore_drill": restore_status},
+        fix="运行 scripts/scan_secrets.py 与 scripts/run_restore_drill.py；缺失时保持 WARN，不冒充 PASS",
+    )
 
     # 10. Truth alignment warnings
     visual_fail = int(ui.get("summary", {}).get("visual_fail", -1))

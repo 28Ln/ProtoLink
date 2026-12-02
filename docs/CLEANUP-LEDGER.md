@@ -1,5 +1,7 @@
 # 仓库收口与清理台账
 
+> **时点记录（2026-12-02）**；其中“12 个字段对齐 / 单源未完成”已于 2026-12-03 被 P2b 取代。当前口径以 `docs/STATUS.md` §7 为准，本文件保留归档决策证据，不再作为主题实现说明。
+
 > 日期：2026-12-02（最终收敛）
 > 基线：`main` 与 `origin/main` 同步；收敛前本地备份见 `dist/archive/convergence-2026-12-02/pre-convergence-tracked.patch`
 > 原则：工作树只保留唯一 canonical 与活动文档；历史版本可追溯，但不再作为入口。
@@ -15,7 +17,7 @@
 | 页面契约 | `design/p8/contracts/` | 16 份 YAML + index |
 | 参考截图 | `design/p8/set-a/shots/` | 145 张；`manifest.json` 唯一索引 |
 | 生产资产 | `src/protolink/ui/assets/set-a/` | CSS、tokens、pages、icons、logo、waveform |
-| 生产主题 | `src/protolink/resources/theme_{dark,light}.qss` | 由 `theme_qt.py` 的 Palette 生成；12 个字段与 tokens 对齐 |
+| 生产主题 | `src/protolink/resources/theme_{dark,light}.qss` | 由 `theme_qt.py` 的 Palette 生成（2026-12-03 起 36 字段 token 单源，见 `docs/STATUS.md` §7） |
 | 门禁输出 | `dist/verify/` | pages/states/pixel/geometry/waveform |
 | 布局证据 | `dist/gui-audit/set-a-final-hygiene3/` | 4 视口 × 16 模块，72/72 clean |
 

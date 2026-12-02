@@ -8,7 +8,7 @@
     "icons": 16,
     "inline_svg": 0,
     "svg_templates": 1,
-    "screenshots": 148
+    "screenshots": 145
   },
   "external_assets": {
     "images": 0,
@@ -18,7 +18,7 @@
   "fonts": [
     "Segoe UI",
     "Microsoft YaHei",
-    "Cascadia Mono",
+    "Cascadia Code",
     "Consolas"
   ],
   "files": {

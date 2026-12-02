@@ -33,19 +33,19 @@
 | 04-WORKSPACE | `README.md` + `docs/VALIDATION.md` | PASS |
 | 05-TASK-COORDINATION | `AGENTS.md` §0–§1 + `docs/STATUS.md` + `registry/task-registry.json` | PASS（7 项真实批次）；跨 Agent 执行 N/A |
 | 06-DATA-CONTRACT | `design/p8/contracts/*.yaml`（16 份） + `docs/EXTENSION_CONTRACT.md` | PARTIAL：16 份已有编号/版本/生产方/使用方/兼容性；输入输出 schema 未进 YAML |
-| 07-VERSION | `CHANGELOG.md` + `docs/RELEASE_CHECKLIST.md` + `registry/project-manifest.json` | PARTIAL：无发布记录绑定 design/assets 版本 |
-| 08-AUTOMATION | `scripts/run_full_test_suite.py` + `.github/workflows/ci.yml` + `scripts/governance_check.py` | PARTIAL：有 CI/门禁，无 automation 注册表 |
-| 09-BACKUP | `docs/CLEANUP-LEDGER.md` + `dist/archive/pre-hygiene-2026-12-02/` | PARTIAL：有归档，无恢复演练记录 |
+| 07-VERSION | `CHANGELOG.md` + `docs/RELEASE_CHECKLIST.md` + `registry/release-registry.json` | PASS（结构）：发布候选已登记；当前 `NOT_READY`，签名/干净机证据未完成 |
+| 08-AUTOMATION | `registry/automation-registry.json` + `scripts/run_full_test_suite.py` + `scripts/governance_check.py` | PASS（结构）：13 项业务/治理入口已登记；6 项业务自动化仍为 PARTIAL |
+| 09-BACKUP | `docs/CLEANUP-LEDGER.md` + `dist/archive/convergence-2026-12-02/` + `dist/governance/restore-drill.json` | PASS：归档 30/30 文件恢复哈希一致 |
 | 10-ACCEPTANCE | `AGENTS.md` §4 + `docs/VALIDATION.md` | PARTIAL：六条验收 0/6 可交 |
 | 11-ONBOARDING | `AGENTS.md` + 本文件 | PASS |
 | 12-PROJECT-REGISTRY | `registry/project-manifest.json` | PASS（本地）；全局注册中心 N/A |
-| 13-DESIGN-SYSTEM | `design/p8/SET-A-SPEC.md` + `src/protolink/ui/assets/set-a/tokens.json` + `registry/component-registry.json` | PARTIAL：token 未成为运行时唯一源 |
+| 13-DESIGN-SYSTEM | `design/p8/SET-A-SPEC.md` + `src/protolink/ui/assets/set-a/tokens.json` + `registry/component-registry.json` | PASS：Palette 36 字段全部来自 tokens，QSS 与生成结果一致 |
 | 14-PROTOTYPE | `design/p8/set-a/index.html` + `registry/ui-registry.json`（标准名 `prototype-manifest.json`） | PASS（结构）；严格 20 项 60/300，`event_waveform` 7/20 |
-| 15-ASSET-MANIFEST | `manifests/asset-manifest.json` + `docs/ASSET-LICENSE-POLICY.md` | PASS（许可）；PARTIAL（重复/未使用报告未做） |
+| 15-ASSET-MANIFEST | `manifests/asset-manifest.json` + `docs/ASSET-LICENSE-POLICY.md` + `dist/governance/asset-health.json` | PASS：172 项、0 重复、0 未引用、0 字体/图标缺口；截图 145 一致 |
 | 16-DESIGN-TO-CODE | `manifests/design-to-code-map.json` | PASS（页面级）；组件级映射待补 |
 | 17-RESPONSIVE | `design/p8/ALIGNMENT-PROTOCOL.md` | PARTIAL：4 视口/96 状态有证据，生产未逐页复验 |
 | 18-VISUAL-REGRESSION | `docs/STATUS.md` + `docs/VALIDATION.md` + `docs/TRACKING.html` + `dist/verify/pixel/` | PARTIAL：像素门 0/16；旧门禁报告已归档 |
-| 19-UI-PROGRESS | `registry/ui-registry.json` + `docs/TRACKING.html` + `dist/governance/prototype-coverage.json` | PARTIAL：60/300 已重算；9 阶段看板未建 |
+| 19-UI-PROGRESS | `registry/ui-progress-registry.json` + `docs/UI-PROGRESS-MATRIX.md` + `docs/TRACKING.html` | PASS（结构）：16×9 矩阵已建；全阶段通过 0/16，不冒充验收 |
 | 20-DESIGN-CHANGELOG | `registry/change-registry.json` + `CHANGELOG.md` + git tags | PASS（结构）；已有 2 条，均不冒充 UI 设计变更 |
 | 21-PROJECT-SPECIFIC | `docs/PROJECT_BRIEF.md` + `docs/ARCHITECTURE.md` | PASS |
 
@@ -66,6 +66,26 @@
 
 检查报告写入 `dist/governance/governance-report.json`，状态只允许 `PASS / WARN / FAIL`。任何 FAIL 都必须先修生成器或源文件，再重跑；不允许直接改 JSON 让它变绿。
 
+新增生成器与证据入口：
+
+```powershell
+# 自动化注册表（业务自动化 + 治理门禁）
+.\.venv\Scripts\python.exe scripts\build_automation_registry.py
+
+# 16 页 × W0–W8 进度矩阵
+.\.venv\Scripts\python.exe scripts\build_ui_progress.py
+
+# 素材重复/未引用/字体/图标审计
+.\.venv\Scripts\python.exe scripts\audit_assets.py
+
+# 发布登记（没有签名/产物时只写 NOT_READY）
+.\.venv\Scripts\python.exe scripts\build_release_registry.py
+
+# 密钥扫描 + 归档恢复演练
+.\.venv\Scripts\python.exe scripts\scan_secrets.py
+.\.venv\Scripts\python.exe scripts\run_restore_drill.py
+```
+
 ## 4. 当前登记事实
 
 - 项目：`PRJ-PROTOLINK-001` / `protolink` / `0.2.5` / `governance_version=1.0.0`
@@ -75,9 +95,12 @@
 - 数据契约：16 份（`DC-PL-001`–`DC-PL-016`）
 - 组件：13 个（`CMP-PL-001`–`CMP-PL-013`）
 - Agent：1 个（`AGT-PL-001`），单 Agent 模式
-- 任务：7 项（`TASK-2026-12-02-001`–`007`；4 完成、3 待开始）
-- 设计变更：2 项（`CHG-2026-12-02-001` 契约元数据；`CHG-2026-12-02-002` 覆盖/素材元数据；均不改 UI）
-- 素材：172 项（145 张截图 + 16 契约 + 11 项设计/生产资产）；许可全部 `Proprietary`，第三方 0
+- 任务：11 项（`TASK-2026-12-02-001`–`007` + `TASK-2026-12-03-001`–`004`；8 完成、3 进行中）
+- 设计变更：3 项（`CHG-2026-12-02-001` 契约元数据；`CHG-2026-12-02-002` 覆盖/素材元数据；`CHG-2026-12-03-001` 令牌单源；布局/交互不变）
+- 素材：172 项（145 张截图 + 16 契约 + 11 项设计/生产资产）；许可全部 `Proprietary`，第三方 0；重复 0、未引用 0、字体/图标缺口 0
+- 自动化：13 项（业务 6、治理 7）；业务 6 项仍为 PARTIAL
+- UI 进度矩阵：16 页 × 9 阶段；全阶段通过 0/16
+- 发布登记：1 条 `REL-PL-0.2.5-DEV`，状态 `NOT_READY`，签名 `UNSIGNED`，无产物
 - 设计与代码映射：16/16 页面
 - 严格覆盖：15 个产品页 **60/300**；`event_waveform` **7/20**；L3/L4 为 0
 - 视觉状态：16/16 页面 `FAIL`（像素门 0/16，与 `docs/STATUS.md` 一致）

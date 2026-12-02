@@ -1,13 +1,13 @@
 # ProtoLink Validation
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 > 当前**唯一状态入口**是 `docs/STATUS.md`；本文件保留门禁命令与通过标准，不维护第二套进度数字。
 
 ## 当前验证基线
 
-- `uv run python scripts/run_full_test_suite.py` -> 546 passed
-- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 546` -> passed
+- `uv run python scripts/run_full_test_suite.py` -> 556 passed / 92 files
+- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 556` -> passed
 - `uv run python scripts/run_targeted_regressions.py --suite all` -> passed
 - `uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest` -> passed
 - `uv run protolink --audit-plugin-manifests` -> passed
@@ -22,7 +22,7 @@ Last updated: 2026-12-02
 - `uv build` -> passed
 - `uv run protolink --headless-summary` -> passed
 - `uv run protolink --smoke-check` -> `smoke-check-ok`
-- 当前 full-suite 快照：`546 passed, 1 skipped, 0 failed`（570.35s）
+- 当前 full-suite 快照：`556 passed, 0 failed`（92 files，872.7s）
 - P8 生产页矩阵：`96` 组，`failures=[]`、`warnings=[]`、`0 页面级横向溢出`
 - P8 页级状态矩阵：`96` 组（16 页 × 6 状态），`failures=[]`
 - P8 壳层几何门：`96/96 PASS`（1440 `[200,38,300,32,(898,300)]`；1280 `[182,38,278,32,(778,278)]`；1180 `[176,38,238,32,(724,238)]`）
@@ -31,14 +31,23 @@ Last updated: 2026-12-02
 - P8 正常态像素 diff：`96/96` 对，`0` 通过；mean SSIM `0.21158`、MAE `11.933`
 - P8 同状态像素 diff：`96/96` 对，`0` 通过；mean SSIM `0.23853`、MAE `10.884`
 - 四视口布局门：`72/72 clean`（1440/1280/1180/1920 × 16 模块）
+- 令牌单源：`uv run python scripts/verify_theme_tokens.py --check` -> `72 palette checks`，双主题 QSS 一致
+- 素材健康：`uv run python scripts/audit_assets.py` -> `172 assets / 172 unique hashes / 0 duplicates / 0 unused / 0 gaps`
+- 治理检查：`uv run python scripts/governance_check.py` -> `43 PASS / 0 WARN / 0 FAIL`
+- 密钥扫描：`uv run python scripts/scan_secrets.py` -> `0 high / 0 review`
+- 归档恢复：`uv run python scripts/run_restore_drill.py` -> `30/30 files / 0 mismatch`
 
 ## 本地开发验证
 
 ```powershell
 uv sync --python 3.11 --extra dev
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 546
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 556
 uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest
+uv run python scripts/verify_theme_tokens.py --check
+uv run python scripts/audit_assets.py
+uv run python scripts/governance_check.py
+uv run python scripts/scan_secrets.py
 uv run protolink --audit-plugin-manifests
 uv run protolink --list-extension-descriptors
 uv run protolink --plan-extension-loading

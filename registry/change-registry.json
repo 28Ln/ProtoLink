@@ -87,6 +87,68 @@
       "implementation_status": "IMPLEMENTED",
       "created_at": "2026-12-02",
       "updated_at": "2026-12-02"
+    },
+    {
+      "change_id": "CHG-2026-12-03-001",
+      "project_id": "PRJ-PROTOLINK-001",
+      "change_type": "design-token",
+      "ui_page_id": null,
+      "affected_pages": [
+        "UI-PL-001",
+        "UI-PL-002",
+        "UI-PL-003",
+        "UI-PL-004",
+        "UI-PL-005",
+        "UI-PL-006",
+        "UI-PL-007",
+        "UI-PL-008",
+        "UI-PL-009",
+        "UI-PL-010",
+        "UI-PL-011",
+        "UI-PL-012",
+        "UI-PL-013",
+        "UI-PL-014",
+        "UI-PL-015",
+        "UI-PL-016"
+      ],
+      "old_version": "theme_qt.py 硬编码 Palette；仅 12 个字段与 tokens.json 对齐",
+      "new_version": "tokens.json 36 个 Palette 字段驱动运行时；QSS 由生成器产出",
+      "changed_components": [
+        "CMP-PL-001",
+        "CMP-PL-002",
+        "CMP-PL-003",
+        "CMP-PL-004",
+        "CMP-PL-005",
+        "CMP-PL-006",
+        "CMP-PL-007",
+        "CMP-PL-008",
+        "CMP-PL-009",
+        "CMP-PL-010",
+        "CMP-PL-011",
+        "CMP-PL-012",
+        "CMP-PL-013"
+      ],
+      "changed_assets": [
+        "src/protolink/ui/assets/set-a/tokens.json",
+        "src/protolink/resources/theme_dark.qss",
+        "src/protolink/resources/theme_light.qss"
+      ],
+      "changed_tokens": [
+        "dark.*",
+        "light.*"
+      ],
+      "description": "把运行时色板收敛到 tokens.json 单源；Palette 只保留字段映射，QSS 由生成结果校验。布局、交互、颜色值不变。",
+      "impact_scope": "设计令牌与生产主题；不改页面布局、交互与现有颜色值",
+      "required_actions": [
+        "重建治理注册表",
+        "运行 verify_theme_tokens.py --check",
+        "运行主题单源测试",
+        "同步 STATUS/PROGRESS"
+      ],
+      "sync_status": "VERIFIED",
+      "implementation_status": "VERIFIED",
+      "created_at": "2026-12-03",
+      "updated_at": "2026-12-03"
     }
   ]
 }

@@ -2,6 +2,20 @@
 
 > 历史条目中的数字为当时口径，不作为当前真值；当前进度统一看 `docs/STATUS.md`。
 
+## Unreleased - 2026-12-03 (P2b–P4：令牌单源、素材健康、自动化与发布证据)
+
+- P2b 令牌单源：`tokens.json` 扩为 dark/light 各 38 键，覆盖 Qt Palette 36 字段；`design_tokens.py` 增加 `PALETTE_TOKEN_MAP`，删除未使用的旧 `PALETTE_MAP`；`theme_qt.py` 的 `DARK/LIGHT` 改由 `_palette_from_tokens()` 构建，删除第二套硬编码色板；新增 `scripts/verify_theme_tokens.py` 与 `tests/test_theme_token_single_source.py`
+- 令牌校验：`verify_theme_tokens.py --check` 为 **72/72 palette checks PASS**；两份 QSS 与生成结果逐字符一致；`design/p8/verify/set-a-tokens.json` 重建
+- P2c 素材健康：资产包截图计数 148→145，字体声明 `Cascadia Mono`→`Cascadia Code`；新增 `scripts/audit_assets.py` 与 `tests/test_asset_manifest_health.py`；结果 172 项、172 唯一哈希、0 重复、0 未引用、0 图标/字体缺口
+- P3 自动化注册：新增 `registry/automation-registry.json` 与 `scripts/build_automation_registry.py`，登记 13 项（业务 6、治理 7）
+- P3 UI 进度：新增 `registry/ui-progress-registry.json` 与 `scripts/build_ui_progress.py`，16 页 × 9 阶段矩阵；全阶段通过 0/16
+- P3 视觉队列：新增 `scripts/build_visual_repair_queue.py`，16 页全 OPEN（P0 4 / P1 6 / P2 6），生成三面板差异图与 `docs/VISUAL-REPAIR-QUEUE.md`
+- P4 发布登记：新增 `registry/release-registry.json` 与 `scripts/build_release_registry.py`，`REL-PL-0.2.5-DEV` 为 `NOT_READY`、0 产物、`UNSIGNED`、干净机 `UNVERIFIED`
+- P4 安全与恢复：新增 `scripts/scan_secrets.py`（326 文件，0 高置信、0 待复核）与 `scripts/run_restore_drill.py`（30/30 文件，0 哈希不符）
+- 治理检查新增 GOV-082、GOV-093–097；重建后 **43 PASS / 0 WARN / 0 FAIL**
+- 文档与 CI：STATUS/PROGRESS/VALIDATION/RELEASE_CHECKLIST/README/TRACKING/LEDGER 同步为 **556 passed / 92 files，0 failed，872.7s**；CI 增加令牌、素材、密钥三步
+- 未改页面布局、交互、颜色值；未生成签名、发布产物、真机或像素通过；像素门仍 0/16
+
 ## Unreleased - 2026-12-02 (最终收敛：治理基线唯一化与历史清理)
 
 - 分支：只有 `main`，与 `origin/main` 同一提交；无额外分支需要合并
