@@ -2,7 +2,7 @@
 
 > 历史条目中的数字为当时口径，不作为当前真值；当前进度统一看 `docs/STATUS.md`。
 
-## Unreleased - 2026-12-03 (P2b–P4：令牌单源、素材健康、自动化与发布证据)
+## 2026-12-03 (P2b–P4：令牌单源、素材健康、自动化与发布证据)
 
 - P2b 令牌单源：`tokens.json` 扩为 dark/light 各 38 键，覆盖 Qt Palette 36 字段；`design_tokens.py` 增加 `PALETTE_TOKEN_MAP`，删除未使用的旧 `PALETTE_MAP`；`theme_qt.py` 的 `DARK/LIGHT` 改由 `_palette_from_tokens()` 构建，删除第二套硬编码色板；新增 `scripts/verify_theme_tokens.py` 与 `tests/test_theme_token_single_source.py`
 - 令牌校验：`verify_theme_tokens.py --check` 为 **72/72 palette checks PASS**；两份 QSS 与生成结果逐字符一致；`design/p8/verify/set-a-tokens.json` 重建
@@ -14,6 +14,7 @@
 - P4 安全与恢复：新增 `scripts/scan_secrets.py`（326 文件，0 高置信、0 待复核）与 `scripts/run_restore_drill.py`（30/30 文件，0 哈希不符）
 - 治理检查新增 GOV-082、GOV-093–097；重建后 **43 PASS / 0 WARN / 0 FAIL**
 - 文档与 CI：STATUS/PROGRESS/VALIDATION/RELEASE_CHECKLIST/README/TRACKING/LEDGER 同步为 **556 passed / 92 files，0 failed，872.7s**；CI 增加令牌、素材、密钥三步
+- 提交 `4ac9b22`，已推送到 `origin/main`
 - 未改页面布局、交互、颜色值；未生成签名、发布产物、真机或像素通过；像素门仍 0/16
 
 ## Unreleased - 2026-12-02 (最终收敛：治理基线唯一化与历史清理)
