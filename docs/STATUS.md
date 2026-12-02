@@ -13,6 +13,7 @@
 | UI | PySide6 6.8.3 |
 | 分支 | `main` |
 | 收口前基线 | `1db1554 P8 Set A baseline: assets, gate fixes, dashboard structure`；标签 `pre-hygiene-2026-12-02` |
+| 本轮收口批次 | `cd86051` 清理旧设计/审计 → `288e50c` 生产接入 Set A → `1c15a43` 文档/台账/追踪 |
 | 测试基线 | **542 passed, 1 skipped, 0 failed**（2026-12-02 清理后全量复跑，169.68s；跳过项为环境依赖，不是失败） |
 | 测试命令 | `.\.venv\Scripts\python.exe -m pytest -q` |
 | 编译门禁 | `.\.venv\Scripts\python.exe -m compileall -q src` → OK |
