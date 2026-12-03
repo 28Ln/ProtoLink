@@ -125,7 +125,7 @@ dist/            本地产物与历史归档（gitignore，不进入版本库）
 
 ## 文档入口
 
-活动文档 13 份，清单只认 `docs/INDEX.md`：
+活动文档 14 份，清单只认 `docs/INDEX.md`：
 
 - `docs/INDEX.md`：唯一活动文档索引
 - `docs/STATUS.md`：唯一状态入口（版本/自检/分项进度/阻塞）
@@ -133,6 +133,7 @@ dist/            本地产物与历史归档（gitignore，不进入版本库）
 - `docs/HANDOFF.md`：跨对话 AI 交接（接手顺序、库存、数据边界）
 - `docs/seal/LEDGER.md`：唯一模块台账、模块进度与证据索引
 - `governance/00-START-HERE.md`：唯一治理入口（21 章映射、差距、风险、卫生规则）
+- `docs/governance/AGENTS-DETAILS.md`：旧版 AGENTS 协议全文（只作查阅，入口仍是根 `AGENTS.md`）
 - `docs/VALIDATION.md`：验证命令、通过标准与演示路径
 - `docs/RELEASE_CHECKLIST.md`：发布运行手册
 - `docs/SMOKE_CHECKLIST.md`：冒烟检查手册

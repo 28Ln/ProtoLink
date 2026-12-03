@@ -1,0 +1,16 @@
+﻿ M .github/workflows/ci.yml
+ M AGENTS.md
+ M README.md
+ M TASKS.md
+ M docs/HANDOFF.md
+ M docs/INDEX.md
+ M docs/STATUS.md
+ M scripts/audit_root_integrity.py
+?? EVIDENCE/
+?? HANDOFF.md
+?? PROJECT.md
+?? STATE.json
+?? STATUS.md
+?? TASKS/
+?? docs/governance/
+?? scripts/governance/

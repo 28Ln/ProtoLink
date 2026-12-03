@@ -1,0 +1,9 @@
+﻿ .github/workflows/ci.yml        |   3 +
+ AGENTS.md                       | 345 ++++++++--------------------------------
+ README.md                       |   3 +-
+ TASKS.md                        |  10 +-
+ docs/HANDOFF.md                 | 132 +--------------
+ docs/INDEX.md                   |   6 +-
+ docs/STATUS.md                  |   6 +-
+ scripts/audit_root_integrity.py |  11 +-
+ 8 files changed, 96 insertions(+), 420 deletions(-)

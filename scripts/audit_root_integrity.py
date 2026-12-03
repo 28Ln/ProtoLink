@@ -35,7 +35,13 @@ ALLOWED_TRACKED_TOP = {
     "AGENTS.md",
     "CHANGELOG.md",
     "CLAUDE.md",
+    "EVIDENCE",
+    "HANDOFF.md",
+    "PROJECT.md",
     "README.md",
+    "STATE.json",
+    "STATUS.md",
+    "TASKS",
     "TASKS.md",
     "design",
     "docs",
@@ -136,7 +142,10 @@ def _check_git(checks: list[dict[str, object]], allow_dirty: bool) -> None:
 
 def _check_root_allowlist(checks: list[dict[str, object]]) -> None:
     tree = _run_git("ls-files")
-    top = {line.split("/", 1)[0] for line in tree.stdout.splitlines() if line.strip()}
+    untracked = _run_git("ls-files", "--others", "--exclude-standard")
+    tracked_lines = [line for line in tree.stdout.splitlines() if line.strip()]
+    untracked_lines = [line for line in untracked.stdout.splitlines() if line.strip()]
+    top = {line.split("/", 1)[0] for line in tracked_lines + untracked_lines}
     unexpected = sorted(top - ALLOWED_TRACKED_TOP)
     missing = sorted(ALLOWED_TRACKED_TOP - top)
     _check(
