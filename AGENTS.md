@@ -282,13 +282,14 @@ API、endpoint、schema、E2E、pytest、compileall、SSIM、MAE、QSS、fixture
 
 ## 8. 开工顺序
 
-1. `docs/STATUS.md` —— 当前人话状态。
-2. `governance/00-START-HERE.md` —— 治理映射与注册表入口。
-3. `docs/seal/LEDGER.md` §4 证据索引、§5 全链路台账 —— 上一轮的证据与缺口。
-4. `CHANGELOG.md` 最近一节 —— 上一轮实际改了什么、卡在哪。
-5. `docs/BLUEPRINT.md` §2–§3 —— 阶段门槛与封板条件。
-6. 涉及 UI：`design/p8/SET-A-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、`contracts/*.yaml`。
-7. 涉及门禁：`docs/VALIDATION.md`。
+1. `docs/HANDOFF.md` —— 跨对话交接：接手顺序、库存、已修根问题、数据边界、下一步；数字快照不替代 `STATUS.md`。
+2. `docs/STATUS.md` —— 当前人话状态。
+3. `governance/00-START-HERE.md` —— 治理映射与注册表入口。
+4. `docs/seal/LEDGER.md` §4 证据索引、§5 全链路台账 —— 上一轮的证据与缺口。
+5. `CHANGELOG.md` 最近一节 —— 上一轮实际改了什么、卡在哪。
+6. `docs/BLUEPRINT.md` §2–§3 —— 阶段门槛与封板条件。
+7. 涉及 UI：`design/p8/SET-A-SPEC.md`、`ALIGNMENT-PROTOCOL.md`、`contracts/*.yaml`。
+8. 涉及门禁：`docs/VALIDATION.md`。
 
 `docs/R1.0-EXECUTION-PLAN.md` 是**待批准草案**，不是任务书。批准后先更新 `STATUS.md` 的范围与分母，再排批次。
 

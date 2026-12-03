@@ -126,6 +126,7 @@ dist/            本地产物与历史归档（gitignore，不进入版本库）
 ## 文档入口
 
 - `docs/INDEX.md`：唯一活动文档索引
+- `docs/HANDOFF.md`：跨对话 AI 交接（接手顺序、库存、数据边界；不替代 STATUS）
 - `docs/STATUS.md`：唯一状态入口（版本/自检/三维进度/阻塞）
 - `docs/PROGRESS.md`：方向百分比与 16 模块真实进度
 - `docs/TRACKING.html`：可视化进度追踪
