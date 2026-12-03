@@ -60,6 +60,9 @@ jobs:
       - name: Verify governance integrity
         run: uv run python scripts/governance_check.py
 
+      - name: Audit repository roots
+        run: uv run python scripts/audit_root_integrity.py
+
       - name: Run targeted regressions
         run: uv run python scripts/run_targeted_regressions.py --suite all
 

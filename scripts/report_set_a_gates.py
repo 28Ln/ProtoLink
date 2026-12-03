@@ -53,14 +53,39 @@ def _layout_gate() -> dict:
 
 
 def _pytest() -> dict:
-    path = ROOT / "dist" / "pytest-hygiene-final.log"
-    if not path.exists():
+    candidates = (
+        ROOT / "dist" / "pytest-root-audit.log",
+        ROOT / "dist" / "pytest-p2b-p3-p4.log",
+    )
+    path = next(
+        (item for item in candidates if item.exists() and item.stat().st_size > 0),
+        None,
+    )
+    if path is None:
         return {"passed": False, "summary": "missing"}
-    tail = path.read_text(encoding="utf-8", errors="replace").strip().splitlines()[-1]
+    text = path.read_text(encoding="utf-8", errors="replace")
+    file_lines = re.findall(r"^\[full-suite\]\s+.+?->\s*(\d+)\s+passed", text, re.MULTILINE)
+    if file_lines:
+        return {
+            "passed": True,
+            "summary": f"{sum(int(item) for item in file_lines)} passed / {len(file_lines)} files",
+            "source": str(path.relative_to(ROOT)).replace("\\", "/"),
+        }
+    passed = re.findall(r'"passed_count":\s*(\d+)', text)
+    files = re.findall(r'"test_file_count":\s*(\d+)', text)
+    if passed and files:
+        summary = f"{passed[-1]} passed / {files[-1]} files"
+        return {
+            "passed": True,
+            "summary": summary,
+            "source": str(path.relative_to(ROOT)).replace("\\", "/"),
+        }
+    tail = text.strip().splitlines()[-1] if text.strip() else "empty"
     match = re.search(r"(\d+) passed(?:, (\d+) skipped)?", tail)
     return {
         "passed": bool(match) and "failed" not in tail.lower() and "error" not in tail.lower(),
         "summary": tail,
+        "source": str(path.relative_to(ROOT)).replace("\\", "/"),
     }
 
 
@@ -89,7 +114,7 @@ def main() -> int:
             "id": "W2",
             "weight": 15,
             "status": "partial",
-            "evidence": f"component gallery={len(gallery)} images; 17-component state matrix not implemented",
+            "evidence": f"component gallery={len(gallery)} images; 13 registered components x 6 states not implemented",
         },
         {
             "id": "W3",

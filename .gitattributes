@@ -1,0 +1,3 @@
+# This repository is developed on Windows and intentionally keeps CRLF in text files.
+# Declare CR-at-EOL as whitespace-safe so `git diff --check` does not flag every CRLF line.
+* whitespace=cr-at-eol

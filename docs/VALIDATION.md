@@ -6,8 +6,8 @@ Last updated: 2026-12-03
 
 ## 当前验证基线
 
-- `uv run python scripts/run_full_test_suite.py` -> 556 passed / 92 files
-- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 556` -> passed
+- `uv run python scripts/run_full_test_suite.py` -> 558 passed / 93 files
+- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 558` -> passed
 - `uv run python scripts/run_targeted_regressions.py --suite all` -> passed
 - `uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest` -> passed
 - `uv run protolink --audit-plugin-manifests` -> passed
@@ -22,7 +22,7 @@ Last updated: 2026-12-03
 - `uv build` -> passed
 - `uv run protolink --headless-summary` -> passed
 - `uv run protolink --smoke-check` -> `smoke-check-ok`
-- 当前 full-suite 快照：`556 passed, 0 failed`（92 files，872.7s）
+- 当前 full-suite 快照：`558 passed, 0 failed`（93 files）
 - P8 生产页矩阵：`96` 组，`failures=[]`、`warnings=[]`、`0 页面级横向溢出`
 - P8 页级状态矩阵：`96` 组（16 页 × 6 状态），`failures=[]`
 - P8 壳层几何门：`96/96 PASS`（1440 `[200,38,300,32,(898,300)]`；1280 `[182,38,278,32,(778,278)]`；1180 `[176,38,238,32,(724,238)]`）
@@ -42,7 +42,7 @@ Last updated: 2026-12-03
 ```powershell
 uv sync --python 3.11 --extra dev
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 556
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 558
 uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest
 uv run python scripts/verify_theme_tokens.py --check
 uv run python scripts/audit_assets.py

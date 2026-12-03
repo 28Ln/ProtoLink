@@ -8,8 +8,8 @@ compatibility: backward-compatible
 name: 串口工作台
 family: serial
 contract_version: 1
-source_commit: 9914867f3ca4a7d836817892510fcb746ecc7e69
-generated_at: 2026-12-01T11:07:50.891522+00:00
+source_commit: 820e5f6184665dc921d535bdd83a4b21985b6b22
+generated_at: 2026-12-03T03:37:23.370889+00:00
 registered: true
 
 regions:

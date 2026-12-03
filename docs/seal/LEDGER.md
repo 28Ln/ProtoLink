@@ -50,7 +50,7 @@
 
 | 证据 | 路径 | 说明 |
 |---|---|---|
-| 全量回归 | `tests/`（92 个测试文件） | **556 passed, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
+| 全量回归 | `tests/`（93 个测试文件） | **558 passed, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
 | UI 页面单测 | `tests/test_ui_*.py` | 16 页 + 原语 + 状态 + 页内 Tab/导入导出 |
 | 工作流验收 | `tests/test_modbus_*_workflow_acceptance.py` | RTU/TCP 端到端 |
 | 传输回环 | `tests/test_*_transport.py`、`test_*_service.py` | serial/tcp/udp/mqtt |
@@ -101,14 +101,14 @@
 | 布局审计 | `design/p8/set-a/shots/layout-audit.json` | 236/236 PASS（layout 96、states 80、tabs 48、components 12） |
 | 交互自测 | `design/p8/set-a/shots/interaction-audit.json` | 119/119 PASS |
 | 生产事件波形 | `src/protolink/core/event_waveform.py`、`src/protolink/ui/event_waveform_panel.py`、`src/protolink/ui/wave_canvas.py` | 数据层 + Qt 面板；6 状态、3 Tab、真实 capture/replay/example 标识 |
-| 波形生产验证 | `design/p8/verify/audit_waveform.py` → `dist/verify/waveform/` | 36 组 PNG+JSON（6 状态×2 主题×3 尺寸），summary PASS |
+| 波形生产验证 | `design/p8/verify/audit_waveform.py` → `dist/verify/waveform/` | 36 组 PNG+JSON（6 状态×2 主题×3 尺寸），summary PASS；构造 fixture，验证布局/状态，不是真机波形 |
 | 16 页生产契约 | `design/p8/contracts/*.yaml`、`index.json`、`build_contracts.py` | 16 份页面契约；每页 3 Tab（合计 48）；页级状态 **96/96（100%）** |
 | 96 页级状态矩阵 | `design/p8/verify/audit_states.py` → `dist/verify/states/` | 16 页 × 6 状态 = 96 张 PNG+JSON，0 失败 |
 | 壳层几何门 | `design/p8/verify/audit_geometry.py` → `dist/verify/geometry/` | 96/96 PASS；1440 `[200,38,300,32,(898,300)]`，1280 `[182,38,278,32,(778,278)]`，1180 `[176,38,238,32,(724,238)]` |
 | 正常态像素基线 | `design/p8/verify/audit_pixel_diff.py` → `dist/verify/pixel/summary.json` | 96/96 对；0 通过；mean SSIM **0.21158**、MAE **11.933** |
 | 同状态像素基线 | `design/p8/verify/audit_pixel_states.py` → `dist/verify/pixel/state_summary.json` | 96/96 对；0 通过；mean SSIM **0.23853**、MAE **10.884**；原型同状态截图 96/96 |
 | 16 页生产矩阵 | `design/p8/verify/audit_pages.py` → `dist/verify/pages/` | 96 组 PNG+JSON（16 页×2 主题×3 尺寸）；0 失败、0 页面级横向溢出 |
-| 生产主题生成器 | `src/protolink/ui/theme_qt.py` → `src/protolink/resources/theme_{dark,light}.qss` | 两套 QSS 由 `theme_qt.py` 的 Palette 生成；12 个映射字段与 `tokens.json` 一致，尚未单源 |
+| 生产主题生成器 | `src/protolink/ui/theme_qt.py` → `src/protolink/resources/theme_{dark,light}.qss` | 两套 QSS 由 `tokens.json` 的 36 个 Palette 字段生成；72/72 检查一致，单源已建立 |
 | 覆盖对齐 | `design/p8/ALIGNMENT-PROTOCOL.md`、`design/p8/prototype-coverage.json` | 16×20 分母；产品页 60/300，`event_waveform` 7/20；L3/L4 与像素门未完成 |
 
 ## 5. 全链路台账（产品闭环口径）
@@ -136,6 +136,6 @@
 ### 5.2 真值边界
 
 - 原型结构交付 **100% / 10.0**：145 截图、236 布局、119 交互、16 页、6 状态、完整浮层/动画/异常，作为设计交付物成立；严格 20 项覆盖只有 **60/300（20%）**。
-- 全链路功能 **91% / 9.1**：14/14 真跑链路 PASS；页级状态 96/96；真机/规模未验，证据闭环/设置治理仍是主缺口。
+- 全链路功能 **91% / 9.1**：14/14 本机回环链路 PASS（非真机）；页级状态 96/96；真机/规模未验，证据闭环/设置治理仍是主缺口。
 - 1:1 生产还原 **25% / 2.5**：W0/W1/W3 门禁通过；结构交付、96/96 状态、96/96 几何门成立；W2/W4/W5/W6/W7 未完成，逐页像素门 **0/16 通过**，不得写成像素 1:1。
-- 治理基线：P0/P1/P2a 已完成，37 项检查 0 FAIL；P2b 样式变量单源、P2c 素材重复/字体图标、P3 视觉回归、P4 发布与签名未开始。
+- 治理基线：**43 PASS / 0 WARN / 0 FAIL**；P2b–P4 的结构性治理项已落地，统一演示数据、像素门、正式签名与真机证据仍未完成。

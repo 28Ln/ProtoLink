@@ -68,7 +68,7 @@ uv run protolink
 
 ```powershell
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 556
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 558
 uv run python scripts/run_targeted_regressions.py --suite all
 uv run python scripts/audit_gui_layout.py --output-dir dist\\gui-audit\\latest
 uv run protolink --audit-plugin-manifests
@@ -111,10 +111,14 @@ uv build
 ```text
 src/protolink/   应用代码（入口、核心、应用服务、传输、UI）
 tests/           pytest 回归与验收测试
-scripts/         交付验证与工程辅助脚本
+scripts/         交付验证、根审计与工程辅助脚本
 design/          canonical 设计基线（只保留 p8/set-a 与契约）
 docs/            正式工程文档、台账、审计与追踪
+governance/      标准章节映射与唯一治理入口
+registry/        项目、模块、页面、组件、任务、变更等机器可读注册表
+manifests/       素材清单与设计到代码映射
 dist/            本地产物与历史归档（gitignore，不进入版本库）
+.gitattributes   CRLF 换行与 diff 空白规则
 ```
 
 根目录只保留产品入口文件（`pyproject.toml`、`README.md`、`CHANGELOG.md`、启动脚本等）；历史设计、旧审计证据、旧截图与一次性脚本统一归档到 `dist/archive/pre-hygiene-2026-12-02/`；2026-12-02 收敛前的历史审计、阶段快照与 2.0 过渡文档归档到 `dist/archive/convergence-2026-12-02/`。
@@ -131,7 +135,7 @@ dist/            本地产物与历史归档（gitignore，不进入版本库）
 - `governance/00-START-HERE.md`：治理标准映射与唯一治理入口
 - `docs/GOVERNANCE-GAP-ANALYSIS.md`：治理差距
 - `docs/GOVERNANCE-IMPLEMENTATION-PLAN.md`：治理后续 P2b–P4
-- `docs/AUDIT.md`：本轮盘点快照
+- `docs/AUDIT.md`：根完整性审计（当前时点，不替代 STATUS）
 - `docs/ASSET-LICENSE-POLICY.md`：素材许可
 - `docs/PROJECT_BRIEF.md`：产品目标、范围与非目标
 - `docs/ARCHITECTURE.md`：入口、分层、状态、数据流、异常流

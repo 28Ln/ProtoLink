@@ -8,8 +8,8 @@ compatibility: backward-compatible
 name: Modbus TCP 调试台
 family: C
 contract_version: 1
-source_commit: 9914867f3ca4a7d836817892510fcb746ecc7e69
-generated_at: 2026-12-01T11:07:50.891522+00:00
+source_commit: 820e5f6184665dc921d535bdd83a4b21985b6b22
+generated_at: 2026-12-03T03:37:23.370889+00:00
 registered: true
 
 regions:
@@ -46,4 +46,4 @@ themes: ["dark", "light"]
 acceptance: {geometry_px: 2, delta_e: 2, structure: 0.90}
 
 evidence: "design/p8/verify/pages/"
-product_gaps: []
+product_gaps: ["只实现 0x03/0x04 功能码；真实 PLC 未验证"]

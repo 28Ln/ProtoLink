@@ -1,6 +1,6 @@
 # ProtoLink Risk Register
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ## 风险清单
 
@@ -59,7 +59,7 @@ Last updated: 2026-12-02
 - Category: Governance
 - Trigger: 旧审计、阶段快照、2.0 过渡文档被重新当作当前入口
 - Impact: 主线、原型分母、1:1 数字再次分叉，对外口径不可复核
-- Current control: `docs/INDEX.md` 只保留活动文档；历史文档归档到 `dist/archive/convergence-2026-12-02/`；治理检查 37 项 PASS
+- Current control: `docs/INDEX.md` 只保留活动文档；历史文档归档到 `dist/archive/convergence-2026-12-02/`；治理检查 43 项 PASS；根完整性审计 22 项 PASS
 - Evidence: 2026-12-02 收敛批次；`docs/STATUS.md` 为唯一状态入口，`governance/00-START-HERE.md` 为唯一治理入口
 - Next action: 新文档必须先登记到 `docs/INDEX.md`；不得复制 `STATUS` 的进度数字
 - Residual risk: Low

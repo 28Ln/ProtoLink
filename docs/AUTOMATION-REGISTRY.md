@@ -10,7 +10,7 @@
 | AUT-PL-004 | 自动响应运行时 | business | `rule-toggle` | `src/protolink/application/auto_response_runtime_service.py` | `tests/test_auto_response_runtime_service.py`<br>`tests/test_auto_response.py` | **PARTIAL** | 安全边界存在，但动作与证据链的关联仍需补齐。 |
 | AUT-PL-005 | 通道桥接运行时 | business | `manual-bridge-start` | `src/protolink/application/channel_bridge_runtime_service.py` | `tests/test_channel_bridge_runtime_service.py` | **PARTIAL** | 桥接可运行，但统一证据与失败归因未闭环。 |
 | AUT-PL-006 | 设备扫描准备 | business | `rule-action` | `src/protolink/core/device_scan.py` | `tests/test_device_scan.py`<br>`tests/test_device_scan_execution_service.py` | **PARTIAL** | 扫描准备可生成任务，但真实设备执行证据未验证。 |
-| AUT-PL-007 | 全量自检 | governance | `manual-or-ci` | `scripts/run_full_test_suite.py` | — | **ACTIVE** | 当前基线 556 passed / 92 files，0 failed；每次改动后重跑。 |
+| AUT-PL-007 | 全量自检 | governance | `manual-or-ci` | `scripts/run_full_test_suite.py` | — | **ACTIVE** | 当前基线 558 passed / 93 files，0 failed；每次改动后重跑。 |
 | AUT-PL-008 | 治理完整性检查 | governance | `manual-or-ci` | `scripts/governance_check.py` | — | **ACTIVE** | 最近一次 43 PASS / 0 WARN / 0 FAIL；注册表重建后复跑。 |
 | AUT-PL-009 | 原型严格覆盖重算 | governance | `manual-or-ci` | `scripts/prototype_coverage.py` | — | **ACTIVE** | 只覆盖 normal 4 项；20 项严格覆盖仍需逐页补齐。 |
 | AUT-PL-010 | 素材健康审计 | governance | `manual` | `scripts/audit_assets.py` | `tests/test_asset_manifest_health.py` | **PASS** | 当前 172 项、0 重复、0 缺口；新增素材后需重跑。 |

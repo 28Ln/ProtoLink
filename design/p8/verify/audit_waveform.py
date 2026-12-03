@@ -1,7 +1,10 @@
 """Waveform page audit: six states x themes x sizes, offscreen Qt.
 
-Renders the real :class:`EventWaveformPanel` inside the real main window with
-*real* inspector entries (no invented demo data) and writes:
+This audit uses a deterministic synthetic fixture: 24 log entries and 24 register
+samples are constructed in this file to exercise the real
+:class:`EventWaveformPanel` inside the real main window. It is *not real device
+data* and must not be reported as a capture/HIL result. It proves layout,
+six-state reachability and tab count only. It writes:
 
 * ``design/p8/verify/waveform/<state>-<theme>-<size>.png`` — one full-window
   shot per combination;

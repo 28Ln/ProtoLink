@@ -1,7 +1,7 @@
 {
   "schema_version": "protolink-ui-progress-registry-v1",
   "project_id": "PRJ-PROTOLINK-001",
-  "generated_at": "2026-12-02T16:55:25.188447+00:00",
+  "generated_at": "2026-12-03T03:39:31.282375+00:00",
   "source_status": "docs/STATUS.md",
   "source_pages": "registry/ui-registry.json",
   "stage_order": [
@@ -35,7 +35,7 @@
       "label": "组件状态矩阵",
       "weight": 15,
       "status": "PARTIAL",
-      "evidence": "组件画廊 2 张；17 组件状态矩阵未实现"
+      "evidence": "组件画廊 2 张；13 个注册公共组件 × 6 状态 = 78 未实现"
     },
     {
       "id": "W3",

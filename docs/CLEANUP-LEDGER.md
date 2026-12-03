@@ -1,6 +1,6 @@
 # 仓库收口与清理台账
 
-> **时点记录（2026-12-02）**；其中“12 个字段对齐 / 单源未完成”已于 2026-12-03 被 P2b 取代。当前口径以 `docs/STATUS.md` §7 为准，本文件保留归档决策证据，不再作为主题实现说明。
+> **时点记录（2026-12-02）**；其中旧样式口径已于 2026-12-03 被 P2b 取代。当前口径以 `docs/STATUS.md` §7 为准，本文件保留归档决策证据，不再作为主题实现说明。
 
 > 日期：2026-12-02（最终收敛）
 > 基线：`main` 与 `origin/main` 同步；收敛前本地备份见 `dist/archive/convergence-2026-12-02/pre-convergence-tracked.patch`
@@ -31,7 +31,7 @@
 | `docs/PROJECT-AUDIT-2026-12-02.md` | `docs/` | 旧盘点快照；当前审计改为 `docs/AUDIT.md` |
 | `docs/seal/GOAL.md`、`RESUME.md`、`SEAL-A-REPORT.md`、`DECISIONS.md`、`cleanup-ledger.md` | `docs/seal/` | 封板期快照与旧清理台账 |
 | `docs/P3-STATE-QA.md`、`docs/P4-TABLE-QA.md` | `docs/` | P3/P4 阶段验收快照 |
-| `docs/SET_A_GATE_REPORT.md` | `docs/` | 542 基线旧门禁报告 |
+| `docs/SET_A_GATE_REPORT.md` | `docs/` | 旧门禁报告 |
 | `docs/FEATURES_2_0.md`、`PROJECT_FLOW_2_0.md`、`ISSUE_REGISTER_2_0.md`、`DEPENDENCY_AUDIT_2_0.md` | `docs/` | 2.0 过渡文档 |
 | `docs/LONG_TERM_ENGINEERING_PLAN.md` | `docs/` | 引用已归档任务表，转为历史 |
 | `docs/ProtoLink-项目体检-2026-11-28.xlsx` | `docs/` | 旧体检表 |
@@ -41,8 +41,8 @@
 
 1. 设计只认 `design/p8/set-a`；旧世代只通过 Git 标签和 `dist/archive` 追溯。
 2. 截图只认 `design/p8/set-a/shots/manifest.json` 和 `dist/verify` 当前输出；不再维护第二套数量。
-3. 主题只认 `theme_qt.py` 生成的两份 QSS；12 个映射字段与 `tokens.json` 对齐，单源未完成前不得说“改 tokens 就改应用”。
-4. 状态/进度只认 `docs/STATUS.md` 与 `docs/PROGRESS.md`；旧 61%、542、2–3% 口径已废弃。
+3. 主题只认 `tokens.json` 的 36 个 Palette 字段与 `theme_qt.py` 生成的两份 QSS；72/72 检查通过，改 tokens 必须跑 `verify_theme_tokens.py`。
+4. 状态/进度只认 `docs/STATUS.md` 与 `docs/PROGRESS.md`；旧百分比和旧基线口径已废弃。
 5. 文档只认 `docs/INDEX.md` 列出的活动集合；新增文档必须先登记，不得复制 `STATUS` 的进度数字。
 6. 归档不进 Git 跟踪；需要时从 `dist/archive` 或 Git 历史取，不复制回工作树。
 
@@ -54,6 +54,6 @@
 
 ## 5. 未完成
 
-- 工作树中的治理增量尚未形成提交；完成验证后统一提交。
+- P2b–P4 已形成提交；当前工作树由每轮根审计要求保持干净。
 - 145 张原型截图是否继续入 Git，尚未拍板；当前保留。
-- P2b 样式变量单源、P2c 素材重复/字体图标、P3 视觉回归、P4 发布与签名仍未开始；本台账不把它们写成完成。
+- P2b 样式变量单源、P2c 素材重复/字体图标、P3 视觉回归、P4 发布与签名已完成结构性治理；统一演示数据、像素门、正式签名仍开放。

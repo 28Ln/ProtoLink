@@ -33,6 +33,7 @@
 | 12 缓冲压力/暂停渲染→恢复→计数守恒 | 加速灌帧（SIMULATED_LONGRUN） | 计数守恒、reload 合并真实 | 真实 30 分钟持续接收未逐秒观测 |
 | 13 主题×页面×尺寸组合遍历 | 真实离屏渲染 4 组合 × 15 页 | 渲染、溢出测量、键盘可达真实 | offscreen 字体与真机差异 |
 | 14 打包入口与 CLI | 真实 `protolink.exe`/`-m protolink`/`--smoke-check` | 入口与 CLI 真实执行 | 安装器签名为模拟（无证书） |
+| 15 | 波形布局/状态审计 | 构造 24 条日志与 24 个寄存器采样（deterministic fixture） | 真实 `EventWaveformPanel`、主窗口与 QSS 渲染 | 不是真机 capture；只证明布局/六状态/Tab 可达 |
 
 ## 3. 明确标注
 

@@ -2,6 +2,18 @@
 
 > 历史条目中的数字为当时口径，不作为当前真值；当前进度统一看 `docs/STATUS.md`。
 
+## 2026-12-03 (根完整性二次对抗审计)
+
+- 新增 `scripts/audit_root_integrity.py`：22 项根检查，覆盖根目录白名单、活动文档索引、退役真值、任务/变更/组件/页面/令牌/治理计数、契约源提交与缺口、波形夹具边界、测试与门禁证据、AI 入口可发现性
+- 新增 `tests/test_root_integrity.py`（2 项）与 CI 步骤；根审计报告写入 `dist/governance/root-audit.json`
+- 新增 `scripts/refresh_governance.py`：统一重生成注册表、覆盖、自动化、UI 矩阵、视觉队列与发布登记；契约用 `--with-contracts` 显式重生成
+- 修复活动文档旧事实：`AUDIT`、`CLEANUP-LEDGER`、`seal/LEDGER`、`RISK_REGISTER`、治理实施计划不再保留旧检查数、旧任务数、旧样式口径或旧工作树状态
+- 统一组件分母：以 `registry/component-registry.json` 的 13 个注册公共组件为准，W2 为 13×6=78；不再使用无可追溯清单的 17 组件分母
+- 16 份页面契约从当前 `src` 重生成，补登 TCP HTTP/HTTPS、MQTT TLS/认证、Modbus 0x03/0x04、自动化证据链、数据工具联动等已知缺口
+- 波形审计改为明确的 deterministic fixture 表述，并在 `docs/simulation-ledger.md` 登记；不再暗示真实 inspector/真机数据
+- 门禁报告改为读取当前聚合测试日志与 72 项令牌检查；全量测试基线更新为 **558 passed / 93 files，0 failed**
+- 根审计 **22/22 PASS**，治理检查 **43 PASS / 0 WARN / 0 FAIL**；未改产品布局、功能结论或像素结果，像素门仍 0/16
+
 ## 2026-12-03 (P2b–P4：令牌单源、素材健康、自动化与发布证据)
 
 - P2b 令牌单源：`tokens.json` 扩为 dark/light 各 38 键，覆盖 Qt Palette 36 字段；`design_tokens.py` 增加 `PALETTE_TOKEN_MAP`，删除未使用的旧 `PALETTE_MAP`；`theme_qt.py` 的 `DARK/LIGHT` 改由 `_palette_from_tokens()` 构建，删除第二套硬编码色板；新增 `scripts/verify_theme_tokens.py` 与 `tests/test_theme_token_single_source.py`

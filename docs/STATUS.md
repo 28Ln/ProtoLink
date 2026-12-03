@@ -2,7 +2,7 @@
 
 > **单一状态入口。** 其他文档只引用本文件，不复述版本、进度、测试基线数字。
 > 最后更新：2026-12-03（P2b–P4：令牌单源、素材健康、自动化/UI/发布登记、恢复演练）
-> 上一收敛基线：`30c2833`；本轮 P2b–P4 已提交并推送：`4ac9b22`。
+> 上一收敛基线：`30c2833`；治理基线提交：`4ac9b22`；当前分支/提交以 `git log -1` 为准。
 > 维护规则：任何数字冲突以本文件为准；先修生成器或源文件，再改本文件，禁止两套并存。
 
 ## 1. 版本与基线
@@ -13,12 +13,13 @@
 | Python | 3.11–3.13（本机 3.13.18，`.venv`） |
 | UI | PySide6 6.8.3 |
 | 分支 | `main` |
-| 测试基线 | **556 passed / 92 files，0 failed，872.7s** |
+| 测试基线 | **558 passed / 93 files，0 failed** |
 | 测试命令 | `.\.venv\Scripts\python.exe scripts\run_full_test_suite.py` |
-| 测试证据 | `dist/pytest-p2b-p3-p4.log` |
+| 测试证据 | `dist/pytest-root-audit.log` |
 | 编译门禁 | `.\.venv\Scripts\python.exe -m compileall -q src` → OK |
 | 布局门禁 | 4 视口 × 16 模块 = 64 个模块审计 + 8 项壳层检查，**72/72 clean，0 error** |
 | 治理检查 | **43 PASS / 0 WARN / 0 FAIL**；`dist/governance/governance-report.json` |
+| 根完整性审计 | **22/22 PASS**；`dist/governance/root-audit.json` |
 
 ## 2. 总进度（按轨道，不虚构单一百分比）
 
@@ -28,7 +29,7 @@
 |---|---:|---:|---|
 | 原型结构交付 | **100%** | **10.0/10** | 16/16 页；145 张 canonical 截图；236/236 布局断言；119/119 交互断言；6 状态、弹框/抽屉/侧边栏/下拉/扩展/动画/异常在原型层全覆盖 |
 | 原型 20 项严格覆盖 | **20%** | — | 15 个产品页 **60/300**；`event_waveform` 单独 **7/20**；L3/L4 为 0；报告 `dist/governance/prototype-coverage.json` |
-| 全链路功能 | **91%** | **9.1/10** | 7 段链路、14/14 真跑链路 PASS、16/16 生产页注册、48/48 页内 Tab；页级状态 96/96；真机硬件与 50k/100k 规模未验 |
+| 全链路功能 | **91%** | **9.1/10** | 7 段链路、14/14 本机回环链路 PASS（非真机）、16/16 生产页注册、48/48 页内 Tab；页级状态 96/96；真机硬件与 50k/100k 规模未验 |
 | 1:1 生产还原 | **25%** | **2.5/10** | W0 5 + W1 10 + W3 10 = 25%；W2 组件状态矩阵未完成，W4 Dashboard 像素门 0/6，W5 其余 15 页未重建，W6 loading/error 业务可达性 0/16；逐页像素门 **0/16** |
 
 > 全链路加权：链路 45%×100 + 页面 25%×100 + 状态 15%×100 + 硬件/规模 15%×40 = **91.0% → 91%**。
@@ -39,13 +40,13 @@
 
 | 门禁 | 结果 | 入口 |
 |---|---|---|
-| 全量测试 | **556 passed / 92 files，0 failed，872.7s** | `dist/pytest-p2b-p3-p4.log` |
+| 全量测试 | **558 passed / 93 files，0 failed** | `dist/pytest-root-audit.log` |
 | 编译 | `compileall` OK | 本机 `.venv` |
 | 四视口布局 | **72 项 clean**；侧栏 200/182/176/220，右栏 300/278/238/360；导航滚动 0 | `dist/gui-audit/` |
 | 16 页生产矩阵 | **96/96**，0 失败、0 页面级横向溢出 | `dist/verify/pages/`、`audit_pages.py` |
 | 96 页级状态 | **96/96**，0 失败 | `dist/verify/states/`、`audit_states.py` |
 | 壳层几何门 | **96/96 PASS**，unique_shells=3 | `dist/verify/geometry/summary.json` |
-| 波形生产验证 | **36/36 PASS** | `dist/verify/waveform/`、`audit_waveform.py` |
+| 波形生产验证 | **36/36 PASS** | `dist/verify/waveform/`、`audit_waveform.py`；构造 fixture，验证布局/状态，非真机波形 |
 | 严格 20 项覆盖 | 产品页 **60/300**；`event_waveform` **7/20** | `dist/governance/prototype-coverage.json` |
 | 正常态像素 | 96/96 对，**0 通过**；mean SSIM **0.21158**，MAE **11.933** | `dist/verify/pixel/summary.json` |
 | 同状态像素 | 96/96 对，**0 通过**；mean SSIM **0.23853**，MAE **10.884**；非 normal 0/80 | `dist/verify/pixel/state_summary.json` |
@@ -65,7 +66,7 @@
 |---|---:|---|---|
 | W0 基线/布局 | 5 | passed | 4 视口布局门 clean |
 | W1 token | 10 | passed | 36 个映射字段 × 2 主题 = 72 次检查，0 mismatch；Palette 来自 `tokens.json`，QSS 与生成结果逐字符一致 |
-| W2 组件状态矩阵 | 15 | partial | 组件画廊 2 张；17 组件状态矩阵未实现 |
+| W2 组件状态矩阵 | 15 | partial | 组件画廊 2 张；13 个注册公共组件 × 6 状态 = 78 未实现 |
 | W3 壳层 | 10 | passed | 侧栏/右栏/导航滚动四视口通过 |
 | W4 Dashboard 像素 | 15 | failed | 0/6；SSIM 0.16749 < 0.90 |
 | W5 其余 15 页 | 30 | not_started | 15 页未逐页重建；像素门 0/16 |
@@ -97,7 +98,7 @@
 |---|---|---|
 | P0 | 像素级 1:1 | **未完成**：0/16 页；生产 fixture 与原型演示数据不一致 |
 | P0 | W5 其余 15 页逐页重建 | **未开始**：当前只完成壳层、主题、页头、导航和 Dashboard 结构 |
-| P0 | W2 17 组件状态矩阵 | 部分：只有 2 张组件画廊 |
+| P0 | W2 13 组件 × 6 状态矩阵 | 部分：只有 2 张组件画廊 |
 | P0 | W6 loading/error 业务可达性 | 0/16；状态面可见不等于业务路径可触发 |
 | P1 | 1180 右栏 238 vs 原型 246 | **已记录偏差**：246 会让 mqtt/tcp/udp 5 页出现 8px 横向滚动，生产取 238 |
 | P1 | 原生安装器正式签名/时间戳 | 未完成；需企业证书与审批，代码链已就绪；发布登记为 `UNSIGNED` |
@@ -109,7 +110,7 @@
 
 1. 先补统一 fixture：生产与原型使用同一组会话/报文/波形数据，再谈像素分；否则像素门永远不可比。
 2. 按 W5 逐页重建 15 页主区/右栏/表格密度；每页只认 `design/p8/contracts/*.yaml` 与 `pages.json`。
-3. 补 W2 17 组件 × 6 状态矩阵、W6 loading/error 业务可达路径。
+3. 补 W2 13 组件 × 6 状态矩阵、W6 loading/error 业务可达路径。
 4. 保持全量自检全绿、四视口布局门 clean；每批提交只包含一个主题，禁止混入归档/截图大文件。
 5. 像素门通过后再开 W8；未通过前不得写“1:1 完成”。
 

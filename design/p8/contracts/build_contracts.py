@@ -106,6 +106,13 @@ PRODUCT_GAPS = {
     "dashboard": ["最近会话由 inspector 汇总，不是独立会话库"],
     "script_console": ["script_console_service 可为 None（bootstrap 不保证注册）"],
     "packet_inspector": ["更早 5,000 条加载依赖原始证据落盘（P4-03，挂起）"],
+    "tcp_client": ["HTTP/HTTPS 与 WebSocket Client 尚未实现"],
+    "mqtt_client": ["TLS、认证、Will、Retain、Clean Session、MQTT5 尚未实现"],
+    "mqtt_server": ["TLS、认证、MQTT5 尚未实现；broker 规模/长稳未验证"],
+    "modbus_rtu_lab": ["只实现 0x03/0x04 功能码；真实从站未验证"],
+    "modbus_tcp_lab": ["只实现 0x03/0x04 功能码；真实 PLC 未验证"],
+    "automation_rules": ["自动化动作尚未进入统一证据链，缺确定性重跑审计"],
+    "data_tools": ["与发送台的联动仍靠手工回填，未自动接线"],
 }
 
 
@@ -304,7 +311,7 @@ def main() -> int:
             ),
             "product_gaps": gaps,
         }
-        (OUT / f"{key}.yaml").write_text(_yaml_block(record), encoding="utf-8", newline="\n")
+        (OUT / f"{key}.yaml").write_text(_yaml_block(record), encoding="utf-8", newline="\r\n")
         written.append((key, registered, len(tabs)))
 
     window.close()
@@ -329,7 +336,7 @@ def main() -> int:
             for key, registered, tab_count in written
         ],
     }
-    (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
+    (OUT / "index.json").write_text(json.dumps(index, ensure_ascii=False, indent=2), encoding="utf-8", newline="\r\n")
     for key, registered, tab_count in written:
         marker = "OK " if registered else "MISS"
         print(f"{marker} {key:18s} tabs={tab_count}")

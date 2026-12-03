@@ -11,12 +11,22 @@ Run:
 from __future__ import annotations
 
 import json
+import re
 from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "registry" / "automation-registry.json"
 DOC = ROOT / "docs" / "AUTOMATION-REGISTRY.md"
+
+
+def _status_test_baseline() -> str:
+    status = (ROOT / "docs" / "STATUS.md").read_text(encoding="utf-8")
+    match = re.search(r"\| 测试基线 \| \*\*(.+?)\*\* \|", status)
+    return match.group(1) if match else "以 docs/STATUS.md 为准"
+
+
+TEST_BASELINE = _status_test_baseline()
 
 AUTOMATIONS = [
     {
@@ -108,7 +118,7 @@ AUTOMATIONS = [
         "evidence": ["dist/pytest*.log", "dist/gui-audit/"],
         "tests": ["tests/test_governance_check.py"],
         "status": "ACTIVE",
-        "gap": "当前基线 556 passed / 92 files，0 failed；每次改动后重跑。",
+        "gap": f"当前基线 {TEST_BASELINE}；每次改动后重跑。",
     },
     {
         "automation_id": "AUT-PL-008",

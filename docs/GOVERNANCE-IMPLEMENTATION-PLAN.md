@@ -44,7 +44,7 @@
 | `scripts/governance_check.py` | 真实 CLI 检查器，输出 PASS/WARN/FAIL 与证据 | `dist/governance/governance-report.json` |
 | `governance/00-START-HERE.md` | 标准 21 章 → 现有文档映射 | GOV-070/071/072 |
 | 16 份 `design/p8/contracts/*.yaml` | `contract_id`、`version`、`producer`、`consumer`、`compatibility` | GOV-027/028 |
-| `registry/task-registry.json` | 7 项真实批次，4 完成、3 待开始 | GOV-061 |
+| `registry/task-registry.json` | 11 项真实批次，8 完成、3 进行中 | GOV-061 |
 | `registry/change-registry.json` | 设计/契约/计量变更记录，不冒充 UI 设计变更 | GOV-062 |
 
 ## 4. P2b–P4 执行结果
@@ -66,7 +66,7 @@
 
 1. 统一生产/原型 fixture，再重跑像素门；当前 0/16 不是“修图”能解决。
 2. W5 其余 15 页逐页重建；W4 Dashboard 单页仍未过 0.90/8.0。
-3. W2 17 组件 × 6 状态矩阵、W6 loading/error 业务可达路径。
+3. W2 13 组件 × 6 状态矩阵、W6 loading/error 业务可达路径。
 4. 16 份契约的输入/输出 schema 与校验规则。
 5. 组件级设计到代码映射，从公共壳层推进到页面级。
 6. 正式签名、时间戳、干净机安装/卸载与发布产物。

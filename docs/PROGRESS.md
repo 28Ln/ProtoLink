@@ -20,8 +20,9 @@
 | 页内 Tab | **100%** | 48/48 | `design/p8/contracts/*.yaml` |
 | Set A token | **100%** | 36 字段 × 2 主题 = 72/72，0 mismatch | `design/p8/verify/set-a-tokens.json` |
 | 四视口布局门 | **100%** | 72/72 clean | `dist/gui-audit/set-a-final-hygiene3/` |
-| 全量测试 | **100%** | 556 passed / 92 files，0 failed，872.7s | `dist/pytest-p2b-p3-p4.log` |
-| 全链路真跑 | **100%** | 14/14 PASS | `docs/STATUS.md` §2.1（历史加权口径） |
+| 全量测试 | **100%** | 558 passed / 93 files，0 failed | `dist/pytest-root-audit.log` |
+| 全链路本机回环 | **100%** | 14/14 PASS（非真机） | `docs/STATUS.md` §2.1（历史加权口径） |
+| 根完整性审计 | **100%** | 22/22 PASS | `dist/governance/root-audit.json` |
 | 治理完整性检查 | **100%** | 43/43 PASS，0 WARN/FAIL | `dist/governance/governance-report.json` |
 | 素材健康 | **100%** | 172/172 唯一哈希；0 重复、0 未引用、0 字体/图标缺口；截图 145 一致 | `dist/governance/asset-health.json` |
 | 自动化注册 | **100%** | 13/13 项（业务 6、治理 7） | `registry/automation-registry.json` |
@@ -69,7 +70,7 @@
 | TCP 客户端/服务端 | 主路径通 | 本机回环、会话表、发送历史、服务端监听 | HTTP/HTTPS、WebSocket Client；真机/弱网 |
 | UDP | 主路径通 | 绑定/远端、空载荷、超长帧、本机回环 | 弱网、超大报文、真机 |
 | MQTT 客户端/服务端 | 主路径通 | 本地 broker、连接/订阅/发布/收发 | TLS、认证、Will、Retain、Clean Session、MQTT5；规模 |
-| 报文/波形/证据 | 部分 | 报文表、帧详情、波形 6 状态、36 组验证、导出回读 | 统一 session/evidence 模型；capture 生命周期；100k |
+| 报文/波形/证据 | 部分 | 报文表、帧详情、波形 6 状态、36 组布局/状态（构造 fixture）、导出回读 | 统一 session/evidence 模型；capture 生命周期；100k |
 | 自动化/脚本 | 部分 | 规则命中、脚本执行、错误注入、输出可见 | 动作证据链、确定性回放、重跑审计 |
 | 数据工具/网络诊断 | 主路径通 | UTF-8/HEX/CRC、回填发送；探测/拒绝/超时/导出 | 与发送台自动联动；真实网络故障 |
 | 交付/设置 | 部分 | 打包入口、smoke、MSI scaffold、签名校验 CLI | 正式签名/时间戳；设置界面产品化 |

@@ -2,7 +2,7 @@
 
 > 所有 AI（Claude Code / Codex / Cursor / 其他）进这个仓库，先读这一份。`CLAUDE.md` 只是跳转指针；`docs/` 是证据库，不是任务书。
 > **ProtoLink 是 Windows 本地工业通信 / 协议调试 / 自动化工作台。主对象不是 16 个页面，而是一次现场通信的可解释、可复现、可自动化证据链。**
-> 最后更新：2026-12-02
+> 最后更新：2026-12-03
 
 ## 0. 你在向谁汇报
 
@@ -123,7 +123,7 @@ API、endpoint、schema、E2E、pytest、compileall、SSIM、MAE、QSS、fixture
 
 | 想说 | 就说 |
 |---|---|
-| pytest 542 全过 | 自检全部通过 |
+| pytest 全过 | 自检全部通过 |
 | SSIM 0.21 / MAE 11.9 | 逐页比对 0 页通过，离设计稿还远 |
 | 结构 100%、状态 96/96 | 页面都在、状态能显示，但不等于长得一样 |
 | fixture 不一致 | 演示数据和真实数据不是同一套 |
@@ -247,6 +247,12 @@ API、endpoint、schema、E2E、pytest、compileall、SSIM、MAE、QSS、fixture
 # 单跑测试 / 编译门禁
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe -m compileall -q src
+
+# 根完整性审计（先过这个，再谈技术债）
+.\.venv\Scripts\python.exe scripts\audit_root_integrity.py
+
+# 派生注册表统一刷新（可选 --with-contracts 重生成 16 份页面契约）
+.\.venv\Scripts\python.exe scripts\refresh_governance.py
 
 # 真值一致性（主线与基线数从 docs/STATUS.md 取当前值，不要照抄旧数）
 .\.venv\Scripts\python.exe scripts\verify_canonical_truth.py --expected-mainline <主线> --expected-pytest-count <基线>

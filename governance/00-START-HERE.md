@@ -62,6 +62,12 @@
 
 # 校验身份、唯一性、路径、哈希、覆盖与文档计数
 .\.venv\Scripts\python.exe scripts\governance_check.py
+
+# 根完整性审计（根目录/活动文档/契约来源/模拟边界）
+.\.venv\Scripts\python.exe scripts\audit_root_integrity.py
+
+# 派生注册表统一刷新
+.\.venv\Scripts\python.exe scripts\refresh_governance.py
 ```
 
 检查报告写入 `dist/governance/governance-report.json`，状态只允许 `PASS / WARN / FAIL`。任何 FAIL 都必须先修生成器或源文件，再重跑；不允许直接改 JSON 让它变绿。
