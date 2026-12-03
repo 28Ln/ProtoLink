@@ -1,0 +1,660 @@
+﻿[full-suite] tests/test_app.py -> 66 passed (12872.756 ms)
+[full-suite] tests/test_asset_manifest_health.py -> 3 passed (2222.845 ms)
+[full-suite] tests/test_auto_response.py -> 4 passed (1886.066 ms)
+[full-suite] tests/test_auto_response_runtime_service.py -> 4 passed (3659.238 ms)
+[full-suite] tests/test_automation_rule_profiles.py -> 3 passed (2125.751 ms)
+[full-suite] tests/test_bootstrap.py -> 4 passed (5267.139 ms)
+[full-suite] tests/test_capture_replay_job_service.py -> 2 passed (3809.389 ms)
+[full-suite] tests/test_catalog.py -> 3 passed (1717.972 ms)
+[full-suite] tests/test_channel_bridge_runtime_service.py -> 7 passed (3995.822 ms)
+[full-suite] tests/test_connection_state_model.py -> 3 passed (1819.06 ms)
+[full-suite] tests/test_data_tools_service.py -> 2 passed (3050.14 ms)
+[full-suite] tests/test_device_scan.py -> 3 passed (1776.924 ms)
+[full-suite] tests/test_device_scan_execution_service.py -> 3 passed (3044.907 ms)
+[full-suite] tests/test_documents.py -> 3 passed (2024.692 ms)
+[full-suite] tests/test_errors.py -> 2 passed (2048.083 ms)
+[full-suite] tests/test_event_bus.py -> 4 passed (2008.004 ms)
+[full-suite] tests/test_event_waveform.py -> 37 passed (2946.842 ms)
+[full-suite] tests/test_frame_buffer.py -> 4 passed (2795.416 ms)
+[full-suite] tests/test_governance_prototype_coverage.py -> 4 passed (1690.663 ms)
+[full-suite] tests/test_governance_registries.py -> 4 passed (1778.127 ms)
+[full-suite] tests/test_import_export.py -> 12 passed (2089.633 ms)
+[full-suite] tests/test_logging.py -> 8 passed (1969.858 ms)
+[full-suite] tests/test_modbus_rtu_parser.py -> 3 passed (1834.164 ms)
+[full-suite] tests/test_modbus_rtu_workflow_acceptance.py -> 1 passed (4281.538 ms)
+[full-suite] tests/test_modbus_tcp_parser.py -> 3 passed (1925.01 ms)
+[full-suite] tests/test_modbus_tcp_workflow_acceptance.py -> 1 passed (4725.591 ms)
+[full-suite] tests/test_mqtt_client_profiles.py -> 1 passed (1965.848 ms)
+[full-suite] tests/test_mqtt_client_service.py -> 3 passed (9752.977 ms)
+[full-suite] tests/test_mqtt_client_transport.py -> 2 passed (3815.714 ms)
+[full-suite] tests/test_mqtt_server_profiles.py -> 1 passed (2240.543 ms)
+[full-suite] tests/test_mqtt_server_service.py -> 3 passed (5508.828 ms)
+[full-suite] tests/test_mqtt_server_transport.py -> 2 passed (15451.417 ms)
+[full-suite] tests/test_network_tools_service.py -> 3 passed (3660.639 ms)
+[full-suite] tests/test_packaging.py -> 35 passed (6902.601 ms)
+[full-suite] tests/test_packet_inspector.py -> 8 passed (4578.496 ms)
+[full-suite] tests/test_packet_replay.py -> 3 passed (2666.028 ms)
+[full-suite] tests/test_packet_replay_service.py -> 5 passed (5879.476 ms)
+[full-suite] tests/test_packet_table_model.py -> 4 passed (2451.138 ms)
+[full-suite] tests/test_plugin_manifests.py -> 18 passed (2819.205 ms)
+[full-suite] tests/test_product_copy.py -> 1 passed (1912.003 ms)
+[full-suite] tests/test_raw_packet_composer.py -> 3 passed (1772.01 ms)
+[full-suite] tests/test_register_monitor.py -> 4 passed (1709.482 ms)
+[full-suite] tests/test_register_monitor_service.py -> 4 passed (3222.802 ms)
+[full-suite] tests/test_root_integrity.py -> 2 passed (15643.155 ms)
+[full-suite] tests/test_rule_engine_service.py -> 6 passed (3436.817 ms)
+[full-suite] tests/test_script_console_service.py -> 2 passed (3356.374 ms)
+[full-suite] tests/test_script_host_service.py -> 6 passed (5185.566 ms)
+[full-suite] tests/test_serial_profiles.py -> 3 passed (2071.512 ms)
+[full-suite] tests/test_serial_service.py -> 9 passed (4428.686 ms)
+[full-suite] tests/test_serial_transport.py -> 3 passed (3015.252 ms)
+[full-suite] tests/test_settings.py -> 9 passed (3637.72 ms)
+[full-suite] tests/test_tcp_client_profiles.py -> 1 passed (1771.532 ms)
+[full-suite] tests/test_tcp_client_service.py -> 3 passed (6993.882 ms)
+[full-suite] tests/test_tcp_client_transport.py -> 2 passed (3491.684 ms)
+[full-suite] tests/test_tcp_server_profiles.py -> 1 passed (1805.288 ms)
+[full-suite] tests/test_tcp_server_service.py -> 4 passed (4199.813 ms)
+[full-suite] tests/test_tcp_server_transport.py -> 3 passed (3522.272 ms)
+[full-suite] tests/test_temp_handoff.py -> 2 passed (2030.78 ms)
+[full-suite] tests/test_theme_token_single_source.py -> 3 passed (1735.91 ms)
+[full-suite] tests/test_timed_task_service.py -> 3 passed (3352.108 ms)
+[full-suite] tests/test_transport.py -> 3 passed (1769.532 ms)
+[full-suite] tests/test_transport_profile_codec.py -> 2 passed (2005.758 ms)
+[full-suite] tests/test_udp_profiles.py -> 1 passed (1958.692 ms)
+[full-suite] tests/test_udp_service.py -> 2 passed (5273.764 ms)
+[full-suite] tests/test_udp_transport.py -> 2 passed (3828.886 ms)
+[full-suite] tests/test_ui_automation_rules_panel.py -> 4 passed (4700.58 ms)
+[full-suite] tests/test_ui_data_tools_panel.py -> 2 passed (3871.615 ms)
+[full-suite] tests/test_ui_event_waveform_panel.py -> 20 passed (6525.74 ms)
+[full-suite] tests/test_ui_main_window.py -> 10 passed (20152.781 ms)
+[full-suite] tests/test_ui_modbus_rtu_panel.py -> 5 passed (4758.464 ms)
+[full-suite] tests/test_ui_modbus_tcp_panel.py -> 4 passed (4901.431 ms)
+[full-suite] tests/test_ui_mqtt_client_panel.py -> 3 passed (5586.66 ms)
+[full-suite] tests/test_ui_mqtt_server_panel.py -> 3 passed (5935.886 ms)
+[full-suite] tests/test_ui_network_tools_panel.py -> 1 passed (4666.665 ms)
+[full-suite] tests/test_ui_owner_surface_consistency.py -> 1 passed (5724.849 ms)
+[full-suite] tests/test_ui_p7_primitives.py -> 10 passed (2552.05 ms)
+[full-suite] tests/test_ui_packet_console.py -> 11 passed (6948.29 ms)
+[full-suite] tests/test_ui_page_primitives.py -> 3 passed (2567.263 ms)
+[full-suite] tests/test_ui_page_tabs.py -> 14 passed (27003.012 ms)
+[full-suite] tests/test_ui_receive_log.py -> 7 passed (11238.087 ms)
+[full-suite] tests/test_ui_register_monitor_exchange.py -> 1 passed (6568.573 ms)
+[full-suite] tests/test_ui_register_monitor_panel.py -> 3 passed (5425.031 ms)
+[full-suite] tests/test_ui_script_console_panel.py -> 1 passed (6026.749 ms)
+[full-suite] tests/test_ui_serial_context.py -> 9 passed (6229.98 ms)
+[full-suite] tests/test_ui_serial_panel.py -> 17 passed (11388.404 ms)
+[full-suite] tests/test_ui_state_primitives.py -> 3 passed (2664.687 ms)
+[full-suite] tests/test_ui_tcp_client_panel.py -> 3 passed (5083.136 ms)
+[full-suite] tests/test_ui_tcp_server_panel.py -> 4 passed (5219.727 ms)
+[full-suite] tests/test_ui_tx_console.py -> 22 passed (3295.838 ms)
+[full-suite] tests/test_ui_udp_panel.py -> 3 passed (5556.416 ms)
+[full-suite] tests/test_validation_scripts.py -> 24 passed (17539.785 ms)
+[full-suite] tests/test_wiring.py -> 1 passed (3792.396 ms)
+[full-suite] tests/test_workspace.py -> 4 passed (1972.367 ms)
+{
+  "command": "uv run python scripts/run_full_test_suite.py",
+  "python_executable": "C:\\Users\\Administrator\\Desktop\\ProtoLink\\.venv\\Scripts\\python.exe",
+  "test_file_count": 93,
+  "passed_count": 558,
+  "duration_ms": 438087.921,
+  "file_results": [
+    {
+      "test_file": "tests/test_app.py",
+      "passed_count": 66,
+      "duration_ms": 12872.756,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_asset_manifest_health.py",
+      "passed_count": 3,
+      "duration_ms": 2222.845,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_auto_response.py",
+      "passed_count": 4,
+      "duration_ms": 1886.066,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_auto_response_runtime_service.py",
+      "passed_count": 4,
+      "duration_ms": 3659.238,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_automation_rule_profiles.py",
+      "passed_count": 3,
+      "duration_ms": 2125.751,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_bootstrap.py",
+      "passed_count": 4,
+      "duration_ms": 5267.139,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_capture_replay_job_service.py",
+      "passed_count": 2,
+      "duration_ms": 3809.389,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_catalog.py",
+      "passed_count": 3,
+      "duration_ms": 1717.972,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_channel_bridge_runtime_service.py",
+      "passed_count": 7,
+      "duration_ms": 3995.822,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_connection_state_model.py",
+      "passed_count": 3,
+      "duration_ms": 1819.06,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_data_tools_service.py",
+      "passed_count": 2,
+      "duration_ms": 3050.14,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_device_scan.py",
+      "passed_count": 3,
+      "duration_ms": 1776.924,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_device_scan_execution_service.py",
+      "passed_count": 3,
+      "duration_ms": 3044.907,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_documents.py",
+      "passed_count": 3,
+      "duration_ms": 2024.692,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_errors.py",
+      "passed_count": 2,
+      "duration_ms": 2048.083,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_event_bus.py",
+      "passed_count": 4,
+      "duration_ms": 2008.004,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_event_waveform.py",
+      "passed_count": 37,
+      "duration_ms": 2946.842,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_frame_buffer.py",
+      "passed_count": 4,
+      "duration_ms": 2795.416,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_governance_prototype_coverage.py",
+      "passed_count": 4,
+      "duration_ms": 1690.663,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_governance_registries.py",
+      "passed_count": 4,
+      "duration_ms": 1778.127,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_import_export.py",
+      "passed_count": 12,
+      "duration_ms": 2089.633,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_logging.py",
+      "passed_count": 8,
+      "duration_ms": 1969.858,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_modbus_rtu_parser.py",
+      "passed_count": 3,
+      "duration_ms": 1834.164,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_modbus_rtu_workflow_acceptance.py",
+      "passed_count": 1,
+      "duration_ms": 4281.538,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_modbus_tcp_parser.py",
+      "passed_count": 3,
+      "duration_ms": 1925.01,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_modbus_tcp_workflow_acceptance.py",
+      "passed_count": 1,
+      "duration_ms": 4725.591,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_mqtt_client_profiles.py",
+      "passed_count": 1,
+      "duration_ms": 1965.848,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_mqtt_client_service.py",
+      "passed_count": 3,
+      "duration_ms": 9752.977,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_mqtt_client_transport.py",
+      "passed_count": 2,
+      "duration_ms": 3815.714,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_mqtt_server_profiles.py",
+      "passed_count": 1,
+      "duration_ms": 2240.543,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_mqtt_server_service.py",
+      "passed_count": 3,
+      "duration_ms": 5508.828,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_mqtt_server_transport.py",
+      "passed_count": 2,
+      "duration_ms": 15451.417,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_network_tools_service.py",
+      "passed_count": 3,
+      "duration_ms": 3660.639,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_packaging.py",
+      "passed_count": 35,
+      "duration_ms": 6902.601,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_packet_inspector.py",
+      "passed_count": 8,
+      "duration_ms": 4578.496,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_packet_replay.py",
+      "passed_count": 3,
+      "duration_ms": 2666.028,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_packet_replay_service.py",
+      "passed_count": 5,
+      "duration_ms": 5879.476,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_packet_table_model.py",
+      "passed_count": 4,
+      "duration_ms": 2451.138,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_plugin_manifests.py",
+      "passed_count": 18,
+      "duration_ms": 2819.205,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_product_copy.py",
+      "passed_count": 1,
+      "duration_ms": 1912.003,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_raw_packet_composer.py",
+      "passed_count": 3,
+      "duration_ms": 1772.01,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_register_monitor.py",
+      "passed_count": 4,
+      "duration_ms": 1709.482,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_register_monitor_service.py",
+      "passed_count": 4,
+      "duration_ms": 3222.802,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_root_integrity.py",
+      "passed_count": 2,
+      "duration_ms": 15643.155,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_rule_engine_service.py",
+      "passed_count": 6,
+      "duration_ms": 3436.817,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_script_console_service.py",
+      "passed_count": 2,
+      "duration_ms": 3356.374,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_script_host_service.py",
+      "passed_count": 6,
+      "duration_ms": 5185.566,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_serial_profiles.py",
+      "passed_count": 3,
+      "duration_ms": 2071.512,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_serial_service.py",
+      "passed_count": 9,
+      "duration_ms": 4428.686,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_serial_transport.py",
+      "passed_count": 3,
+      "duration_ms": 3015.252,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_settings.py",
+      "passed_count": 9,
+      "duration_ms": 3637.72,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_tcp_client_profiles.py",
+      "passed_count": 1,
+      "duration_ms": 1771.532,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_tcp_client_service.py",
+      "passed_count": 3,
+      "duration_ms": 6993.882,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_tcp_client_transport.py",
+      "passed_count": 2,
+      "duration_ms": 3491.684,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_tcp_server_profiles.py",
+      "passed_count": 1,
+      "duration_ms": 1805.288,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_tcp_server_service.py",
+      "passed_count": 4,
+      "duration_ms": 4199.813,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_tcp_server_transport.py",
+      "passed_count": 3,
+      "duration_ms": 3522.272,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_temp_handoff.py",
+      "passed_count": 2,
+      "duration_ms": 2030.78,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_theme_token_single_source.py",
+      "passed_count": 3,
+      "duration_ms": 1735.91,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_timed_task_service.py",
+      "passed_count": 3,
+      "duration_ms": 3352.108,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_transport.py",
+      "passed_count": 3,
+      "duration_ms": 1769.532,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_transport_profile_codec.py",
+      "passed_count": 2,
+      "duration_ms": 2005.758,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_udp_profiles.py",
+      "passed_count": 1,
+      "duration_ms": 1958.692,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_udp_service.py",
+      "passed_count": 2,
+      "duration_ms": 5273.764,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_udp_transport.py",
+      "passed_count": 2,
+      "duration_ms": 3828.886,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_automation_rules_panel.py",
+      "passed_count": 4,
+      "duration_ms": 4700.58,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_data_tools_panel.py",
+      "passed_count": 2,
+      "duration_ms": 3871.615,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_event_waveform_panel.py",
+      "passed_count": 20,
+      "duration_ms": 6525.74,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_main_window.py",
+      "passed_count": 10,
+      "duration_ms": 20152.781,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_modbus_rtu_panel.py",
+      "passed_count": 5,
+      "duration_ms": 4758.464,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_modbus_tcp_panel.py",
+      "passed_count": 4,
+      "duration_ms": 4901.431,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_mqtt_client_panel.py",
+      "passed_count": 3,
+      "duration_ms": 5586.66,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_mqtt_server_panel.py",
+      "passed_count": 3,
+      "duration_ms": 5935.886,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_network_tools_panel.py",
+      "passed_count": 1,
+      "duration_ms": 4666.665,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_owner_surface_consistency.py",
+      "passed_count": 1,
+      "duration_ms": 5724.849,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_p7_primitives.py",
+      "passed_count": 10,
+      "duration_ms": 2552.05,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_packet_console.py",
+      "passed_count": 11,
+      "duration_ms": 6948.29,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_page_primitives.py",
+      "passed_count": 3,
+      "duration_ms": 2567.263,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_page_tabs.py",
+      "passed_count": 14,
+      "duration_ms": 27003.012,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_receive_log.py",
+      "passed_count": 7,
+      "duration_ms": 11238.087,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_register_monitor_exchange.py",
+      "passed_count": 1,
+      "duration_ms": 6568.573,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_register_monitor_panel.py",
+      "passed_count": 3,
+      "duration_ms": 5425.031,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_script_console_panel.py",
+      "passed_count": 1,
+      "duration_ms": 6026.749,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_serial_context.py",
+      "passed_count": 9,
+      "duration_ms": 6229.98,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_serial_panel.py",
+      "passed_count": 17,
+      "duration_ms": 11388.404,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_state_primitives.py",
+      "passed_count": 3,
+      "duration_ms": 2664.687,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_tcp_client_panel.py",
+      "passed_count": 3,
+      "duration_ms": 5083.136,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_tcp_server_panel.py",
+      "passed_count": 4,
+      "duration_ms": 5219.727,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_tx_console.py",
+      "passed_count": 22,
+      "duration_ms": 3295.838,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_ui_udp_panel.py",
+      "passed_count": 3,
+      "duration_ms": 5556.416,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_validation_scripts.py",
+      "passed_count": 24,
+      "duration_ms": 17539.785,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_wiring.py",
+      "passed_count": 1,
+      "duration_ms": 3792.396,
+      "attempt_count": 1
+    },
+    {
+      "test_file": "tests/test_workspace.py",
+      "passed_count": 4,
+      "duration_ms": 1972.367,
+      "attempt_count": 1
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+﻿[
+    {
+        "Type":  "dir",
+        "Path":  "workspace\\workspace\\captures",
+        "Bytes":  0,
+        "SHA256":  ""
+    },
+    {
+        "Type":  "dir",
+        "Path":  "workspace\\workspace\\devices",
+        "Bytes":  0,
+        "SHA256":  ""
+    },
+    {
+        "Type":  "dir",
+        "Path":  "workspace\\workspace\\exports",
+        "Bytes":  0,
+        "SHA256":  ""
+    },
+    {
+        "Type":  "dir",
+        "Path":  "workspace\\workspace\\logs",
+        "Bytes":  0,
+        "SHA256":  ""
+    },
+    {
+        "Type":  "dir",
+        "Path":  "workspace\\workspace\\plugins",
+        "Bytes":  0,
+        "SHA256":  ""
+    },
+    {
+        "Type":  "dir",
+        "Path":  "workspace\\workspace\\profiles",
+        "Bytes":  0,
+        "SHA256":  ""
+    },
+    {
+        "Type":  "dir",
+        "Path":  "workspace\\workspace\\rules",
+        "Bytes":  0,
+        "SHA256":  ""
+    },
+    {
+        "Type":  "dir",
+        "Path":  "workspace\\workspace\\scripts",
+        "Bytes":  0,
+        "SHA256":  ""
+    },
+    {
+        "Type":  "file",
+        "Path":  "workspace\\workspace\\workspace_manifest.json",
+        "Bytes":  200,
+        "SHA256":  "6128E57CCE53F97E426E808A24F0051A9DDB937BEF0193BBE48FBF008B9ECF11"
+    },
+    {
+        "Type":  "file",
+        "Path":  "workspace\\workspace\\profiles\\serial_studio.json",
+        "Bytes":  280,
+        "SHA256":  "8058B3AF057A6617708A7CAAA497AE4AB5DF2ECCCCF74BE44074CCE74CEFE4A4"
+    }
+]
