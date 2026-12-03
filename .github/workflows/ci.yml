@@ -33,6 +33,9 @@ jobs:
       - name: Compile sources
         run: uv run python -m compileall -q src tests scripts
 
+      - name: V2.0 Core gate
+        run: uv run python scripts/governance/check_core.py --json
+
       - name: Run authoritative full test suite
         shell: pwsh
         run: |
