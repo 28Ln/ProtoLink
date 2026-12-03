@@ -1,0 +1,141 @@
+{
+  "schema_version": "protolink-demo-session-v1",
+  "source": "design/p8/set-a/index.html#dashboard",
+  "workspace": {
+    "name": "workspace",
+    "path": "workspace"
+  },
+  "metrics": {
+    "active_sessions": 3,
+    "today_frames": 184320,
+    "anomalies": 1,
+    "evidence_percent": 100
+  },
+  "sessions": [
+    {
+      "target": "TCP-C-01 · 127.0.0.1:502",
+      "state": "成功",
+      "time": "14:32:18",
+      "frames": "2,184"
+    },
+    {
+      "target": "RTU-03 · COM3 · 9600",
+      "state": "成功",
+      "time": "14:32:08",
+      "frames": "18,402"
+    },
+    {
+      "target": "UDP-L-02 · 0.0.0.0:9000",
+      "state": "成功",
+      "time": "14:31:56",
+      "frames": "9,010"
+    },
+    {
+      "target": "PACKET #127 · TCP-C-01 · 9 B",
+      "state": "待处理",
+      "time": "14:32:11",
+      "frames": "1"
+    }
+  ],
+  "module_health": [
+    {
+      "area": "工作台",
+      "count": 1
+    },
+    {
+      "area": "传输链路",
+      "count": 6
+    },
+    {
+      "area": "协议调试",
+      "count": 2
+    },
+    {
+      "area": "共享能力",
+      "count": 4
+    },
+    {
+      "area": "自动化",
+      "count": 2
+    },
+    {
+      "area": "运维诊断",
+      "count": 1
+    }
+  ],
+  "risks": [
+    {
+      "level": "P1",
+      "time": "14:32:11",
+      "category": "Modbus EX 02",
+      "detail": "非法数据地址；核对 40001 起始地址后重试，证据已保留。",
+      "source": "TCP-C-01"
+    },
+    {
+      "level": "P2",
+      "time": "14:31:40",
+      "category": "DNS NXDOMAIN",
+      "detail": "域名解析失败；改用 IP 或检查 hosts，只读诊断不修改网络。",
+      "source": "broker.local"
+    },
+    {
+      "level": "P2",
+      "time": "14:30:00",
+      "category": "安装器签名",
+      "detail": "外部证书依赖，不阻塞本机演示。",
+      "source": "audit/SCORECARD"
+    }
+  ],
+  "evidence": {
+    "used_mb": 209,
+    "records": 184320,
+    "sampling": "1:10",
+    "retention": "24h / 500MB"
+  },
+  "runtime": {
+    "link": "已连接",
+    "rtt": "0.4 ms",
+    "rx_tx": "184,320 / 92,120",
+    "last_error": "EX 02 · 14:32:11"
+  },
+  "waveform": [
+    2,
+    5,
+    3,
+    8,
+    4,
+    7,
+    3,
+    6,
+    9,
+    4,
+    3,
+    5
+  ],
+  "chart_buckets": [
+    5388,
+    5040,
+    4693,
+    5301,
+    6257,
+    7647,
+    8516,
+    8864,
+    9733,
+    9385,
+    8343,
+    7734,
+    7300,
+    6865,
+    6605,
+    7039,
+    7995,
+    9038,
+    10081,
+    10515,
+    9733,
+    8516,
+    7474,
+    6258
+  ]
+}

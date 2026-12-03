@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from pathlib import Path
 
 from protolink import __version__
@@ -32,8 +33,15 @@ from protolink.core.extensions import (
     build_extension_loading_plan,
     load_extension_registry_config,
 )
+from protolink.core.app_logging import configure_application_logging, get_application_logger
 from protolink.core.event_bus import EventBus
+from protolink.core.evidence import (
+    EvidenceLedger,
+    EvidenceLedgerError,
+    default_evidence_ledger_path,
+)
 from protolink.core.logging import (
+    LOG_BUDGET_BYTES,
     InMemoryLogStore,
     RuntimeFailureEvidenceRecorder,
     StructuredLogEntry,
@@ -85,6 +93,7 @@ class AppContext:
     log_store: InMemoryLogStore
     runtime_failure_evidence_recorder: RuntimeFailureEvidenceRecorder
     workspace_log_writer: WorkspaceJsonlLogWriter
+    evidence_ledger: EvidenceLedger
     packet_inspector: PacketInspectorState
     plugin_manifest_audit: PluginManifestAuditReport
     data_tools_service: DataToolsService
@@ -250,6 +259,15 @@ def bootstrap_app_context(
     runtime_failure_evidence_recorder = RuntimeFailureEvidenceRecorder(
         default_runtime_failure_evidence_path(workspace.logs)
     )
+    try:
+        configure_application_logging(workspace.logs)
+        get_application_logger("bootstrap").info(
+            "ProtoLink %s started; workspace=%s",
+            __version__,
+            workspace.root,
+        )
+    except OSError:
+        pass
     event_bus = EventBus(
         failure_recorder=lambda error: runtime_failure_evidence_recorder.append_handler_error(
             event_type=error.event_type.__name__,
@@ -261,13 +279,42 @@ def bootstrap_app_context(
     workspace_log_writer = WorkspaceJsonlLogWriter(
         default_workspace_log_path(workspace.logs),
         failure_evidence_recorder=runtime_failure_evidence_recorder,
+        max_bytes=LOG_BUDGET_BYTES,
     )
+    evidence_ledger_path = default_evidence_ledger_path(workspace.logs)
+    try:
+        evidence_ledger = EvidenceLedger(
+            evidence_ledger_path,
+            failure_recorder=runtime_failure_evidence_recorder,
+        )
+    except EvidenceLedgerError as exc:
+        backup_path = evidence_ledger_path.with_name(
+            f"{evidence_ledger_path.stem}.invalid-{datetime.now(UTC).strftime('%Y%m%d-%H%M%S')}.jsonl"
+        )
+        try:
+            evidence_ledger_path.replace(backup_path)
+        except OSError:
+            backup_path = evidence_ledger_path
+        runtime_failure_evidence_recorder.append(
+            source="evidence",
+            code="evidence_ledger_load_failed",
+            message=str(exc),
+            details={
+                "ledger_file": str(evidence_ledger_path),
+                "backup_file": str(backup_path),
+            },
+        )
+        evidence_ledger = EvidenceLedger(
+            evidence_ledger_path,
+            failure_recorder=runtime_failure_evidence_recorder,
+            load_existing=False,
+        )
     packet_inspector = PacketInspectorState()
     plugin_manifest_audit = audit_workspace_plugin_manifests(workspace.plugins, app_version=__version__)
     data_tools_service = DataToolsService()
     network_tools_service = NetworkToolsService()
     transport_registry = build_transport_registry()
-    wire_transport_logging(event_bus, log_store)
+    wire_transport_logging(event_bus, log_store, evidence_ledger)
     wire_packet_inspector(event_bus, packet_inspector)
     event_bus.subscribe(StructuredLogEntry, workspace_log_writer.append)
     serial_session_service = SerialSessionService(transport_registry, event_bus, workspace)
@@ -313,6 +360,7 @@ def bootstrap_app_context(
             TransportKind.TCP_SERVER: tcp_server_service,
             TransportKind.UDP: udp_service,
         },
+        evidence_ledger=evidence_ledger,
     )
     rule_engine_service = RuleEngineService(
         packet_replay_service=packet_replay_service,
@@ -367,6 +415,7 @@ def bootstrap_app_context(
         log_store=log_store,
         runtime_failure_evidence_recorder=runtime_failure_evidence_recorder,
         workspace_log_writer=workspace_log_writer,
+        evidence_ledger=evidence_ledger,
         packet_inspector=packet_inspector,
         plugin_manifest_audit=plugin_manifest_audit,
         data_tools_service=data_tools_service,

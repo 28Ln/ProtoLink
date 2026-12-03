@@ -7,6 +7,7 @@ from typing import Any
 
 import paho.mqtt.client as mqtt
 
+from protolink.core.app_logging import get_application_logger
 from protolink.core.transport import (
     ConnectionState,
     MessageDirection,
@@ -17,6 +18,8 @@ from protolink.core.transport import (
     TransportKind,
 )
 from protolink.presentation import display_transport_name
+
+logger = get_application_logger("transports.mqtt_client")
 
 
 def _default_mqtt_client_descriptor() -> TransportDescriptor:
@@ -120,7 +123,7 @@ class MqttClientTransportAdapter(TransportAdapter):
             try:
                 await asyncio.wait_for(self._disconnect_future, timeout=3.0)
             except Exception:
-                pass
+                logger.exception("MQTT client disconnect wait failed")
         client.loop_stop()
         self._client = None
         self._open_future = None

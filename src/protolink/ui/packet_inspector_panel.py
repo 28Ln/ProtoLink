@@ -3,10 +3,13 @@ from __future__ import annotations
 from PySide6.QtWidgets import QFrame, QHBoxLayout, QLabel, QVBoxLayout, QWidget
 
 from protolink.application.packet_replay_service import PacketReplayExecutionService
+from protolink.core.app_logging import get_application_logger
 from protolink.core.packet_inspector import PacketInspectorState
 from protolink.core.workspace import WorkspaceLayout
 from protolink.ui.packet_console import PacketConsoleWidget
 from protolink.ui.widgets.p7_primitives import DetailPane, EvidenceStrip, WorkbenchPage
+
+logger = get_application_logger("ui.packet_inspector")
 
 
 class PacketInspectorPanel(QWidget):
@@ -100,7 +103,7 @@ class PacketInspectorPanel(QWidget):
         try:
             self.console.refresh()
         except Exception:
-            pass
+            logger.exception("packet inspector refresh failed")
         total = len(self.inspector)
         self.evidence.set_evidence(
             total=total,
@@ -122,11 +125,13 @@ class PacketInspectorPanel(QWidget):
         try:
             row = self.console.inspector.selected_entry_id
         except Exception:
+            logger.exception("packet inspector selected_entry_id failed")
             row = None
         payload = ""
         try:
             payload = self.inspector.selected_payload_text()
         except Exception:
+            logger.exception("packet inspector selected_payload_text failed")
             payload = ""
         self.detail.set_detail(
             title="选中报文",

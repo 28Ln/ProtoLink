@@ -2,8 +2,8 @@
   "schema_version": "2.0",
   "project_id": "PRJ-PROTOLINK-001",
   "name": "ProtoLink",
-  "phase": "migration",
-  "current_milestone": "M-V2-CORE",
+  "phase": "r1-spine",
+  "current_milestone": "M-R1-SPINE",
   "milestones": [
     {
       "id": "M-V2-CORE",
@@ -12,10 +12,23 @@
       "acceptance": "check_core.py v2.0.1 0 FAIL；AGENTS.md ≤120 行；根 STATUS.md 由 STATE.json 生成；旧门禁全绿；业务代码零改动",
       "evidence": "EVIDENCE/2026-12-03/v2-core/",
       "updated_at": "2026-12-03T23:05:00+08:00"
+    },
+    {
+      "id": "M-R1-SPINE",
+      "title": "R1.0 证据链与可诊断性纵切",
+      "status": "done",
+      "acceptance": "运行诊断 12 项可跑；日志/存储预算生效；证据哈希链可导出/校验/读回且篡改可拒绝；demo fixture 与原型、Dashboard 同源；全量测试 579/97/0；check_core 0 FAIL；根审计 23/23；文档真值同步",
+      "evidence": "EVIDENCE/2026-12-04/night-r1-spine/",
+      "updated_at": "2026-12-04T00:30:00+08:00"
     }
   ],
-  "tasks": ["TASK-0001"],
-  "blockers": [],
+  "tasks": ["TASK-0001", "TASK-0002"],
+  "blockers": [
+    "无真实设备：真机 / HIL / 弱网 / 长稳 / 50k / 100k 均未验，只能用代码与离屏验证",
+    "CI ci.yml 自 2026-11-29 起仍红；governance.yml 绿，本地无 token 复核最新 run",
+    "workspace/workspace 嵌套已登记 10 条清单，未删除未移动，等 owner 批准后归档",
+    "像素门 0/16 未变；demo 同源只证明可渲染，不等于像素还原通过"
+  ],
   "truth": {
     "intent": "PROJECT.md",
     "architecture": "docs/BLUEPRINT.md",
@@ -25,13 +38,14 @@
     "governance": "governance/00-START-HERE.md"
   },
   "last_verified": {
-    "commit": "6b6e808de8adc7cfaa7f28bd0b039252107e9ab5",
-    "at": "2026-12-03T23:05:00+08:00",
-    "by": "check_core.py"
+    "commit": "d8b70e2",
+    "at": "2026-12-04T00:30:00+08:00",
+    "by": "night-r1-spine full suite + check_core"
   },
   "next_actions": [
-    "dist 瘦身：765 MB 降到约 100 MB，只保留 12-03 证据",
-    "docs/STATUS.md 的 5 个读取方改造：把分项分母搬进 STATE.json，再收敛成 3 行指针",
-    "Dashboard 单页按设计稿重建，逐页比对从 0/16 起步"
+    "有真实设备后先做 HIL 冒烟：串口、TCP、UDP、Modbus RTU/TCP 各一条真实链路",
+    "用 demo fixture 重算 Dashboard 像素，再按 W5 逐页重建其余 15 页",
+    "owner 批准后归档 workspace/workspace 嵌套与 dist 旧证据，先出清单不直接删除",
+    "拆分 CI：core gate 与 release delivery 分离，先让主 ci.yml 可诊断"
   ]
 }

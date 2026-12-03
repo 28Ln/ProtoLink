@@ -1,0 +1,11 @@
+﻿{
+  "ok": true,
+  "error": null,
+  "record_count": 6,
+  "chain_head": "c51cb064455787982fa0b2e53a375095be0680c319f756c0c54a20b8b228dd7f",
+  "session_ids": [
+    "1bb1b6786b2d47c4866b335fbddccd3c"
+  ],
+  "exported_at": "2026-12-03T16:17:33.586376+00:00",
+  "app_version": "0.2.5"
+}

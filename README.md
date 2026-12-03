@@ -67,6 +67,11 @@ uv run protolink
 ## 常用验证命令
 
 ```powershell
+uv run protolink --diagnose --json
+uv run protolink --export-evidence night-check
+uv run protolink --verify-evidence <bundle-dir>
+uv run protolink --read-evidence <bundle-dir>
+uv run python scripts/verify_fixture_parity.py
 uv run python scripts/run_full_test_suite.py
 uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count <STATUS 基线数>
 uv run python scripts/run_targeted_regressions.py --suite all
@@ -92,6 +97,10 @@ uv build
 
 - `python scripts/verify_native_installer_lane.py` 默认输出 readiness probe；切换为发布门禁时使用 `--require-toolchain` 或 `--require-signed`。
 - `python scripts/run_soak_validation.py` 在使用 `--require-all-ready` 时才作为长稳 gate，并输出 `cycle_ready`、`failing_cycles`、`total_duration_ms` 证据。
+- `uv run protolink --diagnose --json` 在 bootstrap 前检查设置、工作区、日志、存储预算、写权限与插件清单；PASS/WARN 返回 0，FAIL 返回 3。
+- `uv run protolink --export-evidence <name>` 导出 `protolink-evidence-v1` 账本与 manifest；`--verify-evidence` 校验文件摘要与逐条哈希链；`--read-evidence` 输出记录数、链头、会话与类型摘要。
+- `PROTOLINK_DEMO=1` 时 Dashboard 读取包内 `resources/fixtures/demo-session.json` 渲染演示数据；默认模式仍走真实工作区，两者不混。
+- `python scripts/verify_fixture_parity.py` 校验 demo fixture、原型常量与 demo 审计同源；不是像素门。
 - `uv run python scripts/run_full_test_suite.py` 是当前正式 full-suite 真值入口；避免直接依赖单次 `pytest -q` 进程退出码。
 - `uv run protolink --audit-plugin-manifests` 会审计 `workspace/plugins/*/manifest.json`，并把 invalid manifest 进入 release-preflight 阻断。
 - `uv run protolink --list-extension-descriptors` 会列出当前工作区通过静态校验的扩展 descriptor registry。
@@ -125,12 +134,12 @@ dist/            本地产物与历史归档（gitignore，不进入版本库）
 
 ## 文档入口
 
-活动文档 14 份，清单只认 `docs/INDEX.md`：
+活动文档 15 份，清单只认 `docs/INDEX.md`：
 
 - `docs/INDEX.md`：唯一活动文档索引
 - `docs/STATUS.md`：唯一状态入口（版本/自检/分项进度/阻塞）
 - `docs/BLUEPRINT.md`：唯一蓝图入口（目标/架构/门槛/封板/技术债）
-- `docs/HANDOFF.md`：跨对话 AI 交接（接手顺序、库存、数据边界）
+- `HANDOFF.md`：跨对话 AI 交接（接手顺序、库存、数据边界）；`docs/HANDOFF.md` 只是指针
 - `docs/seal/LEDGER.md`：唯一模块台账、模块进度与证据索引
 - `governance/00-START-HERE.md`：唯一治理入口（21 章映射、差距、风险、卫生规则）
 - `docs/governance/AGENTS-DETAILS.md`：旧版 AGENTS 协议全文（只作查阅，入口仍是根 `AGENTS.md`）

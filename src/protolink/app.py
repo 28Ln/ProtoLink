@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from collections import Counter
 from datetime import datetime
@@ -12,7 +13,13 @@ import time
 from protolink import __version__
 from protolink.catalog import build_module_catalog
 from protolink.core.bootstrap import AppContext, bootstrap_app_context
+from protolink.core.diagnostics import run_diagnostics
 from protolink.core.errors import CliExitCode, ProtoLinkUserError, format_cli_error, format_unexpected_cli_error
+from protolink.core.evidence import (
+    EvidenceLedgerError,
+    read_evidence_bundle_summary,
+    verify_evidence_bundle,
+)
 from protolink.core.models import ModuleStatus
 from protolink.core.import_export import (
     ArtifactKind,
@@ -26,6 +33,7 @@ from protolink.core.import_export import (
     resolve_artifact_kind,
 )
 from protolink.core.logging import (
+    LOG_BUDGET_BYTES,
     LogLevel,
     RuntimeFailureEvidenceRecorder,
     WorkspaceJsonlLogWriter,
@@ -90,6 +98,16 @@ def build_parser() -> argparse.ArgumentParser:
         help="输出无界面项目摘要，供 CI 或快速核验使用。",
     )
     parser.add_argument(
+        "--diagnose",
+        action="store_true",
+        help="检查设置、工作区、日志、存储、权限和插件清单，并输出诊断报告。",
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="与 --diagnose 搭配时输出 JSON 报告。",
+    )
+    parser.add_argument(
         "--workspace",
         type=str,
         help="使用指定工作区路径，并将其记为当前活动工作区。",
@@ -129,6 +147,21 @@ def build_parser() -> argparse.ArgumentParser:
         "--export-latest-profile",
         metavar="NAME",
         help="将工作区最新配置产物导出为正式导出包。",
+    )
+    parser.add_argument(
+        "--export-evidence",
+        metavar="NAME",
+        help="将当前证据账本导出为带哈希清单的证据包。",
+    )
+    parser.add_argument(
+        "--verify-evidence",
+        metavar="DIR",
+        help="校验证据包的文件哈希与哈希链，并输出结果。",
+    )
+    parser.add_argument(
+        "--read-evidence",
+        metavar="DIR",
+        help="读取证据包摘要（会话、类型、链头），不修改任何文件。",
     )
     parser.add_argument(
         "--smoke-check",
@@ -430,6 +463,7 @@ def _record_cli_failure(
     writer = WorkspaceJsonlLogWriter(
         default_workspace_log_path(logs_dir),
         failure_evidence_recorder=recorder,
+        max_bytes=LOG_BUDGET_BYTES,
     )
     writer.append(entry)
     recorder.append(
@@ -877,6 +911,24 @@ def main(argv: list[str] | None = None) -> int:
         print(__version__)
         return int(CliExitCode.OK)
 
+    if args.diagnose:
+        report = run_diagnostics(base_dir, workspace_override=workspace_override)
+        if args.json:
+            print(json.dumps(report.to_dict(), ensure_ascii=False, indent=2))
+        else:
+            print(report.render_text())
+        return int(CliExitCode.OK) if report.verdict != "FAIL" else int(CliExitCode.RUNTIME_ERROR)
+
+    if args.verify_evidence:
+        result = verify_evidence_bundle(Path(args.verify_evidence))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return int(CliExitCode.OK) if result.get("ok") else int(CliExitCode.RUNTIME_ERROR)
+
+    if args.read_evidence:
+        result = read_evidence_bundle_summary(Path(args.read_evidence))
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        return int(CliExitCode.RUNTIME_ERROR) if result.get("error") else int(CliExitCode.OK)
+
     try:
         if args.list_serial_ports:
             for port in list_serial_ports():
@@ -967,6 +1019,7 @@ def main(argv: list[str] | None = None) -> int:
                 args.plan_extension_loading,
                 args.load_enabled_extensions,
                 args.export_release_bundle,
+                args.export_evidence,
                 args.generate_smoke_artifacts,
                 args.prepare_release,
                 args.package_release,
@@ -1010,6 +1063,36 @@ def main(argv: list[str] | None = None) -> int:
                 recent_paths = [context.settings.active_workspace]
             for path in recent_paths:
                 print(path)
+            return int(CliExitCode.OK)
+
+        if args.export_evidence:
+            safe_name = re.sub(r"[^A-Za-z0-9._-]+", "-", args.export_evidence).strip("-._") or "evidence"
+            destination = context.workspace.exports / (
+                f"{datetime.now().strftime('%Y%m%d-%H%M%S')}-evidence-{safe_name}"
+            )
+            try:
+                result = context.evidence_ledger.export_bundle(
+                    destination,
+                    app_version=__version__,
+                )
+            except EvidenceLedgerError as exc:
+                raise ProtoLinkUserError(
+                    message=str(exc),
+                    action="导出证据",
+                    recovery="先运行 --diagnose 或检查 workspace/logs/evidence-ledger.jsonl 的哈希链。",
+                ) from exc
+            print(
+                json.dumps(
+                    {
+                        "bundle_dir": str(result.bundle_dir),
+                        "manifest_file": str(result.manifest_file),
+                        "record_count": result.record_count,
+                        "chain_head": result.chain_head,
+                    },
+                    ensure_ascii=False,
+                    indent=2,
+                )
+            )
             return int(CliExitCode.OK)
 
         if args.headless_summary:

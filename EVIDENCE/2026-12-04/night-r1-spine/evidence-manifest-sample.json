@@ -1,0 +1,17 @@
+{
+  "schema_version": "protolink-evidence-v1",
+  "app_version": "0.2.5",
+  "exported_at": "2026-12-03T16:17:33.586376+00:00",
+  "record_count": 6,
+  "chain_head": "c51cb064455787982fa0b2e53a375095be0680c319f756c0c54a20b8b228dd7f",
+  "session_ids": [
+    "1bb1b6786b2d47c4866b335fbddccd3c"
+  ],
+  "files": [
+    {
+      "name": "evidence.jsonl",
+      "sha256": "5c84e634d6c4ee3ff2433115113c4959d0be800c332a7b80c0c3004e1ad43d2c",
+      "size": 3804
+    }
+  ]
+}

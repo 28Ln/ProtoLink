@@ -1,6 +1,6 @@
 # ProtoLink Validation
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 > 当前**唯一状态入口**是 `docs/STATUS.md`；本文件保留门禁命令与通过标准，不维护第二套进度数字。
 
@@ -22,6 +22,10 @@ Last updated: 2026-12-03
 - `uv build` -> passed
 - `uv run protolink --headless-summary` -> passed
 - `uv run protolink --smoke-check` -> `smoke-check-ok`
+- `uv run protolink --diagnose --json` -> 仓库工作区 11 PASS / 1 WARN / 0 FAIL（WARN 为已知 `workspace.nested`）；FAIL 返回 3
+- `uv run protolink --export-evidence night-check` -> 导出 `protolink-evidence-v1`；`--verify-evidence <dir>` -> `ok=true`；`--read-evidence <dir>` -> 记录数/链头/会话/类型摘要
+- `uv run python scripts/verify_fixture_parity.py` -> fixture、原型常量、demo 审计全 PASS；只证同源，不是像素门
+- `PROTOLINK_DEMO=1` + `audit_gui_layout.py --module dashboard` -> demo 布局 `clean`
 - full-suite 基线不在本文件复述，见 `docs/STATUS.md` §1
 - P8 生产页矩阵：`96` 组，`failures=[]`、`warnings=[]`、`0 页面级横向溢出`
 - P8 页级状态矩阵：`96` 组（16 页 × 6 状态），`failures=[]`
@@ -48,6 +52,11 @@ uv run python scripts/verify_theme_tokens.py --check
 uv run python scripts/audit_assets.py
 uv run python scripts/governance_check.py
 uv run python scripts/scan_secrets.py
+uv run protolink --diagnose --json
+uv run protolink --export-evidence night-check
+uv run protolink --verify-evidence <bundle-dir>
+uv run protolink --read-evidence <bundle-dir>
+uv run python scripts/verify_fixture_parity.py
 uv run protolink --audit-plugin-manifests
 uv run protolink --list-extension-descriptors
 uv run protolink --plan-extension-loading

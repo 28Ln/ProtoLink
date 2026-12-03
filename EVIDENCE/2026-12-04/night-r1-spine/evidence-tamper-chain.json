@@ -1,0 +1,11 @@
+﻿{
+  "ok": false,
+  "error": "record_hash mismatch",
+  "record_count": 2,
+  "chain_head": "90a8bfa18e3d49512378d430620ac878fc432af6986c510b194141f69752a451",
+  "session_ids": [
+    "1bb1b6786b2d47c4866b335fbddccd3c"
+  ],
+  "exported_at": "2026-12-03T16:17:33.586376+00:00",
+  "app_version": "0.2.5"
+}

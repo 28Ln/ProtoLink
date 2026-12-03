@@ -5,8 +5,10 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any
 
+from protolink.core.app_logging import get_application_logger
 
 EventHandler = Callable[[Any], None]
+logger = get_application_logger("core.event_bus")
 
 
 @dataclass(frozen=True, slots=True)
@@ -51,4 +53,4 @@ class EventBus:
                     try:
                         self._failure_recorder(handler_error)
                     except Exception:
-                        pass
+                        logger.exception("event bus failure recorder failed")

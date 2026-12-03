@@ -16,6 +16,8 @@ from protolink.core.transport import MessageDirection, RawTransportMessage, Tran
 from protolink.presentation import display_connection_state, display_transport_name
 
 DEFAULT_SERIALIZED_PAYLOAD_BYTES = 4096
+LOG_BUDGET_BYTES = 500 * 1024 * 1024
+LOG_RETENTION_HOURS = 24
 RUNTIME_FAILURE_EVIDENCE_FILE = "runtime-failure-evidence.jsonl"
 RUNTIME_FAILURE_EVIDENCE_FILE_ALIASES = (
     RUNTIME_FAILURE_EVIDENCE_FILE,
@@ -345,17 +347,53 @@ class WorkspaceJsonlLogWriter:
         path: Path,
         *,
         failure_evidence_recorder: RuntimeFailureEvidenceRecorder | None = None,
+        max_bytes: int | None = None,
     ) -> None:
         self.path = path
         self._lock = threading.Lock()
         self._failure_evidence_recorder = failure_evidence_recorder
+        self.max_bytes = max_bytes
         self.failed_write_count = 0
         self.last_error: str | None = None
+        self.budget_exhausted = False
+        self._budget_notified = False
         self.path.parent.mkdir(parents=True, exist_ok=True)
+
+    def _current_size(self) -> int:
+        try:
+            return self.path.stat().st_size
+        except OSError:
+            return 0
+
+    def _record_budget_failure(self, *, attempted_bytes: int) -> None:
+        if self._failure_evidence_recorder is None or self._budget_notified:
+            return
+        self._budget_notified = True
+        self._failure_evidence_recorder.append(
+            source="workspace_log_writer",
+            code="log_budget_exceeded",
+            message="传输日志已达到 500MB 预算，停止写入新条目。",
+            details={
+                "log_file": str(self.path),
+                "bytes": self._current_size(),
+                "limit_bytes": self.max_bytes or 0,
+                "attempted_bytes": attempted_bytes,
+                "recovery": "归档或删除旧日志后重启应用；系统不会自动删除已有证据。",
+            },
+        )
 
     def append(self, entry: StructuredLogEntry) -> None:
         payload = json.dumps(serialize_log_entry(entry), ensure_ascii=False)
+        encoded_size = len(payload.encode("utf-8")) + 1
         with self._lock:
+            if self.max_bytes is not None:
+                current_size = self._current_size()
+                if current_size >= self.max_bytes or current_size + encoded_size > self.max_bytes:
+                    self.budget_exhausted = True
+                    self._record_budget_failure(attempted_bytes=encoded_size)
+                    return
+                self.budget_exhausted = False
+                self._budget_notified = False
             try:
                 with self.path.open("a", encoding="utf-8") as handle:
                     handle.write(payload)

@@ -3,7 +3,7 @@
 > 当前看板：根 `STATUS.md`（由 `STATE.json` 生成）；机器状态：`STATE.json`。
 > 本文件保留分项分母、门禁与证据明细；机器读取方（审计、治理检查、真值校验）仍指向这里。
 > 其他文档只引用本文件，不复述版本、进度、测试基线数字；两份冲突时以 `STATE.json` 与根 `STATUS.md` 为准。
-> 版本：`2.0`　维护责任：MainAgent（状态）　最后更新：2026-12-03（文档收敛：31 份并到 13 份）
+> 版本：`2.0`　维护责任：MainAgent（状态）　最后更新：2026-12-04（R1.0 证据链纵切）
 > 上一收敛基线：`30c2833`；治理基线提交：`4ac9b22`；当前分支/提交以 `git log -1` 为准。
 > 维护规则：先修生成器或源文件，再改本文件，禁止两套并存。
 
@@ -14,14 +14,14 @@
 | 产品版本 | `0.2.5`（`pyproject.toml` / `src/protolink/__init__.py`） |
 | Python | 3.11–3.13（本机 3.13.18，`.venv`） |
 | UI | PySide6 6.8.3 |
-| 分支 | `main` |
-| 测试基线 | **558 passed / 93 files，0 failed** |
+| 分支 | `night/r1-spine-2026-12-04`（基线 `d8b70e2`） |
+| 测试基线 | **579 passed / 97 files，0 failed** |
 | 测试命令 | `.\.venv\Scripts\python.exe scripts\run_full_test_suite.py` |
-| 测试证据 | `dist/pytest-root-audit.log` |
+| 测试证据 | `dist/pytest-root-audit.log`、`EVIDENCE/2026-12-04/night-r1-spine/full-suite-after.txt` |
 | 编译门禁 | `.\.venv\Scripts\python.exe -m compileall -q src` → OK |
 | 布局门禁 | 4 视口 × 16 模块 = 64 个模块审计 + 8 项壳层检查，**72/72 clean，0 error** |
 | 治理检查 | **43 PASS / 0 WARN / 0 FAIL**；`dist/governance/governance-report.json` |
-| 根完整性审计 | **22/22 PASS**；`dist/governance/root-audit.json` |
+| 根完整性审计 | **23/23 PASS**；`dist/governance/root-audit.json` |
 
 ## 2. 总进度（按轨道，不虚构单一百分比）
 
@@ -41,11 +41,11 @@
 > 1:1 只按 W0–W8 门禁计分，未过门禁的阶段不计分。
 > “原型结构交付 16/16 页”只表示每页有页面、截图和断言，不表示 20 项都设计完；严格覆盖单独按 60/300 报。
 
-### 2.2 本轮门禁真值（2026-12-03）
+### 2.2 本轮门禁真值（2026-12-04）
 
 | 门禁 | 结果 | 入口 |
 |---|---|---|
-| 全量测试 | **558 passed / 93 files，0 failed** | `dist/pytest-root-audit.log` |
+| 全量测试 | **579 passed / 97 files，0 failed** | `dist/pytest-root-audit.log`、`EVIDENCE/2026-12-04/night-r1-spine/full-suite-after.txt` |
 | 编译 | `compileall` OK | 本机 `.venv` |
 | 四视口布局 | **72 项 clean**；侧栏 200/182/176/220，右栏 300/278/238/360；导航滚动 0 | `dist/gui-audit/` |
 | 16 页生产矩阵 | **96/96**，0 失败、0 页面级横向溢出 | `dist/verify/pages/`、`audit_pages.py` |
@@ -64,6 +64,22 @@
 | 归档恢复演练 | **30/30 文件，0 哈希不符** | `dist/governance/restore-drill.json` |
 
 > 像素门阈值：单页 SSIM ≥ 0.90、MAE ≤ 8.0。当前 0/16 页通过，Dashboard SSIM 0.16749、MAE 13.96。原因仍是生产空数据与原型演示数据不是同一 fixture，且 15 页布局未逐页重建；不得用几何门或结构覆盖替代。
+
+### 2.2.1 R1.0 证据链纵切（2026-12-04）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| 运行诊断 | `--diagnose` 12 项检查；仓库 11 PASS / 1 WARN / 0 FAIL，WARN 为已知 `workspace.nested` | `EVIDENCE/2026-12-04/night-r1-spine/diagnose-repo.json` |
+| 诊断负例 | 坏 settings → 6 PASS / 1 WARN / 5 FAIL；坏 transport log → 10 PASS / 1 WARN / 1 FAIL；TEMP 工作区 → WARN `env.paths` | `diagnose-bad-settings.json`、`diagnose-bad-log.json`、`diagnose-temp-healthy.json` |
+| 日志预算 | 500 MB / 24 h；超预算停止写入，只记一次 `log_budget_exceeded`，不删除已有日志；清空后可恢复 | `tests/test_logging.py`、`src/protolink/core/logging.py` |
+| 应用日志 | `workspace/logs/application.log`，5 MB × 3 轮转；启动写一条 INFO | `EVIDENCE/2026-12-04/night-r1-spine/application-log-sample.txt` |
+| 证据哈希链 | 6 条记录导出；`chain_head=c51cb064…28dd7f`；`--verify-evidence` ok=true | `evidence-export.json`、`evidence-verify.json`、`evidence-read.json` |
+| 篡改检测 | 改 manifest 摘要 → `sha256 mismatch`；改记录并同步 manifest → `record_hash mismatch` | `evidence-tamper.json`、`evidence-tamper-chain.json` |
+| 同源 demo | 3 会话 / 184,320 帧 / 1 异常 / 100% / 209 MB / 4 会话行 / 3 风险行 / 16 模块健康 | `src/protolink/resources/fixtures/demo-session.json`、`dist/verify/demo/screenshots/1440x900/dashboard-window.png` |
+| fixture parity | fixture、原型常量、demo 审计全部 PASS；demo 布局 `clean` | `dist/verify/demo/fixture-parity.json` |
+| 文档真值 | 根审计 23/23、活动文档 15 份、TASK-0001 done、状态/交接同步 | `EVIDENCE/2026-12-04/night-r1-spine/00-baseline.md`、本文件、`HANDOFF.md` |
+
+> 这纵切只解决“可诊断、可举证、可同源”。它不改变像素门：demo 模式证明 Dashboard 能按同一夹具渲染，不等于生产空工作区的像素还原通过；逐页像素仍是 **0/16**。真机 / HIL / 弱网仍为 **0 项已验**。
 
 ### 2.3 功能方向边界（已验 / 未验）
 
@@ -115,21 +131,24 @@
 
 | 级别 | 项 | 状态 |
 |---|---|---|
-| P0 | 像素级 1:1 | **未完成**：0/16 页；生产 fixture 与原型演示数据不一致 |
+| P0 | 像素级 1:1 | **未完成**：0/16 页；demo 模式已同源，但默认生产工作区仍为空，像素门未重算 |
 | P0 | W5 其余 15 页逐页重建 | **未开始**：当前只完成壳层、主题、页头、导航和 Dashboard 结构 |
 | P0 | W2 13 组件 × 6 状态矩阵 | 部分：只有 2 张组件画廊 |
 | P0 | W6 loading/error 业务可达性 | 0/16；状态面可见不等于业务路径可触发 |
+| P1 | 无真实设备 / HIL | **未验**：本轮只做代码与离屏验证；真机、弱网、长稳、50k/100k 均未验 |
+| P1 | CI `ci.yml` 仍红 | 未解决；`governance.yml` 绿，主 CI 自 2026-11-29 起失败，本地无 token 复核 |
+| P1 | `workspace/workspace` 嵌套 | 已登记 10 条清单，未删除未移动；等 owner 批准后归档 |
 | P1 | 1180 右栏 238 vs 原型 246 | **已记录偏差**：246 会让 mqtt/tcp/udp 5 页出现 8px 横向滚动，生产取 238 |
 | P1 | 原生安装器正式签名/时间戳 | 未完成；需企业证书与审批，代码链已就绪；发布登记为 `UNSIGNED` |
 | P1 | 设置界面产品定义 | 未完成；原型中的设置弹框仍是提案 |
-| P2 | P4-03「加载更早 5,000 条」 | 阻塞：依赖原始证据落盘 |
+| P2 | P4-03「加载更早 5,000 条」 | 阻塞：依赖原始证据落盘；证据账本 v1 已提供可读回的基础 |
 | P2 | HIL / 长稳 / 50k / 100k | 未开始；当前为模拟/soak |
 
 ## 6. 下一步
 
-1. 先补统一 fixture：生产与原型使用同一组会话/报文/波形数据，再谈像素分；否则像素门永远不可比。
-2. 按 W5 逐页重建 15 页主区/右栏/表格密度；每页只认 `design/p8/contracts/*.yaml` 与 `pages.json`。
-3. 补 W2 13 组件 × 6 状态矩阵、W6 loading/error 业务可达路径。
+1. 用同一 fixture 重算 Dashboard 像素（demo 模式），把“同源”与“像素”分开报；再按 W5 逐页重建 15 页主区/右栏/表格密度。
+2. 补 W2 13 组件 × 6 状态矩阵、W6 loading/error 业务可达路径。
+3. 有真实设备后先做 HIL 冒烟：串口、TCP、UDP、Modbus RTU/TCP 各一条真实链路；没有设备前不用模拟结果替代。
 4. 保持全量自检全绿、四视口布局门 clean；每批提交只包含一个主题，禁止混入归档/截图大文件。
 5. 像素门通过后再开 W8；未通过前不得写“1:1 完成”。
 
@@ -156,5 +175,5 @@
 - 密钥扫描 / 恢复演练：`scripts/scan_secrets.py`、`scripts/run_restore_drill.py`
 - 蓝图与门槛：`docs/BLUEPRINT.md`
 - 模块台账、模块进度与证据索引：`docs/seal/LEDGER.md`
-- 接管顺序与库存：`docs/HANDOFF.md`
+- 接管顺序与库存：根 `HANDOFF.md`
 - 治理对照、差距、风险、卫生规则：`governance/00-START-HERE.md`

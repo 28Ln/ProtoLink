@@ -1,0 +1,46 @@
+﻿[PASS] GOV-001 project_id 合法且唯一：PRJ-PROTOLINK-001
+[PASS] GOV-003 governance_version=1.0.0
+[PASS] GOV-010 模块注册 16/16
+[PASS] GOV-011 模块 ID 与 key 无重复
+[PASS] GOV-012 模块注册与 src/protolink/catalog.py 一致
+[PASS] GOV-020 页面注册 16/16
+[PASS] GOV-021 页面 ID、key、route 无重复
+[PASS] GOV-026 页面注册与 pages.json 一致
+[PASS] GOV-022 每个页面有可执行面板文件
+[PASS] GOV-023 每个页面有数据契约
+[PASS] GOV-024 每页 8 张截图（4 视口 × 2 主题）且文件存在
+[PASS] GOV-025 每页登记 design_tokens_version
+[PASS] GOV-027 16 份页面契约有编号、版本、生产方、使用方、兼容性，且与注册表一致
+[PASS] GOV-028 页面契约编号无重复
+[PASS] GOV-030 素材清单 172 项
+[PASS] GOV-031 asset_id 无重复
+[PASS] GOV-032 素材路径全部存在
+[PASS] GOV-033 素材哈希与清单一致
+[PASS] GOV-034 素材许可已登记 172 项
+[PASS] GOV-035 素材许可依据、第三方标记与政策文件齐全
+[PASS] GOV-040 组件注册 13 项，ID 无重复
+[PASS] GOV-041 组件代码位置存在
+[PASS] GOV-050 设计与代码映射覆盖 16/16 页面
+[PASS] GOV-051 映射中的代码/契约/截图/测试文件均存在
+[PASS] GOV-052 公共测试文件存在
+[PASS] GOV-060 单 Agent 注册与项目身份一致
+[PASS] GOV-061 任务注册 11 项，编号/负责人/状态/依赖一致
+[PASS] GOV-062 设计变更注册 3 项，编号/页面/同步状态一致
+[PASS] GOV-070 治理入口 governance/00-START-HERE.md 存在
+[PASS] GOV-071 差距分析与风险清单在治理入口内（单一治理文件）
+[PASS] GOV-072 docs/INDEX.md 已链接治理入口
+[PASS] GOV-073 STATUS 关键计数与注册表一致
+[PASS] GOV-080 正式原型已登记且可追溯
+[PASS] GOV-081 设计 token 版本与素材哈希一致
+[PASS] GOV-082 令牌单源：Palette 36 字段全部来自 tokens.json，QSS 与生成结果一致
+[PASS] GOV-093 自动化注册表：13 项，业务/治理分列，入口与 ID 唯一
+[PASS] GOV-094 UI 进度矩阵：16 页 × 9 阶段，W0–W8 无缺列
+[PASS] GOV-095 发布登记：1 条；READY 必须同时有签名与产物，当前不伪造发布
+[PASS] GOV-096 素材唯一性：172 项、172 个唯一哈希；截图 145 与资产包 145 一致
+[PASS] GOV-097 安全与恢复证据：密钥扫描 PASS，归档恢复 PASS
+[PASS] GOV-090 UI 注册中视觉未通过页数：16/16（与当前像素门 0/16 对齐）
+[PASS] GOV-091 严格 20 项覆盖 60/300，与当前截图清单一致
+[PASS] GOV-092 UI 注册覆盖汇总与严格覆盖报告一致
+
+overall=PASS pass=43 warn=0 fail=0
+report=dist\governance\governance-report.json

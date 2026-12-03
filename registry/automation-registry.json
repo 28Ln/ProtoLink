@@ -1,7 +1,7 @@
 {
   "schema_version": "protolink-automation-registry-v1",
   "project_id": "PRJ-PROTOLINK-001",
-  "generated_at": "2026-12-03T10:45:38.466046+00:00",
+  "generated_at": "2026-12-03T16:42:52.445255+00:00",
   "source": "scripts/build_automation_registry.py",
   "automations": [
     {
@@ -162,7 +162,7 @@
       ],
       "tests": [],
       "status": "ACTIVE",
-      "gap": "当前基线 558 passed / 93 files，0 failed；每次改动后重跑。",
+      "gap": "当前基线 579 passed / 97 files，0 failed；每次改动后重跑。",
       "entrypoint_exists": true
     },
     {

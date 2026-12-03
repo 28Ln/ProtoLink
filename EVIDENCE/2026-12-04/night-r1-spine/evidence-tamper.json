@@ -1,0 +1,8 @@
+﻿{
+  "ok": false,
+  "error": "sha256 mismatch for evidence.jsonl",
+  "expected": "5c84e634d6c4ee3ff2433115113c4959d0be800c332a7b80c0c3004e1ad43d2c",
+  "actual": "7fecdc86731252d40d0cbd32f2db771d0b33962f09ca4ef0c56024f8be2ce65b",
+  "record_count": 0,
+  "chain_head": "0000000000000000000000000000000000000000000000000000000000000000"
+}

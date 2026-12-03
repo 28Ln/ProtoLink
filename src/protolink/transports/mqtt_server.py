@@ -10,6 +10,7 @@ from amqtt.broker import Broker
 from amqtt.contexts import BrokerConfig
 import paho.mqtt.client as mqtt
 
+from protolink.core.app_logging import get_application_logger
 from protolink.core.transport import (
     ConnectionState,
     MessageDirection,
@@ -20,6 +21,8 @@ from protolink.core.transport import (
     TransportKind,
 )
 from protolink.presentation import display_transport_name
+
+logger = get_application_logger("transports.mqtt_server")
 
 
 def _default_mqtt_server_descriptor() -> TransportDescriptor:
@@ -139,7 +142,7 @@ class MqttServerTransportAdapter(TransportAdapter):
                 try:
                     await asyncio.wait_for(self._disconnect_future, timeout=3.0)
                 except Exception:
-                    pass
+                    logger.exception("MQTT server disconnect wait failed")
             client.loop_stop()
         self._client = None
         self._open_future = None

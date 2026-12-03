@@ -6,9 +6,13 @@ from datetime import UTC, datetime
 from typing import Protocol
 
 from protolink.core.auto_response import AutoResponseRule, select_auto_response_action
+from protolink.core.app_logging import get_application_logger
 from protolink.core.event_bus import EventBus
+from protolink.core.evidence import EvidenceKind, EvidenceLedger
 from protolink.core.logging import LogLevel, StructuredLogEntry, create_log_entry
 from protolink.core.transport import TransportKind
+
+logger = get_application_logger("application.auto_response")
 
 
 class AutoResponseTarget(Protocol):
@@ -32,9 +36,16 @@ class AutoResponseRuntimeSnapshot:
 
 
 class AutoResponseRuntimeService:
-    def __init__(self, event_bus: EventBus, targets: Mapping[TransportKind, object]) -> None:
+    def __init__(
+        self,
+        event_bus: EventBus,
+        targets: Mapping[TransportKind, object],
+        *,
+        evidence_ledger: EvidenceLedger | None = None,
+    ) -> None:
         self._event_bus = event_bus
         self._targets = dict(targets)
+        self._evidence_ledger = evidence_ledger
         self._rules: tuple[AutoResponseRule, ...] = ()
         self._snapshot = AutoResponseRuntimeSnapshot()
         self._listeners: list[Callable[[AutoResponseRuntimeSnapshot], None]] = []
@@ -108,6 +119,13 @@ class AutoResponseRuntimeService:
             )
         except Exception as exc:
             error_message = f"自动响应发送失败：{exc}"
+            self._append_action_evidence(
+                action=action,
+                entry=entry,
+                transport_kind=transport_kind,
+                outcome="error",
+                error=error_message,
+            )
             self._publish_error_log(
                 error_message,
                 metadata={
@@ -127,6 +145,43 @@ class AutoResponseRuntimeService:
             last_action_at=datetime.now(UTC),
             last_error=None,
         )
+        self._append_action_evidence(
+            action=action,
+            entry=entry,
+            transport_kind=transport_kind,
+            outcome="ok",
+            error=None,
+        )
+
+    def _append_action_evidence(
+        self,
+        *,
+        action,
+        entry: StructuredLogEntry,
+        transport_kind: TransportKind,
+        outcome: str,
+        error: str | None,
+    ) -> None:
+        if self._evidence_ledger is None:
+            return
+        metadata = {
+            "rule_name": action.rule_name,
+            "protocol": action.protocol.value,
+            "transport_kind": transport_kind.value,
+            "outcome": outcome,
+        }
+        if error:
+            metadata["error"] = error
+        try:
+            self._evidence_ledger.append(
+                kind=EvidenceKind.AUTOMATION_ACTION,
+                payload=action.response_payload,
+                trace_id=entry.session_id or action.rule_name,
+                session_id=entry.session_id,
+                metadata=metadata,
+            )
+        except Exception:
+            logger.exception("auto response evidence append failed")
 
     def _set_snapshot(self, **changes: object) -> None:
         self._snapshot = replace(self._snapshot, **changes)

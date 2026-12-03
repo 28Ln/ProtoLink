@@ -1,0 +1,164 @@
+﻿{
+  "schema_version": "protolink-diagnostics-v1",
+  "generated_at": "2026-12-03T16:17:00.736651+00:00",
+  "app_version": "0.2.5",
+  "base_dir": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294",
+  "settings_file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\.protolink\\app_settings.json",
+  "workspace_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\workspace",
+  "verdict": "FAIL",
+  "summary": {
+    "PASS": 10,
+    "WARN": 1,
+    "FAIL": 1
+  },
+  "checks": [
+    {
+      "check_id": "settings.parse",
+      "status": "PASS",
+      "message": "设置文件尚未创建，首次启动会创建默认设置。",
+      "details": {
+        "settings_file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\.protolink\\app_settings.json"
+      }
+    },
+    {
+      "check_id": "env.paths",
+      "status": "WARN",
+      "message": "工作区位于系统临时目录，重启或清理后可能丢失。",
+      "details": {
+        "workspace_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\workspace"
+      }
+    },
+    {
+      "check_id": "workspace.exists",
+      "status": "PASS",
+      "message": "工作区目录存在。",
+      "details": {
+        "workspace_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\workspace"
+      }
+    },
+    {
+      "check_id": "workspace.dirs",
+      "status": "PASS",
+      "message": "工作区目录齐全。",
+      "details": {
+        "missing": "none"
+      }
+    },
+    {
+      "check_id": "workspace.manifest",
+      "status": "PASS",
+      "message": "工作区 manifest 版本正确。",
+      "details": {
+        "manifest_file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\workspace\\workspace_manifest.json"
+      }
+    },
+    {
+      "check_id": "workspace.nested",
+      "status": "PASS",
+      "message": "未检测到嵌套工作区。",
+      "details": {}
+    },
+    {
+      "check_id": "logs.transport",
+      "status": "FAIL",
+      "message": "传输日志无法解析。",
+      "details": {
+        "file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\workspace\\logs\\transport-events.jsonl",
+        "count": 1,
+        "bytes": 15,
+        "span": "n/a",
+        "error": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+      }
+    },
+    {
+      "check_id": "logs.failure",
+      "status": "PASS",
+      "message": "运行失败证据可解析，共 0 条。",
+      "details": {
+        "file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\workspace\\logs\\runtime-failure-evidence.jsonl",
+        "count": 0,
+        "bytes": 0,
+        "span": "n/a",
+        "error": "none"
+      }
+    },
+    {
+      "check_id": "storage.budget",
+      "status": "PASS",
+      "message": "日志预算正常。",
+      "details": {
+        "logs_bytes": 3975,
+        "logs_limit": 524288000,
+        "warn_at": 419430400,
+        "captures": {
+          "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\workspace\\captures",
+          "exists": true,
+          "bytes": 905,
+          "files": 1,
+          "newest": "2026-12-03T16:16:58.006809+00:00",
+          "oldest": "2026-12-03T16:16:58.006809+00:00"
+        },
+        "exports": {
+          "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\workspace\\exports",
+          "exists": true,
+          "bytes": 0,
+          "files": 0,
+          "newest": null,
+          "oldest": null
+        },
+        "profiles": {
+          "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-log-483294\\workspace\\profiles",
+          "exists": true,
+          "bytes": 530,
+          "files": 1,
+          "newest": "2026-12-03T16:16:58.026044+00:00",
+          "oldest": "2026-12-03T16:16:58.026044+00:00"
+        },
+        "largest_logs": [
+          {
+            "path": "evidence-ledger.jsonl",
+            "bytes": 3804
+          },
+          {
+            "path": "application.log",
+            "bytes": 156
+          },
+          {
+            "path": "transport-events.jsonl",
+            "bytes": 15
+          }
+        ]
+      }
+    },
+    {
+      "check_id": "storage.age",
+      "status": "PASS",
+      "message": "没有超过 24h 的证据文件。",
+      "details": {
+        "retention_hours": 24,
+        "old_files": 0,
+        "old_bytes": 0,
+        "examples": []
+      }
+    },
+    {
+      "check_id": "permissions.write",
+      "status": "PASS",
+      "message": "工作区可写。",
+      "details": {
+        "logs": "PASS",
+        "captures": "PASS",
+        "exports": "PASS"
+      }
+    },
+    {
+      "check_id": "plugins.manifests",
+      "status": "PASS",
+      "message": "插件 manifest 全部有效。",
+      "details": {
+        "valid": 0,
+        "invalid": 0
+      }
+    }
+  ]
+}

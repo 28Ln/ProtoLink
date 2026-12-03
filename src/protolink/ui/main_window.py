@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import os
 from collections import Counter
 from datetime import datetime, timedelta
 
@@ -47,6 +48,7 @@ from protolink.application.tcp_server_service import TcpServerSessionService
 from protolink.application.timed_task_service import TimedTaskService
 from protolink.application.udp_service import UdpSessionService
 from protolink.catalog import build_module_catalog
+from protolink.core.demo_fixture import DemoFixtureError, load_demo_session
 from protolink.core.models import FeatureModule
 from protolink.core.packet_inspector import PacketInspectorState
 from protolink.core.workspace import WorkspaceLayout
@@ -892,7 +894,7 @@ class ProtoLinkMainWindow(QMainWindow):
         self.dashboard_risk_preview.set_columns(
             [
                 {"key": "time", "label": "时间", "width": 82},
-                {"key": "category", "label": "类别", "width": 92},
+                {"key": "category", "label": "类别", "width": 132},
                 {"key": "detail", "label": "事件"},
             ]
         )
@@ -1035,6 +1037,8 @@ class ProtoLinkMainWindow(QMainWindow):
         ws_path.setObjectName("PathLabel")
         ws_path.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
         ws_path.setToolTip(self._workspace_paths_tooltip())
+        self.dashboard_workspace_name = ws_name
+        self.dashboard_workspace_path = ws_path
         self.dashboard_runtime = QLabel("本地优先 · 无账号 · 无云同步")
         self.dashboard_runtime.setObjectName("MetaLabel")
         self.dashboard_runtime.setWordWrap(True)
@@ -1067,6 +1071,14 @@ class ProtoLinkMainWindow(QMainWindow):
     def _refresh_dashboard(self) -> None:
         if not hasattr(self, "dashboard_sessions"):
             return
+        if os.environ.get("PROTOLINK_DEMO") == "1":
+            try:
+                fixture = load_demo_session()
+            except DemoFixtureError:
+                pass
+            else:
+                self._apply_demo_dashboard(fixture)
+                return
         rows = self.inspector.all_rows()
         levels = self.inspector.counts_by_level()
         from protolink.core.logging import LogLevel
@@ -1214,6 +1226,104 @@ class ProtoLinkMainWindow(QMainWindow):
 
         self.dashboard_runtime.setText(
             f"本地优先 · 无账号 · 无云同步\n会话 {len(sessions)} · 帧 {len(rows):,} · 异常 {errors}"
+        )
+
+    def _apply_demo_dashboard(self, fixture) -> None:
+        """Render the same demo session as the HTML prototype, never as real data."""
+        metrics = fixture.metrics
+        self.dashboard_page.header.subtitle_label.setText(
+            "演示数据 · 一屏判断：链路是否健康、最近会话发生了什么、下一步该点哪里。"
+        )
+        self._dashboard_metrics["sessions"].setText(f"{metrics.active_sessions:,}")
+        self._dashboard_metrics["frames"].setText(f"{metrics.today_frames:,}")
+        self._dashboard_metrics["errors"].setText(f"{metrics.anomalies:,}")
+        self._dashboard_metrics["integrity"].setText(f"{metrics.evidence_percent}%")
+        self._metric_cell_errors.setProperty("state", "fault" if metrics.anomalies else "normal")
+        for key in ("sessions", "frames", "errors", "integrity"):
+            cell = getattr(self, f"_metric_cell_{key}")
+            style = cell.style()
+            if style is not None:
+                style.unpolish(cell)
+                style.polish(cell)
+
+        buckets = list(fixture.chart_buckets)
+        total = sum(buckets)
+        self.dashboard_chart.set_buckets(buckets, total=total)
+        if hasattr(self.dashboard_chart_card, "meta_label"):
+            self.dashboard_chart_card.meta_label.setText(
+                f"按分钟聚合 · 峰值 {max(buckets):,} · 合计 {total:,}"
+            )
+        self.dashboard_mini_bars.set_values(list(fixture.waveform))
+
+        session_rows = [
+            {
+                "target": row.target,
+                "state": row.state,
+                "time": row.time,
+                "frames": row.frames,
+            }
+            for row in fixture.sessions
+        ]
+        self.dashboard_sessions.set_rows(session_rows)
+        self.dashboard_recent_preview.set_rows(session_rows[:4])
+
+        self.dashboard_risk_preview.set_rows(
+            [
+                {
+                    "time": risk.time,
+                    "category": f"{risk.level} · {risk.category}",
+                    "detail": f"{risk.detail}（{risk.source}）",
+                }
+                for risk in fixture.risks
+            ]
+        )
+
+        while self._health_preview_grid.count():
+            item = self._health_preview_grid.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
+        for index, group in enumerate(fixture.module_health):
+            label = QLabel(f"●  {group.area}")
+            label.setObjectName("ContextKey")
+            count = QLabel(f"{group.count} 项")
+            count.setObjectName("ContextValue")
+            count.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            self._health_preview_grid.addWidget(label, index, 0)
+            self._health_preview_grid.addWidget(count, index, 1)
+            self._health_preview_grid.setColumnStretch(1, 1)
+        self._health_preview_grid.setRowStretch(len(fixture.module_health), 1)
+
+        while self._health_grid.count():
+            item = self._health_grid.takeAt(0)
+            widget = item.widget()
+            if widget is not None:
+                widget.deleteLater()
+        for index, group in enumerate(fixture.module_health):
+            label = QLabel(group.area)
+            label.setObjectName("ContextKey")
+            count = QLabel(f"{group.count} 项 · 已落地")
+            count.setObjectName("ContextValue")
+            self._health_grid.addWidget(label, index, 0)
+            self._health_grid.addWidget(count, index, 1)
+            self._health_grid.setColumnStretch(1, 1)
+
+        self.dashboard_link_value.setText(fixture.runtime.link)
+        self.dashboard_rtt_value.setText(fixture.runtime.rtt)
+        self.dashboard_rx_tx_value.setText(fixture.runtime.rx_tx)
+        self.dashboard_last_error.setText(fixture.runtime.last_error)
+        self.dashboard_workspace_name.setText(fixture.workspace_name)
+        self.dashboard_workspace_path.set_full_text(fixture.workspace_path)
+        self.workspace_label.setText(fixture.workspace_path)
+        self.workspace_label.setToolTip(fixture.workspace_path)
+        self.dashboard_runtime.setText(
+            f"本地优先 · 无账号 · 无云同步\n"
+            f"会话 {metrics.active_sessions} · 帧 {metrics.today_frames:,} · 异常 {metrics.anomalies}"
+        )
+        self.dashboard_evidence.setText(
+            f"演示夹具 · {fixture.evidence.retention} · 已用 {fixture.evidence.used_mb} MB · "
+            f"条数 {fixture.evidence.records:,} · 采样 {fixture.evidence.sampling}；"
+            "导出不改写原始 HEX。"
         )
 
     def _on_dashboard_session_selected(self, _row: dict) -> None:

@@ -195,6 +195,67 @@ def test_load_runtime_failure_evidence_accepts_alias_file_names(tmp_path) -> Non
     assert evidence_entries[0]["code"] == "event_handler_error"
 
 
+def test_workspace_jsonl_log_writer_stops_at_budget_and_records_once(tmp_path) -> None:
+    writer = WorkspaceJsonlLogWriter(
+        default_workspace_log_path(tmp_path),
+        failure_evidence_recorder=RuntimeFailureEvidenceRecorder(default_runtime_failure_evidence_path(tmp_path)),
+        max_bytes=10,
+    )
+    entry = create_log_entry_from_transport_event(
+        TransportEvent(
+            event_type=TransportEventType.STATE_CHANGED,
+            session=TransportSession.new(TransportKind.SERIAL, "Bench Port", "COM5").with_state(ConnectionState.CONNECTED),
+        )
+    )
+
+    writer.append(entry)
+    writer.append(entry)
+
+    assert writer.budget_exhausted is True
+    assert writer.path.exists() is False or writer.path.stat().st_size == 0
+    _, evidence_entries, error = load_runtime_failure_evidence(tmp_path)
+    assert error is None
+    budget_entries = [item for item in evidence_entries if item["code"] == "log_budget_exceeded"]
+    assert len(budget_entries) == 1
+    assert budget_entries[0]["details"]["limit_bytes"] == "10"
+
+
+def test_workspace_jsonl_log_writer_recovers_after_log_is_removed(tmp_path) -> None:
+    path = default_workspace_log_path(tmp_path)
+    writer = WorkspaceJsonlLogWriter(path, max_bytes=10)
+    entry = create_log_entry_from_transport_event(
+        TransportEvent(
+            event_type=TransportEventType.STATE_CHANGED,
+            session=TransportSession.new(TransportKind.SERIAL, "Bench Port", "COM5").with_state(ConnectionState.CONNECTED),
+        )
+    )
+
+    writer.append(entry)
+    assert writer.budget_exhausted is True
+    path.unlink(missing_ok=True)
+    writer.max_bytes = 100_000
+    writer.append(entry)
+
+    assert writer.budget_exhausted is False
+    assert len(path.read_text(encoding="utf-8").strip().splitlines()) == 1
+
+
+def test_workspace_jsonl_log_writer_writes_when_budget_allows(tmp_path) -> None:
+    path = default_workspace_log_path(tmp_path)
+    writer = WorkspaceJsonlLogWriter(path, max_bytes=100_000)
+    entry = create_log_entry_from_transport_event(
+        TransportEvent(
+            event_type=TransportEventType.STATE_CHANGED,
+            session=TransportSession.new(TransportKind.SERIAL, "Bench Port", "COM5").with_state(ConnectionState.CONNECTED),
+        )
+    )
+
+    writer.append(entry)
+
+    assert writer.budget_exhausted is False
+    assert len(path.read_text(encoding="utf-8").strip().splitlines()) == 1
+
+
 def session_message(session_id: str, *, payload: bytes = b"\x01\x03\x00\x00"):
     from protolink.core.transport import RawTransportMessage
 

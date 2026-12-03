@@ -1,0 +1,115 @@
+﻿{
+  "ok": true,
+  "gate_version": "2.0.1",
+  "root": "C:\\Users\\Administrator\\Desktop\\ProtoLink",
+  "summary": {
+    "pass": 19,
+    "warn": 1,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "AGENTS.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "PROJECT.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "STATE.json exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "HANDOFF.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "STATUS.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "TASKS/README.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "required",
+      "message": "EVIDENCE/README.md exists"
+    },
+    {
+      "level": "PASS",
+      "code": "agents_size",
+      "message": "AGENTS.md 100 lines"
+    },
+    {
+      "level": "PASS",
+      "code": "agents_entry",
+      "message": "AGENTS.md declares single entry"
+    },
+    {
+      "level": "PASS",
+      "code": "agents_dual",
+      "message": "no dual-entry claim in AGENTS.md"
+    },
+    {
+      "level": "PASS",
+      "code": "state_schema",
+      "message": "STATE.json has required keys"
+    },
+    {
+      "level": "PASS",
+      "code": "project_sections",
+      "message": "PROJECT.md has 5 sections"
+    },
+    {
+      "level": "PASS",
+      "code": "tasks",
+      "message": "2 task file(s)"
+    },
+    {
+      "level": "PASS",
+      "code": "task_sections",
+      "message": "all tasks have 目标/验收/不做/证据"
+    },
+    {
+      "level": "PASS",
+      "code": "evidence",
+      "message": "2 dated evidence dir(s)"
+    },
+    {
+      "level": "PASS",
+      "code": "handoff",
+      "message": "HANDOFF.md has next actions"
+    },
+    {
+      "level": "PASS",
+      "code": "status_name",
+      "message": "STATUS.md matches project name"
+    },
+    {
+      "level": "PASS",
+      "code": "status_verified",
+      "message": "STATUS.md has Last verified"
+    },
+    {
+      "level": "WARN",
+      "code": "root_clutter",
+      "message": "root has 1 non-contract items",
+      "detail": [
+        "dist/"
+      ]
+    },
+    {
+      "level": "PASS",
+      "code": "duplicates",
+      "message": "no duplicate STATE/STATUS"
+    }
+  ]
+}

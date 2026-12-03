@@ -2,6 +2,18 @@
 
 > 历史条目中的数字为当时口径，不作为当前真值；当前进度统一看 `docs/STATUS.md`。
 
+## 2026-12-04 (R1.0 证据链与可诊断性纵切)
+
+用户要求在没有真实设备的情况下先把功能代码做完，并严格推进文档、证据与提交。本轮不做 16 页 W5，只做一条“可诊断、可举证、可同源”的纵切。
+
+- 新增 `--diagnose --json`：12 项运行诊断，覆盖 settings、TEMP 路径、工作区目录/manifest/嵌套、transport 与 failure 日志、存储预算、写入探针、插件清单；仓库 11 PASS / 1 WARN / 0 FAIL。
+- 日志预算：`WorkspaceJsonlLogWriter` 500 MB / 24 h 停写，只记一次 `log_budget_exceeded`，不删除旧日志；新增 `workspace/logs/application.log` 5 MB × 3 轮转。
+- 证据链 v1：`protolink-evidence-v1` 规范化 JSON 哈希链；`--export-evidence` / `--verify-evidence` / `--read-evidence`；篡改可被 `sha256 mismatch` 或 `record_hash mismatch` 拒绝。
+- 同源 demo：`src/protolink/resources/fixtures/demo-session.json` 驱动 `PROTOLINK_DEMO=1` Dashboard；`scripts/verify_fixture_parity.py` 校验 fixture、原型常量与 demo 审计全部 PASS。
+- 原型修正：`design/p8/set-a/index.html` 从“15 模块 · 15 页”改为“16 模块 · 16 页”，模块健康补“工作台”并合计 16。
+- 文档真值：根审计 22/22 → 23/23；活动文档 14 → 15；TASK-0001 状态改 done；新增 `TASK-0002-r1-spine.md`；`STATE.json` 增 `M-R1-SPINE`；新增 `cleanup-inventory.md`，只登记不删除。
+- 结果：全量 579 passed / 97 files / 0 failed；像素门仍 0/16；真机/HIL 仍 0 项已验，不宣称真机通过。
+
 ## 2026-12-03 (文档收敛：31 份并到 13 份)
 
 用户判定上一轮治理“机制建了、文档层越治越多”，选择 A 方案：保留映射法，把文档真正收敛。

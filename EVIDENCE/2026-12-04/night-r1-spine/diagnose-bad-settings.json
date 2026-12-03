@@ -1,0 +1,152 @@
+﻿{
+  "schema_version": "protolink-diagnostics-v1",
+  "generated_at": "2026-12-03T16:16:55.256725+00:00",
+  "app_version": "0.2.5",
+  "base_dir": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a",
+  "settings_file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\.protolink\\app_settings.json",
+  "workspace_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\workspace",
+  "verdict": "FAIL",
+  "summary": {
+    "PASS": 6,
+    "WARN": 1,
+    "FAIL": 5
+  },
+  "checks": [
+    {
+      "check_id": "settings.parse",
+      "status": "FAIL",
+      "message": "设置文件无法解析，启动时会回退默认工作区。",
+      "details": {
+        "settings_file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\.protolink\\app_settings.json",
+        "error": "Unexpected UTF-8 BOM (decode using utf-8-sig): line 1 column 1 (char 0)"
+      }
+    },
+    {
+      "check_id": "env.paths",
+      "status": "WARN",
+      "message": "工作区位于系统临时目录，重启或清理后可能丢失。",
+      "details": {
+        "workspace_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\workspace"
+      }
+    },
+    {
+      "check_id": "workspace.exists",
+      "status": "FAIL",
+      "message": "工作区目录不存在，启动会创建空工作区。",
+      "details": {
+        "workspace_root": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\workspace"
+      }
+    },
+    {
+      "check_id": "workspace.dirs",
+      "status": "FAIL",
+      "message": "工作区缺少必需目录。",
+      "details": {
+        "missing": "profiles, devices, rules, scripts, captures, exports, logs, plugins"
+      }
+    },
+    {
+      "check_id": "workspace.manifest",
+      "status": "FAIL",
+      "message": "工作区 manifest 缺失或无法解析。",
+      "details": {
+        "manifest_file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\workspace\\workspace_manifest.json"
+      }
+    },
+    {
+      "check_id": "workspace.nested",
+      "status": "PASS",
+      "message": "未检测到嵌套工作区。",
+      "details": {}
+    },
+    {
+      "check_id": "logs.transport",
+      "status": "PASS",
+      "message": "传输日志可解析，共 0 条。",
+      "details": {
+        "file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\workspace\\logs\\transport-events.jsonl",
+        "count": 0,
+        "bytes": 0,
+        "span": "n/a",
+        "error": "none"
+      }
+    },
+    {
+      "check_id": "logs.failure",
+      "status": "PASS",
+      "message": "运行失败证据可解析，共 0 条。",
+      "details": {
+        "file": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\workspace\\logs\\runtime-failure-evidence.jsonl",
+        "count": 0,
+        "bytes": 0,
+        "span": "n/a",
+        "error": "none"
+      }
+    },
+    {
+      "check_id": "storage.budget",
+      "status": "PASS",
+      "message": "日志预算正常。",
+      "details": {
+        "logs_bytes": 0,
+        "logs_limit": 524288000,
+        "warn_at": 419430400,
+        "captures": {
+          "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\workspace\\captures",
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "newest": null,
+          "oldest": null
+        },
+        "exports": {
+          "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\workspace\\exports",
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "newest": null,
+          "oldest": null
+        },
+        "profiles": {
+          "path": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\pl-diag-bad-076c8a\\workspace\\profiles",
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "newest": null,
+          "oldest": null
+        },
+        "largest_logs": []
+      }
+    },
+    {
+      "check_id": "storage.age",
+      "status": "PASS",
+      "message": "没有超过 24h 的证据文件。",
+      "details": {
+        "retention_hours": 24,
+        "old_files": 0,
+        "old_bytes": 0,
+        "examples": []
+      }
+    },
+    {
+      "check_id": "permissions.write",
+      "status": "FAIL",
+      "message": "工作区写入探针失败。",
+      "details": {
+        "logs": "FAIL: directory is missing",
+        "captures": "FAIL: directory is missing",
+        "exports": "FAIL: directory is missing"
+      }
+    },
+    {
+      "check_id": "plugins.manifests",
+      "status": "PASS",
+      "message": "插件 manifest 全部有效。",
+      "details": {
+        "valid": 0,
+        "invalid": 0
+      }
+    }
+  ]
+}
