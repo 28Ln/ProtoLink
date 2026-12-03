@@ -21,6 +21,9 @@ jobs:
         with:
           python-version: "3.11"
 
+      - name: V2.0 Core gate
+        run: python scripts/governance/check_core.py --json
+
       - name: Install dependencies
         run: uv sync --python 3.11 --extra dev --extra ui
 
@@ -32,9 +35,6 @@ jobs:
 
       - name: Compile sources
         run: uv run python -m compileall -q src tests scripts
-
-      - name: V2.0 Core gate
-        run: uv run python scripts/governance/check_core.py --json
 
       - name: Run authoritative full test suite
         shell: pwsh
