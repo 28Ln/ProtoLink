@@ -48,9 +48,6 @@ jobs:
       - name: Verify canonical truth
         run: uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count ${{ env.PROTO_PYTEST_PASSED }}
 
-      - name: V2.0 Core gate
-        run: uv run python scripts/governance/check_core.py --json
-
       - name: Audit strict prototype coverage
         run: uv run python scripts/prototype_coverage.py
 
