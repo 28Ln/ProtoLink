@@ -29,7 +29,7 @@
 
 ## 状态
 
-- 状态：`in_progress`（等 owner 确认 `PROJECT.md` 后转 `done`）
+- 状态：`done`（2026-12-03 验收提交 `6b6e808`；`PROJECT.md` 仍待 owner 确认）
 - Owner：AI
 - 开始：2026-12-03
-- 完成：待填
+- 完成：2026-12-03

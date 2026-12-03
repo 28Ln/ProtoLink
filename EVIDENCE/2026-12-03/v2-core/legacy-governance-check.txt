@@ -1,0 +1,376 @@
+﻿{
+  "generated_at": "2026-12-03T15:00:27.412089+00:00",
+  "scope": "C:\\Users\\Administrator\\Desktop\\ProtoLink",
+  "summary": {
+    "overall": "PASS",
+    "pass": 43,
+    "warn": 0,
+    "fail": 0,
+    "total": 43
+  },
+  "checks": [
+    {
+      "check_id": "GOV-001",
+      "status": "PASS",
+      "message": "project_id 合法且唯一：PRJ-PROTOLINK-001",
+      "evidence": {
+        "project_id": "PRJ-PROTOLINK-001"
+      },
+      "fix": null
+    },
+    {
+      "check_id": "GOV-003",
+      "status": "PASS",
+      "message": "governance_version=1.0.0",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "check_id": "GOV-010",
+      "status": "PASS",
+      "message": "模块注册 16/16",
+      "evidence": {
+        "count": 16
+      },
+      "fix": "以 src/protolink/catalog.py 为准重建模块注册"
+    },
+    {
+      "check_id": "GOV-011",
+      "status": "PASS",
+      "message": "模块 ID 与 key 无重复",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "check_id": "GOV-012",
+      "status": "PASS",
+      "message": "模块注册与 src/protolink/catalog.py 一致",
+      "evidence": "16/16",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-020",
+      "status": "PASS",
+      "message": "页面注册 16/16",
+      "evidence": {
+        "count": 16
+      },
+      "fix": "以 pages.json 为准重建 UI 注册"
+    },
+    {
+      "check_id": "GOV-021",
+      "status": "PASS",
+      "message": "页面 ID、key、route 无重复",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "check_id": "GOV-026",
+      "status": "PASS",
+      "message": "页面注册与 pages.json 一致",
+      "evidence": "16/16",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-022",
+      "status": "PASS",
+      "message": "每个页面有可执行面板文件",
+      "evidence": "16/16",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-023",
+      "status": "PASS",
+      "message": "每个页面有数据契约",
+      "evidence": "16/16",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-024",
+      "status": "PASS",
+      "message": "每页 8 张截图（4 视口 × 2 主题）且文件存在",
+      "evidence": {
+        "bad_counts": [],
+        "missing": []
+      },
+      "fix": null
+    },
+    {
+      "check_id": "GOV-025",
+      "status": "PASS",
+      "message": "每页登记 design_tokens_version",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "check_id": "GOV-027",
+      "status": "PASS",
+      "message": "16 份页面契约有编号、版本、生产方、使用方、兼容性，且与注册表一致",
+      "evidence": "16/16",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-028",
+      "status": "PASS",
+      "message": "页面契约编号无重复",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "check_id": "GOV-030",
+      "status": "PASS",
+      "message": "素材清单 172 项",
+      "evidence": {
+        "count": 172
+      },
+      "fix": null
+    },
+    {
+      "check_id": "GOV-031",
+      "status": "PASS",
+      "message": "asset_id 无重复",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "check_id": "GOV-032",
+      "status": "PASS",
+      "message": "素材路径全部存在",
+      "evidence": "172/172",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-033",
+      "status": "PASS",
+      "message": "素材哈希与清单一致",
+      "evidence": "0 mismatch",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-034",
+      "status": "PASS",
+      "message": "素材许可已登记 172 项",
+      "evidence": "0 unspecified",
+      "fix": "为素材补 license 字段；这是真实缺口，不伪造"
+    },
+    {
+      "check_id": "GOV-035",
+      "status": "PASS",
+      "message": "素材许可依据、第三方标记与政策文件齐全",
+      "evidence": {
+        "policy": true,
+        "basis_missing": [],
+        "evidence_missing": []
+      },
+      "fix": "补 docs/ASSET-LICENSE-POLICY.md 或素材许可字段；外部素材必须单独登记"
+    },
+    {
+      "check_id": "GOV-040",
+      "status": "PASS",
+      "message": "组件注册 13 项，ID 无重复",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "check_id": "GOV-041",
+      "status": "PASS",
+      "message": "组件代码位置存在",
+      "evidence": "all present",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-050",
+      "status": "PASS",
+      "message": "设计与代码映射覆盖 16/16 页面",
+      "evidence": {
+        "mapped": 16,
+        "missing": []
+      },
+      "fix": null
+    },
+    {
+      "check_id": "GOV-051",
+      "status": "PASS",
+      "message": "映射中的代码/契约/截图/测试文件均存在",
+      "evidence": "all present",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-052",
+      "status": "PASS",
+      "message": "公共测试文件存在",
+      "evidence": "all present",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-060",
+      "status": "PASS",
+      "message": "单 Agent 注册与项目身份一致",
+      "evidence": {
+        "agent_id": "AGT-PL-001"
+      },
+      "fix": null
+    },
+    {
+      "check_id": "GOV-061",
+      "status": "PASS",
+      "message": "任务注册 11 项，编号/负责人/状态/依赖一致",
+      "evidence": "all valid",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-062",
+      "status": "PASS",
+      "message": "设计变更注册 3 项，编号/页面/同步状态一致",
+      "evidence": "0 changes or all valid",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-070",
+      "status": "PASS",
+      "message": "治理入口 governance/00-START-HERE.md 存在",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "check_id": "GOV-071",
+      "status": "PASS",
+      "message": "差距分析与风险清单在治理入口内（单一治理文件）",
+      "evidence": {
+        "start_here": true
+      },
+      "fix": "差距与风险只放 governance/00-START-HERE.md，不要再新建第二份计划文档"
+    },
+    {
+      "check_id": "GOV-072",
+      "status": "PASS",
+      "message": "docs/INDEX.md 已链接治理入口",
+      "evidence": null,
+      "fix": "把治理入口加入 docs/INDEX.md"
+    },
+    {
+      "check_id": "GOV-073",
+      "status": "PASS",
+      "message": "STATUS 关键计数与注册表一致",
+      "evidence": "5/5",
+      "fix": "以 registry 计数回改 STATUS；不要手改注册表迁就文档"
+    },
+    {
+      "check_id": "GOV-080",
+      "status": "PASS",
+      "message": "正式原型已登记且可追溯",
+      "evidence": "sha256:ab93732e6f209ac66d80b9b6ca5ec31c9442bb75e873fe9e1df3b39d90d3ee4a",
+      "fix": null
+    },
+    {
+      "check_id": "GOV-081",
+      "status": "PASS",
+      "message": "设计 token 版本与素材哈希一致",
+      "evidence": null,
+      "fix": null
+    },
+    {
+      "check_id": "GOV-082",
+      "status": "PASS",
+      "message": "令牌单源：Palette 36 字段全部来自 tokens.json，QSS 与生成结果一致",
+      "evidence": "36 fields",
+      "fix": "以 tokens.json 为准重建 Palette 与 QSS，禁止在 theme_qt.py 再维护第二套颜色"
+    },
+    {
+      "check_id": "GOV-093",
+      "status": "PASS",
+      "message": "自动化注册表：13 项，业务/治理分列，入口与 ID 唯一",
+      "evidence": {
+        "total": 13,
+        "business": 6,
+        "governance": 7,
+        "missing_entrypoints": []
+      },
+      "fix": "运行 scripts/build_automation_registry.py；新增入口必须登记且存在"
+    },
+    {
+      "check_id": "GOV-094",
+      "status": "PASS",
+      "message": "UI 进度矩阵：16 页 × 9 阶段，W0–W8 无缺列",
+      "evidence": {
+        "pages": 16,
+        "stage_order": [
+          "W0",
+          "W1",
+          "W2",
+          "W3",
+          "W4",
+          "W5",
+          "W6",
+          "W7",
+          "W8"
+        ],
+        "pages_all_applicable_passed": 0
+      },
+      "fix": "运行 scripts/build_ui_progress.py；每页必须有 W0–W8 九列"
+    },
+    {
+      "check_id": "GOV-095",
+      "status": "PASS",
+      "message": "发布登记：1 条；READY 必须同时有签名与产物，当前不伪造发布",
+      "evidence": {
+        "version": "0.2.5",
+        "statuses": [
+          "NOT_READY"
+        ],
+        "bad_ready": []
+      },
+      "fix": "没有签名/干净机/产物时只能登记 NOT_READY；不要改状态冒充发布"
+    },
+    {
+      "check_id": "GOV-096",
+      "status": "PASS",
+      "message": "素材唯一性：172 项、172 个唯一哈希；截图 145 与资产包 145 一致",
+      "evidence": {
+        "assets": 172,
+        "unique_hashes": 172,
+        "screenshot_count": 145,
+        "pack_count": 145
+      },
+      "fix": "重跑 scripts/build_governance_registry.py 与 scripts/audit_assets.py；修正资产包计数"
+    },
+    {
+      "check_id": "GOV-097",
+      "status": "PASS",
+      "message": "安全与恢复证据：密钥扫描 PASS，归档恢复 PASS",
+      "evidence": {
+        "secret_scan": "PASS",
+        "restore_drill": "PASS"
+      },
+      "fix": "运行 scripts/scan_secrets.py 与 scripts/run_restore_drill.py；缺失时保持 WARN，不冒充 PASS"
+    },
+    {
+      "check_id": "GOV-090",
+      "status": "PASS",
+      "message": "UI 注册中视觉未通过页数：16/16（与当前像素门 0/16 对齐）",
+      "evidence": {
+        "visual_fail": 16
+      },
+      "fix": "若像素门已变化，重跑像素门并重建注册表"
+    },
+    {
+      "check_id": "GOV-091",
+      "status": "PASS",
+      "message": "严格 20 项覆盖 60/300，与当前截图清单一致",
+      "evidence": {
+        "product": "60/300",
+        "excluded": [
+          "event_waveform=7/20"
+        ]
+      },
+      "fix": "重跑 scripts/prototype_coverage.py；不要手改报告"
+    },
+    {
+      "check_id": "GOV-092",
+      "status": "PASS",
+      "message": "UI 注册覆盖汇总与严格覆盖报告一致",
+      "evidence": "15 pages × 20 items",
+      "fix": "重跑 scripts/build_governance_registry.py"
+    }
+  ]
+}

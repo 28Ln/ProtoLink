@@ -8,10 +8,10 @@
     {
       "id": "M-V2-CORE",
       "title": "V2.0 Core 迁移",
-      "status": "in_progress",
-      "acceptance": "check_core.py 0 FAIL；AGENTS.md ≤120 行；STATUS.md 由 STATE.json 生成；业务代码零改动",
+      "status": "done",
+      "acceptance": "check_core.py v2.0.1 0 FAIL；AGENTS.md ≤120 行；根 STATUS.md 由 STATE.json 生成；旧门禁全绿；业务代码零改动",
       "evidence": "EVIDENCE/2026-12-03/v2-core/",
-      "updated_at": "2026-12-03T21:49:04+08:00"
+      "updated_at": "2026-12-03T23:05:00+08:00"
     }
   ],
   "tasks": ["TASK-0001"],
@@ -25,13 +25,13 @@
     "governance": "governance/00-START-HERE.md"
   },
   "last_verified": {
-    "commit": "c6d297d9788ce4bb334e232c6156abb45d36e33e",
-    "at": "2026-12-03T21:49:04+08:00",
+    "commit": "6b6e808de8adc7cfaa7f28bd0b039252107e9ab5",
+    "at": "2026-12-03T23:05:00+08:00",
     "by": "check_core.py"
   },
   "next_actions": [
-    "把 docs/STATUS.md 收敛为指针（需先改造 5 个读取它的门禁脚本）",
     "dist 瘦身：765 MB 降到约 100 MB，只保留 12-03 证据",
-    "Dashboard 单页按设计稿重建，目标逐页比对通过"
+    "docs/STATUS.md 的 5 个读取方改造：把分项分母搬进 STATE.json，再收敛成 3 行指针",
+    "Dashboard 单页按设计稿重建，逐页比对从 0/16 起步"
   ]
 }

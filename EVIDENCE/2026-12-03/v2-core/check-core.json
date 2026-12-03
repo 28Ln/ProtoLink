@@ -1,9 +1,10 @@
 ﻿{
   "ok": true,
+  "gate_version": "2.0.1",
   "root": "C:\\Users\\Administrator\\Desktop\\ProtoLink",
   "summary": {
-    "pass": 18,
-    "warn": 2,
+    "pass": 19,
+    "warn": 1,
     "fail": 0
   },
   "checks": [
@@ -100,20 +101,15 @@
     {
       "level": "WARN",
       "code": "root_clutter",
-      "message": "root has 3 non-contract items",
+      "message": "root has 1 non-contract items",
       "detail": [
-        "CLAUDE.md",
-        "uv.lock",
-        "workspace/"
+        "dist/"
       ]
     },
     {
-      "level": "WARN",
+      "level": "PASS",
       "code": "duplicates",
-      "message": "other STATE/STATUS files exist; make them pointers",
-      "detail": [
-        "docs\\STATUS.md"
-      ]
+      "message": "no duplicate STATE/STATUS"
     }
   ]
 }

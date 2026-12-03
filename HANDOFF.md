@@ -3,28 +3,29 @@
 ## 本次 session
 
 - 日期：2026-12-03
-- 目标：把仓库接入 V2.0-Core 契约（PROJECT / STATE / TASKS / EVIDENCE / HANDOFF / STATUS / 门禁），业务功能零改动
-- 分支 / 基线：`main` @ `c6d297d9788ce4bb334e232c6156abb45d36e33e`（本次改动未提交）
+- 目标：V2.0-Core 最终收口（同步 v2.0.1 门禁 → 重生成看板 → 跑新旧门禁 → 提交 → 状态置 done）
+- 分支 / 提交：`main` @ `6b6e808de8adc7cfaa7f28bd0b039252107e9ab5`（验收提交）；状态翻转提交紧随其后
 
 ## 已完成 + 证据
 
-- 迁前审计（AGENTS 194 行、docs 13 份、scripts 27 个平铺、CI 已存在、无 STATE/EVIDENCE）→ `EVIDENCE/2026-12-03/v2-core/00-audit.md`
-- 新增 V2.0-Core 六件工件 → `PROJECT.md`、`STATE.json`、`TASKS/TASK-0001-v2-core.md`、`EVIDENCE/README.md`、根 `HANDOFF.md`、根 `STATUS.md`
-- 门禁接入 → `scripts/governance/check_core.py`、`scripts/governance/render_status.py`、`.github/workflows/ci.yml` 新增一步
-- 门禁输出与改动清单 → `EVIDENCE/2026-12-03/v2-core/check-core.json`、`git-status.txt`、`git-diff-stat.txt`
-- 迁移报告 → `EVIDENCE/2026-12-03/v2-core/V2-MIGRATION-REPORT.md`
+- v2.0.1 门禁同步与结果：19 PASS / 1 WARN / 0 FAIL，唯一 WARN 是 `dist/` → `EVIDENCE/2026-12-03/v2-core/check-core.json`、`warn-waiver.md`
+- 旧门禁四条全绿：治理 43/0/0、真值校验通过、根审计 23/23 严格通过、全量自检 558/93/0 → `legacy-*.txt`、`legacy-full-suite.json`
+- 收口报告：`EVIDENCE/2026-12-03/v2-core/V2-CLOSURE-REPORT.md`
+- 迁移报告（上一批）：`EVIDENCE/2026-12-03/v2-core/V2-MIGRATION-REPORT.md`
+- 看板：根 `STATUS.md` 由 `STATE.json` 生成，`M-V2-CORE=done`，`Progress: 1/1`
 
 ## 未完成 / 阻塞
 
-- `docs/STATUS.md` 本次只加了 3 行指针头，没有砍成 3 行：`scripts/verify_canonical_truth.py`、`scripts/audit_root_integrity.py`、`scripts/governance_check.py`、`scripts/build_ui_progress.py`、`scripts/build_automation_registry.py` 都读它的数字，直接砍会让现有自检与 CI 变红。要真砍，先改造这 5 个读取方。
-- `docs/HANDOFF.md`、根 `TASKS.md` 已改成指针；`CLAUDE.md` 保持原样指针。
-- 历史证据（逐页 / 状态 / 布局 / 像素）仍是 2026-12-02 产物；UI 代码本轮未改，但不能说成“今天重新验证过”。
+- `docs/STATUS.md` 仍是“指针+明细”：5 个脚本读它的数字，v2.0.1 已豁免；彻底收敛要改这 5 个读取方。
+- `dist/` 约 765 MB 未瘦身，WARN 已登记豁免，复查时间定在 Full / 瘦身批次。
+- 历史证据（逐页 / 状态 / 布局 / 像素）仍是 2026-12-02 产物；UI 代码未改，不能说成“今天重新验证过”。
+- `PROJECT.md` 仍待 owner 确认（AI 只能起草）。
 
 ## 下一步 3 件
 
-1. 改造 5 个读取方，把分项分母搬进 `STATE.json`，再把 `docs/STATUS.md` 收敛成真正的 3 行指针。
-2. `dist/` 瘦身：765 MB → 约 100 MB，只保留 12-03 证据，其余进归档清单。
-3. Dashboard 单页按设计稿重建，目标：六对像素与六个状态可达，逐页比对 1/16 起步。
+1. `dist/` 瘦身：765 MB → 约 100 MB，只保留 12-03 证据，其余进归档清单。
+2. 改造 `docs/STATUS.md` 的 5 个读取方，把分项分母搬进 `STATE.json`，再收敛成 3 行指针。
+3. Dashboard 单页按设计稿重建，逐页比对从 0/16 起步。
 
 ## 下一个 AI 必须先跑
 

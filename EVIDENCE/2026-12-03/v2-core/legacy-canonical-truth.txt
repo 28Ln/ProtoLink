@@ -1,0 +1,2 @@
+﻿verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 558
+exit=0（通过时无输出）
