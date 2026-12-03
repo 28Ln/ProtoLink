@@ -5,7 +5,7 @@
 - 日期：2026-12-04
 - 目标：R1.0 证据链与可诊断性纵切（P0–P4），在无真实设备前提下先完成功能代码、文档与证据
 - 分支 / 基线：`night/r1-spine-2026-12-04`，基线 `d8b70e2`
-- 本轮提交：见 `git log -1`（收口提交紧随状态更新）
+- 本轮提交：`77bd2d6`（`feat(r1): add diagnostics, log budget, evidence chain, and demo fixture`）；状态收口提交紧随其后
 
 ## 已完成 + 证据
 

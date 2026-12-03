@@ -8,9 +8,9 @@
       "version": "0.2.5",
       "channel": "development",
       "status": "NOT_READY",
-      "commit": "109e9ea5fbfcca657a1566a2e218f39ea4be3dba",
-      "branch": "main",
-      "generated_at": "2026-12-03T10:45:44.369756+00:00",
+      "commit": "77bd2d61f8c01909add7608ae3a2460e3271e802",
+      "branch": "night/r1-spine-2026-12-04",
+      "generated_at": "2026-12-03T16:44:57.977850+00:00",
       "artifacts": [],
       "artifact_count": 0,
       "signature": {

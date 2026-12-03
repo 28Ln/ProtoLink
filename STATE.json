@@ -38,9 +38,9 @@
     "governance": "governance/00-START-HERE.md"
   },
   "last_verified": {
-    "commit": "d8b70e2",
-    "at": "2026-12-04T00:30:00+08:00",
-    "by": "night-r1-spine full suite + check_core"
+    "commit": "77bd2d6",
+    "at": "2026-12-04T00:50:00+08:00",
+    "by": "night-r1-spine full suite + check_core + root audit"
   },
   "next_actions": [
     "有真实设备后先做 HIL 冒烟：串口、TCP、UDP、Modbus RTU/TCP 各一条真实链路",

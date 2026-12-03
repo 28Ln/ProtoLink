@@ -1,7 +1,7 @@
 {
   "schema_version": "protolink-automation-registry-v1",
   "project_id": "PRJ-PROTOLINK-001",
-  "generated_at": "2026-12-03T16:42:52.445255+00:00",
+  "generated_at": "2026-12-03T16:44:51.690937+00:00",
   "source": "scripts/build_automation_registry.py",
   "automations": [
     {

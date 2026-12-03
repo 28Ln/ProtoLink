@@ -8,8 +8,8 @@ compatibility: backward-compatible
 name: 自动化规则
 family: D
 contract_version: 1
-source_commit: 820e5f6184665dc921d535bdd83a4b21985b6b22
-generated_at: 2026-12-03T03:37:23.370889+00:00
+source_commit: 77bd2d61f8c01909add7608ae3a2460e3271e802
+generated_at: 2026-12-03T16:44:29.908497+00:00
 registered: true
 
 regions:
