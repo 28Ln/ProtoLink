@@ -40,7 +40,7 @@
 ## 当前计划与执行
 
 - `GOVERNANCE-GAP-ANALYSIS.md`：治理标准逐章差距、验收 A–H 与 P0–P4 优先级
-- `GOVERNANCE-IMPLEMENTATION-PLAN.md`：治理实施阶段、P0/P1/P2a 已落地清单、P2b–P4 方案
+- `GOVERNANCE-IMPLEMENTATION-PLAN.md`：治理实施阶段、P0–P4 结果与剩余产品级事项
 - `R1.0-EXECUTION-PLAN.md`：R1.0 收口方案（**待批准草案**，不是任务书）
 - `WORKFLOW_SET_A_1TO1.md`：Set A 1:1 执行顺序与阶段门槛
 - `DEMO-SCRIPT.md`：演示路径与讲解口径

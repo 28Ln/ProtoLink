@@ -2,7 +2,7 @@
 
 > 本文件不是第二套项目说明，而是《AI 多项目统一工程治理标准 V1.0》与本仓库现有权威文档的**映射表**。
 > 标准建议的 21 份文档不机械复制；已有等效文件优先复用，缺口在 `docs/GOVERNANCE-GAP-ANALYSIS.md` 里列明。
-> 2026-12-02 收敛后：本文件 + `docs/STATUS.md` + `registry/*.json` + `manifests/*.json` 是唯一活动治理入口；历史审计、阶段快照、2.0 过渡文档已归档，不再作为真值。
+> 2026-12-03 P2b–P4 后：本文件 + `docs/STATUS.md` + `registry/*.json` + `manifests/*.json` 是唯一活动治理入口；历史审计、阶段快照、2.0 过渡文档已归档，不再作为真值。
 
 ## 1. 唯一真值顺序
 
@@ -31,7 +31,7 @@
 | 02-AGENTS | `AGENTS.md` + `registry/agent-registry.json` | PARTIAL：单 Agent，未注册子 Agent 调用协议 |
 | 03-PROJECT-AUDIT | `docs/AUDIT.md` | PASS |
 | 04-WORKSPACE | `README.md` + `docs/VALIDATION.md` | PASS |
-| 05-TASK-COORDINATION | `AGENTS.md` §0–§1 + `docs/STATUS.md` + `registry/task-registry.json` | PASS（7 项真实批次）；跨 Agent 执行 N/A |
+| 05-TASK-COORDINATION | `AGENTS.md` §0–§1 + `docs/STATUS.md` + `registry/task-registry.json` | PASS：11 项真实批次（8 完成、3 进行中）；跨 Agent 执行 N/A |
 | 06-DATA-CONTRACT | `design/p8/contracts/*.yaml`（16 份） + `docs/EXTENSION_CONTRACT.md` | PARTIAL：16 份已有编号/版本/生产方/使用方/兼容性；输入输出 schema 未进 YAML |
 | 07-VERSION | `CHANGELOG.md` + `docs/RELEASE_CHECKLIST.md` + `registry/release-registry.json` | PASS（结构）：发布候选已登记；当前 `NOT_READY`，签名/干净机证据未完成 |
 | 08-AUTOMATION | `registry/automation-registry.json` + `scripts/run_full_test_suite.py` + `scripts/governance_check.py` | PASS（结构）：13 项业务/治理入口已登记；6 项业务自动化仍为 PARTIAL |
@@ -46,7 +46,7 @@
 | 17-RESPONSIVE | `design/p8/ALIGNMENT-PROTOCOL.md` | PARTIAL：4 视口/96 状态有证据，生产未逐页复验 |
 | 18-VISUAL-REGRESSION | `docs/STATUS.md` + `docs/VALIDATION.md` + `docs/TRACKING.html` + `dist/verify/pixel/` | PARTIAL：像素门 0/16；旧门禁报告已归档 |
 | 19-UI-PROGRESS | `registry/ui-progress-registry.json` + `docs/UI-PROGRESS-MATRIX.md` + `docs/TRACKING.html` | PASS（结构）：16×9 矩阵已建；全阶段通过 0/16，不冒充验收 |
-| 20-DESIGN-CHANGELOG | `registry/change-registry.json` + `CHANGELOG.md` + git tags | PASS（结构）；已有 2 条，均不冒充 UI 设计变更 |
+| 20-DESIGN-CHANGELOG | `registry/change-registry.json` + `CHANGELOG.md` + git tags | PASS（结构）：已有 3 条；布局/交互不变，不冒充 UI 设计变更 |
 | 21-PROJECT-SPECIFIC | `docs/PROJECT_BRIEF.md` + `docs/ARCHITECTURE.md` | PASS |
 
 ## 3. 注册表怎么来、怎么验
