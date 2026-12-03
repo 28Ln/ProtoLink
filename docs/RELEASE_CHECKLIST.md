@@ -1,6 +1,7 @@
 # ProtoLink Release Checklist
 
 Last updated: 2026-12-03
+版本：`1.1`　维护责任：MainAgent（交付与安装）　最后更新：2026-12-03
 
 ## 用途
 

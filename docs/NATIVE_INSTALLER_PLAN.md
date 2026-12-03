@@ -1,6 +1,7 @@
 # ProtoLink Native Installer and Signing Plan
 
 Last updated: 2026-04-16
+版本：`1.0`　维护责任：MainAgent（交付与安装）　最后更新：2026-04-16
 
 ## 1. Purpose
 

@@ -1,6 +1,7 @@
 # ProtoLink Extension Contract
 
-Last updated: 2026-04-16
+Last updated: 2026-12-03
+版本：`1.1`　维护责任：MainAgent（扩展契约）　最后更新：2026-12-03（补错误处理策略、导入导出与清单规范）
 
 ## 1. Purpose
 

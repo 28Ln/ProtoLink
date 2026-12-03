@@ -1,6 +1,7 @@
 # ProtoLink Smoke Checklist
 
 Last updated: 2026-04-14
+版本：`1.0`　维护责任：MainAgent（交付与安装）　最后更新：2026-04-14
 
 ## 用途
 
