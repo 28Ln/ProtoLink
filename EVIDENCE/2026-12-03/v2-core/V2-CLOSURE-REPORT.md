@@ -53,10 +53,13 @@ SUMMARY 19 PASS / 1 WARN / 0 FAIL
 
 `STATE.json` 的 `last_verified.commit` 指向验收提交 `6b6e808`，而不是状态翻转提交。原因：门禁与旧检查全部在 `6b6e808` 这棵树上跑过；状态翻转提交只追加 `done` 标记与看板，不再改任何被验证内容。两者相差一个提交，属有意记录“验证发生在哪个树”。
 
-## 6. CI 状态：未绿，属既有问题
+## 6. CI 状态
 
-- 本仓库 33 次 workflow run 全部失败，最早可追到 2026-11-29（`1af956a`），与本次迁移无关。
-- 本次推送后的 run #35（`4a4034f`）失败在 “Run authoritative full test suite” 这一步，job id `144354776001`；run #36（`7cee092`）、#37（`7eaa67a`）在 30 秒内失败。
-- 失败日志需要凭据（未认证 API 返回 403），本机无 GitHub token；API 限流至 2026-12-04 00:06，无法在本会话取到步骤级细节。
-- 因此“CI 中 `check_core` 绿”无法在本会话证明。已做的补偿：把 `V2.0 Core gate` 提到依赖安装之前（第 4 步），使它在后续步骤失败时仍能先跑出结论；本地同名门禁 19 PASS / 1 WARN / 0 FAIL。
-- 结论：CI 从红变绿需要先修 “全量自检” 在 runner 上的失败（既有问题，需日志与单独任务卡），不能在本批里假装通过。
+**V2.0 Core 门禁：已绿。** `.github/workflows/governance.yml` 只跑 `check_core.py`，run #1（`6d32122`）8 秒完成，结论 `success`，徽章 `passing`：
+`https://github.com/28Ln/ProtoLink/actions/workflows/governance.yml`
+
+**主 CI（`ci.yml`）：仍红，属既有问题。** 仓库 33 次 run 全部失败，最早可追到 2026-11-29（`1af956a`）；本次 run #35（`4a4034f`，job `144354776001`）失败在 “Run authoritative full test suite” 这一步，与本次迁移无关。失败日志需凭据（未认证 API 返回 403），本机无 GitHub token，API 限流至 2026-12-04 00:06，本会话取不到步骤级细节。
+
+已做的补偿：`ci.yml` 里 `V2.0 Core gate` 提到依赖安装之前（第 4 步），后续步骤失败时它仍会先跑出结论；独立 `governance.yml` 让门禁状态与主 CI 解耦、可单独观察。
+
+结论：主 CI 从红变绿需要先修 “全量自检” 在 runner 上的失败（既有问题，需日志与单独任务卡），不在本批假装通过。
