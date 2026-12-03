@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 STATUS = ROOT / "docs" / "STATUS.md"
 UI_REGISTRY = ROOT / "registry" / "ui-registry.json"
 OUT = ROOT / "registry" / "ui-progress-registry.json"
-MARKDOWN = ROOT / "docs" / "UI-PROGRESS-MATRIX.md"
+MARKDOWN = ROOT / "dist" / "governance" / "views" / "ui-progress-matrix.md"
 STAGE_RE = re.compile(r"^\|\s*(W\d)\s+([^|]+?)\s*\|\s*(\d+)\s*\|\s*(\w+)\s*\|\s*(.*?)\s*\|$")
 STAGE_LABELS = {
     "W0": "基线/布局",
@@ -124,6 +124,7 @@ def build() -> dict:
         },
     }
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    MARKDOWN.parent.mkdir(parents=True, exist_ok=True)
     MARKDOWN.write_text(_markdown(report), encoding="utf-8")
     return report
 

@@ -6,8 +6,8 @@ Last updated: 2026-12-03
 
 ## 当前验证基线
 
-- `uv run python scripts/run_full_test_suite.py` -> 558 passed / 93 files
-- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 558` -> passed
+- `uv run python scripts/run_full_test_suite.py` -> 全绿（基线数只认 `docs/STATUS.md` §1）
+- `uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count <STATUS 基线数>` -> passed
 - `uv run python scripts/run_targeted_regressions.py --suite all` -> passed
 - `uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest` -> passed
 - `uv run protolink --audit-plugin-manifests` -> passed
@@ -22,7 +22,7 @@ Last updated: 2026-12-03
 - `uv build` -> passed
 - `uv run protolink --headless-summary` -> passed
 - `uv run protolink --smoke-check` -> `smoke-check-ok`
-- 当前 full-suite 快照：`558 passed, 0 failed`（93 files）
+- full-suite 基线不在本文件复述，见 `docs/STATUS.md` §1
 - P8 生产页矩阵：`96` 组，`failures=[]`、`warnings=[]`、`0 页面级横向溢出`
 - P8 页级状态矩阵：`96` 组（16 页 × 6 状态），`failures=[]`
 - P8 壳层几何门：`96/96 PASS`（1440 `[200,38,300,32,(898,300)]`；1280 `[182,38,278,32,(778,278)]`；1180 `[176,38,238,32,(724,238)]`）
@@ -42,7 +42,7 @@ Last updated: 2026-12-03
 ```powershell
 uv sync --python 3.11 --extra dev
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 558
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count <STATUS 基线数>
 uv run python scripts/audit_gui_layout.py --output-dir dist\gui-audit\latest
 uv run python scripts/verify_theme_tokens.py --check
 uv run python scripts/audit_assets.py
@@ -155,6 +155,30 @@ python scripts/verify_native_installer_lane.py --require-signed
 4. release-staging 校验通过
 5. fresh-install 校验通过
 6. build 产物可生成
+
+## 演示路径（无硬件可跑，8–10 分钟）
+
+> 演示是**离屏渲染 + 本机回环**，不是真机硬件实测（见 `docs/simulation-ledger.md`）。
+> 每步给预期画面与失败兜底；任一步异常只记录现象、截图与复现步骤，不在演示中修复。
+
+准备：
+
+```powershell
+.\.venv\Scripts\python.exe -m protolink --smoke-check      # 期望：smoke-check-ok
+.\.venv\Scripts\python.exe -m protolink                    # 启动 GUI
+```
+
+主题默认暗色，`PROTOLINK_THEME=light` 可切亮色；减少动效可用 `PROTOLINK_REDUCED_MOTION=1`。
+
+| 段 | 时长 | 做什么 | 预期 | 兜底 |
+|---|---|---|---|---|
+| 0 | 0:00–0:30 | 启动，落到工作台总览 | 主窗口出现，标题栏品牌 + 面包屑，侧栏模块可见；空状态不报错 | 设置文件损坏则删除重试；日志不应有 traceback |
+| 1 | 0:30–2:30 | 串口页连 `loop://`，发 `48 65 6C 6C 6F`，看帧详情，暂停/恢复 | 状态胶囊正常；接收表出现 1 帧；帧详情显示原始 HEX/ASCII/校验；计数守恒 | 计数不一致记 P1 |
+| 2 | 2:30–4:00 | TCP 服务端监听随机端口，客户端连入，互发 `PING`/`PONG` | 服务端会话表出现 1 个客户端；双向收发可见 | 端口占用换端口；回环失败记 P1 |
+| 3 | 4:00–5:30 | Modbus RTU 构造 01/03/0/10；Modbus TCP 构造 MBAP+PDU；寄存器监视加点位 | 报文预览含校验；解析面板显示功能码/地址/数量；虚拟表新增行 | 无真实从站时用构造帧验证解码，标注为模拟 |
+| 4 | 5:30–7:00 | 报文分析台、数据工具、自动化规则、脚本控制台 | 原始帧汇聚、编码/校验回填、规则命中可见、脚本输出可见 | 脚本故意写错，错误证据应出现在输出 |
+| 5 | 7:00–8:30 | 导出抓包与回放计划；切主题；命令面板；帮助抽屉 | 文件生成、路径可点；配色随动无告警；过滤与跳转可用 | — |
+| 6 | 8:30–9:30 | 关闭后重启 | 主题、工作区、最近会话保持；无异常框，日志无 traceback | 恢复失败记 P1，回滚上一绿色 tag 排查 |
 
 ## 注意事项
 

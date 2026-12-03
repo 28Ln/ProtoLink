@@ -1,7 +1,7 @@
 {
   "schema_version": "protolink-automation-registry-v1",
   "project_id": "PRJ-PROTOLINK-001",
-  "generated_at": "2026-12-03T03:39:30.827576+00:00",
+  "generated_at": "2026-12-03T10:45:38.466046+00:00",
   "source": "scripts/build_automation_registry.py",
   "automations": [
     {
@@ -260,8 +260,7 @@
         "w0-w8-matrix"
       ],
       "evidence": [
-        "registry/ui-progress-registry.json",
-        "docs/UI-PROGRESS-MATRIX.md"
+        "registry/ui-progress-registry.json"
       ],
       "tests": [
         "tests/test_governance_registries.py"

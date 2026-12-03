@@ -275,3 +275,29 @@ manifest 必须先通过静态校验，才允许进入后续发现/装载流程�
 - 已支持显式 Class A runtime loading
 - 未开放 Class B / Class C runtime activation
 - 更未开放任意第三方动态加载
+
+## 15. 错误处理策略
+
+错误处理必须同时满足：不阻塞 UI、保留运行证据、给用户可执行反馈、进入统一日志与失败证据。
+
+| 层 | 要求 |
+|---|---|
+| Transport | 产生结构化错误事件，带 transport / session / target 上下文，不直接操作 UI |
+| Application | 把底层异常归一化为用户可见状态，维护 `last_error`，不吞掉应进统一日志的异常 |
+| UI | 只显示归一化文案，不暴露原始 traceback；提示不替代结构化日志 |
+| CLI | 用户态错误转统一用户错误与退出码，并进日志与失败证据 |
+
+落地点：传输错误转结构化日志条目；服务快照暴露 `last_error`；工作区保留传输事件流；运行时与配置失败证据按行保存；CLI 使用统一退出码。
+
+工程要求：新增传输、服务或 CLI 命令时，必须同时定义用户可见文案、日志类别、是否需要失败证据；关闭、清理、安装、卸载路径同样要留证。
+
+## 16. 导入导出与清单规范
+
+工作区目录是运行时事实源，`exports/` 只承担对外打包职责；所有导出与交付产物必须带清单，清单必须声明 `format_version`。
+
+资产域：`capture` → 工作区 captures；`log` → 工作区 logs；`profile` → 工作区 profiles。导出目录形态为 `workspace/exports/<时间戳>-<类型>-<名称>/`，最小内容为一份清单加一个主载荷。
+
+当前清单版本：`protolink-export-v1`、`protolink-release-bundle-v1`、`protolink-portable-package-v1`、`protolink-distribution-package-v1`、`protolink-installer-staging-v1`、`protolink-installer-package-v1`、`protolink-install-receipt-v1`。
+
+工程要求：新增导出格式必须先定义清单版本与校验规则；文件名必须规范化；安装、卸载、校验必须形成闭环。
+

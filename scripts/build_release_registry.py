@@ -18,7 +18,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "registry" / "release-registry.json"
-DOC = ROOT / "docs" / "RELEASE-REGISTRY.md"
+DOC = ROOT / "dist" / "governance" / "views" / "release-registry.md"
 DELIVERABLES = ROOT / "dist" / "deliverables"
 
 
@@ -88,6 +88,7 @@ def build() -> dict:
         },
     }
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    DOC.parent.mkdir(parents=True, exist_ok=True)
     DOC.write_text(_markdown(report), encoding="utf-8")
     return report
 

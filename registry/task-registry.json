@@ -298,8 +298,8 @@
       "outputs": [
         "registry/automation-registry.json",
         "registry/ui-progress-registry.json",
-        "docs/UI-PROGRESS-MATRIX.md",
-        "docs/VISUAL-REPAIR-QUEUE.md",
+        "dist/governance/views/ui-progress-matrix.md",
+        "dist/governance/views/visual-repair-queue.md",
         "scripts/build_automation_registry.py",
         "scripts/build_ui_progress.py",
         "scripts/build_visual_repair_queue.py"
@@ -332,7 +332,7 @@
       ],
       "outputs": [
         "registry/release-registry.json",
-        "docs/RELEASE-REGISTRY.md",
+        "dist/governance/views/release-registry.md",
         "scripts/build_release_registry.py",
         "scripts/scan_secrets.py",
         "scripts/run_restore_drill.py"

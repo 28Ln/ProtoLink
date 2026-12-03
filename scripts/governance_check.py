@@ -345,15 +345,19 @@ def main() -> int:
 
     # 8. Governance docs and index
     start_here = ROOT / "governance" / "00-START-HERE.md"
-    gap = ROOT / "docs" / "GOVERNANCE-GAP-ANALYSIS.md"
-    plan = ROOT / "docs" / "GOVERNANCE-IMPLEMENTATION-PLAN.md"
+    governance_text = start_here.read_text(encoding="utf-8") if start_here.exists() else ""
     add("GOV-070", "PASS" if start_here.exists() else "FAIL", "治理入口 governance/00-START-HERE.md 存在")
-    add("GOV-071", "PASS" if gap.exists() and plan.exists() else "FAIL", "差距分析与实施方案存在", evidence={"gap": gap.exists(), "plan": plan.exists()})
+    add(
+        "GOV-071",
+        "PASS" if "差距" in governance_text and "风险清单" in governance_text else "FAIL",
+        "差距分析与风险清单在治理入口内（单一治理文件）",
+        evidence={"start_here": start_here.exists()},
+        fix="差距与风险只放 governance/00-START-HERE.md，不要再新建第二份计划文档",
+    )
     index_text = (ROOT / "docs" / "INDEX.md").read_text(encoding="utf-8") if (ROOT / "docs" / "INDEX.md").exists() else ""
     add("GOV-072", "PASS" if "governance/00-START-HERE.md" in index_text else "WARN", "docs/INDEX.md 已链接治理入口", fix="把治理入口加入 docs/INDEX.md")
 
     status_text = (ROOT / "docs" / "STATUS.md").read_text(encoding="utf-8") if (ROOT / "docs" / "STATUS.md").exists() else ""
-    progress_text = (ROOT / "docs" / "PROGRESS.md").read_text(encoding="utf-8") if (ROOT / "docs" / "PROGRESS.md").exists() else ""
     page_count = len(pages)
     module_count = len(module_items)
     contract_count = len([contract_id for contract_id in contract_ids_in_yaml if contract_id])
@@ -361,14 +365,10 @@ def main() -> int:
     screenshot_count = int(assets.get("summary", {}).get("by_type", {}).get("screenshot", 0))
     doc_expectations = [
         ("STATUS", status_text, "pages", [f"{page_count}/{page_count} 页"]),
-        ("PROGRESS", progress_text, "pages", [f"{page_count}/{page_count} 页"]),
         ("STATUS", status_text, "modules", [f"{module_count} 模块", f"{module_count} 个模块"]),
-        ("PROGRESS", progress_text, "modules", [f"{module_count} 个模块"]),
         ("STATUS", status_text, "contracts", [f"{contract_count} 份 YAML"]),
         ("STATUS", status_text, "screenshots", [f"{screenshot_count} 张"]),
-        ("PROGRESS", progress_text, "screenshots", [f"{screenshot_count}/{screenshot_count} 张"]),
         ("STATUS", status_text, "tabs", [f"{tab_count}/{tab_count}"]),
-        ("PROGRESS", progress_text, "tabs", [f"{tab_count}/{tab_count}"]),
     ]
     doc_drift = [
         {"doc": doc, "field": field, "expected": needles[0]}
@@ -378,9 +378,9 @@ def main() -> int:
     add(
         "GOV-073",
         "PASS" if not doc_drift else "FAIL",
-        "STATUS/PROGRESS 关键计数与注册表一致",
+        "STATUS 关键计数与注册表一致",
         evidence=doc_drift or f"{len(doc_expectations)}/{len(doc_expectations)}",
-        fix="以 registry 计数回改 STATUS/PROGRESS；不要手改注册表迁就文档",
+        fix="以 registry 计数回改 STATUS；不要手改注册表迁就文档",
     )
 
     # 9. Prototype and token traceability

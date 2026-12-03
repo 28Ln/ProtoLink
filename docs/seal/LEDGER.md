@@ -2,7 +2,7 @@
 
 > **单一模块台账入口。** 16 模块清单、全链路台账、技术债摘要、证据索引都在本文件。
 > 数字口径引用 `docs/STATUS.md`；历史八维评分卡与阶段二审计已归档，不再作为当前评分入口。技术债全文见 `docs/BLUEPRINT.md` §5。
-> 最后更新：2026-12-02（最终收敛：活动证据与历史归档分列）
+> 最后更新：2026-12-03（文档收敛：模块进度并入本文件）
 
 ## 1. 16 个功能模块（源自 `src/protolink/catalog.py`）
 
@@ -27,14 +27,39 @@
 
 > 全部 16 页已注册为独立页面；`packet_inspector` 由 `PacketInspectorPanel` 承载，`event_waveform` 由 `EventWaveformPanel` 承载，均不再回落 dashboard。
 
+### 1.1 模块进度（结构/状态与像素分开列）
+
+> 结构/状态指：每页有独立页面、3 个 Tab、6 状态端点、状态矩阵与几何门。它**不是** 20 项严格覆盖，**不是**像素还原，也**不是**功能完整度。
+
+| 模块 | 结构/状态 | 像素通过 | 主要功能缺口 |
+|---|---|---|---|
+| dashboard 工作台总览 | 6/6 状态 | 0/6 | 生产空数据与原型演示数据不同源 |
+| serial_studio 串口工作台 | 6/6 状态 | 0/6 | 真机/弱网未验；页头仍靠全局 Hero |
+| modbus_rtu_lab | 6/6 状态 | 0/6 | 只开 0x03/0x04；真实从站未验 |
+| modbus_tcp_lab | 6/6 状态 | 0/6 | 只开 0x03/0x04；真实 PLC 未验 |
+| mqtt_client | 6/6 状态 | 0/6 | 缺 TLS、认证、Will、Retain、Clean Session、MQTT5 |
+| mqtt_server | 6/6 状态 | 0/6 | 同上；broker 规模与长稳未验 |
+| tcp_client | 6/6 状态 | 0/6 | HTTP/HTTPS 与 WebSocket Client 未实现 |
+| tcp_server | 6/6 状态 | 0/6 | 真机/弱网/5 万条未验 |
+| udp_lab | 6/6 状态 | 0/6 | 弱网与超大报文未验 |
+| packet_inspector | 6/6 状态 | 0/6 | 抓包生命周期与证据索引未闭环 |
+| register_monitor | 6/6 状态 | 0/6 | 真实设备寄存器映射未验 |
+| automation_rules | 6/6 状态 | 0/6 | 动作未进入统一证据链 |
+| script_console | 6/6 状态 | 0/6 | 确定性回放与审计未闭环 |
+| event_waveform | 6/6 状态 | 0/6 | 阈值线逐点字段、抓包索引、10 万级未做 |
+| data_tools | 6/6 状态 | 0/6 | 与发送台联动仍靠手工回填 |
+| network_tools | 6/6 状态 | 0/6 | 拒绝/超时为构造目标，非真实网络故障 |
+
+> 逐页像素 0/16，因此没有“某页已 1:1”这种说法；阈值、均值与差异对以 `docs/STATUS.md` §2.2 为准。
+
 ## 2. 评分与台账边界
 
 历史八维评分卡、阶段二审计、交叉矩阵已归档到 `dist/archive/convergence-2026-12-02/docs/audit/`；本文件不再维护第二套评分总分。
 
 | 项 | 当前入口 |
 |---|---|
-| 状态与三维进度 | `docs/STATUS.md` §2 |
-| 方向百分比与 16 模块 | `docs/PROGRESS.md` |
+| 状态与分项进度 | `docs/STATUS.md` §2 |
+| 模块进度（结构/状态 vs 像素） | 本文件 §1.1 |
 | 模块/页面/组件/素材身份 | `registry/*.json`、`manifests/*.json` |
 | 历史评分快照 | `dist/archive/convergence-2026-12-02/docs/audit/seal/SCORECARD.md`（只读） |
 
@@ -50,7 +75,7 @@
 
 | 证据 | 路径 | 说明 |
 |---|---|---|
-| 全量回归 | `tests/`（93 个测试文件） | **558 passed, 0 failed**（当前基线；以 `docs/STATUS.md` 为准） |
+| 全量回归 | `tests/` | 全绿基线以 `docs/STATUS.md` §1 为准（本文件不复述数字） |
 | UI 页面单测 | `tests/test_ui_*.py` | 16 页 + 原语 + 状态 + 页内 Tab/导入导出 |
 | 工作流验收 | `tests/test_modbus_*_workflow_acceptance.py` | RTU/TCP 端到端 |
 | 传输回环 | `tests/test_*_transport.py`、`test_*_service.py` | serial/tcp/udp/mqtt |
@@ -73,8 +98,8 @@
 | 状态 | `docs/STATUS.md` |
 | 蓝图 | `docs/BLUEPRINT.md` |
 | 台账 | `docs/seal/LEDGER.md`（本文件） |
-| 任务与计划 | `docs/GOVERNANCE-IMPLEMENTATION-PLAN.md`、`registry/task-registry.json` |
-| 清理与归档 | `docs/CLEANUP-LEDGER.md` |
+| 任务与计划 | `registry/task-registry.json`、`governance/00-START-HERE.md` §3 |
+| 清理与归档 | `governance/00-START-HERE.md` §6、`dist/archive/` |
 | 模拟台账 | `docs/simulation-ledger.md` |
 
 ### 4.4 历史阶段证据（只读归档）

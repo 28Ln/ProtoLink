@@ -10,18 +10,13 @@ FULL_SUITE_COMMAND = "uv run python scripts/run_full_test_suite.py"
 TARGET_FILES = {
     "INDEX": ROOT / "docs" / "INDEX.md",
     "STATUS": ROOT / "docs" / "STATUS.md",
-    "PROGRESS": ROOT / "docs" / "PROGRESS.md",
     "BLUEPRINT": ROOT / "docs" / "BLUEPRINT.md",
     "LEDGER": ROOT / "docs" / "seal" / "LEDGER.md",
     "README": ROOT / "README.md",
     "TASKS": ROOT / "TASKS.md",
-    "PROJECT_BRIEF": ROOT / "docs" / "PROJECT_BRIEF.md",
-    "ARCHITECTURE": ROOT / "docs" / "ARCHITECTURE.md",
     "EXTENSION_CONTRACT": ROOT / "docs" / "EXTENSION_CONTRACT.md",
-    "ROADMAP": ROOT / "docs" / "ROADMAP.md",
     "NATIVE_INSTALLER_PLAN": ROOT / "docs" / "NATIVE_INSTALLER_PLAN.md",
     "NATIVE_INSTALLER_CUTOVER_POLICY": ROOT / "docs" / "NATIVE_INSTALLER_CUTOVER_POLICY.json",
-    "RISK_REGISTER": ROOT / "docs" / "RISK_REGISTER.md",
     "VALIDATION": ROOT / "docs" / "VALIDATION.md",
     "RELEASE_CHECKLIST": ROOT / "docs" / "RELEASE_CHECKLIST.md",
     "CI_WORKFLOW": ROOT / ".github" / "workflows" / "ci.yml",
@@ -60,18 +55,13 @@ def main() -> int:
 
     index = _read("INDEX")
     status = _read("STATUS")
-    progress = _read("PROGRESS")
     blueprint = _read("BLUEPRINT")
     ledger = _read("LEDGER")
     readme = _read("README")
     tasks = _read("TASKS")
-    _read("PROJECT_BRIEF")
-    _read("ARCHITECTURE")
     _read("EXTENSION_CONTRACT")
-    _read("ROADMAP")
     native_installer_plan = _read("NATIVE_INSTALLER_PLAN")
     native_installer_cutover_policy = _read("NATIVE_INSTALLER_CUTOVER_POLICY")
-    risk_register = _read("RISK_REGISTER")
     validation = _read("VALIDATION")
     release_checklist = _read("RELEASE_CHECKLIST")
     ci_workflow = _read("CI_WORKFLOW")
@@ -83,15 +73,11 @@ def main() -> int:
     _require_contains("STATUS", status, f"{expected_count} passed")
     _require_contains("STATUS", status, "16/16 页")
     _require_contains("STATUS", status, "96/96")
-    _require_contains("PROGRESS", progress, "16/16 页")
-    _require_contains("PROGRESS", progress, "96/96")
     _require_contains("BLUEPRINT", blueprint, "16 个功能模块")
     _require_contains("BLUEPRINT", blueprint, "7 段全链路")
     _require_contains("LEDGER", ledger, "16 个功能模块")
-    _require_contains("LEDGER", ledger, f"{expected_count} passed")
 
     _require_contains("INDEX", index, "`STATUS.md`")
-    _require_contains("INDEX", index, "`PROGRESS.md`")
     _require_contains("INDEX", index, "`BLUEPRINT.md`")
     _require_contains("INDEX", index, "`seal/LEDGER.md`")
     _require_contains("INDEX", index, "R1.0-EXECUTION-PLAN.md")
@@ -100,7 +86,7 @@ def main() -> int:
     _require_contains("INDEX", index, "EXTENSION_CONTRACT.md")
 
     _require_contains("README", readme, f"Current canonical mainline: `{expected_mainline}`")
-    _require_contains("README", readme, "`docs/ROADMAP.md`")
+    _require_contains("README", readme, "docs/BLUEPRINT.md")
     _require_contains("README", readme, "Native installer scaffold")
     _require_contains("README", readme, "NATIVE_INSTALLER_CUTOVER_POLICY.json")
     _require_contains("README", readme, "native-installer-cutover-evidence.json")
@@ -109,7 +95,7 @@ def main() -> int:
     _require_contains("TASKS", tasks, "`docs/STATUS.md`")
     _require_contains("TASKS", tasks, "`docs/STATUS.md`")
 
-    _require_contains("VALIDATION", validation, f"{expected_count} passed")
+    _require_contains("VALIDATION", validation, "docs/STATUS.md")
     _require_contains("VALIDATION", validation, "Native installer scaffold")
     _require_contains("VALIDATION", validation, "verify_release_deliverables.py")
     _require_contains("VALIDATION", validation, "cutover-evidence-file")
@@ -127,7 +113,6 @@ def main() -> int:
     _require_contains("RELEASE_CHECKLIST", release_checklist, "verify_release_deliverables.py")
     _require_contains("RELEASE_CHECKLIST", release_checklist, "NATIVE_INSTALLER_CUTOVER_POLICY.json")
     _require_contains("RELEASE_CHECKLIST", release_checklist, "native-installer-cutover-evidence.json")
-    _require_contains("RISK_REGISTER", risk_register, "风险清单")
     _require_contains("CI_WORKFLOW", ci_workflow, "scripts/build_release_deliverables.py")
     _require_contains("CI_WORKFLOW", ci_workflow, "scripts/verify_release_deliverables.py")
 

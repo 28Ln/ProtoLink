@@ -20,7 +20,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SUMMARY = ROOT / "dist" / "verify" / "pixel" / "summary.json"
 UI_REGISTRY = ROOT / "registry" / "ui-registry.json"
 OUT = ROOT / "dist" / "verify" / "pixel" / "repair-queue.json"
-DOC = ROOT / "docs" / "VISUAL-REPAIR-QUEUE.md"
+DOC = ROOT / "dist" / "governance" / "views" / "visual-repair-queue.md"
 IMAGE_DIR = ROOT / "dist" / "verify" / "pixel" / "repair"
 
 ACTIONS = {
@@ -121,6 +121,7 @@ def build() -> dict:
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    DOC.parent.mkdir(parents=True, exist_ok=True)
     DOC.write_text(_markdown(report), encoding="utf-8")
     return report
 

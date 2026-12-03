@@ -68,7 +68,7 @@ uv run protolink
 
 ```powershell
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 558
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count <STATUS 基线数>
 uv run python scripts/run_targeted_regressions.py --suite all
 uv run python scripts/audit_gui_layout.py --output-dir dist\\gui-audit\\latest
 uv run protolink --audit-plugin-manifests
@@ -125,30 +125,24 @@ dist/            本地产物与历史归档（gitignore，不进入版本库）
 
 ## 文档入口
 
+活动文档 13 份，清单只认 `docs/INDEX.md`：
+
 - `docs/INDEX.md`：唯一活动文档索引
-- `docs/HANDOFF.md`：跨对话 AI 交接（接手顺序、库存、数据边界；不替代 STATUS）
-- `docs/STATUS.md`：唯一状态入口（版本/自检/三维进度/阻塞）
-- `docs/PROGRESS.md`：方向百分比与 16 模块真实进度
-- `docs/TRACKING.html`：可视化进度追踪
-- `docs/BLUEPRINT.md`：唯一蓝图入口（全链路/闭环/架构/阶段门槛）
-- `docs/seal/LEDGER.md`：唯一模块台账与证据索引
-- `docs/CLEANUP-LEDGER.md`：仓库收口、历史归档与唯一性规则
-- `governance/00-START-HERE.md`：治理标准映射与唯一治理入口
-- `docs/GOVERNANCE-GAP-ANALYSIS.md`：治理差距
-- `docs/GOVERNANCE-IMPLEMENTATION-PLAN.md`：治理后续 P2b–P4
-- `docs/AUDIT.md`：根完整性审计（当前时点，不替代 STATUS）
-- `docs/ASSET-LICENSE-POLICY.md`：素材许可
-- `docs/PROJECT_BRIEF.md`：产品目标、范围与非目标
-- `docs/ARCHITECTURE.md`：入口、分层、状态、数据流、异常流
-- `docs/EXTENSION_CONTRACT.md`：扩展边界与插件契约
-- `docs/ROADMAP.md`：长期演进方向
-- `docs/RISK_REGISTER.md`：风险清单
-- `docs/VALIDATION.md`：验证矩阵与阶段命令
-- `docs/NATIVE_INSTALLER_PLAN.md`：原生安装器与签名路线计划
-- `docs/NATIVE_INSTALLER_CUTOVER_POLICY.json`：原生安装器 cutover policy 机器可读真值
+- `docs/STATUS.md`：唯一状态入口（版本/自检/分项进度/阻塞）
+- `docs/BLUEPRINT.md`：唯一蓝图入口（目标/架构/门槛/封板/技术债）
+- `docs/HANDOFF.md`：跨对话 AI 交接（接手顺序、库存、数据边界）
+- `docs/seal/LEDGER.md`：唯一模块台账、模块进度与证据索引
+- `governance/00-START-HERE.md`：唯一治理入口（21 章映射、差距、风险、卫生规则）
+- `docs/VALIDATION.md`：验证命令、通过标准与演示路径
 - `docs/RELEASE_CHECKLIST.md`：发布运行手册
 - `docs/SMOKE_CHECKLIST.md`：冒烟检查手册
-- `CHANGELOG.md`：阶段版本变更记录
+- `docs/NATIVE_INSTALLER_PLAN.md`：原生安装器与签名路线计划
+- `docs/NATIVE_INSTALLER_CUTOVER_POLICY.json`：安装器切换策略的机器可读真值
+- `docs/EXTENSION_CONTRACT.md`：扩展边界、错误策略与导入导出规范
+- `docs/ASSET-LICENSE-POLICY.md`：素材许可
+- `docs/simulation-ledger.md`：模拟项台账
+- `docs/R1.0-EXECUTION-PLAN.md`：R1.0 收口方案（待批准草案）
+- `CHANGELOG.md`：版本变更记录（历史，不是当前真值）
 
 ## 当前交付边界
 

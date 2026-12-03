@@ -258,10 +258,7 @@ def _check_truth_counts(checks: list[dict[str, object]]) -> None:
         ).get("pass")
 
     governance_text = _read("governance/00-START-HERE.md")
-    index_text = _read("docs/INDEX.md")
-    implementation_text = _read("docs/GOVERNANCE-IMPLEMENTATION-PLAN.md")
     status_text = _read("docs/STATUS.md")
-    progress_text = _read("docs/PROGRESS.md")
     ledger_text = _read("docs/seal/LEDGER.md")
 
     checks_pack = [
@@ -269,12 +266,8 @@ def _check_truth_counts(checks: list[dict[str, object]]) -> None:
             "ROOT-007",
             "任务台账计数一致",
             f"{total} 项 / {completed} 完成 / {running} 进行中",
-            all(
-                phrase in text
-                for text in (governance_text, index_text, implementation_text)
-                for phrase in (str(total),)
-            ),
-            "registry/task-registry.json -> governance + INDEX + implementation plan",
+            str(total) in governance_text,
+            "registry/task-registry.json -> governance/00-START-HERE.md",
         ),
         (
             "ROOT-008",
@@ -306,8 +299,8 @@ def _check_truth_counts(checks: list[dict[str, object]]) -> None:
             "ROOT-011",
             "样式检查计数一致",
             f"tokens checked={token_checked}",
-            token_checked == 72 and "72/72" in status_text and "72/72" in progress_text,
-            "design/p8/verify/set-a-tokens.json -> STATUS + PROGRESS",
+            token_checked == 72 and "72/72" in status_text,
+            "design/p8/verify/set-a-tokens.json -> docs/STATUS.md",
         ),
         (
             "ROOT-012",
@@ -326,6 +319,31 @@ def _check_truth_counts(checks: list[dict[str, object]]) -> None:
     ]
     for check_id, label, detail, passed, evidence in checks_pack:
         _check(checks, check_id, label, passed, detail, evidence)
+
+
+BASELINE_OWNER = "docs/STATUS.md"
+BASELINE_HISTORY = {"CHANGELOG.md"}
+
+
+def _check_single_source(checks: list[dict[str, object]]) -> None:
+    """The volatile test baseline may live in exactly one living document."""
+    hits = []
+    for path in _active_docs():
+        rel = path.relative_to(ROOT).as_posix()
+        if rel == BASELINE_OWNER or rel in BASELINE_HISTORY:
+            continue
+        if re.search(r"\b\d{3}\s+passed", path.read_text(encoding="utf-8")):
+            hits.append(rel)
+    _check(
+        checks,
+        "ROOT-023",
+        "测试基线只在状态页出现",
+        not hits,
+        "基线与状态页单处维护" if not hits else f"其他文档仍在复述基线：{hits}",
+        f"{BASELINE_OWNER} 唯一",
+    )
+    if hits:
+        checks[-1]["hits"] = hits
 
 
 def _git_ancestor(commit: str) -> bool:
@@ -573,6 +591,7 @@ def run(allow_dirty: bool = False, test_log: str | None = None) -> dict[str, obj
     _check_docs_index(checks)
     _check_stale_claims(checks)
     _check_truth_counts(checks)
+    _check_single_source(checks)
     _check_contracts(checks)
     _check_fixture_boundary(checks)
     _check_evidence(checks, test_log)

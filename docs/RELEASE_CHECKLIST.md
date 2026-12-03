@@ -8,7 +8,7 @@ Last updated: 2026-12-03
 
 ## 前置条件
 
-- `docs/STATUS.md`、`docs/PROGRESS.md`、`docs/seal/LEDGER.md` 已同步
+- `docs/STATUS.md`、`docs/seal/LEDGER.md` 已同步
 - `docs/VALIDATION.md` 与 README 中的验证命令已同步
 - 工作区与设置路径明确
 - 本地仓库处于可交接状态
@@ -18,7 +18,7 @@ Last updated: 2026-12-03
 ```powershell
 uv sync --python 3.11 --extra dev --extra ui
 uv run python scripts/run_full_test_suite.py
-uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count 558
+uv run python scripts/verify_canonical_truth.py --expected-mainline PL-014 --expected-pytest-count <STATUS 基线数>
 uv run python scripts/verify_theme_tokens.py --check
 uv run python scripts/audit_assets.py
 uv run python scripts/scan_secrets.py
@@ -73,7 +73,7 @@ python scripts/verify_native_installer_lane.py --require-signed
 
 ## 文档与真值检查
 
-- README、`docs/STATUS.md`、`docs/PROGRESS.md`、`docs/VALIDATION.md` 的主线与验证数字一致
+- README、`docs/STATUS.md`、`docs/VALIDATION.md` 的主线与验证口径一致
 - `.github/workflows/ci.yml` 与当前验证基线一致
 - 发布手册与冒烟手册只保留当前有效命令
 - 当前 native installer scaffold/toolchain/build/signature 命令为：

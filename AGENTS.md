@@ -175,7 +175,7 @@ API、endpoint、schema、E2E、pytest、compileall、SSIM、MAE、QSS、fixture
 | 内容 | 唯一位置 |
 |---|---|
 | 给他看的一页纸人话进度 | `docs/STATUS.md`（**每轮必须同步**） |
-| 方向百分比、16 模块进度 | `docs/PROGRESS.md` |
+| 代码改动与验收证据、模块进度 | `docs/STATUS.md`（进度）+ `docs/seal/LEDGER.md`（模块台账） |
 | 蓝图、阶段门槛、封板条件、技术债 | `docs/BLUEPRINT.md` |
 | 模块台账、证据索引、全链路台账 | `docs/seal/LEDGER.md` |
 | 变更记录（技术过程、命令、失败） | `CHANGELOG.md` |
@@ -201,7 +201,7 @@ API、endpoint、schema、E2E、pytest、compileall、SSIM、MAE、QSS、fixture
 
 **真值**
 - `docs/STATUS.md`：版本、测试基线、三维进度、阻塞的唯一入口。
-- `docs/BLUEPRINT.md`：蓝图与门槛；`docs/seal/LEDGER.md`：模块台账与证据索引；`docs/PROGRESS.md`：只放可复算的分子 / 分母。
+- `docs/BLUEPRINT.md`：蓝图与门槛；`docs/seal/LEDGER.md`：模块台账、模块进度与证据索引；`docs/STATUS.md`：唯一状态与分子/分母。
 - 任何数字冲突：以 `STATUS.md` 为准，回改其他文档；不许留两套。
 
 **治理**

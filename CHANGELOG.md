@@ -2,6 +2,21 @@
 
 > 历史条目中的数字为当时口径，不作为当前真值；当前进度统一看 `docs/STATUS.md`。
 
+## 2026-12-03 (文档收敛：31 份并到 13 份)
+
+用户判定上一轮治理“机制建了、文档层越治越多”，选择 A 方案：保留映射法，把文档真正收敛。
+
+- 合并：`BLUEPRINT` 吸收项目简报/架构/路线图；`STATUS` 吸收进度与功能边界；`seal/LEDGER` 吸收 16 模块进度；`VALIDATION` 吸收演示脚本；`EXTENSION_CONTRACT` 吸收错误策略与导入导出；`governance/00-START-HERE` 吸收审计快照/差距分析/实施方案/风险清单/清理台账
+- 删除 17 份被合并或被替代的文档：`PROGRESS`、`PROJECT_BRIEF`、`ARCHITECTURE`、`ROADMAP`、`AUDIT`、`GOVERNANCE-GAP-ANALYSIS`、`GOVERNANCE-IMPLEMENTATION-PLAN`、`RISK_REGISTER`、`CLEANUP-LEDGER`、`DEMO-SCRIPT`、`ERROR_POLICY`、`IMPORT_EXPORT`、`AUTOMATION-REGISTRY`、`RELEASE-REGISTRY`、`UI-PROGRESS-MATRIX`、`VISUAL-REPAIR-QUEUE`、`TRACKING.html`
+- 5 份注册表人读版改由 `dist/governance/views/` 生成，仓库只留机器版；`build_automation_registry`、`build_ui_progress`、`build_visual_repair_queue`、`build_release_registry` 改为写 `dist`
+- `docs/WORKFLOW_SET_A_1TO1.md` 移入 `design/p8/`，docs 只留 13 份活动文档
+- 取消加权总分：`STATUS` 不再出现“全链路 91%”，改为 14/14 链路、16/16 页、96/96 状态、0 项真机分列
+- 测试基线只允许出现在 `docs/STATUS.md`；`README`、`VALIDATION`、`RELEASE_CHECKLIST` 的命令改为 `<STATUS 基线数>`
+- 根审计从 22 项扩到 23 项：新增“测试基线只在状态页出现”；`ROOT-007/011` 不再要求 INDEX 与进度文档复述计数
+- 治理检查 `GOV-071` 改为校验单一治理文件内含差距与风险；`GOV-073` 只校验 STATUS
+- `verify_canonical_truth` 移除已删文档依赖，README 的蓝图引用改为 `docs/BLUEPRINT.md`
+- 结果：根审计 23/23 PASS、治理 43 PASS / 0 WARN / 0 FAIL、canonical truth 通过；产品结论未变，像素门仍 0/16
+
 ## 2026-12-03 (跨对话 AI 交接)
 
 - 新增 `docs/HANDOFF.md`：接手顺序、用户约束、根修复过程、唯一结构、原型/素材/样式库存、最新数字快照、数据真假边界、技术债与下一顺序、禁止事项、L1 未决项

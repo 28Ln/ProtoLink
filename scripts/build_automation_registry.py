@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "registry" / "automation-registry.json"
-DOC = ROOT / "docs" / "AUTOMATION-REGISTRY.md"
+DOC = ROOT / "dist" / "governance" / "views" / "automation-registry.md"
 
 
 def _status_test_baseline() -> str:
@@ -180,7 +180,7 @@ AUTOMATIONS = [
         "class": "build_ui_progress",
         "trigger": "manual",
         "actions": ["w0-w8-matrix"],
-        "evidence": ["registry/ui-progress-registry.json", "docs/UI-PROGRESS-MATRIX.md"],
+        "evidence": ["registry/ui-progress-registry.json"],
         "tests": ["tests/test_governance_registries.py"],
         "status": "ACTIVE",
         "gap": "状态镜像；不改变门禁。",
@@ -226,6 +226,7 @@ def build() -> dict:
         },
     }
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    DOC.parent.mkdir(parents=True, exist_ok=True)
     DOC.write_text(_markdown(report), encoding="utf-8")
     return report
 
