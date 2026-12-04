@@ -9,7 +9,8 @@
 - 第一页 `serial_studio × normal × dark × 1440×900` 的九维报告已生成，结论是 **红色基线**，不是对齐通过。
 - 逐页像素仍 **0/16**；全量 96 对 mean SSIM **0.21152**、MAE **11.939**。
 - 1:1 门禁仍 **25/100**；本轮新增的是可执行基础设施与第一页的失败证据，不是新的页面通过。
-- 全量测试 **579 passed / 97 files，0 failed**；`check_core.py --json` 0 FAIL（1 个已知 WARN：根目录 `dist/`）。
+- 全量测试 **579 passed / 97 files，0 failed**；`check_core.py --json` 0 FAIL（1 个已知 WARN：根目录 `dist/`）；root audit **23/23 PASS**。
+- 提交：`31355cf`。
 
 ## 产物
 

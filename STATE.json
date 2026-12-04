@@ -39,9 +39,9 @@
     "governance": "governance/00-START-HERE.md"
   },
   "last_verified": {
-    "commit": "77bd2d6",
-    "at": "2026-12-04T00:50:00+08:00",
-    "by": "night-r1-spine full suite + check_core + root audit"
+    "commit": "31355cf",
+    "at": "2026-12-04T12:20:00+08:00",
+    "by": "UI IR V2: full suite 579/97, check_core 0 FAIL, root audit 23/23"
   },
   "next_actions": [
     "按 design/p8/WORKFLOW_SET_A_1TO1.md V2 继续 U3：serial_studio 接 serial_studio.normal fixture，补 P7PageHeader/常驻右栏/证据条，再重跑九维 verifier；未过 U3 不进 U4",
