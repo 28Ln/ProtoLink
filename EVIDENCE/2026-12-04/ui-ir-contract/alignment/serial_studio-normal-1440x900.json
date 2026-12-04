@@ -1,0 +1,345 @@
+{
+  "schema": "protolink.alignment-report/v1",
+  "page": "serial_studio",
+  "state": "normal",
+  "theme": "dark",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "generated_at": "2026-12-04T10:18:39.957718+00:00",
+  "verdict": "red_baseline",
+  "gate": "fail",
+  "contract": "design/p8/contracts/normative/serial_studio.yaml",
+  "contract_sha256": "5877647a2e4ef6e33876e141628e3a895e89d192dfaf7bf31149082e301e71d0",
+  "reference_sha256": "173e72a28bd4e9e922be2f39c6b38f723316944597e6fadbaa66f4dbc76232b1",
+  "fixture_sha256": "b5d52a851814447babe43fd0c8c77689b6347cd11c07499f5e93307fb24d9d46",
+  "dimensions": {
+    "structure": {
+      "pass": false,
+      "required": 7,
+      "mapped": 6,
+      "visible_mapped": 4,
+      "missing_required": [
+        "page_header"
+      ],
+      "product_gaps": [
+        "page_header"
+      ],
+      "regions": [
+        {
+          "id": "page_header",
+          "required": true,
+          "status": "product_gap",
+          "object_name": "P7PageHeader",
+          "prototype_node": "pagehead",
+          "present": false,
+          "visible": false,
+          "actual": null,
+          "reference": {
+            "x": 200,
+            "y": 38,
+            "w": 1240,
+            "h": 88.25
+          }
+        },
+        {
+          "id": "link_bar",
+          "required": true,
+          "status": "implemented",
+          "object_name": "SerialLinkBar",
+          "prototype_node": "linkbar",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 224,
+            "y": 136,
+            "w": 896,
+            "h": 30
+          },
+          "reference": {
+            "x": 200,
+            "y": 160.5,
+            "w": 1240,
+            "h": 30
+          },
+          "bounds_delta_px": 344.0,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 15.75
+          }
+        },
+        {
+          "id": "tabs",
+          "required": true,
+          "status": "implemented",
+          "object_name": "P7PageTabWidget",
+          "prototype_node": "tabs",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 224,
+            "y": 247,
+            "w": 896,
+            "h": 576
+          },
+          "reference": {
+            "x": 200,
+            "y": 126.25,
+            "w": 1240,
+            "h": 34.25
+          },
+          "bounds_delta_px": 541.75,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 19.5
+          }
+        },
+        {
+          "id": "receive_table",
+          "required": true,
+          "status": "partial",
+          "object_name": "RxTable",
+          "prototype_node": "card-1",
+          "present": true,
+          "visible": false,
+          "actual": {
+            "x": 225,
+            "y": 286,
+            "w": 640,
+            "h": 480
+          },
+          "reference": {
+            "x": 212,
+            "y": 200.5,
+            "w": 906,
+            "h": 358.5
+          }
+        },
+        {
+          "id": "send_console",
+          "required": true,
+          "status": "partial",
+          "object_name": "TxConsole",
+          "prototype_node": "send-1",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 225,
+            "y": 598,
+            "w": 894,
+            "h": 224
+          },
+          "reference": {
+            "x": 213,
+            "y": 419.25,
+            "w": 904,
+            "h": 138.75
+          },
+          "bounds_delta_px": 178.75,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 19.5
+          }
+        },
+        {
+          "id": "send_history",
+          "required": true,
+          "status": "partial",
+          "object_name": "SerialSendHistory",
+          "prototype_node": "card-2",
+          "present": true,
+          "visible": false,
+          "actual": {
+            "x": 225,
+            "y": 286,
+            "w": 640,
+            "h": 474
+          },
+          "reference": {
+            "x": 212,
+            "y": 567,
+            "w": 906,
+            "h": 197.75
+          }
+        },
+        {
+          "id": "rail",
+          "required": true,
+          "status": "partial",
+          "object_name": "SerialRailTabs",
+          "prototype_node": "rail",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 1126,
+            "y": 192,
+            "w": 298,
+            "h": 631
+          },
+          "reference": {
+            "x": 1128,
+            "y": 200.5,
+            "w": 300,
+            "h": 633.5
+          },
+          "bounds_delta_px": 8.5,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 19.5
+          }
+        },
+        {
+          "id": "evidence_strip",
+          "required": false,
+          "status": "product_gap",
+          "object_name": "P7EvidenceStrip",
+          "prototype_node": "evidence",
+          "present": false,
+          "visible": false,
+          "actual": null,
+          "reference": {
+            "x": 200,
+            "y": 842,
+            "w": 1240,
+            "h": 26
+          }
+        }
+      ]
+    },
+    "bounds": {
+      "pass": false,
+      "checked": 4,
+      "matched": 0,
+      "max_delta_px": 541.75,
+      "tolerance_px": 2
+    },
+    "type": {
+      "pass": false,
+      "checked": 4,
+      "matched": 1,
+      "note": "line-height proxy; full type-role mapping is U3-04 follow-up"
+    },
+    "color": {
+      "pass": false,
+      "checked": 0,
+      "matched": 0,
+      "note": "palette Window vs reference background; token roles are not fully wired"
+    },
+    "icons": {
+      "pass": false,
+      "status": "not_wired",
+      "note": "icon map assertion is not implemented in the red baseline"
+    },
+    "states": {
+      "pass": false,
+      "endpoint_checked": 2,
+      "endpoint_ok": 1,
+      "rows": [
+        {
+          "state": "normal",
+          "endpoint": "empty",
+          "ok": false
+        },
+        {
+          "state": "empty",
+          "endpoint": "empty",
+          "ok": true
+        }
+      ],
+      "note": "set_state endpoint only; business reachability remains 0/16 and is not claimed here"
+    },
+    "interactions": {
+      "pass": false,
+      "checked": 7,
+      "found": 4,
+      "rows": [
+        {
+          "action": "open_session_config",
+          "trigger": "页头 会话配置 / link_bar 配置",
+          "found": true,
+          "control": "配置"
+        },
+        {
+          "action": "toggle_pause",
+          "trigger": "link_bar 暂停接收",
+          "found": true,
+          "control": "暂停"
+        },
+        {
+          "action": "select_receive_row",
+          "trigger": "收发记录表行",
+          "found": false,
+          "control": ""
+        },
+        {
+          "action": "switch_page_tab",
+          "trigger": "PageTabs 三个 Tab",
+          "found": false,
+          "control": ""
+        },
+        {
+          "action": "send_payload",
+          "trigger": "TxConsole 发送",
+          "found": true,
+          "control": "TxConsole"
+        },
+        {
+          "action": "clear_history",
+          "trigger": "发送历史 清空",
+          "found": true,
+          "control": "空"
+        },
+        {
+          "action": "export_evidence",
+          "trigger": "链路证据 导出",
+          "found": false,
+          "control": ""
+        }
+      ]
+    },
+    "a11y": {
+      "pass": false,
+      "checked": 4,
+      "named": 0,
+      "rows": [
+        {
+          "region": "link_bar",
+          "min_size_ok": false,
+          "focus_policy": 0,
+          "accessible_name": ""
+        },
+        {
+          "region": "tabs",
+          "min_size_ok": false,
+          "focus_policy": 1,
+          "accessible_name": ""
+        },
+        {
+          "region": "send_console",
+          "min_size_ok": false,
+          "focus_policy": 0,
+          "accessible_name": ""
+        },
+        {
+          "region": "rail",
+          "min_size_ok": false,
+          "focus_policy": 1,
+          "accessible_name": ""
+        }
+      ],
+      "note": "minimum hit size only; focus chain is not yet asserted"
+    },
+    "screenshot": {
+      "size": [
+        1440,
+        900
+      ],
+      "ssim": 0.15868,
+      "mae": 13.358,
+      "pass": false,
+      "shot": "dist/verify/alignment/serial_studio/normal/1440x900.png",
+      "reference": "design/p8/reference/serial_studio/1440x900.png"
+    }
+  }
+}

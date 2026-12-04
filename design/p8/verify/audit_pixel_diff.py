@@ -16,6 +16,7 @@ Run:
 """
 from __future__ import annotations
 
+import argparse
 import json
 from datetime import UTC, datetime
 from pathlib import Path
@@ -109,13 +110,39 @@ def _compare(prod_path: Path, proto_path: Path) -> dict[str, object]:
     }
 
 
+def _csv_values(value: str | None, allowed: tuple[str, ...]) -> list[str]:
+    if not value:
+        return list(allowed)
+    requested = [item.strip() for item in value.split(",") if item.strip()]
+    unknown = [item for item in requested if item not in allowed]
+    if unknown:
+        raise SystemExit(f"unknown value(s) {unknown}; allowed={list(allowed)}")
+    return requested
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description="Compare production shots with Set A prototype shots.")
+    parser.add_argument("--page", help="comma-separated page keys; default all 16")
+    parser.add_argument("--theme", help="dark, light, or dark,light")
+    parser.add_argument("--size", help="1440x900, 1280x800, 1180x760")
+    parser.add_argument(
+        "--report-only",
+        action="store_true",
+        help="write summary but return 0 even when the pixel gate fails",
+    )
+    args = parser.parse_args()
+
+    pages = _csv_values(args.page, PAGES)
+    themes = _csv_values(args.theme, ("dark", "light"))
+    sizes = _csv_values(args.size, tuple(SIZES))
+
     OUT.mkdir(parents=True, exist_ok=True)
     records: list[dict[str, object]] = []
     missing: list[str] = []
-    for key in PAGES:
-        for theme in ("dark", "light"):
-            for size_label, width in SIZES.items():
+    for key in pages:
+        for theme in themes:
+            for size_label in sizes:
+                width = SIZES[size_label]
                 prod_path = PROD / f"{key}-{theme}-{size_label}.png"
                 proto_path = PROTO / f"{key}-{theme}-{width}.png"
                 name = f"{key}-{theme}-{size_label}"
@@ -133,7 +160,7 @@ def main() -> int:
                 records.append(record)
 
     by_page: dict[str, dict[str, object]] = {}
-    for key in PAGES:
+    for key in pages:
         items = [r for r in records if r["page"] == key]
         if not items:
             continue
@@ -143,18 +170,29 @@ def main() -> int:
             "mean_ssim": round(sum(float(r["ssim"]) for r in items) / len(items), 5),
             "mean_mae": round(sum(float(r["mae"]) for r in items) / len(items), 3),
             "pixel_passed": sum(1 for r in items if r["pixel_pass"]),
+            "expected": len(items),
         }
 
+    expected_pairs = len(pages) * len(themes) * len(sizes)
+    failed_pairs = [
+        f"{r['page']}-{r['theme']}-{r['size']}: ssim={r['ssim']} mae={r['mae']}"
+        for r in records
+        if not r["pixel_pass"]
+    ]
+    gate = "pass" if not missing and not failed_pairs else "fail"
     summary = {
         "generated_at": datetime.now(UTC).isoformat(),
-        "pages": len(PAGES),
-        "expected_pairs": len(PAGES) * 2 * len(SIZES),
+        "gate": gate,
+        "filter": {"pages": pages, "themes": themes, "sizes": sizes},
+        "pages": len(pages),
+        "expected_pairs": expected_pairs,
         "compared_pairs": len(records),
         "missing": missing,
         "acceptance": {"ssim_min": ACCEPT_SSIM, "mae_max": ACCEPT_MAE},
         "pixel_passed_pairs": sum(1 for r in records if r["pixel_pass"]),
+        "pixel_failed_pairs": len(failed_pairs),
         "pixel_passed_pages": sum(
-            1 for value in by_page.values() if int(value["pixel_passed"]) == 6
+            1 for value in by_page.values() if int(value["pixel_passed"]) == int(value["expected"])
         ),
         "mean_score": round(
             sum(float(r["score"]) for r in records) / max(1, len(records)), 2
@@ -165,6 +203,7 @@ def main() -> int:
         "mean_mae": round(
             sum(float(r["mae"]) for r in records) / max(1, len(records)), 3
         ),
+        "failed_pairs": failed_pairs,
         "by_page": by_page,
         "records": records,
     }
@@ -173,22 +212,30 @@ def main() -> int:
     )
 
     print(
-        f"pixel diff: {len(records)}/{summary['expected_pairs']} pairs, "
+        f"pixel diff: {len(records)}/{expected_pairs} pairs, "
+        f"gate={gate.upper()}, "
         f"pixel_passed_pairs={summary['pixel_passed_pairs']}, "
-        f"pixel_passed_pages={summary['pixel_passed_pages']}/{len(PAGES)}, "
+        f"pixel_failed_pairs={summary['pixel_failed_pairs']}, "
+        f"pixel_passed_pages={summary['pixel_passed_pages']}/{len(pages)}, "
         f"mean_ssim={summary['mean_ssim']}, mean_mae={summary['mean_mae']}"
     )
     for key, value in by_page.items():
         print(
             f"  {key:20s} score={value['mean_score']:5.1f} "
             f"ssim={value['mean_ssim']:.4f} mae={value['mean_mae']:.2f} "
-            f"pass={value['pixel_passed']}/{value['shots']}"
+            f"pass={value['pixel_passed']}/{value['expected']}"
         )
     if missing:
         print(f"  MISSING {len(missing)}")
         for item in missing[:10]:
             print(f"    {item}")
-    return 0 if not missing else 1
+    if failed_pairs:
+        print(f"  FAILED {len(failed_pairs)}")
+        for item in failed_pairs[:10]:
+            print(f"    {item}")
+    if args.report_only:
+        return 0
+    return 0 if gate == "pass" else 1
 
 
 if __name__ == "__main__":

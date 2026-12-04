@@ -1391,6 +1391,53 @@ if(q.get("audit")==="1"){
   document.title=`AUDIT ovf=${ovf} main=${movf} w=${window.innerWidth} tab=${activeTab} modal=${modal} drawer=${drawer}`;
 }
 if(q.get("selftest")==="1")setTimeout(runSelfTest,80);
+if(q.get("auditdom")==="1"){
+  setTimeout(()=>{
+    const round=n=>Math.round(n*100)/100;
+    const selectors=[
+      "body",".app",".nav",".brand",".ws",".navlist",".group",".nav-item",
+      ".shell",".topbar",".crumb",".pagehead",".eyebrow",".pagehead h1",".pagehead .sub",
+      ".tabs",".tab",".linkbar",".content",".main",".rail",
+      ".card",".card-h",".card-b",".metrics",".metric",
+      "table","thead","tbody","tr","th","td",
+      ".send",".send-top",".seg",".field",".send-box",".send-side",".send-meta",
+      ".state",".empty",".skel",".btn",".chip",".tag",".frame",".kv",".list",".li",".evidence",
+      "#modal",".modal",".drawer",".toast"
+    ].join(",");
+    const seen={};
+    const nodeId=el=>{
+      if(el.id) return el.id;
+      const cls=(el.getAttribute("class")||"").trim().split(/\s+/).filter(Boolean);
+      const key=cls.find(name=>["pagehead","linkbar","tabs","content","main","rail","shell","topbar","card","card-h","card-b","send","send-top","send-box","send-side","send-meta","table","thead","tbody","send","btn","tag","frame","kv","list","li","nav","navlist","group","nav-item","metrics","metric","evidence"].includes(name))||cls[0]||el.tagName.toLowerCase();
+      seen[key]=(seen[key]||0)+1;
+      return `${key}-${seen[key]}`;
+    };
+    const nodes=Array.from(document.querySelectorAll(selectors)).map((el,index)=>{
+      const r=el.getBoundingClientRect(), cs=getComputedStyle(el);
+      return {
+        node_id:nodeId(el), index, tag:el.tagName.toLowerCase(), id:el.id||"",
+        cls:el.getAttribute("class")||"", role:el.getAttribute("role")||"",
+        text:(el.innerText||"").trim().slice(0,240),
+        rect:{x:round(r.x),y:round(r.y),w:round(r.width),h:round(r.height)},
+        font:{family:cs.fontFamily,size:cs.fontSize,weight:cs.fontWeight,lineHeight:cs.lineHeight},
+        color:cs.color, background:cs.backgroundColor, display:cs.display, visibility:cs.visibility
+      };
+    });
+    const tabs=Array.from(document.querySelectorAll(".tab")).map(el=>({text:(el.innerText||"").trim(),cls:el.getAttribute("class")||""}));
+    const tableRows=Array.from(document.querySelectorAll("#main table tr")).map(tr=>Array.from(tr.children).map(td=>(td.innerText||"").trim()));
+    const page=(typeof PAGES!=="undefined")?PAGES.find(p=>p.key===currentKey)||null:null;
+    const fixture={
+      linkbar:(document.querySelector("#linkbar")?.innerText||"").trim(),
+      receiveRows:page?.table?.rows||[],
+      historyRows:Array.from(document.querySelectorAll(".card")).filter(card=>(card.innerText||"").includes("发送历史")).flatMap(card=>Array.from(card.querySelectorAll("tbody tr")).map(tr=>Array.from(tr.children).map(td=>(td.innerText||"").trim()))),
+      railText:(document.querySelector("#rail")?.innerText||"").trim(),
+      sendText:(document.querySelector(".send")?.innerText||"").trim(),
+      stateText:(document.querySelector("#stateSeg")?.innerText||"").trim()
+    };
+    const payload={viewport:{innerWidth:window.innerWidth,innerHeight:window.innerHeight,devicePixelRatio:window.devicePixelRatio},url:location.href,pageKey:currentKey,state:stateMode,theme:document.body.classList.contains("light")?"light":"dark",pageConfig:page,tabs,tableRows,fixture,nodes};
+    const pre=document.createElement("pre");pre.id="auditdom";pre.style.display="none";pre.textContent=JSON.stringify(payload);document.body.appendChild(pre);
+  },250);
+}
 
 </script>
 </body></html>

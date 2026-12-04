@@ -53,7 +53,7 @@
 | 壳层几何门 | **96/96 PASS**，unique_shells=3 | `dist/verify/geometry/summary.json` |
 | 波形生产验证 | **36/36 PASS** | `dist/verify/waveform/`、`audit_waveform.py`；构造 fixture，验证布局/状态，非真机波形 |
 | 严格 20 项覆盖 | 产品页 **60/300**；`event_waveform` **7/20** | `dist/governance/prototype-coverage.json` |
-| 正常态像素 | 96/96 对，**0 通过**；mean SSIM **0.21158**，MAE **11.933** | `dist/verify/pixel/summary.json` |
+| 正常态像素 | 96/96 对，**0 通过**；mean SSIM **0.21152**，MAE **11.939** | `dist/verify/pixel/summary.json` |
 | 同状态像素 | 96/96 对，**0 通过**；mean SSIM **0.23853**，MAE **10.884**；非 normal 0/80 | `dist/verify/pixel/state_summary.json` |
 | 令牌单源 | **36 字段 × 2 主题 = 72/72**，0 mismatch；双主题 QSS 与生成结果一致 | `design/p8/verify/set-a-tokens.json` |
 | 素材健康 | 172 项、172 个唯一哈希；0 重复、0 未引用、0 字体/图标缺口；截图 145 与资产包一致 | `dist/governance/asset-health.json` |
@@ -80,6 +80,21 @@
 | 文档真值 | 根审计 23/23、活动文档 15 份、TASK-0001 done、状态/交接同步 | `EVIDENCE/2026-12-04/night-r1-spine/00-baseline.md`、本文件、`HANDOFF.md` |
 
 > 这纵切只解决“可诊断、可举证、可同源”。它不改变像素门：demo 模式证明 Dashboard 能按同一夹具渲染，不等于生产空工作区的像素还原通过；逐页像素仍是 **0/16**。真机 / HIL / 弱网仍为 **0 项已验**。
+
+### 2.2.2 UI 对齐 V2 纵切（2026-12-04）
+
+| 项 | 结果 | 证据 |
+|---|---|---|
+| U0 合同方向 | `build_contracts.py` 输出改到 `dist/verify/contracts/implementation/`；规范合同在 `design/p8/contracts/normative/`；旧根 16 份 YAML 保留为 legacy，尚未迁引用 | `design/p8/contracts/README.md`、`dist/verify/contracts/implementation/` |
+| U0 像素门 | `audit_pixel_diff.py` 增加 `--page/--theme/--size`；失败退出码 1；全量 96 对仍 0 通过 | `design/p8/verify/audit_pixel_diff.py`、`dist/verify/pixel/summary.json` |
+| U1 reference | `serial_studio × normal × dark × 1440x900`；真实视口 `1440×900@1`；184 个节点；SHA256 `173e72a2…` | `design/p8/reference/serial_studio/1440x900.json`、`.png` |
+| U1 fixture | 6 条收发记录、4 条发送历史、右栏运行状态/最近事件/选中帧；SHA256 `b5d52a85…` | `design/p8/fixtures/serial_studio.normal.json` |
+| U2 规范合同 | 8 个 region、8 个 state（normal designed；empty/loading/waiting/error/fault/paused/pressure 为 todo）、7 个 action；lint PASS，1 条 WARN：`page_header` 是 product_gap | `design/p8/contracts/normative/serial_studio.yaml`、`dist/verify/contracts/lint.json` |
+| U3 红色基线 | `structure` 6/7，缺 `page_header`；`bounds` 0/4，max Δ **541.75px**；`screenshot` SSIM **0.15868**、MAE **13.358**；interactions 4/7；states endpoint 1/2；九维全部 FAIL | `dist/verify/alignment/serial_studio/normal/1440x900.json`、`.png` |
+| 阶段结论 | 现在不是“16 页正在对齐”，而是“基础设施 + 第一页 reference/fixture/合同已就位，U3 红色基线已出”；1:1 门禁仍是 **25/100**，像素仍 **0/16** | 本文件 §2.1、§3 |
+| 回归 | `check_core.py --json` 0 FAIL（1 WARN：根 `dist/`）；全量测试 **579 passed / 97 files，0 failed** | `EVIDENCE/2026-12-04/ui-ir-contract/README.md` |
+
+> V2 的关键变化是合同方向：以前的 16 份 YAML 是从运行代码反向生成，只能证明代码与代码自己一致；现在 `serial_studio` 的规范合同从设计意图写，reference/fixture 有独立 SHA256，verifier 能分别报结构、bounds、字号、颜色、图标、状态、交互、a11y、截图。红色基线不是失败汇报，而是下一轮修改的验收起点。
 
 ### 2.3 功能方向边界（已验 / 未验）
 
@@ -109,6 +124,8 @@
 | W7 证据 | 3 | partial | 布局/token/像素/素材/发布证据已生成；浮层与组件状态矩阵证据未闭环 |
 | W8 最终验收 | 2 | blocked | W4/W5/W6 未完成，不能宣称 W8 通过 |
 
+> 2026-12-04 UI 对齐 V2 修订：上表 W4–W8 是 V1 门禁记录；当前执行顺序改按 `design/p8/WORKFLOW_SET_A_1TO1.md` 的 U0–U8，`serial_studio` 先做纵切，Dashboard 不再作为前置。数字与状态仍以本文件 §2 为准。
+
 ## 4. canonical 结构（唯一版本）
 
 | 类型 | 唯一入口 |
@@ -116,7 +133,7 @@
 | 设计原型 | `design/p8/set-a/index.html` |
 | 设计规范 | `design/p8/SET-A-SPEC.md`、`ALIGNMENT-PROTOCOL.md` |
 | 严格覆盖分母 | `design/p8/prototype-coverage.json`（15 个产品页 × 20 项；`event_waveform` 单独） |
-| 页面契约 | `design/p8/contracts/`（16 份 YAML） |
+| 页面契约 | 规范：`design/p8/contracts/normative/`；实现快照：`dist/verify/contracts/implementation/`；根 16 份 YAML 为 legacy |
 | 原型截图 | `design/p8/set-a/shots/`（145 张，`manifest.json` 唯一索引） |
 | 生产资产 | `src/protolink/ui/assets/set-a/`（`set-a.css`、`tokens.json`、`pages.json`、`icons.json`、`logo-pl.svg`） |
 | 生产主题 | `src/protolink/resources/theme_{dark,light}.qss`，由 `theme_qt.py` 从 `tokens.json` 生成；36 个 Palette 字段全覆盖 |

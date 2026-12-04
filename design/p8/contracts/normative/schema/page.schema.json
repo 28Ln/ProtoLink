@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://protolink.local/schema/page.schema.json",
+  "title": "ProtoLink normative UI contract v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "page",
+    "name",
+    "family",
+    "canvas",
+    "order",
+    "regions",
+    "components",
+    "states",
+    "actions",
+    "responsive",
+    "fixtures",
+    "a11y",
+    "acceptance"
+  ],
+  "properties": {
+    "schema": {"const": "protolink.ui-contract/v2"},
+    "page": {"type": "string", "pattern": "^[a-z0-9_]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "family": {"type": "string", "minLength": 1},
+    "canvas": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["base", "unit", "dpr"],
+      "properties": {
+        "base": {
+          "type": "array",
+          "prefixItems": [{"type": "integer", "minimum": 1}, {"type": "integer", "minimum": 1}],
+          "minItems": 2,
+          "maxItems": 2
+        },
+        "unit": {"const": "px"},
+        "dpr": {"type": "number", "exclusiveMinimum": 0}
+      }
+    },
+    "order": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "regions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "required", "component", "prototype_node", "status"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "required": {"type": "boolean"},
+          "component": {"type": "string", "minLength": 1},
+          "object_name": {"type": "string"},
+          "prototype_node": {"type": "string", "minLength": 1},
+          "status": {"enum": ["implemented", "partial", "product_gap"]},
+          "gap": {"type": "string"},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "components": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "props", "slots", "token_refs"],
+        "properties": {
+          "type": {"type": "string", "minLength": 1},
+          "object_name": {"type": "string"},
+          "props": {"type": "array", "items": {"type": "string"}},
+          "slots": {"type": "array", "items": {"type": "string"}},
+          "token_refs": {"type": "array", "items": {"type": "string"}}
+        }
+      }
+    },
+    "states": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["fixture", "status"],
+        "properties": {
+          "fixture": {"type": ["string", "null"]},
+          "status": {"enum": ["designed", "todo", "product_gap"]},
+          "notes": {"type": "string"}
+        }
+      }
+    },
+    "actions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "trigger", "result"],
+        "properties": {
+          "id": {"type": "string", "minLength": 1},
+          "trigger": {"type": "string", "minLength": 1},
+          "result": {"type": "string", "minLength": 1}
+        }
+      }
+    },
+    "responsive": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["invariants", "relaxations"],
+      "properties": {
+        "invariants": {"type": "array", "items": {"type": "string"}},
+        "relaxations": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "fixtures": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {"type": "string"}
+    },
+    "a11y": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["focus_order", "min_hit_px", "names"],
+      "properties": {
+        "focus_order": {"type": "array", "items": {"type": "string"}},
+        "min_hit_px": {"type": "integer", "minimum": 16},
+        "names": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "acceptance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structure", "bounds_px", "type_roles", "color_tokens", "icons", "states", "interactions", "a11y", "pixel"],
+      "properties": {
+        "structure": {"type": "number", "minimum": 0, "maximum": 1},
+        "bounds_px": {"type": "integer", "minimum": 0},
+        "type_roles": {"type": "number", "minimum": 0, "maximum": 1},
+        "color_tokens": {"type": "number", "minimum": 0, "maximum": 1},
+        "icons": {"type": "number", "minimum": 0, "maximum": 1},
+        "states": {"type": "number", "minimum": 0, "maximum": 1},
+        "interactions": {"type": "number", "minimum": 0, "maximum": 1},
+        "a11y": {"type": "number", "minimum": 0, "maximum": 1},
+        "pixel": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ssim_min", "mae_max"],
+          "properties": {
+            "ssim_min": {"type": "number", "minimum": 0, "maximum": 1},
+            "mae_max": {"type": "number", "minimum": 0}
+          }
+        }
+      }
+    }
+  }
+}

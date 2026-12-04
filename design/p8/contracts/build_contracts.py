@@ -1,15 +1,9 @@
-"""Generate the 16 page contracts from the running code.
+"""Generate implementation snapshots from the running code.
 
-Each ``design/p8/contracts/<page>.yaml`` is derived from real objects:
-
-* page/name/family from ``catalog.py`` and the page's own ``PageHeader``;
-* tabs from each panel's actual ``QTabWidget`` (or the shared rail tabs);
-* controls from the widgets the panel really constructs;
-* states from the panel's own state model;
-* product gaps for anything the task book asks for that the code does not have.
-
-A page with no contract may not be worked on (ALIGNMENT-PROTOCOL §2). Contracts
-carry a version and the source commit so a drift is visible in git.
+V2 boundary: these snapshots live under ``dist/verify/contracts/implementation``
+and describe what the code currently is. They are **not** acceptance truth.
+Normative contracts are authored from the design intent under
+``design/p8/contracts/normative``.
 
 Run:  .\\.venv\\Scripts\\python.exe design/p8/contracts/build_contracts.py
 """
@@ -33,7 +27,7 @@ from protolink.core.bootstrap import bootstrap_app_context  # noqa: E402
 from protolink.ui.main_window import ProtoLinkMainWindow  # noqa: E402
 from protolink.ui.widgets.p7_primitives import PAGE_STATES, WorkbenchPage  # noqa: E402
 
-OUT = Path(__file__).resolve().parent
+OUT = ROOT / "dist" / "verify" / "contracts" / "implementation"
 
 REQUIRED_STATES = ("normal", "empty", "loading", "waiting", "error", "fault")
 FULL_STATE_PAGES = {"event_waveform"}
@@ -199,7 +193,7 @@ def _yaml_block(record: dict) -> str:
         return json.dumps(value, ensure_ascii=False)
 
     lines = [
-        "# 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。",
+        "# 实现快照：由 design/p8/contracts/build_contracts.py 从真实代码生成；不是验收真值。",
         f"page: {record['page']}",
         f"contract_id: {record['contract_id']}",
         "version: 1.0.0",

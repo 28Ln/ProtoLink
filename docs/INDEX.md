@@ -59,7 +59,11 @@
 - `../design/README.md`：canonical 设计入口与历史归档规则
 - `../design/p8/SET-A-SPEC.md`：Set A token、布局、状态、页面/Tab
 - `../design/p8/ALIGNMENT-PROTOCOL.md`：尺寸真值与验收口径
-- `../design/p8/contracts/`：16 份页面契约
+- `../design/p8/WORKFLOW_SET_A_1TO1.md`：UI 1:1 对齐 V2 工作流（当前执行入口）
+- `../design/p8/contracts/README.md`：合同分层（normative 设计真值 / implementation 代码快照 / 根 legacy）
+- `../design/p8/contracts/normative/`：规范合同与 JSON Schema；当前 `serial_studio.yaml` 已完成 normal/empty 声明
+- `../design/p8/reference/`、`../design/p8/fixtures/`：真实视口 reference 与设计 fixture（含 SHA256）
+- `../design/p8/verify/`：reference 提取、合同 lint、九维对齐 verifier、像素门
 
 ## 历史与归档
 

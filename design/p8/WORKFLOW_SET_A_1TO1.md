@@ -1,368 +1,350 @@
-# ProtoLink Set A 1:1 全量对齐 Workflow
+# ProtoLink Set A 1:1 对齐 Workflow（V2）
 
-> 目标：把生产 Qt UI 按 `design/p8/set-a/index.html` 做到可验证的 1:1，而不是“结构像”“壳层尺寸对”。
+> 2026-12-04 修订。V1 的 W0–W3（基线、token、壳层）保留为已完成资产；W4–W8 的排序和“合同由代码生成”做法废止。
 >
-> 本文是执行工作流，不是工期计划。只按阶段门禁和实际产物推进，不做人天估算。
+> 本文是当前唯一 UI 对齐执行工作流，不是进度看板；状态数字以 `docs/STATUS.md` 与 `STATE.json` 为准。
 >
-> **当前状态（2026-12-02 收口轮）：W0/W1/W3 通过，W2 组件基线已生成但状态矩阵未完成，W4 Dashboard 结构已重建但像素门未通过，W5–W8 未完成。按门禁总进度 25%。**
->
-> 已完成：门禁脚本 error>0 非零退出；Set A token 36 字段全覆盖（72/72 检查）；双主题 QSS 由 token 重生成；标题栏 logo、导航 icons、16 页页头文案接入生产；侧栏/右栏 200/182/220/176 与 300/278/360/238 对齐；四视口 72/72 clean；96/96 状态、96/96 几何、36/36 波形。
->
-> 未完成：W2 17 类组件全状态矩阵；W4 Dashboard 像素门 0/6；W5 其余 15 页逐页布局未重建；W6 弹框/下拉/6 状态业务可达性未补；W7/W8 最终回归和交付未做。当前像素门 mean SSIM 0.21158、MAE 11.933，0/16 页通过；这不是可交付的 1:1。
+> 目标：把 `design/p8/set-a/index.html` 的设计意图，变成 PySide6 生产页面可机器验收的 1:1，而不是再做一套演示壳。
 
-## 0. 当前基线
+## 0. 当前硬事实
 
-- 项目根：`C:\Users\Administrator\Desktop\ProtoLink`
-- 收口前基线：`1db1554 P8 Set A baseline`；标签 `pre-hygiene-2026-12-02`
-- 参考原型：`design/p8/set-a/index.html`
-- 参考截图：`design/p8/set-a/shots/`，145 张
-- 参考资源包：`src/protolink/ui/assets/set-a/`
-- 审计报告：历史 GUI 审计已归档；当前真值见 `docs/STATUS.md`，证据入口见 `docs/VALIDATION.md`
-- 当前像素门：0/16 页通过，mean SSIM 0.21158，MAE 11.933
-- 当前布局门：1440/1280/1180/1920 全部 clean（72/72）
-- 当前全量测试：以 `docs/STATUS.md` §1 为准
-- 当前“96/96 状态”：loading / error 两类 0/16 有业务触发路径
+- 页面存在：16/16；页内 Tab：48/48；状态端点：96/96。
+- 像素门：0/16 页、0/96 对通过；mean SSIM `0.21152`，mean MAE `11.939`；阈值 SSIM ≥ 0.90、MAE ≤ 8.0。
+- `serial_studio`：SSIM `0.1876`、MAE `14.22`；`dashboard`：`0.1675` / `13.96`。
+- 严格 20 项覆盖：60/300；组件状态矩阵：2/78；业务状态可达：0/16；布局几何门 72/72 clean。
 
-### 0.1 不得再使用的口径
+这组数字说明：壳层、token、四视口不溢出已经做了；**页面级产品对齐还没有开始**。不能把 96/96 状态端点、72/72 几何、Dashboard demo 同源说成 1:1。
 
-| 禁止说法 | 原因 |
-|---|---|
-| “96/96 几何门 = 对齐” | 只测 sidebar/titlebar/rail/dock/splitter 五个外框数字，96 张只有 3 种 shell |
-| “96/96 状态 = 业务完整” | loading/error 仅审计脚本直调，业务不可达 |
-| “1:1 25% = 基本对齐” | 像素项 35 分得分为 0，逐页像素门 0/16 |
-| “原型 100% = 生产实现完整” | 原型完整度是设计交付物口径，不是生产 UI 质量 |
+## 1. 根因
 
-### 0.2 当前参考资源事实
+1. **HTML 是绘制结果，不是生产规格。** `div + class` 没有组件边界、props、slots、数据契约、状态机和平台语义；直接抄 CSS 只能得到“看起来像”的壳。
+2. **合同方向反了。** `design/p8/contracts/build_contracts.py` 的 docstring 明确写的是 “Generate the 16 page contracts from the running code”。当前合同是**实现快照**，只能证明“代码和代码自己一致”，不能证明“原型要求什么”。这是 16/16 合同与 0/16 像素可以同时存在的根本原因。
+3. **normal 态数据不同源。** 原型 normal 是满数据，生产 normal 是空数据；只有 Dashboard 有一份 demo fixture。空表对满表，像素比较没有意义。
+4. **像素门只报告、不阻断。** `audit_pixel_diff.py` 在像素未过时仍可返回 0；页面可以一直红着通过其他门禁。
+5. **验证只到壳层。** 现在验的是外框尺寸、状态端点、页面可切换；没有逐页验结构顺序、bounds、字号角色、颜色 token、图标映射、状态转换和交互。
 
-Set A 没有外链图片、外链字体、独立图标文件：
+## 2. 真值层级
 
-- `<img>`：0
-- `url(...)` 素材：0
-- `@font-face`：0
-- 页面图标：16 个 Unicode 文本字符
-- 波形：1 个动态 inline SVG
-- 字体：Windows 系统字体 Segoe UI / Microsoft YaHei / Cascadia Mono / Consolas
-
-因此“素材对齐”指：CSS 令牌、组件规则、文本图标、SVG 波形、截图基准和页面元数据的对齐，不是下载图片。
-
-## 1. 工作流总览
-
-| 阶段 | 内容 | 门禁 | 权重 |
-|---|---|---|---:|
-| W0 | 基线冻结、门禁变红、资源包入库 | G0 | 5% |
-| W1 | 设计令牌与字体/间距/圆角对齐 | G1 | 10% |
-| W2 | 基础组件库对齐 | G2 | 15% |
-| W3 | 应用壳层与响应式对齐 | G3 | 10% |
-| W4 | Dashboard 单页 1:1 试点 | G4 | 15% |
-| W5 | 其余 15 页逐页对齐 | G5 | 30% |
-| W6 | 弹框/下拉/6 状态与业务可达性 | G6 | 10% |
-| W7 | 门禁、证据、回归 | G7 | 3% |
-| W8 | 最终验收、提交、推送 | G8 | 2% |
-
-进度只按门禁计算：门禁未过，阶段百分比不增加。页面数量、截图数量、测试数量都只能作为证据，不能替代门禁。
-
-## 2. W0：基线冻结与门禁变红
-
-### 任务
-
-- W0-01 建分支 `ui/set-a-alignment`，工作区改动分组提交：
-  - 资源抽取脚本与资源包
-  - 首屏 P0 临时修复
-  - 历史审计已归档，不进入主分支；当前证据只写 `dist/verify/` 与 `docs/VALIDATION.md`
-- W0-02 将 `src/protolink/ui/assets/set-a/` 纳入版本控制，确认 `manifest.json` 的源哈希与 16 页/48 Tab/16 图标/145 截图计数。
-- W0-03 修复 `scripts/audit_gui_layout.py`：
-  - `main()` 在 `error > 0` 时返回非零；
-  - 增加内容区断言，不再只比 shell 五元组；
-  - 增加 1920×1080 视口；
-  - 输出逐页、逐视口的断言明细。
-- W0-04 重新采集基线：
-  - 16 页 × 4 视口 × 2 主题；
-  - 暗/亮、1440/1280/1180/1920；
-  - 记录当前 P0/P1 为红色，不允许“全绿”。
-
-### 门禁 G0
-
-- 现有 P0 4 条在门禁中至少触发 4 个 error；
-- 门禁进程退出码非零；
-- 资源包文件齐全，`manifest.json` 可复核；
-- 基线截图与 JSON 入库；
-- 没有“96/96 PASS”式聚合结论。
-
-## 3. W1：设计令牌对齐
-
-### 任务
-
-- W1-01 建 `src/protolink/ui/design_tokens.py`（或 `theme_tokens.py`），从 `assets/set-a/tokens.json` 读取/映射，禁止面板里散落 hex。
-- W1-02 颜色映射：
-  - `bg / panel / panel2 / line / text / muted / dim`
-  - `gold / gold2 / green / red / blue / violet`
-  - 暗/亮两套必须逐项对应 Set A。
-- W1-03 字体与字号：
-  - 正文 13px；H1 21px；H2 18px；卡片标题 11.5px；辅助 10.5px；mono 10.5px。
-  - 最多 8 档字号；禁止当前 17 档 QSS 字面量。
-- W1-04 间距与圆角：
-  - 间距模数 4/8/12/16；卡片 8px；按钮 6px；输入 5px；弹框 10px。
-  - 用 token 常量替换 257 处非模数散值。
-- W1-05 阴影/渐变：
-  - 弹框、popover、drawer 按原型加 `QGraphicsDropShadowEffect`；
-  - 波形/卡片渐变按原型 CSS 实现；无法实现时登记 exception，不得静默省略。
-- W1-06 生成 token 覆盖报告：`design/p8/verify/set-a-tokens.json`。
-
-### 门禁 G1
-
-- token 覆盖率 100%，未映射项为 0；
-- QSS 与 panel 代码中不再出现未登记 hex；
-- 字号档位 ≤8，间距非模数散值 = 0（允许清单外）；
-- 暗/亮 token 对照表逐项通过；
-- 组件样例截图与 Set A 对照，差异项有明确 exception 记录。
-
-## 4. W2：基础组件库对齐
-
-### 组件清单
-
-| 组件 | 生产对象 | 参考原型 |
+| 层 | 来源 | 规则 |
 |---|---|---|
-| 品牌标识 | `TitleBarMark` / `logo-pl.svg` | `.brand .mark` |
-| 导航项 | `ModuleList` delegate | `.nav-item` |
-| 页面头 | `PageHeader` | `.pagehead` |
-| Tab | `PageTabs` | `.tabs` / `.tab` |
-| 卡片 | `Panel` / `WorkspaceCard` | `.card` / `.card-h` / `.card-b` |
-| 指标卡 | `MetricCell` | `.metric` |
-| 表格 | `RecordTable` | `table` / `th` / `td` |
-| 标签 | `StateChip` / tag | `.chip` / `.tag` |
-| 按钮 | `P7PageAction` / `QPushButton` | `.btn` / `.iconbtn` |
-| 输入/下拉 | `QLineEdit` / `QComboBox` | `.field input/select` |
-| 弹框 | `QDialog` | `.modal` |
-| 抽屉 | `HelpDrawer` / extensions | `.drawer` |
-| Toast | `Toast` | `.toast` |
-| 状态点 | `P7LinkDot` | `.dot` |
-| 滚动条 | QScrollBar QSS | 原型滚动条 |
-| 空态 | `EmptyState` | `.empty` |
-| 波形 | `EventWaveformPanel` | `.wave-svg` |
+| 设计意图 | `design/p8/set-a/index.html`、`SET-A-SPEC.md`、145 张截图 | 布局、层级、密度、视觉语言，原型赢；原型与规格冲突时先裁决并改合同 |
+| 业务能力 | `catalog.py`、service、snapshot、错误码 | 字段、状态词、能力边界，程序赢；原型不得自造 |
+| 规范合同 | `design/p8/contracts/normative/*.yaml` | 唯一“应该长什么样”；从设计意图 author，不从生产代码反向生成 |
+| 实现快照 | `dist/verify/contracts/implementation/*.yaml` | 只描述当前代码，不用于验收 |
+| 证据 | `dist/verify/alignment/<page>/<state>/<size>.json` | 截图、bounds、断言、哈希；只增不改 |
 
-### 任务
+冲突裁决顺序：
 
-- W2-01 先做组件画廊 `design/p8/verify/components-set-a/`，每个组件暗/亮、默认/hover/disabled/selected/error。
-- W2-02 组件尺寸与内边距按原型 CSS 对齐，不按现有 QSS 猜测。
-- W2-03 组件状态必须可由真实属性驱动，不能只在截图脚本里 setProperty。
-- W2-04 每个组件至少 1 组参考截图 + 1 组生产截图 + 差异记录。
+1. 业务字段/状态词冲突 → 程序赢，原型改。
+2. 布局/层级冲突 → 原型赢，程序改。
+3. 原型要求放不进生产最小视口 → 原型改，合同记录例外。
+4. 功能本身不存在 → 记 `product_gap`，不许用原型补功能。
 
-### 门禁 G2
+## 3. 目标架构
 
-- 上表 17 类组件全部有生产实现或明确 exception；
-- 组件截图 17×2 主题完成；
-- 尺寸差 ≤2px，颜色差在 token 允许范围内；
-- 组件状态不只默认态；
-- 组件库测试通过，禁止面板内联重复 QSS。
+```mermaid
+flowchart LR
+  A[HTML 原型 + SET-A-SPEC] --> B[参考提取 reference.json]
+  C[tokens.json + pages.json] --> D[规范合同 normative/*.yaml]
+  B --> D
+  E[每页 fixture] --> D
+  D --> F[Qt 页面组合 / 共享控件]
+  F --> G[Qt adapter: 控件树 + geometry + font + palette]
+  B --> H[Verifier]
+  E --> H
+  G --> H
+  H --> I[alignment-report.json]
+  I --> J{8 维门禁}
+  J -->|PASS| K[冻结 / 复制下一页]
+  J -->|FAIL| F
+```
 
-## 5. W3：应用壳层对齐
+不做的事：
 
-### 任务
+- 不做通用 HTML → PySide6 转译器。
+- 不做“合同生成页面”的全自动代码生成。
+- 不把 HTML、QSS、合同三份手工同步。
+- 不把像素 diff 当成唯一验收。
 
-- W3-01 标题栏：38px，`PL` 标识、品牌、上下文、LINK/MEM、主题/动效、窗口按钮；所有子控件在 38px 内。
-- W3-02 侧栏：200px @1440、182px @1280/1180；16 项全部可见；分组眉、图标、计数、选中态按原型。
-- W3-03 内容网格：主区 + 右栏 300/278/360；间距 10/8；页面头 padding 12/16；卡片 padding 8/10。
-- W3-04 底部 Dock：32px 紧凑态；无残留浮动按钮；不遮侧栏/状态栏。
-- W3-05 状态栏：workspace / 本地优先 / 原始字节保留 / MEM / 版本；字号 9.5px mono。
-- W3-06 1920 宽屏：右栏 360，主区不无限拉伸；内容最大宽或网格策略明确。
+做的是：
 
-### 门禁 G3
+- **窄 UI IR/规范合同**：只描述 ProtoLink 的页面结构、组件、props、slots、token 引用、状态、动作、响应式和 fixture。
+- **Qt adapter/verifier**：把真实控件树、geometry、字体、颜色、可见性、状态和交互 dump 出来，对合同做断言。
+- **复杂页面手写**：合同负责约束和验收，不负责生成不可维护的 Qt 代码。
+- **重复家族抽共享控件**：先 `serial_studio`，再抽 `TransportWorkbench` 复制到 TCP/UDP/MQTT。
 
-- 4 视口 × 2 主题，壳层截图完成；
-- 侧栏 1440 下 16/16 项可见，无纵向滚动条；
-- 标题栏无子控件越界；
-- 无外部浮窗造成的截图误报（截图前清理屏幕浮层）；
-- 壳层几何 + 视觉双通过，不只是五元组。
+## 4. 工作流总览
 
-## 6. W4：Dashboard 单页 1:1 试点
+| 阶段 | 目标 | 主要产物 | 门禁 |
+|---|---|---|---|
+| U0 | 真值复位、门禁变红 | 规范合同目录、实现快照目录、可失败的像素门 | G-U0 |
+| U1 | `serial_studio` 参考提取 | reference JSON、normal fixture | G-U1 |
+| U2 | 规范合同与合同 lint | `normative/serial_studio.yaml`、schema | G-U2 |
+| U3 | Qt 页面组合与首轮对齐 | 页面代码、alignment report、截图 | G-U3 |
+| U4 | 状态、视口、交互 | 6 态证据、1280/1180、焦点链 | G-U4 |
+| U5 | 传输族复制 | `TransportWorkbench` + 5 页 | G-U5 |
+| U6 | 其他页面族 | Dashboard、Modbus、证据、自动化族 | G-U6 |
+| U7 | 浮层、可达性、功能 E2E | modal/drawer/dropdown、业务路径 | G-U7 |
+| U8 | 全量收口 | 16/16 页、全量测试、文档 | G-U8 |
 
-### 任务
+**总规则：一页不过，不进下一页；一个状态只有 `set_state()` 不算业务可达。**
 
-- W4-01 按 Set A dashboard 重建首屏：
-  - 4 指标卡（活跃会话、今日帧、异常、证据完整度）
-  - 最近会话表
-  - 模块健康矩阵
-  - 24h 吞吐柱状图
-  - 待处理风险表
-  - 右栏快捷动作 / 运行状态 / 证据保留
-- W4-02 24h 吞吐图用 `QPainter` 自绘，不用截图贴图；柱宽、间距、颜色、轴标签按原型。
-- W4-03 空态单独设计：无会话时显示有意义的空态和下一步动作，不用空白撑满。
-- W4-04 建立“同数据 fixture”渲染：
-  - 参考原型和生产端使用同一组固定数据（3 会话、184,320 帧、1 异常、1 风险）；
-  - fixture 只用于视觉验收，标注“模拟数据，不是实测”；
-  - 空态对比也使用同一空 fixture。
-- W4-05 逐项对齐：卡片高度、表头、行高、右栏宽度、图表高度、字体层级。
+## 5. U0：真值复位与门禁
 
-### 门禁 G4
+不改 UI，只改生成方向和验收工具。
 
-- Dashboard 在 1440×900 暗/亮下与 Set A 同 fixture 截图对比：
-  - SSIM ≥ 0.90
-  - MAE ≤ 8
-- 1280/1180 无溢出、无裁切、无 254–413px 卡空洞；
-- 24h 柱状图真实存在，不是一行文字；
-- 空态不是大面积空白；
-- Dashboard 未过，不得铺其他 15 页。
+- U0-01 把 `build_contracts.py` 的输出改到 `dist/verify/contracts/implementation/`；`design/p8/contracts/normative/` 只放从设计意图写的合同。
+- U0-02 现有 16 份合同移动到 `implementation/` 作为快照保留，不删除；git 历史可追溯。
+- U0-03 `audit_pixel_diff.py`：任一页/任一对未过阈值时返回非零；增加 `--page`、`--theme`、`--size` 过滤。
+- U0-04 建 `alignment-report` JSON schema；固定字段：structure / bounds / type / color / icons / states / interactions / a11y / screenshot。
+- U0-05 复跑基线：16 页 × 2 主题 × 3 视口，记录 0/16、60/300、2/78、0/16 不变；不修改 UI。
 
-## 7. W5：其余 15 页逐页对齐
+**G-U0**
 
-### 分批
+- 当前 0/16 可复现；
+- 像素门在失败时退出码非零；
+- `normative/` 与 `implementation/` 不再混用；
+- 本轮无 UI 改动。
 
-| 批次 | 页面 |
-|---|---|
-| B1 传输流 | serial_studio、tcp_client、tcp_server、udp_lab、mqtt_client、mqtt_server |
-| B2 协议调试 | modbus_rtu_lab、modbus_tcp_lab、register_monitor |
-| B3 自动化 | automation_rules、script_console |
-| B4 共享能力 | packet_inspector、event_waveform、data_tools |
-| B5 运维诊断 | network_tools |
+## 6. U1：`serial_studio` 参考提取
 
-### 每页流程
+选 `serial_studio × normal × 1440×900` 作为第一条纵切。它是核心链路、像素最差（0.1876），且能抽出传输族共享工作台。
 
-1. 读 `pages.json` 对应记录与 Set A 截图；
-2. 对齐页面头、Tab、LinkBar、主区、右栏、底部证据条；
-3. 对齐表格列宽、行高、标签、空态；
-4. 采集 1440/1280/1180/1920 + 暗/亮；
-5. 同 fixture 像素对比；
-6. 未过不进入下一页。
+- U1-01 用真实浏览器视口截取 `serial_studio?state=normal&theme=dark&w=1440`，断言 `innerWidth=1440`、`innerHeight=900`、`devicePixelRatio=1`；不能用 `--window-size` 截图裁切代替视口。
+- U1-02 从原型 `PAGES.serial_studio` 导出 6 条收发记录、发送历史、右栏运行状态/最近事件/选中帧，写入 `design/p8/fixtures/serial_studio.normal.json`。
+- U1-03 生成 `design/p8/reference/serial_studio/1440x900.json`：节点 id、order、type、text、bounds、computed style、visibility、icon。
+- U1-04 人工对照 `design/p8/set-a/shots/serial_studio-dark-1440.png` 与 `SET-A-SPEC.md`；原型与规格冲突先记入合同，不直接生成代码。
 
-### 门禁 G5
+**G-U1**
 
-- 16/16 页逐页通过 SSIM ≥0.90、MAE ≤8；
-- 48/48 Tab 可切换且无布局塌陷；
-- 每页 4 视口无裁切/溢出；
-- 每页证据路径写入 `design/p8/verify/set-a/pages/<page>/`；
-- 禁止用“平均分”或“16 页总通过”替代单页失败。
+- reference JSON 与 fixture JSON 都有 SHA256；
+- 节点顺序能对应原型：页头 → 链路条 → Tabs → 收发记录 → 发送台 → 发送历史 → 右栏 → 证据条；
+- fixture 的 6 条记录与原型截图一致；
+- 不使用旧生产截图作为参考真值。
 
-## 8. W6：弹框、下拉、状态与业务可达性
+## 7. U2：规范合同与 fixture
 
-### 范围
+`design/p8/contracts/normative/serial_studio.yaml` 至少包含：
 
-- 11 类 modal：新建规则、确认、会话配置、导出、会话详情、扩展详情、安装扩展、新建工作区、设置、快捷键、命令面板。
-- 1 个 drawer：扩展管理。
-- 1 个帮助面板。
-- 2 个自定义下拉：工作区切换、预设。
-- 11 个原生 select。
-- 16 页 × 6 状态。
+- `schema: protolink.ui-contract/v2`
+- `page` / `name` / `family`
+- `canvas: {base: [1440, 900], unit: px, dpr: 1.0}`
+- `order[]`：页面区块顺序
+- `regions[]`：每个区块的 required / component / object_name / slot
+- `components`：type、props、slots、token_refs
+- `states`：`normal`、`empty` 先写；`loading`、`waiting`、`error`、`fault` 声明并标 `todo`
+- `actions`：动作 ID、触发控件、预期状态转换
+- `responsive`：1440/1280/1180 的不变量，不写 CSS 断点
+- `fixtures`：每态 fixture id
+- `a11y`：焦点顺序、最小点击区、可读名称
 
-### 任务
+合同 lint 必须检查：
 
-- W6-01 给每个 modal/drawer/dropdown 建立状态矩阵：default / empty / loading / error / disabled / focus。
-- W6-02 loading / error 必须由真实业务流程触发；不能只靠 `set_state()` 截图。
-- W6-03 焦点与键盘：Tab 顺序、Esc 关闭、遮罩点击、焦点回退。
-- W6-04 弹框尺寸/阴影/圆角/按钮排布按 Set A。
-- W6-05 状态统计改为：
-  - `业务可达状态数`（当前预计 64/96，需实测）
-  - `端点渲染状态数`（96/96）
-  - 两个数字并列，不混用。
+- 每个节点有唯一 id、type、order、Qt `object_name`；
+- 每个状态有 fixture 或明确 `todo`；
+- 每个 action 有触发控件和可观察结果；
+- 没有 `generated_at`、`source_commit` 指向生产代码的字段；
+- 合同里的颜色/字号/间距只能引用 token，不写裸 hex。
 
-### 门禁 G6
+**G-U2**
 
-- 11 modal + 1 drawer + 1 help + 2 dropdown + 11 select 全部有截图/交互证据；
-- loading/error 业务可达，或明确降级为“仅端点”；
-- 键盘焦点链无死焦点；
-- 状态矩阵不再把“脚本直调”算业务覆盖。
+- schema 校验通过；
+- `serial_studio` 的 normal/empty 合同字段齐全；
+- 每个 region 都能映射到真实 Qt 控件或明确 `product_gap`；
+- 合同不是从代码生成的。
 
-## 9. W7：门禁与证据系统
+## 8. U3：Qt 页面组合与首轮对齐
 
-### 任务
+- U3-01 增加通用 fixture 加载入口：`PROTOLINK_FIXTURE_PAGE=serial_studio` 或扩展现有 `PROTOLINK_DEMO`；只在演示/验证模式生效，不写入生产默认路径。
+- U3-02 按合同组合页面：页头、链路条、Tabs、收发记录表、发送台、发送历史、右栏、证据条；复用现有 `SerialStudioPanel`、`ReceiveLogView`、`TxConsole`、`SerialContextPanel`，不另写一套。
+- U3-03 给合同要求的容器补稳定 `objectName`；不靠 `findChildren` 顺序猜组件。
+- U3-04 写 `verify_page_alignment.py`：
+  - dump Qt 控件树：class / objectName / geometry / text / font / palette / visible；
+  - 对比合同 order、required、bounds；
+  - 检查字号角色、颜色 token、图标映射；
+  - 截取同视口、同主题、同 fixture 的 PNG；
+  - 输出 `dist/verify/alignment/serial_studio/normal/1440x900.json`。
+- U3-05 像素 diff 放在第四层，不替代结构、bounds、字号、颜色、图标断言。
 
-- W7-01 `scripts/audit_gui_layout.py`：
-  - error 退出码非零；
-  - 内容区断言：KPI 卡最大高、侧栏 16 项可见、标题栏子控件边界、帮助抽屉最小宽、弹框居中偏移、无横向滚动。
-- W7-02 `scripts/audit_pixel_parity.py`：
-  - 支持同 fixture 对比；
-  - 逐页输出 SSIM/MAE/边缘/变化像素；
-  - 单页失败不影响其他页，但总退出码非零。
-- W7-03 `scripts/verify_set_a_assets.py`：
-  - 校验 tokens/pages/icons/logo/SVG/manifest；
-  - 校验无外链资源、字体栈、16 页/48 Tab。
-- W7-04 证据索引：
-  - `design/p8/verify/set-a/index.json`
-  - 每页截图、diff、断言、commit hash、fixture hash。
+**G-U3**
 
-### 门禁 G7
+- 结构顺序 100%，missing/extra 为 0；
+- 关键 bounds 偏差 ≤ 2px；
+- 字号角色 100% 命中 token；
+- 硬编码 hex 为 0；
+- 图标映射 100%；
+- SSIM ≥ 0.90、MAE ≤ 8（同 fixture、同主题、同视口）；
+- 任何一项失败，U3 不通过，不进入 U4。
 
-- 三条门禁脚本均可失败；
-- 注入一个已知缺陷（例如卡高 +20px）必须让门禁变红；
-- 每条缺陷可追溯到页面/视口/截图/代码行；
-- 文档不再出现“门禁通过=对齐”的表述。
+## 9. U4：状态、视口、交互
 
-## 10. W8：最终回归与交付
+- U4-01 `empty` 用真实空数据路径；`loading` / `waiting` / `error` / `fault` 由 service 或测试钩子触发；测试钩子必须标 `test_only`，不能算业务可达。
+- U4-02 1280×800、1180×760 重跑同一合同；只允许合同里写明的响应式差异。
+- U4-03 验证键盘焦点链：Tab 顺序、Esc 关闭、焦点回退、主操作可见。
+- U4-04 验证关键动作：打开配置、扫描端口、发送、暂停、复制诊断、切换 Tab；每个动作有 before/after 状态断言。
+- U4-05 生成 6 态 × 3 视口的矩阵；缺一态就是未完成。
 
-### 任务
+**G-U4**
 
-- W8-01 全量 pytest；
-- W8-02 `compileall`；
-- W8-03 16 页 × 4 视口 × 2 主题截图；
-- W8-04 16 页像素门 + 状态矩阵 + 浮层矩阵；
-- W8-05 更新 `docs/STATUS.md`、`docs/BLUEPRINT.md`、`docs/seal/LEDGER.md`；
-- W8-06 提交并推送 `ui/set-a-alignment`，合并到 `main`。
+- `serial_studio` 6/6 状态有证据；至少 normal/empty 是业务路径，其余有明确触发方式；
+- 3/3 视口无裁切、无页面级横向溢出；
+- 关键动作全部有交互断言；
+- 页面冻结，登记 `FROZEN.md`。
 
-### 门禁 G8
+## 10. U5：传输族复制
+
+- U5-01 从 `serial_studio` 抽出 `TransportWorkbench`：Tabs、收发表、发送台、发送历史、右栏、证据条、fixture 注入点。
+- U5-02 参数化：Tab 文案、表格列、发送能力、右栏卡片、fixture id。
+- U5-03 复制到 `tcp_client`、`tcp_server`、`udp_lab`、`mqtt_client`、`mqtt_server`；每页只允许改参数和业务能力，不允许复制布局代码。
+- U5-04 每页独立跑 U3/U4 门禁，不允许用一组平均分代替单页失败。
+
+**G-U5**
+
+- 6/6 传输页 normal 通过；
+- 6/6 传输页至少 normal/empty 通过；
+- 每页 3 视口通过；
+- 共享控件测试通过，页面无重复布局 hack。
+
+## 11. U6：其他页面族
+
+按页面族推进，不按 16 页平铺：
+
+| 族 | 页面 | 样板 |
+|---|---|---|
+| A 总览 | dashboard | dashboard |
+| C 协议 | modbus_rtu_lab、modbus_tcp_lab、register_monitor | modbus_rtu_lab |
+| D 证据/表格 | packet_inspector、event_waveform、data_tools、network_tools | packet_inspector |
+| E 自动化 | automation_rules、script_console | automation_rules |
+
+每个族先做一页到 U4，再参数化复制。**Dashboard 不再是前置；它属于 A 族，在传输纵切之后做。**
+
+**G-U6**
+
+- 16/16 页 normal 通过；
+- 每族样板页 6 态通过；
+- 页面族共享控件有测试；
+- 严格 20 项覆盖按 `PROTOTYPE-COVERAGE-SPEC.md` 的冻结分母报，不另造分母。
+
+## 12. U7：浮层、可达性、功能 E2E
+
+- 11 类 modal、1 个 drawer、帮助面板、2 个自定义下拉、11 个原生 select；
+- 每个浮层有 default / empty / loading / error / disabled / focus 状态；
+- 键盘焦点无死点，Esc/遮罩/焦点回退可用；
+- loading/error 必须由真实业务路径触发，或明确降级为 `test_only`；
+- 功能 E2E 与视觉验收分列；没有真实设备就写“未验”，不拿模拟结果冒充真机。
+
+**G-U7**
+
+- 浮层矩阵 100% 有截图/交互证据；
+- 关键业务路径有 before/after 断言；
+- `business_reachable` 与 `endpoint_render` 两个数字并列；
+- 无死焦点、无不可关闭浮层。
+
+## 13. U8：全量收口
+
+- 16 页 × 2 主题 × 3 视口截图；
+- 16/16 页通过 8 维门禁；
+- 48/48 Tab 可切换且不塌陷；
+- 78/78 组件状态有证据，或明确 exception；
+- 严格 20 项按冻结分母全部通过；
+- 全量 pytest、`compileall`、`check_core.py`、根审计、治理检查全过；
+- `docs/STATUS.md`、`STATE.json`、`HANDOFF.md`、`TASKS/` 同步；
+- 没有“平均分”“结构 1:1”“demo 同源”冒充像素通过。
+
+**G-U8**
 
 - 16/16 页像素门通过；
-- 48/48 Tab、6 状态业务可达口径明确；
-- 11 modal + 1 drawer + 2 dropdown 覆盖；
-- 全量测试通过；
-- 文档数字与证据文件一致；
-- 没有任何“未过却说对齐”的表述。
+- 6 态业务可达口径明确；
+- 浮层/下拉/键盘覆盖完成；
+- 全量测试与证据一致；
+- 文档不再出现互相冲突的百分比。
 
-## 11. Agent 分工与写权限
+## 14. 验收报告格式
 
-| 角色 | 负责 | 写权限 |
-|---|---|---|
-| A0 总控 Organizer | 阶段推进、门禁、合并 | 全局协调，不直接改 UI |
-| A1 Design System | W1 token、QSS、组件规范 | `theme_qt.py`、`design_tokens.py`、`assets/set-a/` |
-| A2 Shell | W3 标题栏/侧栏/网格/Dock | `main_window.py`、shell widgets |
-| A3 Pages | W4/W5 页面 | 各 panel、page primitives |
-| A4 States/Overlays | W6 modal/drawer/dropdown/state | overlay widgets、state mapping |
-| A5 Gate/Evidence | W7 门禁、截图、报告 | `scripts/audit_*`、`design/p8/verify/` |
-| A6 Red Team | 独立复核，只读 | 无写权限，只产出报告 |
+每个 `page × state × viewport` 一行，不允许只报一个总分：
 
-并行规则：
+```json
+{
+  "page": "serial_studio",
+  "state": "normal",
+  "viewport": {"w": 1440, "h": 900, "dpr": 1.0, "theme": "dark"},
+  "contract": "normative/serial_studio.yaml@sha256",
+  "fixture": "serial_studio.normal@sha256",
+  "structure": {"order": 9, "missing": 0, "extra": 0},
+  "bounds": {"checked": 12, "max_delta_px": 1.5},
+  "type": {"roles": 8, "mismatch": 0},
+  "color": {"tokens": 29, "hardcoded_hex": 0},
+  "icons": {"used": 4, "mapped": 4},
+  "states": {"declared": 6, "business_reachable": 2},
+  "interactions": {"checked": 8, "passed": 8},
+  "a11y": {"min_target_px": 32, "focus_order": true},
+  "screenshot": {"ssim": 0.91, "mae": 7.2}
+}
+```
 
-- W1 完成前，A2/A3 不开始大改；
-- W2 可与 W3 并行；
-- W4 dashboard 未过 G4，A3 不开 W5；
-- 每个 agent 独立 worktree/分支，按页/组件小提交，A0 合并；
-- 历史审计文件只读，不再修改；新证据只追加到 `dist/verify/` 或 `docs/VALIDATION.md`。
+像素只是最后一项；前面任何一项失败，`aligned` 都为 false。
 
-## 12. 进度计算公式
+## 15. 命令与产物
 
-总进度 = 已通过门禁权重之和。
+现成基线：
 
-| 门禁 | 权重 |
-|---|---:|
-| G0 | 5 |
-| G1 | 10 |
-| G2 | 15 |
-| G3 | 10 |
-| G4 | 15 |
-| G5 | 30 |
-| G6 | 10 |
-| G7 | 3 |
-| G8 | 2 |
+```powershell
+.\.venv\Scripts\python.exe design/p8/verify/audit_pages.py
+.\.venv\Scripts\python.exe design/p8/verify/audit_pixel_diff.py
+```
 
-页面进度单独报：`通过像素门的页数 / 16`，不得用“平均分”或“状态数”替代。
+U1/U3 新增工具（待实现）：
 
-## 13. 立即执行的第一批
+```powershell
+.\.venv\Scripts\python.exe design/p8/verify/extract_set_a_reference.py --page serial_studio --size 1440x900
+.\.venv\Scripts\python.exe design/p8/verify/verify_page_alignment.py --page serial_studio --state normal --size 1440x900
+```
 
-1. 建 `ui/set-a-alignment` 分支，提交资源包和当前首屏修复。
-2. 修 `scripts/audit_gui_layout.py`：退出码 + 内容断言 + 1920 覆盖，让现有 P0 变红。
-3. 建 `design_tokens.py`，把 `assets/set-a/tokens.json` 映射到 Qt；先跑 token 覆盖报告。
-4. 做组件画廊，先对齐 Button / Card / Metric / Table / Tag / Tab 六类。
-5. 再开 Dashboard 试点，未过 G4 不铺其他页。
+目标目录：
 
-## 14. 完成定义
+```text
+design/p8/contracts/normative/
+  schema/page.schema.json
+  serial_studio.yaml
+design/p8/reference/serial_studio/1440x900.json
+design/p8/fixtures/serial_studio.normal.json
+dist/verify/contracts/implementation/*.yaml
+dist/verify/alignment/serial_studio/normal/1440x900.json
+dist/verify/alignment/serial_studio/normal/1440x900.png
+```
+
+## 16. 能自动 / 不能自动
+
+| 能自动 | 必须手写或人工裁决 |
+|---|---|
+| 合同 schema/lint、fixture 哈希 | 页面结构怎么组合、哪些区块必须保留 |
+| Qt 控件树/geometry/font/palette dump | 复杂交互、线程、事件循环、业务状态触发 |
+| 结构 order、required、bounds 断言 | 原型与规格冲突的裁决 |
+| token/硬编码 hex/图标映射扫描 | 平台可访问性决策（焦点顺序、可读名称） |
+| 同画布截图与 SSIM/MAE | 视觉质量的人工复核 |
+| 状态端点与交互断言 | 真机/HIL/弱网/长稳验证 |
+
+通用 HTML → 任意项目语言的转换器目前不存在；本项目也不做。可迁移的是“设计意图合同 + 目标平台 adapter + 机器验收”，不是某个厂商的生成器。
+
+## 17. 完成定义
 
 只有同时满足以下条件，才允许说“Set A 1:1 完成”：
 
-- 16/16 页像素门通过（同 fixture，SSIM≥0.90，MAE≤8）；
+- 16/16 页通过 8 维门禁；
 - 48/48 Tab 通过；
-- 11 modal + 1 drawer + 1 help + 2 dropdown + 11 select 有证据；
-- 6 状态业务可达口径明确，loading/error 不再虚报；
-- 4 视口 × 2 主题无裁切/溢出；
-- 设计令牌覆盖率 100%，无未登记 hex/字号/间距；
-- 门禁可失败，且失败能阻断；
-- 全量测试通过；
-- 文档与证据一致，无“结构 1:1 冒充像素 1:1”。
+- 6 态业务可达口径明确，`test_only` 不计入；
+- 78/78 组件状态有证据或 exception；
+- 浮层/下拉/键盘覆盖完成；
+- 3 视口 × 2 主题无裁切、无页面级溢出；
+- 严格 20 项按冻结分母全过；
+- 全量测试、编译、`check_core.py`、根审计、治理检查全过；
+- 文档与证据一致，无“壳层通过 = 页面完成”。
 
+## 18. 立即执行
+
+1. U0：把合同生成方向复位，像素门改为可失败。
+2. U1：做 `serial_studio × normal × 1440×900` 的 reference + fixture。
+3. U2：写 `normative/serial_studio.yaml` 与 lint。
+4. U3：按合同组合页面，出第一份红色/绿色 alignment report。
+
+当前任务卡：`TASKS/TASK-0003-ui-ir-contract.md`（覆盖 U0–U2）。

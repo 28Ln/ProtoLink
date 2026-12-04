@@ -23,3 +23,4 @@
 |---|---|---|
 | `TASK-0001-v2-core.md` | done | `EVIDENCE/2026-12-03/v2-core/` |
 | `TASK-0002-r1-spine.md` | done | `EVIDENCE/2026-12-04/night-r1-spine/` |
+| `TASK-0003-ui-ir-contract.md` | in_progress | `EVIDENCE/2026-12-04/ui-ir-contract/` |

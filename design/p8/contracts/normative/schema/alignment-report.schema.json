@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://protolink.local/schema/alignment-report.schema.json",
+  "title": "ProtoLink page alignment report v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "page",
+    "state",
+    "theme",
+    "viewport",
+    "generated_at",
+    "verdict",
+    "gate",
+    "contract",
+    "contract_sha256",
+    "dimensions"
+  ],
+  "properties": {
+    "schema": {"const": "protolink.alignment-report/v1"},
+    "page": {"type": "string"},
+    "state": {"type": "string"},
+    "theme": {"enum": ["dark", "light"]},
+    "viewport": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["width", "height"],
+      "properties": {
+        "width": {"type": "integer", "minimum": 1},
+        "height": {"type": "integer", "minimum": 1}
+      }
+    },
+    "generated_at": {"type": "string"},
+    "verdict": {"enum": ["pass", "red_baseline"]},
+    "gate": {"enum": ["pass", "fail"]},
+    "contract": {"type": "string"},
+    "contract_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "reference_sha256": {"type": "string"},
+    "fixture_sha256": {"type": ["string", "null"]},
+    "dimensions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["structure", "bounds", "type", "color", "icons", "states", "interactions", "a11y", "screenshot"],
+      "properties": {
+        "structure": {"type": "object", "required": ["pass"]},
+        "bounds": {"type": "object", "required": ["pass"]},
+        "type": {"type": "object", "required": ["pass"]},
+        "color": {"type": "object", "required": ["pass"]},
+        "icons": {"type": "object", "required": ["pass"]},
+        "states": {"type": "object", "required": ["pass"]},
+        "interactions": {"type": "object", "required": ["pass"]},
+        "a11y": {"type": "object", "required": ["pass"]},
+        "screenshot": {
+          "type": "object",
+          "required": ["pass", "ssim", "mae"],
+          "properties": {
+            "pass": {"type": "boolean"},
+            "ssim": {"type": "number", "minimum": 0, "maximum": 1},
+            "mae": {"type": "number", "minimum": 0},
+            "shot": {"type": "string"},
+            "reference": {"type": "string"}
+          }
+        }
+      }
+    }
+  }
+}

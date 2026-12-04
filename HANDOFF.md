@@ -1,5 +1,27 @@
 # HANDOFF
 
+## 2026-12-04 UI IR / V2 session
+
+- 目标：把“HTML 原型 → 任意项目语言”的缺口落到 ProtoLink 的可执行流程，不再从生产代码反生成合同。
+- 已完成：
+  - U0 部分：`build_contracts.py` 输出改到 `dist/verify/contracts/implementation/`；`audit_pixel_diff.py` 支持 `--page/--theme/--size`，像素失败退出码 1；`page.schema.json`、`alignment-report.schema.json` 建立。旧根 16 份 YAML 保留为 legacy，尚未迁引用。
+  - U1：`serial_studio × normal × dark × 1440×900` reference 与 fixture 已提取，真实视口断言 `innerWidth=1440 / innerHeight=900 / dpr=1`；reference 184 节点，SHA256 `173e72a2…`；fixture 6 条接收 + 4 条发送历史，SHA256 `b5d52a85…`。
+  - U2：`design/p8/contracts/normative/serial_studio.yaml` 完成 8 region / 8 state / 7 action；lint PASS，1 WARN：`page_header` 是 product_gap。
+  - U3 红色基线：`verify_page_alignment.py` 输出九维报告；structure 6/7 缺 `page_header`，bounds 0/4 max Δ 541.75px，screenshot SSIM 0.15868 / MAE 13.358；全部九维 FAIL，退出码 1。
+- 证据：`EVIDENCE/2026-12-04/ui-ir-contract/`；报告 `dist/verify/alignment/serial_studio/normal/1440x900.json`。
+- 未完成：U0 合同目录迁移；U3 生产页面仍未接 fixture、未补页头/常驻右栏/证据条；像素仍 0/16。全量测试已跑：579 passed / 97 files，0 failed；`check_core` 0 FAIL。
+- 下一步 3 件：
+  1. U3：`serial_studio` 接 `serial_studio.normal` fixture，补 `P7PageHeader`、三卡右栏、证据条，再重跑九维 verifier。
+  2. U0 收尾：迁 16 份 legacy 合同到实现快照并同步 registry/root audit 引用；拍板页面分母 300+20 还是 320。
+  3. 全量测试不下降后，再按 U4 扩 empty/loading/waiting/error/fault/paused/pressure。
+- 下一个 AI 先跑：
+  ```powershell
+  python scripts/governance/check_core.py --json
+  .\.venv\Scripts\python.exe design\p8\verify\check_contracts.py
+  .\.venv\Scripts\python.exe design\p8\verify\verify_page_alignment.py --page serial_studio --state normal --theme dark --width 1440 --height 900
+  ```
+  第三条当前预期退出 1；不要把它当回归，红色基线是起点。
+
 ## 本次 session
 
 - 日期：2026-12-04
@@ -27,10 +49,10 @@
 - **布局门未全量重跑**：本轮只重跑 demo dashboard（clean）；72/72 四视口布局是 2026-12-03 结果，不能当作今天全量结论。
 - **W2 / W6 未做**：13 组件 × 6 状态矩阵、loading/error 业务可达仍未闭环。
 
-## 下一步 3 件
+## 上一轮 R1.0 的下一步（历史，已被上面的 UI IR session 取代）
 
 1. 有真实设备后先做 HIL 冒烟：串口、TCP、UDP、Modbus RTU/TCP 各一条真实链路；没有设备前不用模拟结果替代。
-2. 用 demo fixture 重算 Dashboard 像素，把“同源”与“像素”分开报；再按 W5 逐页重建其余 15 页。
+2. 按 `design/p8/WORKFLOW_SET_A_1TO1.md` V2 与 `TASKS/TASK-0003-ui-ir-contract.md`，先做 U0–U2：合同方向复位、`serial_studio` reference/fixture、验证器红色基线；Dashboard 不再是前置，未过 U3 不铺 16 页。
 3. owner 批准后按 `cleanup-inventory.md` 归档 `dist/` 旧批次与 `workspace/workspace`；同时把 CI 拆成 core gate 与 release delivery。
 
 ## 下一个 AI 必须先跑
@@ -46,11 +68,12 @@ FAIL 先修门禁，再改业务；不要用 `dist/` 旧截图当真相。
 
 1. `PROJECT.md`：项目要什么、不要什么。
 2. `STATE.json`：现在到哪、卡什么、最后验证。
-3. `TASKS/`：`TASK-0002-r1-spine.md` 是本轮任务卡。
+3. `TASKS/`：`TASK-0002-r1-spine.md` 已完成；`TASK-0003-ui-ir-contract.md` 为 `in_progress`，U1/U2 已过，U0 迁移与 U3 生产页修改待做。
 4. 根 `STATUS.md`（看板）与 `docs/STATUS.md`（明细）。
 5. `EVIDENCE/2026-12-04/night-r1-spine/`：基线、诊断、证据链、全量、清理清单。
-6. `governance/00-START-HERE.md`：21 章映射、差距、风险、卫生规则。
-7. `CHANGELOG.md` 最近一节：上一轮实际改了什么。
+6. `design/p8/WORKFLOW_SET_A_1TO1.md`：当前 UI 对齐 V2 工作流；先按 U0–U2 做 `serial_studio`，不要直接铺 16 页。
+7. `governance/00-START-HERE.md`：21 章映射、差距、风险、卫生规则。
+8. `CHANGELOG.md` 最近一节：上一轮实际改了什么。
 
 ## 用户与项目约束
 

@@ -1,0 +1,2101 @@
+{
+  "generated_at": "2026-12-04T10:19:29.292377+00:00",
+  "gate": "fail",
+  "filter": {
+    "pages": [
+      "dashboard",
+      "serial_studio",
+      "modbus_rtu_lab",
+      "modbus_tcp_lab",
+      "mqtt_client",
+      "mqtt_server",
+      "tcp_client",
+      "tcp_server",
+      "udp_lab",
+      "packet_inspector",
+      "register_monitor",
+      "automation_rules",
+      "script_console",
+      "event_waveform",
+      "data_tools",
+      "network_tools"
+    ],
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "sizes": [
+      "1440x900",
+      "1280x800",
+      "1180x760"
+    ]
+  },
+  "pages": 16,
+  "expected_pairs": 96,
+  "compared_pairs": 96,
+  "missing": [],
+  "acceptance": {
+    "ssim_min": 0.9,
+    "mae_max": 8.0
+  },
+  "pixel_passed_pairs": 0,
+  "pixel_failed_pairs": 96,
+  "pixel_passed_pages": 0,
+  "mean_score": 47.58,
+  "mean_ssim": 0.21152,
+  "mean_mae": 11.939,
+  "failed_pairs": [
+    "dashboard-dark-1440x900: ssim=0.18542 mae=13.093",
+    "dashboard-dark-1280x800: ssim=0.13942 mae=14.163",
+    "dashboard-dark-1180x760: ssim=0.17772 mae=13.035",
+    "dashboard-light-1440x900: ssim=0.18047 mae=13.69",
+    "dashboard-light-1280x800: ssim=0.14662 mae=15.593",
+    "dashboard-light-1180x760: ssim=0.17528 mae=14.203",
+    "serial_studio-dark-1440x900: ssim=0.15316 mae=13.767",
+    "serial_studio-dark-1280x800: ssim=0.15195 mae=15.061",
+    "serial_studio-dark-1180x760: ssim=0.14764 mae=15.393",
+    "serial_studio-light-1440x900: ssim=0.24832 mae=12.649",
+    "serial_studio-light-1280x800: ssim=0.21015 mae=14.01",
+    "serial_studio-light-1180x760: ssim=0.21441 mae=14.433",
+    "modbus_rtu_lab-dark-1440x900: ssim=0.22147 mae=10.475",
+    "modbus_rtu_lab-dark-1280x800: ssim=0.18233 mae=11.97",
+    "modbus_rtu_lab-dark-1180x760: ssim=0.20298 mae=11.595",
+    "modbus_rtu_lab-light-1440x900: ssim=0.27742 mae=10.912",
+    "modbus_rtu_lab-light-1280x800: ssim=0.22917 mae=12.542",
+    "modbus_rtu_lab-light-1180x760: ssim=0.24122 mae=12.124",
+    "modbus_tcp_lab-dark-1440x900: ssim=0.22744 mae=10.718",
+    "modbus_tcp_lab-dark-1280x800: ssim=0.19713 mae=11.819",
+    "modbus_tcp_lab-dark-1180x760: ssim=0.1946 mae=11.801",
+    "modbus_tcp_lab-light-1440x900: ssim=0.2717 mae=11.224",
+    "modbus_tcp_lab-light-1280x800: ssim=0.22512 mae=12.508",
+    "modbus_tcp_lab-light-1180x760: ssim=0.22105 mae=12.55",
+    "mqtt_client-dark-1440x900: ssim=0.2162 mae=10.175",
+    "mqtt_client-dark-1280x800: ssim=0.17224 mae=11.832",
+    "mqtt_client-dark-1180x760: ssim=0.18052 mae=11.734",
+    "mqtt_client-light-1440x900: ssim=0.27557 mae=10.643",
+    "mqtt_client-light-1280x800: ssim=0.23382 mae=12.257",
+    "mqtt_client-light-1180x760: ssim=0.21853 mae=12.314",
+    "mqtt_server-dark-1440x900: ssim=0.20603 mae=10.373",
+    "mqtt_server-dark-1280x800: ssim=0.1645 mae=12.049",
+    "mqtt_server-dark-1180x760: ssim=0.17371 mae=11.963",
+    "mqtt_server-light-1440x900: ssim=0.26918 mae=10.847",
+    "mqtt_server-light-1280x800: ssim=0.22737 mae=12.506",
+    "mqtt_server-light-1180x760: ssim=0.21336 mae=12.569",
+    "tcp_client-dark-1440x900: ssim=0.20062 mae=10.674",
+    "tcp_client-dark-1280x800: ssim=0.16423 mae=12.007",
+    "tcp_client-dark-1180x760: ssim=0.17312 mae=11.943",
+    "tcp_client-light-1440x900: ssim=0.24761 mae=11.063",
+    "tcp_client-light-1280x800: ssim=0.22107 mae=12.421",
+    "tcp_client-light-1180x760: ssim=0.20848 mae=12.505",
+    "tcp_server-dark-1440x900: ssim=0.21529 mae=10.226",
+    "tcp_server-dark-1280x800: ssim=0.17375 mae=11.871",
+    "tcp_server-dark-1180x760: ssim=0.17762 mae=11.804",
+    "tcp_server-light-1440x900: ssim=0.27447 mae=10.718",
+    "tcp_server-light-1280x800: ssim=0.23407 mae=12.333",
+    "tcp_server-light-1180x760: ssim=0.21237 mae=12.428",
+    "udp_lab-dark-1440x900: ssim=0.20924 mae=10.333",
+    "udp_lab-dark-1280x800: ssim=0.16424 mae=12.007",
+    "udp_lab-dark-1180x760: ssim=0.16874 mae=11.943",
+    "udp_lab-light-1440x900: ssim=0.26517 mae=10.782",
+    "udp_lab-light-1280x800: ssim=0.22075 mae=12.429",
+    "udp_lab-light-1180x760: ssim=0.1982 mae=12.514",
+    "packet_inspector-dark-1440x900: ssim=0.24723 mae=9.16",
+    "packet_inspector-dark-1280x800: ssim=0.20451 mae=10.658",
+    "packet_inspector-dark-1180x760: ssim=0.17943 mae=11.414",
+    "packet_inspector-light-1440x900: ssim=0.29931 mae=9.623",
+    "packet_inspector-light-1280x800: ssim=0.24014 mae=11.085",
+    "packet_inspector-light-1180x760: ssim=0.22398 mae=11.819",
+    "register_monitor-dark-1440x900: ssim=0.22599 mae=10.205",
+    "register_monitor-dark-1280x800: ssim=0.18408 mae=11.257",
+    "register_monitor-dark-1180x760: ssim=0.19492 mae=10.909",
+    "register_monitor-light-1440x900: ssim=0.29913 mae=10.613",
+    "register_monitor-light-1280x800: ssim=0.25017 mae=11.583",
+    "register_monitor-light-1180x760: ssim=0.24338 mae=11.364",
+    "automation_rules-dark-1440x900: ssim=0.21188 mae=10.537",
+    "automation_rules-dark-1280x800: ssim=0.17575 mae=11.62",
+    "automation_rules-dark-1180x760: ssim=0.18858 mae=11.371",
+    "automation_rules-light-1440x900: ssim=0.26738 mae=11.093",
+    "automation_rules-light-1280x800: ssim=0.22747 mae=12.028",
+    "automation_rules-light-1180x760: ssim=0.23085 mae=12.029",
+    "script_console-dark-1440x900: ssim=0.27213 mae=9.54",
+    "script_console-dark-1280x800: ssim=0.2229 mae=10.74",
+    "script_console-dark-1180x760: ssim=0.20828 mae=11.259",
+    "script_console-light-1440x900: ssim=0.29257 mae=10.433",
+    "script_console-light-1280x800: ssim=0.25411 mae=11.492",
+    "script_console-light-1180x760: ssim=0.23736 mae=11.988",
+    "event_waveform-dark-1440x900: ssim=0.21044 mae=10.579",
+    "event_waveform-dark-1280x800: ssim=0.16701 mae=12.112",
+    "event_waveform-dark-1180x760: ssim=0.18108 mae=12.142",
+    "event_waveform-light-1440x900: ssim=0.24782 mae=11.172",
+    "event_waveform-light-1280x800: ssim=0.21849 mae=12.63",
+    "event_waveform-light-1180x760: ssim=0.23356 mae=12.279",
+    "data_tools-dark-1440x900: ssim=0.2147 mae=10.94",
+    "data_tools-dark-1280x800: ssim=0.1709 mae=12.538",
+    "data_tools-dark-1180x760: ssim=0.14809 mae=13.518",
+    "data_tools-light-1440x900: ssim=0.25261 mae=11.464",
+    "data_tools-light-1280x800: ssim=0.2154 mae=12.302",
+    "data_tools-light-1180x760: ssim=0.20002 mae=13.339",
+    "network_tools-dark-1440x900: ssim=0.21264 mae=11.519",
+    "network_tools-dark-1280x800: ssim=0.18714 mae=13.118",
+    "network_tools-dark-1180x760: ssim=0.16315 mae=14.217",
+    "network_tools-light-1440x900: ssim=0.2256 mae=12.26",
+    "network_tools-light-1280x800: ssim=0.19315 mae=13.235",
+    "network_tools-light-1180x760: ssim=0.1799 mae=14.356"
+  ],
+  "by_page": {
+    "dashboard": {
+      "shots": 6,
+      "mean_score": 42.2,
+      "mean_ssim": 0.16749,
+      "mean_mae": 13.963,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "serial_studio": {
+      "shots": 6,
+      "mean_score": 42.93,
+      "mean_ssim": 0.1876,
+      "mean_mae": 14.219,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "modbus_rtu_lab": {
+      "shots": 6,
+      "mean_score": 48.38,
+      "mean_ssim": 0.22576,
+      "mean_mae": 11.603,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "modbus_tcp_lab": {
+      "shots": 6,
+      "mean_score": 48.2,
+      "mean_ssim": 0.22284,
+      "mean_mae": 11.77,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "mqtt_client": {
+      "shots": 6,
+      "mean_score": 48.3,
+      "mean_ssim": 0.21615,
+      "mean_mae": 11.492,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "mqtt_server": {
+      "shots": 6,
+      "mean_score": 47.7,
+      "mean_ssim": 0.20902,
+      "mean_mae": 11.718,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "tcp_client": {
+      "shots": 6,
+      "mean_score": 47.28,
+      "mean_ssim": 0.20252,
+      "mean_mae": 11.769,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "tcp_server": {
+      "shots": 6,
+      "mean_score": 48.15,
+      "mean_ssim": 0.2146,
+      "mean_mae": 11.563,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "udp_lab": {
+      "shots": 6,
+      "mean_score": 47.47,
+      "mean_ssim": 0.20439,
+      "mean_mae": 11.668,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "packet_inspector": {
+      "shots": 6,
+      "mean_score": 50.4,
+      "mean_ssim": 0.23243,
+      "mean_mae": 10.627,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "register_monitor": {
+      "shots": 6,
+      "mean_score": 49.95,
+      "mean_ssim": 0.23294,
+      "mean_mae": 10.989,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "automation_rules": {
+      "shots": 6,
+      "mean_score": 48.65,
+      "mean_ssim": 0.21698,
+      "mean_mae": 11.446,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "script_console": {
+      "shots": 6,
+      "mean_score": 51.85,
+      "mean_ssim": 0.24789,
+      "mean_mae": 10.909,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "event_waveform": {
+      "shots": 6,
+      "mean_score": 47.17,
+      "mean_ssim": 0.20973,
+      "mean_mae": 11.819,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "data_tools": {
+      "shots": 6,
+      "mean_score": 47.17,
+      "mean_ssim": 0.20029,
+      "mean_mae": 12.35,
+      "pixel_passed": 0,
+      "expected": 6
+    },
+    "network_tools": {
+      "shots": 6,
+      "mean_score": 45.55,
+      "mean_ssim": 0.1936,
+      "mean_mae": 13.117,
+      "pixel_passed": 0,
+      "expected": 6
+    }
+  },
+  "records": [
+    {
+      "page": "dashboard",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 13.093,
+      "changed_ratio": 0.13934,
+      "edge_mae": 19.911,
+      "ssim": 0.18542,
+      "score": 45.8,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/dashboard-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/dashboard-dark-1440.png"
+      }
+    },
+    {
+      "page": "dashboard",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 14.163,
+      "changed_ratio": 0.15328,
+      "edge_mae": 22.523,
+      "ssim": 0.13942,
+      "score": 41.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/dashboard-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/dashboard-dark-1280.png"
+      }
+    },
+    {
+      "page": "dashboard",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 13.035,
+      "changed_ratio": 0.13073,
+      "edge_mae": 20.429,
+      "ssim": 0.17772,
+      "score": 45.3,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/dashboard-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/dashboard-dark-1180.png"
+      }
+    },
+    {
+      "page": "dashboard",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 13.69,
+      "changed_ratio": 0.14142,
+      "edge_mae": 26.28,
+      "ssim": 0.18047,
+      "score": 42.1,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/dashboard-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/dashboard-light-1440.png"
+      }
+    },
+    {
+      "page": "dashboard",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 15.593,
+      "changed_ratio": 0.15292,
+      "edge_mae": 29.596,
+      "ssim": 0.14662,
+      "score": 37.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/dashboard-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/dashboard-light-1280.png"
+      }
+    },
+    {
+      "page": "dashboard",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 14.203,
+      "changed_ratio": 0.13146,
+      "edge_mae": 27.214,
+      "ssim": 0.17528,
+      "score": 40.9,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/dashboard-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/dashboard-light-1180.png"
+      }
+    },
+    {
+      "page": "serial_studio",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 13.767,
+      "changed_ratio": 0.13534,
+      "edge_mae": 18.709,
+      "ssim": 0.15316,
+      "score": 44.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/serial_studio-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/serial_studio-dark-1440.png"
+      }
+    },
+    {
+      "page": "serial_studio",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 15.061,
+      "changed_ratio": 0.1536,
+      "edge_mae": 21.603,
+      "ssim": 0.15195,
+      "score": 41.8,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/serial_studio-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/serial_studio-dark-1280.png"
+      }
+    },
+    {
+      "page": "serial_studio",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 15.393,
+      "changed_ratio": 0.15483,
+      "edge_mae": 21.806,
+      "ssim": 0.14764,
+      "score": 41.3,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/serial_studio-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/serial_studio-dark-1180.png"
+      }
+    },
+    {
+      "page": "serial_studio",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 12.649,
+      "changed_ratio": 0.12118,
+      "edge_mae": 24.771,
+      "ssim": 0.24832,
+      "score": 46.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/serial_studio-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/serial_studio-light-1440.png"
+      }
+    },
+    {
+      "page": "serial_studio",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 14.01,
+      "changed_ratio": 0.13778,
+      "edge_mae": 28.482,
+      "ssim": 0.21015,
+      "score": 41.9,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/serial_studio-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/serial_studio-light-1280.png"
+      }
+    },
+    {
+      "page": "serial_studio",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 14.433,
+      "changed_ratio": 0.14089,
+      "edge_mae": 28.483,
+      "ssim": 0.21441,
+      "score": 41.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/serial_studio-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/serial_studio-light-1180.png"
+      }
+    },
+    {
+      "page": "modbus_rtu_lab",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.475,
+      "changed_ratio": 0.10956,
+      "edge_mae": 15.78,
+      "ssim": 0.22147,
+      "score": 51.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_rtu_lab-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/modbus_rtu_lab-dark-1440.png"
+      }
+    },
+    {
+      "page": "modbus_rtu_lab",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 11.97,
+      "changed_ratio": 0.11582,
+      "edge_mae": 18.712,
+      "ssim": 0.18233,
+      "score": 47.3,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_rtu_lab-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/modbus_rtu_lab-dark-1280.png"
+      }
+    },
+    {
+      "page": "modbus_rtu_lab",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.595,
+      "changed_ratio": 0.11517,
+      "edge_mae": 18.771,
+      "ssim": 0.20298,
+      "score": 48.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_rtu_lab-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/modbus_rtu_lab-dark-1180.png"
+      }
+    },
+    {
+      "page": "modbus_rtu_lab",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.912,
+      "changed_ratio": 0.10176,
+      "edge_mae": 21.214,
+      "ssim": 0.27742,
+      "score": 50.9,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_rtu_lab-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/modbus_rtu_lab-light-1440.png"
+      }
+    },
+    {
+      "page": "modbus_rtu_lab",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.542,
+      "changed_ratio": 0.11971,
+      "edge_mae": 25.145,
+      "ssim": 0.22917,
+      "score": 45.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_rtu_lab-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/modbus_rtu_lab-light-1280.png"
+      }
+    },
+    {
+      "page": "modbus_rtu_lab",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.124,
+      "changed_ratio": 0.12074,
+      "edge_mae": 25.16,
+      "ssim": 0.24122,
+      "score": 46.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_rtu_lab-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/modbus_rtu_lab-light-1180.png"
+      }
+    },
+    {
+      "page": "modbus_tcp_lab",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.718,
+      "changed_ratio": 0.10957,
+      "edge_mae": 15.723,
+      "ssim": 0.22744,
+      "score": 51.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_tcp_lab-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/modbus_tcp_lab-dark-1440.png"
+      }
+    },
+    {
+      "page": "modbus_tcp_lab",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 11.819,
+      "changed_ratio": 0.11617,
+      "edge_mae": 18.628,
+      "ssim": 0.19713,
+      "score": 48.1,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_tcp_lab-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/modbus_tcp_lab-dark-1280.png"
+      }
+    },
+    {
+      "page": "modbus_tcp_lab",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.801,
+      "changed_ratio": 0.11719,
+      "edge_mae": 18.821,
+      "ssim": 0.1946,
+      "score": 47.9,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_tcp_lab-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/modbus_tcp_lab-dark-1180.png"
+      }
+    },
+    {
+      "page": "modbus_tcp_lab",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 11.224,
+      "changed_ratio": 0.10088,
+      "edge_mae": 21.033,
+      "ssim": 0.2717,
+      "score": 50.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_tcp_lab-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/modbus_tcp_lab-light-1440.png"
+      }
+    },
+    {
+      "page": "modbus_tcp_lab",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.508,
+      "changed_ratio": 0.11918,
+      "edge_mae": 24.872,
+      "ssim": 0.22512,
+      "score": 45.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_tcp_lab-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/modbus_tcp_lab-light-1280.png"
+      }
+    },
+    {
+      "page": "modbus_tcp_lab",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.55,
+      "changed_ratio": 0.12206,
+      "edge_mae": 24.939,
+      "ssim": 0.22105,
+      "score": 45.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/modbus_tcp_lab-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/modbus_tcp_lab-light-1180.png"
+      }
+    },
+    {
+      "page": "mqtt_client",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.175,
+      "changed_ratio": 0.09566,
+      "edge_mae": 15.519,
+      "ssim": 0.2162,
+      "score": 51.8,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_client-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/mqtt_client-dark-1440.png"
+      }
+    },
+    {
+      "page": "mqtt_client",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 11.832,
+      "changed_ratio": 0.11477,
+      "edge_mae": 18.377,
+      "ssim": 0.17224,
+      "score": 47.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_client-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/mqtt_client-dark-1280.png"
+      }
+    },
+    {
+      "page": "mqtt_client",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.734,
+      "changed_ratio": 0.11581,
+      "edge_mae": 18.413,
+      "ssim": 0.18052,
+      "score": 47.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_client-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/mqtt_client-dark-1180.png"
+      }
+    },
+    {
+      "page": "mqtt_client",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.643,
+      "changed_ratio": 0.09958,
+      "edge_mae": 20.94,
+      "ssim": 0.27557,
+      "score": 51.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_client-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/mqtt_client-light-1440.png"
+      }
+    },
+    {
+      "page": "mqtt_client",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.257,
+      "changed_ratio": 0.11669,
+      "edge_mae": 24.764,
+      "ssim": 0.23382,
+      "score": 46.3,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_client-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/mqtt_client-light-1280.png"
+      }
+    },
+    {
+      "page": "mqtt_client",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.314,
+      "changed_ratio": 0.11799,
+      "edge_mae": 24.558,
+      "ssim": 0.21853,
+      "score": 45.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_client-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/mqtt_client-light-1180.png"
+      }
+    },
+    {
+      "page": "mqtt_server",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.373,
+      "changed_ratio": 0.09769,
+      "edge_mae": 15.733,
+      "ssim": 0.20603,
+      "score": 51.1,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_server-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/mqtt_server-dark-1440.png"
+      }
+    },
+    {
+      "page": "mqtt_server",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.049,
+      "changed_ratio": 0.11763,
+      "edge_mae": 18.632,
+      "ssim": 0.1645,
+      "score": 46.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_server-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/mqtt_server-dark-1280.png"
+      }
+    },
+    {
+      "page": "mqtt_server",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.963,
+      "changed_ratio": 0.11869,
+      "edge_mae": 18.647,
+      "ssim": 0.17371,
+      "score": 47.0,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_server-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/mqtt_server-dark-1180.png"
+      }
+    },
+    {
+      "page": "mqtt_server",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.847,
+      "changed_ratio": 0.1013,
+      "edge_mae": 21.124,
+      "ssim": 0.26918,
+      "score": 50.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_server-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/mqtt_server-light-1440.png"
+      }
+    },
+    {
+      "page": "mqtt_server",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.506,
+      "changed_ratio": 0.11908,
+      "edge_mae": 24.923,
+      "ssim": 0.22737,
+      "score": 45.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_server-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/mqtt_server-light-1280.png"
+      }
+    },
+    {
+      "page": "mqtt_server",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.569,
+      "changed_ratio": 0.12082,
+      "edge_mae": 24.819,
+      "ssim": 0.21336,
+      "score": 45.1,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/mqtt_server-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/mqtt_server-light-1180.png"
+      }
+    },
+    {
+      "page": "tcp_client",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.674,
+      "changed_ratio": 0.09929,
+      "edge_mae": 16.143,
+      "ssim": 0.20062,
+      "score": 50.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_client-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/tcp_client-dark-1440.png"
+      }
+    },
+    {
+      "page": "tcp_client",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.007,
+      "changed_ratio": 0.11526,
+      "edge_mae": 18.438,
+      "ssim": 0.16423,
+      "score": 46.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_client-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/tcp_client-dark-1280.png"
+      }
+    },
+    {
+      "page": "tcp_client",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.943,
+      "changed_ratio": 0.1171,
+      "edge_mae": 18.615,
+      "ssim": 0.17312,
+      "score": 47.0,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_client-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/tcp_client-dark-1180.png"
+      }
+    },
+    {
+      "page": "tcp_client",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 11.063,
+      "changed_ratio": 0.10286,
+      "edge_mae": 21.885,
+      "ssim": 0.24761,
+      "score": 49.3,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_client-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/tcp_client-light-1440.png"
+      }
+    },
+    {
+      "page": "tcp_client",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.421,
+      "changed_ratio": 0.11779,
+      "edge_mae": 25.142,
+      "ssim": 0.22107,
+      "score": 45.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_client-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/tcp_client-light-1280.png"
+      }
+    },
+    {
+      "page": "tcp_client",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.505,
+      "changed_ratio": 0.11918,
+      "edge_mae": 25.178,
+      "ssim": 0.20848,
+      "score": 44.8,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_client-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/tcp_client-light-1180.png"
+      }
+    },
+    {
+      "page": "tcp_server",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.226,
+      "changed_ratio": 0.09654,
+      "edge_mae": 15.585,
+      "ssim": 0.21529,
+      "score": 51.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_server-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/tcp_server-dark-1440.png"
+      }
+    },
+    {
+      "page": "tcp_server",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 11.871,
+      "changed_ratio": 0.11562,
+      "edge_mae": 18.395,
+      "ssim": 0.17375,
+      "score": 47.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_server-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/tcp_server-dark-1280.png"
+      }
+    },
+    {
+      "page": "tcp_server",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.804,
+      "changed_ratio": 0.11678,
+      "edge_mae": 18.469,
+      "ssim": 0.17762,
+      "score": 47.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_server-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/tcp_server-dark-1180.png"
+      }
+    },
+    {
+      "page": "tcp_server",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.718,
+      "changed_ratio": 0.10027,
+      "edge_mae": 21.021,
+      "ssim": 0.27447,
+      "score": 51.1,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_server-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/tcp_server-light-1440.png"
+      }
+    },
+    {
+      "page": "tcp_server",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.333,
+      "changed_ratio": 0.11722,
+      "edge_mae": 24.732,
+      "ssim": 0.23407,
+      "score": 46.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_server-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/tcp_server-light-1280.png"
+      }
+    },
+    {
+      "page": "tcp_server",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.428,
+      "changed_ratio": 0.11895,
+      "edge_mae": 24.55,
+      "ssim": 0.21237,
+      "score": 45.3,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/tcp_server-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/tcp_server-light-1180.png"
+      }
+    },
+    {
+      "page": "udp_lab",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.333,
+      "changed_ratio": 0.09718,
+      "edge_mae": 15.786,
+      "ssim": 0.20924,
+      "score": 51.3,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/udp_lab-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/udp_lab-dark-1440.png"
+      }
+    },
+    {
+      "page": "udp_lab",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.007,
+      "changed_ratio": 0.11707,
+      "edge_mae": 18.755,
+      "ssim": 0.16424,
+      "score": 46.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/udp_lab-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/udp_lab-dark-1280.png"
+      }
+    },
+    {
+      "page": "udp_lab",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.943,
+      "changed_ratio": 0.11812,
+      "edge_mae": 18.807,
+      "ssim": 0.16874,
+      "score": 46.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/udp_lab-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/udp_lab-dark-1180.png"
+      }
+    },
+    {
+      "page": "udp_lab",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.782,
+      "changed_ratio": 0.1011,
+      "edge_mae": 21.378,
+      "ssim": 0.26517,
+      "score": 50.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/udp_lab-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/udp_lab-light-1440.png"
+      }
+    },
+    {
+      "page": "udp_lab",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.429,
+      "changed_ratio": 0.11904,
+      "edge_mae": 25.22,
+      "ssim": 0.22075,
+      "score": 45.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/udp_lab-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/udp_lab-light-1280.png"
+      }
+    },
+    {
+      "page": "udp_lab",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.514,
+      "changed_ratio": 0.12031,
+      "edge_mae": 25.165,
+      "ssim": 0.1982,
+      "score": 44.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/udp_lab-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/udp_lab-light-1180.png"
+      }
+    },
+    {
+      "page": "packet_inspector",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 9.16,
+      "changed_ratio": 0.08666,
+      "edge_mae": 14.342,
+      "ssim": 0.24723,
+      "score": 54.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/packet_inspector-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/packet_inspector-dark-1440.png"
+      }
+    },
+    {
+      "page": "packet_inspector",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 10.658,
+      "changed_ratio": 0.10325,
+      "edge_mae": 16.982,
+      "ssim": 0.20451,
+      "score": 50.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/packet_inspector-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/packet_inspector-dark-1280.png"
+      }
+    },
+    {
+      "page": "packet_inspector",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.414,
+      "changed_ratio": 0.11052,
+      "edge_mae": 18.031,
+      "ssim": 0.17943,
+      "score": 48.0,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/packet_inspector-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/packet_inspector-dark-1180.png"
+      }
+    },
+    {
+      "page": "packet_inspector",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 9.623,
+      "changed_ratio": 0.08829,
+      "edge_mae": 18.647,
+      "ssim": 0.29931,
+      "score": 54.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/packet_inspector-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/packet_inspector-light-1440.png"
+      }
+    },
+    {
+      "page": "packet_inspector",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 11.085,
+      "changed_ratio": 0.10492,
+      "edge_mae": 22.469,
+      "ssim": 0.24014,
+      "score": 48.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/packet_inspector-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/packet_inspector-light-1280.png"
+      }
+    },
+    {
+      "page": "packet_inspector",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.819,
+      "changed_ratio": 0.11207,
+      "edge_mae": 23.809,
+      "ssim": 0.22398,
+      "score": 46.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/packet_inspector-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/packet_inspector-light-1180.png"
+      }
+    },
+    {
+      "page": "register_monitor",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.205,
+      "changed_ratio": 0.08817,
+      "edge_mae": 14.674,
+      "ssim": 0.22599,
+      "score": 52.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/register_monitor-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/register_monitor-dark-1440.png"
+      }
+    },
+    {
+      "page": "register_monitor",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 11.257,
+      "changed_ratio": 0.10536,
+      "edge_mae": 17.342,
+      "ssim": 0.18408,
+      "score": 48.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/register_monitor-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/register_monitor-dark-1280.png"
+      }
+    },
+    {
+      "page": "register_monitor",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 10.909,
+      "changed_ratio": 0.1067,
+      "edge_mae": 17.513,
+      "ssim": 0.19492,
+      "score": 49.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/register_monitor-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/register_monitor-dark-1180.png"
+      }
+    },
+    {
+      "page": "register_monitor",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.613,
+      "changed_ratio": 0.09437,
+      "edge_mae": 19.827,
+      "ssim": 0.29913,
+      "score": 52.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/register_monitor-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/register_monitor-light-1440.png"
+      }
+    },
+    {
+      "page": "register_monitor",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 11.583,
+      "changed_ratio": 0.11084,
+      "edge_mae": 23.364,
+      "ssim": 0.25017,
+      "score": 48.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/register_monitor-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/register_monitor-light-1280.png"
+      }
+    },
+    {
+      "page": "register_monitor",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.364,
+      "changed_ratio": 0.11379,
+      "edge_mae": 23.474,
+      "ssim": 0.24338,
+      "score": 48.1,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/register_monitor-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/register_monitor-light-1180.png"
+      }
+    },
+    {
+      "page": "automation_rules",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.537,
+      "changed_ratio": 0.09215,
+      "edge_mae": 15.017,
+      "ssim": 0.21188,
+      "score": 51.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/automation_rules-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/automation_rules-dark-1440.png"
+      }
+    },
+    {
+      "page": "automation_rules",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 11.62,
+      "changed_ratio": 0.11053,
+      "edge_mae": 17.921,
+      "ssim": 0.17575,
+      "score": 47.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/automation_rules-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/automation_rules-dark-1280.png"
+      }
+    },
+    {
+      "page": "automation_rules",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.371,
+      "changed_ratio": 0.11256,
+      "edge_mae": 18.219,
+      "ssim": 0.18858,
+      "score": 48.3,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/automation_rules-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/automation_rules-dark-1180.png"
+      }
+    },
+    {
+      "page": "automation_rules",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 11.093,
+      "changed_ratio": 0.09493,
+      "edge_mae": 19.931,
+      "ssim": 0.26738,
+      "score": 51.0,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/automation_rules-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/automation_rules-light-1440.png"
+      }
+    },
+    {
+      "page": "automation_rules",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.028,
+      "changed_ratio": 0.113,
+      "edge_mae": 23.753,
+      "ssim": 0.22747,
+      "score": 46.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/automation_rules-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/automation_rules-light-1280.png"
+      }
+    },
+    {
+      "page": "automation_rules",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.029,
+      "changed_ratio": 0.1208,
+      "edge_mae": 24.259,
+      "ssim": 0.23085,
+      "score": 46.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/automation_rules-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/automation_rules-light-1180.png"
+      }
+    },
+    {
+      "page": "script_console",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 9.54,
+      "changed_ratio": 0.07723,
+      "edge_mae": 12.7,
+      "ssim": 0.27213,
+      "score": 56.0,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/script_console-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/script_console-dark-1440.png"
+      }
+    },
+    {
+      "page": "script_console",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 10.74,
+      "changed_ratio": 0.0928,
+      "edge_mae": 15.193,
+      "ssim": 0.2229,
+      "score": 51.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/script_console-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/script_console-dark-1280.png"
+      }
+    },
+    {
+      "page": "script_console",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.259,
+      "changed_ratio": 0.09809,
+      "edge_mae": 15.995,
+      "ssim": 0.20828,
+      "score": 50.3,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/script_console-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/script_console-dark-1180.png"
+      }
+    },
+    {
+      "page": "script_console",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.433,
+      "changed_ratio": 0.07589,
+      "edge_mae": 16.136,
+      "ssim": 0.29257,
+      "score": 54.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/script_console-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/script_console-light-1440.png"
+      }
+    },
+    {
+      "page": "script_console",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 11.492,
+      "changed_ratio": 0.09102,
+      "edge_mae": 19.649,
+      "ssim": 0.25411,
+      "score": 50.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/script_console-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/script_console-light-1280.png"
+      }
+    },
+    {
+      "page": "script_console",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 11.988,
+      "changed_ratio": 0.0966,
+      "edge_mae": 20.751,
+      "ssim": 0.23736,
+      "score": 48.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/script_console-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/script_console-light-1180.png"
+      }
+    },
+    {
+      "page": "event_waveform",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.579,
+      "changed_ratio": 0.10288,
+      "edge_mae": 17.093,
+      "ssim": 0.21044,
+      "score": 50.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/event_waveform-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/event_waveform-dark-1440.png"
+      }
+    },
+    {
+      "page": "event_waveform",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.112,
+      "changed_ratio": 0.1209,
+      "edge_mae": 19.892,
+      "ssim": 0.16701,
+      "score": 46.0,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/event_waveform-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/event_waveform-dark-1280.png"
+      }
+    },
+    {
+      "page": "event_waveform",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.142,
+      "changed_ratio": 0.12326,
+      "edge_mae": 20.067,
+      "ssim": 0.18108,
+      "score": 46.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/event_waveform-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/event_waveform-dark-1180.png"
+      }
+    },
+    {
+      "page": "event_waveform",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 11.172,
+      "changed_ratio": 0.10426,
+      "edge_mae": 21.905,
+      "ssim": 0.24782,
+      "score": 49.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/event_waveform-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/event_waveform-light-1440.png"
+      }
+    },
+    {
+      "page": "event_waveform",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.63,
+      "changed_ratio": 0.12119,
+      "edge_mae": 26.12,
+      "ssim": 0.21849,
+      "score": 44.7,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/event_waveform-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/event_waveform-light-1280.png"
+      }
+    },
+    {
+      "page": "event_waveform",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 12.279,
+      "changed_ratio": 0.12035,
+      "edge_mae": 25.059,
+      "ssim": 0.23356,
+      "score": 46.1,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/event_waveform-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/event_waveform-light-1180.png"
+      }
+    },
+    {
+      "page": "data_tools",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 10.94,
+      "changed_ratio": 0.09154,
+      "edge_mae": 14.868,
+      "ssim": 0.2147,
+      "score": 51.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/data_tools-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/data_tools-dark-1440.png"
+      }
+    },
+    {
+      "page": "data_tools",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.538,
+      "changed_ratio": 0.10874,
+      "edge_mae": 17.607,
+      "ssim": 0.1709,
+      "score": 46.8,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/data_tools-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/data_tools-dark-1280.png"
+      }
+    },
+    {
+      "page": "data_tools",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 13.518,
+      "changed_ratio": 0.11985,
+      "edge_mae": 18.482,
+      "ssim": 0.14809,
+      "score": 44.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/data_tools-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/data_tools-dark-1180.png"
+      }
+    },
+    {
+      "page": "data_tools",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 11.464,
+      "changed_ratio": 0.09135,
+      "edge_mae": 19.824,
+      "ssim": 0.25261,
+      "score": 50.1,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/data_tools-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/data_tools-light-1440.png"
+      }
+    },
+    {
+      "page": "data_tools",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 12.302,
+      "changed_ratio": 0.10847,
+      "edge_mae": 23.48,
+      "ssim": 0.2154,
+      "score": 46.1,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/data_tools-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/data_tools-light-1280.png"
+      }
+    },
+    {
+      "page": "data_tools",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 13.339,
+      "changed_ratio": 0.12022,
+      "edge_mae": 24.618,
+      "ssim": 0.20002,
+      "score": 44.0,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/data_tools-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/data_tools-light-1180.png"
+      }
+    },
+    {
+      "page": "network_tools",
+      "theme": "dark",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 11.519,
+      "changed_ratio": 0.1104,
+      "edge_mae": 15.685,
+      "ssim": 0.21264,
+      "score": 50.4,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/network_tools-dark-1440x900.png",
+        "prototype": "design/p8/set-a/shots/network_tools-dark-1440.png"
+      }
+    },
+    {
+      "page": "network_tools",
+      "theme": "dark",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 13.118,
+      "changed_ratio": 0.12907,
+      "edge_mae": 18.451,
+      "ssim": 0.18714,
+      "score": 46.5,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/network_tools-dark-1280x800.png",
+        "prototype": "design/p8/set-a/shots/network_tools-dark-1280.png"
+      }
+    },
+    {
+      "page": "network_tools",
+      "theme": "dark",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 14.217,
+      "changed_ratio": 0.14212,
+      "edge_mae": 19.697,
+      "ssim": 0.16315,
+      "score": 44.0,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/network_tools-dark-1180x760.png",
+        "prototype": "design/p8/set-a/shots/network_tools-dark-1180.png"
+      }
+    },
+    {
+      "page": "network_tools",
+      "theme": "light",
+      "size": "1440x900",
+      "size_px": [
+        1440,
+        900
+      ],
+      "mae": 12.26,
+      "changed_ratio": 0.09539,
+      "edge_mae": 21.223,
+      "ssim": 0.2256,
+      "score": 47.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/network_tools-light-1440x900.png",
+        "prototype": "design/p8/set-a/shots/network_tools-light-1440.png"
+      }
+    },
+    {
+      "page": "network_tools",
+      "theme": "light",
+      "size": "1280x800",
+      "size_px": [
+        1280,
+        800
+      ],
+      "mae": 13.235,
+      "changed_ratio": 0.11245,
+      "edge_mae": 24.956,
+      "ssim": 0.19315,
+      "score": 43.6,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/network_tools-light-1280x800.png",
+        "prototype": "design/p8/set-a/shots/network_tools-light-1280.png"
+      }
+    },
+    {
+      "page": "network_tools",
+      "theme": "light",
+      "size": "1180x760",
+      "size_px": [
+        1180,
+        760
+      ],
+      "mae": 14.356,
+      "changed_ratio": 0.12602,
+      "edge_mae": 26.805,
+      "ssim": 0.1799,
+      "score": 41.2,
+      "pixel_pass": false,
+      "shots": {
+        "production": "dist/verify/pages/network_tools-light-1180x760.png",
+        "prototype": "design/p8/set-a/shots/network_tools-light-1180.png"
+      }
+    }
+  ]
+}

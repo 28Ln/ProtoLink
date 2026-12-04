@@ -1,0 +1,228 @@
+# ProtoLink Set A · normative UI contract
+# Authored from the design intent (index.html + SET-A-SPEC + 1440x900 reference),
+# NOT generated from src/protolink. Implementation snapshots live in
+# dist/verify/contracts/implementation/ and are not acceptance truth.
+schema: protolink.ui-contract/v2
+page: serial_studio
+name: 串口工作台
+family: serial
+canvas:
+  base: [1440, 900]
+  unit: px
+  dpr: 1.0
+
+order:
+  - page_header
+  - link_bar
+  - tabs
+  - receive_table
+  - send_console
+  - send_history
+  - rail
+  - evidence_strip
+
+regions:
+  - id: page_header
+    required: true
+    component: PageHeader
+    object_name: P7PageHeader
+    prototype_node: pagehead
+    status: product_gap
+    gap: "serial_studio 是裸 QWidget，没有 WorkbenchPage/PageHeader；全局 Hero 是通用工作区头，不是本页的 TRANSPORT·SERIAL 页头。"
+  - id: link_bar
+    required: true
+    component: LinkBar
+    object_name: SerialLinkBar
+    prototype_node: linkbar
+    status: implemented
+    notes: "端点、参数、连接态、RX/TX、最近事件在同一行。"
+  - id: tabs
+    required: true
+    component: PageTabs
+    object_name: P7PageTabWidget
+    prototype_node: tabs
+    status: implemented
+    notes: "三个页内 Tab：收发记录 / 发送历史 / 链路证据。"
+  - id: receive_table
+    required: true
+    component: ReceiveLogView
+    object_name: RxTable
+    prototype_node: card-1
+    status: partial
+    gap: "控件存在，但 normal 态没有 6 条设计记录；表头/列宽/行高未按 reference 约束。"
+  - id: send_console
+    required: true
+    component: TxConsole
+    object_name: TxConsole
+    prototype_node: send-1
+    status: partial
+    gap: "控件存在，但顶栏字段顺序、发送侧栏、预设/校验区与 reference 不完全一致。"
+  - id: send_history
+    required: true
+    component: SendHistory
+    object_name: SerialSendHistory
+    prototype_node: card-2
+    status: partial
+    gap: "生产是只读 QPlainTextEdit；reference 是 4 行表格（时间/内容/长度/结果/重发）。"
+  - id: rail
+    required: true
+    component: SerialContextPanel
+    object_name: SerialRailTabs
+    prototype_node: rail
+    status: partial
+    gap: "右栏是 状态/帧详情 两个 QTabWidget 页；reference 是三张常驻卡片：运行状态、最近事件、选中帧。"
+  - id: evidence_strip
+    required: false
+    component: EvidenceStrip
+    object_name: P7EvidenceStrip
+    prototype_node: evidence
+    status: product_gap
+    gap: "serial_studio 未挂 P7EvidenceStrip；reference 底部证据条没有对应实例。"
+
+components:
+  PageHeader:
+    type: PageHeader
+    object_name: P7PageHeader
+    props: [eyebrow, title, subtitle, state_text, actions]
+    slots: []
+    token_refs: [color.gold, color.text, color.muted, type.page-eyebrow, type.page-title, type.page-subtitle]
+  LinkBar:
+    type: LinkBar
+    object_name: SerialLinkBar
+    props: [endpoint, params, connection_state, rx_count, tx_count, last_event]
+    slots: []
+    token_refs: [color.panel2, color.line, color.muted, color.green, color.gold, type.linkbar]
+  PageTabs:
+    type: PageTabs
+    object_name: P7PageTabs
+    props: [tabs, active_index]
+    slots: [收发记录, 发送历史, 链路证据]
+    token_refs: [color.line, color.gold2, color.muted, type.tab]
+  ReceiveLogView:
+    type: ReceiveLogView
+    object_name: RxTable
+    props: [columns, rows, selected_row, paused, autoscroll]
+    slots: []
+    token_refs: [color.panel, color.line, color.table_head, color.text, color.dim, color.green, color.red, type.table, type.mono]
+  TxConsole:
+    type: TxConsole
+    object_name: TxConsole
+    props: [mode, encoding, line_ending, checksum, payload_text, byte_count, preset, send_enabled]
+    slots: [send_side_actions, send_meta]
+    token_refs: [color.panel, color.panel2, color.line, color.text, color.muted, color.gold, color.accent_ink, type.control, type.mono]
+  SendHistory:
+    type: SendHistory
+    object_name: SerialSendHistory
+    props: [columns, rows, empty_text]
+    slots: []
+    token_refs: [color.panel, color.line, color.text, color.dim, color.green, color.warn, type.table]
+  SerialContextPanel:
+    type: SerialContextPanel
+    object_name: SerialRailTabs
+    props: [runtime_state, recent_events, selected_frame, frame_fields, raw_bytes]
+    slots: [status_page, frame_detail_page]
+    token_refs: [color.panel, color.line, color.text, color.muted, color.dim, color.green, color.red, type.card-title, type.kv, type.frame]
+  EvidenceStrip:
+    type: EvidenceStrip
+    object_name: P7EvidenceStrip
+    props: [count, retention, errors, note]
+    slots: []
+    token_refs: [color.panel2, color.line, color.dim, color.text, type.evidence]
+
+states:
+  normal:
+    fixture: serial_studio.normal
+    status: designed
+    notes: "6 条收发记录 + 4 条发送历史 + 右栏三卡；与 reference 同源。"
+  empty:
+    fixture: null
+    status: todo
+    notes: "合同已声明；empty fixture/reference 尚未提取，U4 补齐。"
+  loading:
+    fixture: null
+    status: todo
+    notes: "页内骨架屏未设计到 serial_studio 的可验收细节。"
+  waiting:
+    fixture: null
+    status: todo
+    notes: "等待首帧的页内形态尚未设计。"
+  error:
+    fixture: null
+    status: todo
+    notes: "错误态沿用 PageStateOverlay，但页内错误证据未设计。"
+  fault:
+    fixture: null
+    status: todo
+    notes: "故障态沿用 PageStateOverlay，但页内恢复动作未设计。"
+  paused:
+    fixture: null
+    status: todo
+    notes: "暂停接收的页内提示未设计。"
+  pressure:
+    fixture: null
+    status: todo
+    notes: "高吞吐/背压提示未设计。"
+
+actions:
+  - id: open_session_config
+    trigger: "页头 会话配置 / link_bar 配置"
+    result: "打开 SerialConfigDialog；保存后 link_bar 参数与连接态更新。"
+  - id: toggle_pause
+    trigger: "link_bar 暂停接收"
+    result: "接收暂停/恢复；暂停时出现页内提示，不丢原始字节。"
+  - id: select_receive_row
+    trigger: "收发记录表行"
+    result: "右栏选中帧更新为对应帧；表格选中态跟随。"
+  - id: switch_page_tab
+    trigger: "PageTabs 三个 Tab"
+    result: "主内容切换到收发记录/发送历史/链路证据，不改变右栏状态。"
+  - id: send_payload
+    trigger: "TxConsole 发送"
+    result: "追加发送历史一行；发送结果（已发送/已确认/超时）进入历史与证据链。"
+  - id: clear_history
+    trigger: "发送历史 清空"
+    result: "确认弹框后只清空列表，不删除链路证据。"
+  - id: export_evidence
+    trigger: "链路证据 导出"
+    result: "打开导出浮层；原始字节只读，导出不改写源数据。"
+
+responsive:
+  invariants:
+    - "1440x900、1280x800、1180x760 均保留 page_header → link_bar → tabs → 主内容 → 右栏的顺序。"
+    - "右栏宽度不低于 280px；主内容表格不横向溢出。"
+    - "发送台高度在 1440x900 为 224px，1280x800/1180x760 为 198px。"
+  relaxations:
+    - "1280 及以下允许表格列宽压缩与右栏卡片纵向滚动。"
+    - "1180 允许发送台字段换行，但不允许隐藏发送按钮。"
+
+fixtures:
+  normal: serial_studio.normal
+
+a11y:
+  focus_order:
+    - page_header.actions
+    - link_bar.actions
+    - tabs
+    - receive_table
+    - send_console
+    - send_history
+    - rail
+  min_hit_px: 24
+  names:
+    - "PageTabs 有可读名称"
+    - "ReceiveLogView 行有 时间/向/长度/摘要/校验 的可读文本"
+    - "TxConsole 发送按钮有可读名称与快捷键提示"
+    - "右栏选中帧有可读的帧号与字节数"
+
+acceptance:
+  structure: 1.0
+  bounds_px: 2
+  type_roles: 1.0
+  color_tokens: 1.0
+  icons: 1.0
+  states: 1.0
+  interactions: 1.0
+  a11y: 1.0
+  pixel:
+    ssim_min: 0.90
+    mae_max: 8.0

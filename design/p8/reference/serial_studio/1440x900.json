@@ -1,0 +1,5813 @@
+{
+  "schema": "protolink.ui-reference/v1",
+  "page": "serial_studio",
+  "state": "normal",
+  "theme": "dark",
+  "viewport": {
+    "width": 1440,
+    "height": 900,
+    "dpr": 1
+  },
+  "source": "design/p8/set-a/index.html",
+  "source_url": "file:///C:/Users/Administrator/Desktop/ProtoLink/design/p8/set-a/index.html?page=serial_studio&state=normal&theme=dark&size=1440&auditdom=1",
+  "generated_at": "2026-12-04T10:15:02.757625+00:00",
+  "regions": [
+    {
+      "id": "pagehead",
+      "node_id": "pagehead",
+      "present": true,
+      "rect": {
+        "x": 200,
+        "y": 38,
+        "w": 1240,
+        "h": 88.25
+      },
+      "text": "TRANSPORT · SERIAL\n串口工作台\n统一串口生命周期、收发控制、原始字节留痕与预设管理。\n● 可用\n会话配置\n暂停接收\n?"
+    },
+    {
+      "id": "linkbar",
+      "node_id": "linkbar",
+      "present": true,
+      "rect": {
+        "x": 200,
+        "y": 160.5,
+        "w": 1240,
+        "h": 30
+      },
+      "text": "●\nloop:// · 9600 8N1 · 已连接 · RX 18,240 / TX 842\n|\n最近事件 14:32:21\n状态\n正常\n空态\n等待\n加载\n异常\n故障"
+    },
+    {
+      "id": "tabs",
+      "node_id": "tabs",
+      "present": true,
+      "rect": {
+        "x": 200,
+        "y": 126.25,
+        "w": 1240,
+        "h": 34.25
+      },
+      "text": "收发记录默认\n发送历史\n链路证据"
+    },
+    {
+      "id": "main",
+      "node_id": "main",
+      "present": true,
+      "rect": {
+        "x": 212,
+        "y": 200.5,
+        "w": 906,
+        "h": 633.5
+      },
+      "text": "收发记录\n6 条\n全部\n筛选\n导出\n时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20 "
+    },
+    {
+      "id": "rail",
+      "node_id": "rail",
+      "present": true,
+      "rect": {
+        "x": 1128,
+        "y": 200.5,
+        "w": 300,
+        "h": 633.5
+      },
+      "text": "运行状态\nLIVE\n链路\n已连接\nRTT\n0.4 ms\nRX / TX\n184,320 / 92,120\n最后错误\nEX 02 · 14:32:11\n最近事件\n保留 24h\n14:32:18\n响应 #127 · 10 寄存器 · 20 B\n"
+    },
+    {
+      "id": "shell",
+      "node_id": "shell",
+      "present": false,
+      "rect": null,
+      "text": ""
+    },
+    {
+      "id": "topbar",
+      "node_id": "topbar",
+      "present": false,
+      "rect": null,
+      "text": ""
+    }
+  ],
+  "order": [
+    {
+      "node_id": "dark-1",
+      "tag": "body",
+      "cls": "dark size-1440",
+      "text": "跳到主内容\nPL\nProtoLink\nSET A · 1:1 原型\n«\n当前工作区\nworkspace\n…\\ProtoLink\\workspace\n工作台\n▦\n"
+    },
+    {
+      "node_id": "app-1",
+      "tag": "div",
+      "cls": "app",
+      "text": "PL\nProtoLink\nSET A · 1:1 原型\n«\n当前工作区\nworkspace\n…\\ProtoLink\\workspace\n工作台\n▦\n工作台总览\n"
+    },
+    {
+      "node_id": "sidebar",
+      "tag": "aside",
+      "cls": "nav",
+      "text": "PL\nProtoLink\nSET A · 1:1 原型\n«\n当前工作区\nworkspace\n…\\ProtoLink\\workspace\n工作台\n▦\n工作台总览\n"
+    },
+    {
+      "node_id": "brand-1",
+      "tag": "div",
+      "cls": "brand",
+      "text": "PL\nProtoLink\nSET A · 1:1 原型\n«"
+    },
+    {
+      "node_id": "ws-1",
+      "tag": "button",
+      "cls": "ws",
+      "text": "当前工作区\nworkspace\n…\\ProtoLink\\workspace"
+    },
+    {
+      "node_id": "nav",
+      "tag": "div",
+      "cls": "navlist",
+      "text": "工作台\n▦\n工作台总览\nA\n传输链路\n⌁\n串口工作台\nS\n⌁\nTCP 客户端\nB\n▤\nTCP 服务端\nB\n◌\nUDP 工作台\nB\n◈\nMQTT 客户端\nB\n◫\n"
+    },
+    {
+      "node_id": "group-1",
+      "tag": "div",
+      "cls": "group",
+      "text": "工作台"
+    },
+    {
+      "node_id": "nav-item-1",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "▦\n工作台总览\nA"
+    },
+    {
+      "node_id": "group-2",
+      "tag": "div",
+      "cls": "group",
+      "text": "传输链路"
+    },
+    {
+      "node_id": "nav-item-2",
+      "tag": "a",
+      "cls": "nav-item active",
+      "text": "⌁\n串口工作台\nS"
+    },
+    {
+      "node_id": "nav-item-3",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "⌁\nTCP 客户端\nB"
+    },
+    {
+      "node_id": "nav-item-4",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "▤\nTCP 服务端\nB"
+    },
+    {
+      "node_id": "nav-item-5",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "◌\nUDP 工作台\nB"
+    },
+    {
+      "node_id": "nav-item-6",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "◈\nMQTT 客户端\nB"
+    },
+    {
+      "node_id": "nav-item-7",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "◫\nMQTT 服务端\nB"
+    },
+    {
+      "node_id": "group-3",
+      "tag": "div",
+      "cls": "group",
+      "text": "协议调试"
+    },
+    {
+      "node_id": "nav-item-8",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "⌗\nModbus RTU 调试台\nC"
+    },
+    {
+      "node_id": "nav-item-9",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "⌗\nModbus TCP 调试台\nC"
+    },
+    {
+      "node_id": "nav-item-10",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "▥\n寄存器监视\nC"
+    },
+    {
+      "node_id": "group-4",
+      "tag": "div",
+      "cls": "group",
+      "text": "自动化"
+    },
+    {
+      "node_id": "nav-item-11",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "⚙\n自动化规则\nD"
+    },
+    {
+      "node_id": "nav-item-12",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "▷\n脚本控制台\nD"
+    },
+    {
+      "node_id": "group-5",
+      "tag": "div",
+      "cls": "group",
+      "text": "共享能力"
+    },
+    {
+      "node_id": "nav-item-13",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "▤\n报文分析台\nD"
+    },
+    {
+      "node_id": "nav-item-14",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "∿\n事件波形\n新\nW"
+    },
+    {
+      "node_id": "nav-item-15",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "◇\n数据工具\nD"
+    },
+    {
+      "node_id": "group-6",
+      "tag": "div",
+      "cls": "group",
+      "text": "运维诊断"
+    },
+    {
+      "node_id": "nav-item-16",
+      "tag": "a",
+      "cls": "nav-item",
+      "text": "◎\n网络诊断\nD"
+    },
+    {
+      "node_id": "group-7",
+      "tag": "div",
+      "cls": "group",
+      "text": "扩展"
+    },
+    {
+      "node_id": "shell-1",
+      "tag": "div",
+      "cls": "shell",
+      "text": "默认工作区 / 串口工作台\n链路 02 · RX 184,320\n⌘\n◐\n▭\n⚙\n?\nTRANSPORT · SERIAL\n串口工作台\n统一串口生命周期、收发控"
+    },
+    {
+      "node_id": "topbar-1",
+      "tag": "div",
+      "cls": "topbar",
+      "text": "默认工作区 / 串口工作台\n链路 02 · RX 184,320\n⌘\n◐\n▭\n⚙\n?"
+    },
+    {
+      "node_id": "crumb-1",
+      "tag": "div",
+      "cls": "crumb",
+      "text": "默认工作区 / 串口工作台"
+    },
+    {
+      "node_id": "pagehead",
+      "tag": "div",
+      "cls": "pagehead",
+      "text": "TRANSPORT · SERIAL\n串口工作台\n统一串口生命周期、收发控制、原始字节留痕与预设管理。\n● 可用\n会话配置\n暂停接收\n?"
+    },
+    {
+      "node_id": "eyebrow-1",
+      "tag": "div",
+      "cls": "eyebrow",
+      "text": "TRANSPORT · SERIAL"
+    },
+    {
+      "node_id": "h1-1",
+      "tag": "h1",
+      "cls": "",
+      "text": "串口工作台"
+    },
+    {
+      "node_id": "sub-1",
+      "tag": "div",
+      "cls": "sub",
+      "text": "统一串口生命周期、收发控制、原始字节留痕与预设管理。"
+    },
+    {
+      "node_id": "chip-1",
+      "tag": "span",
+      "cls": "chip ok",
+      "text": "● 可用"
+    },
+    {
+      "node_id": "btn-1",
+      "tag": "button",
+      "cls": "btn primary",
+      "text": "会话配置"
+    },
+    {
+      "node_id": "btn-2",
+      "tag": "button",
+      "cls": "btn ",
+      "text": "暂停接收"
+    },
+    {
+      "node_id": "btn-3",
+      "tag": "button",
+      "cls": "btn ghost",
+      "text": "?"
+    },
+    {
+      "node_id": "tabs",
+      "tag": "div",
+      "cls": "tabs",
+      "text": "收发记录默认\n发送历史\n链路证据"
+    },
+    {
+      "node_id": "tab-1",
+      "tag": "button",
+      "cls": "tab active",
+      "text": "收发记录默认"
+    },
+    {
+      "node_id": "tab-2",
+      "tag": "button",
+      "cls": "tab ",
+      "text": "发送历史"
+    },
+    {
+      "node_id": "tab-3",
+      "tag": "button",
+      "cls": "tab ",
+      "text": "链路证据"
+    },
+    {
+      "node_id": "linkbar",
+      "tag": "div",
+      "cls": "linkbar",
+      "text": "●\nloop:// · 9600 8N1 · 已连接 · RX 18,240 / TX 842\n|\n最近事件 14:32:21\n状态\n正常\n空态\n等待\n加载\n异"
+    },
+    {
+      "node_id": "state-1",
+      "tag": "span",
+      "cls": "state",
+      "text": "●"
+    },
+    {
+      "node_id": "stateSeg",
+      "tag": "div",
+      "cls": "seg",
+      "text": "正常\n空态\n等待\n加载\n异常\n故障"
+    },
+    {
+      "node_id": "content-1",
+      "tag": "div",
+      "cls": "content",
+      "text": "收发记录\n6 条\n全部\n筛选\n导出\n时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC "
+    },
+    {
+      "node_id": "main",
+      "tag": "div",
+      "cls": "main",
+      "text": "收发记录\n6 条\n全部\n筛选\n导出\n时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC "
+    },
+    {
+      "node_id": "card-1",
+      "tag": "div",
+      "cls": "card",
+      "text": "收发记录\n6 条\n全部\n筛选\n导出\n时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC "
+    },
+    {
+      "node_id": "card-h-1",
+      "tag": "div",
+      "cls": "card-h",
+      "text": "收发记录\n6 条\n全部\n筛选\n导出"
+    },
+    {
+      "node_id": "btn-4",
+      "tag": "button",
+      "cls": "btn sm ghost",
+      "text": "导出"
+    },
+    {
+      "node_id": "card-b-1",
+      "tag": "div",
+      "cls": "card-b flush tbl-wrap ",
+      "text": "时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t"
+    },
+    {
+      "node_id": "table-1",
+      "tag": "table",
+      "cls": "",
+      "text": "时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t"
+    },
+    {
+      "node_id": "thead-1",
+      "tag": "thead",
+      "cls": "",
+      "text": "时间\t向\t长度\t摘要 / 原始字节\t校验"
+    },
+    {
+      "node_id": "tr-1",
+      "tag": "tr",
+      "cls": "",
+      "text": "时间\t向\t长度\t摘要 / 原始字节\t校验"
+    },
+    {
+      "node_id": "th-1",
+      "tag": "th",
+      "cls": "",
+      "text": "时间"
+    },
+    {
+      "node_id": "th-2",
+      "tag": "th",
+      "cls": "",
+      "text": "向"
+    },
+    {
+      "node_id": "th-3",
+      "tag": "th",
+      "cls": "",
+      "text": "长度"
+    },
+    {
+      "node_id": "th-4",
+      "tag": "th",
+      "cls": "",
+      "text": "摘要 / 原始字节"
+    },
+    {
+      "node_id": "th-5",
+      "tag": "th",
+      "cls": "",
+      "text": "校验"
+    },
+    {
+      "node_id": "tbody-1",
+      "tag": "tbody",
+      "cls": "",
+      "text": "14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20"
+    },
+    {
+      "node_id": "sel-1",
+      "tag": "tr",
+      "cls": "sel",
+      "text": "14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK"
+    },
+    {
+      "node_id": "mono-1",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:31:52.104"
+    },
+    {
+      "node_id": "td-1",
+      "tag": "td",
+      "cls": "",
+      "text": "发"
+    },
+    {
+      "node_id": "td-2",
+      "tag": "td",
+      "cls": "",
+      "text": "7 B"
+    },
+    {
+      "node_id": "td-3",
+      "tag": "td",
+      "cls": "",
+      "text": "写保持寄存器 40001 × 10"
+    },
+    {
+      "node_id": "mono-2",
+      "tag": "td",
+      "cls": "mono",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "tag-1",
+      "tag": "span",
+      "cls": "tag ok",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "tr-2",
+      "tag": "tr",
+      "cls": "",
+      "text": "14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20 B\tCRC OK"
+    },
+    {
+      "node_id": "mono-3",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:31:52.118"
+    },
+    {
+      "node_id": "td-4",
+      "tag": "td",
+      "cls": "",
+      "text": "收"
+    },
+    {
+      "node_id": "td-5",
+      "tag": "td",
+      "cls": "",
+      "text": "20 B"
+    },
+    {
+      "node_id": "td-6",
+      "tag": "td",
+      "cls": "",
+      "text": "响应 · 10 寄存器 / 20 B"
+    },
+    {
+      "node_id": "mono-4",
+      "tag": "td",
+      "cls": "mono",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "tag-2",
+      "tag": "span",
+      "cls": "tag ok",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "tr-3",
+      "tag": "tr",
+      "cls": "",
+      "text": "14:32:08.552\t发\t7 B\t写单寄存器 40002 = 255\tCRC OK"
+    },
+    {
+      "node_id": "mono-5",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:32:08.552"
+    },
+    {
+      "node_id": "td-7",
+      "tag": "td",
+      "cls": "",
+      "text": "发"
+    },
+    {
+      "node_id": "td-8",
+      "tag": "td",
+      "cls": "",
+      "text": "7 B"
+    },
+    {
+      "node_id": "td-9",
+      "tag": "td",
+      "cls": "",
+      "text": "写单寄存器 40002 = 255"
+    },
+    {
+      "node_id": "mono-6",
+      "tag": "td",
+      "cls": "mono",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "tag-3",
+      "tag": "span",
+      "cls": "tag ok",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "tr-4",
+      "tag": "tr",
+      "cls": "",
+      "text": "14:32:11.903\t收\t5 B\t异常响应 · 非法数据地址 (EX 02)\tEX 02"
+    },
+    {
+      "node_id": "mono-7",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:32:11.903"
+    },
+    {
+      "node_id": "td-10",
+      "tag": "td",
+      "cls": "",
+      "text": "收"
+    },
+    {
+      "node_id": "td-11",
+      "tag": "td",
+      "cls": "",
+      "text": "5 B"
+    },
+    {
+      "node_id": "td-12",
+      "tag": "td",
+      "cls": "",
+      "text": "异常响应 · 非法数据地址 (EX 02)"
+    },
+    {
+      "node_id": "mono-8",
+      "tag": "td",
+      "cls": "mono",
+      "text": "EX 02"
+    },
+    {
+      "node_id": "tag-4",
+      "tag": "span",
+      "cls": "tag err",
+      "text": "EX 02"
+    },
+    {
+      "node_id": "tr-5",
+      "tag": "tr",
+      "cls": "",
+      "text": "14:32:18.220\t发\t9 B\t读输入寄存器 30001 × 4\tCRC OK"
+    },
+    {
+      "node_id": "mono-9",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:32:18.220"
+    },
+    {
+      "node_id": "td-13",
+      "tag": "td",
+      "cls": "",
+      "text": "发"
+    },
+    {
+      "node_id": "td-14",
+      "tag": "td",
+      "cls": "",
+      "text": "9 B"
+    },
+    {
+      "node_id": "td-15",
+      "tag": "td",
+      "cls": "",
+      "text": "读输入寄存器 30001 × 4"
+    },
+    {
+      "node_id": "mono-10",
+      "tag": "td",
+      "cls": "mono",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "tag-5",
+      "tag": "span",
+      "cls": "tag ok",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "tr-6",
+      "tag": "tr",
+      "cls": "",
+      "text": "14:32:18.236\t收\t12 B\t响应 · 4 寄存器 / 4 B\tCRC OK"
+    },
+    {
+      "node_id": "mono-11",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:32:18.236"
+    },
+    {
+      "node_id": "td-16",
+      "tag": "td",
+      "cls": "",
+      "text": "收"
+    },
+    {
+      "node_id": "td-17",
+      "tag": "td",
+      "cls": "",
+      "text": "12 B"
+    },
+    {
+      "node_id": "td-18",
+      "tag": "td",
+      "cls": "",
+      "text": "响应 · 4 寄存器 / 4 B"
+    },
+    {
+      "node_id": "mono-12",
+      "tag": "td",
+      "cls": "mono",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "tag-6",
+      "tag": "span",
+      "cls": "tag ok",
+      "text": "CRC OK"
+    },
+    {
+      "node_id": "send-1",
+      "tag": "div",
+      "cls": "send",
+      "text": "HEX\n文本\n编码\nUTF-8\nGBK\n行尾\n无\nCRLF\n校验\n无\nCRC16\n序列\n文件\n预设 ▾\n清空\n发送\n7 B\n·\n校验 CRC16 = C5 CD"
+    },
+    {
+      "node_id": "send-top-1",
+      "tag": "div",
+      "cls": "send-top",
+      "text": "HEX\n文本\n编码\nUTF-8\nGBK\n行尾\n无\nCRLF\n校验\n无\nCRC16\n序列\n文件\n预设 ▾"
+    },
+    {
+      "node_id": "field-1",
+      "tag": "span",
+      "cls": "field",
+      "text": "编码\nUTF-8\nGBK"
+    },
+    {
+      "node_id": "field-2",
+      "tag": "span",
+      "cls": "field",
+      "text": "行尾\n无\nCRLF"
+    },
+    {
+      "node_id": "field-3",
+      "tag": "span",
+      "cls": "field",
+      "text": "校验\n无\nCRC16"
+    },
+    {
+      "node_id": "btn-5",
+      "tag": "button",
+      "cls": "btn ghost",
+      "text": "序列"
+    },
+    {
+      "node_id": "btn-6",
+      "tag": "button",
+      "cls": "btn ghost",
+      "text": "文件"
+    },
+    {
+      "node_id": "btn-7",
+      "tag": "button",
+      "cls": "btn ghost",
+      "text": "预设 ▾"
+    },
+    {
+      "node_id": "send-box-1",
+      "tag": "div",
+      "cls": "send-box",
+      "text": "清空\n发送"
+    },
+    {
+      "node_id": "send-side-1",
+      "tag": "div",
+      "cls": "send-side",
+      "text": "清空\n发送"
+    },
+    {
+      "node_id": "btn-8",
+      "tag": "button",
+      "cls": "btn",
+      "text": "清空"
+    },
+    {
+      "node_id": "btn-9",
+      "tag": "button",
+      "cls": "btn primary",
+      "text": "发送"
+    },
+    {
+      "node_id": "send-meta-1",
+      "tag": "div",
+      "cls": "send-meta",
+      "text": "7 B\n·\n校验 CRC16 = C5 CD\nCtrl + Enter 发送\n上次 14:32:21.003"
+    },
+    {
+      "node_id": "card-2",
+      "tag": "div",
+      "cls": "card",
+      "text": "发送历史\n最近 4 条 · 本会话\n全部\n清空\n时间\t内容\t长度\t结果\t\n14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发"
+    },
+    {
+      "node_id": "card-h-2",
+      "tag": "div",
+      "cls": "card-h",
+      "text": "发送历史\n最近 4 条 · 本会话\n全部\n清空"
+    },
+    {
+      "node_id": "btn-10",
+      "tag": "button",
+      "cls": "btn sm ghost",
+      "text": "清空"
+    },
+    {
+      "node_id": "card-b-2",
+      "tag": "div",
+      "cls": "card-b flush",
+      "text": "时间\t内容\t长度\t结果\t\n14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发送\t↻\n14:32:08.552\t01 06 0"
+    },
+    {
+      "node_id": "table-2",
+      "tag": "table",
+      "cls": "",
+      "text": "时间\t内容\t长度\t结果\t\n14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发送\t↻\n14:32:08.552\t01 06 0"
+    },
+    {
+      "node_id": "thead-2",
+      "tag": "thead",
+      "cls": "",
+      "text": "时间\t内容\t长度\t结果"
+    },
+    {
+      "node_id": "tr-7",
+      "tag": "tr",
+      "cls": "",
+      "text": "时间\t内容\t长度\t结果"
+    },
+    {
+      "node_id": "th-6",
+      "tag": "th",
+      "cls": "",
+      "text": "时间"
+    },
+    {
+      "node_id": "th-7",
+      "tag": "th",
+      "cls": "",
+      "text": "内容"
+    },
+    {
+      "node_id": "th-8",
+      "tag": "th",
+      "cls": "",
+      "text": "长度"
+    },
+    {
+      "node_id": "th-9",
+      "tag": "th",
+      "cls": "",
+      "text": "结果"
+    },
+    {
+      "node_id": "th-10",
+      "tag": "th",
+      "cls": "",
+      "text": ""
+    },
+    {
+      "node_id": "tbody-2",
+      "tag": "tbody",
+      "cls": "",
+      "text": "14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发送\t↻\n14:32:08.552\t01 06 00 01 00 FF …\t"
+    },
+    {
+      "node_id": "tr-8",
+      "tag": "tr",
+      "cls": "",
+      "text": "14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发送\t↻"
+    },
+    {
+      "node_id": "mono-13",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:32:21.003"
+    },
+    {
+      "node_id": "mono-14",
+      "tag": "td",
+      "cls": "mono",
+      "text": "01 03 00 00 00 0A C5 CD"
+    },
+    {
+      "node_id": "td-19",
+      "tag": "td",
+      "cls": "",
+      "text": "7 B"
+    },
+    {
+      "node_id": "td-20",
+      "tag": "td",
+      "cls": "",
+      "text": "已发送"
+    },
+    {
+      "node_id": "tag-7",
+      "tag": "span",
+      "cls": "tag ok",
+      "text": "已发送"
+    },
+    {
+      "node_id": "td-21",
+      "tag": "td",
+      "cls": "",
+      "text": "↻"
+    },
+    {
+      "node_id": "btn-11",
+      "tag": "button",
+      "cls": "btn sm ghost",
+      "text": "↻"
+    },
+    {
+      "node_id": "tr-9",
+      "tag": "tr",
+      "cls": "",
+      "text": "14:32:08.552\t01 06 00 01 00 FF …\t8 B\t已确认\t↻"
+    },
+    {
+      "node_id": "mono-15",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:32:08.552"
+    },
+    {
+      "node_id": "mono-16",
+      "tag": "td",
+      "cls": "mono",
+      "text": "01 06 00 01 00 FF …"
+    },
+    {
+      "node_id": "td-22",
+      "tag": "td",
+      "cls": "",
+      "text": "8 B"
+    },
+    {
+      "node_id": "td-23",
+      "tag": "td",
+      "cls": "",
+      "text": "已确认"
+    },
+    {
+      "node_id": "tag-8",
+      "tag": "span",
+      "cls": "tag ok",
+      "text": "已确认"
+    },
+    {
+      "node_id": "td-24",
+      "tag": "td",
+      "cls": "",
+      "text": "↻"
+    },
+    {
+      "node_id": "btn-12",
+      "tag": "button",
+      "cls": "btn sm ghost",
+      "text": "↻"
+    },
+    {
+      "node_id": "tr-10",
+      "tag": "tr",
+      "cls": "",
+      "text": "14:31:52.104\t01 10 00 00 00 02 04 00 64 00 2A\t11 B\t已确认\t↻"
+    },
+    {
+      "node_id": "mono-17",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:31:52.104"
+    },
+    {
+      "node_id": "mono-18",
+      "tag": "td",
+      "cls": "mono",
+      "text": "01 10 00 00 00 02 04 00 64 00 2A"
+    },
+    {
+      "node_id": "td-25",
+      "tag": "td",
+      "cls": "",
+      "text": "11 B"
+    },
+    {
+      "node_id": "td-26",
+      "tag": "td",
+      "cls": "",
+      "text": "已确认"
+    },
+    {
+      "node_id": "tag-9",
+      "tag": "span",
+      "cls": "tag ok",
+      "text": "已确认"
+    },
+    {
+      "node_id": "td-27",
+      "tag": "td",
+      "cls": "",
+      "text": "↻"
+    },
+    {
+      "node_id": "btn-13",
+      "tag": "button",
+      "cls": "btn sm ghost",
+      "text": "↻"
+    },
+    {
+      "node_id": "tr-11",
+      "tag": "tr",
+      "cls": "",
+      "text": "14:31:20.880\tAT+RST\t6 B\t超时\t↻"
+    },
+    {
+      "node_id": "mono-19",
+      "tag": "td",
+      "cls": "mono",
+      "text": "14:31:20.880"
+    },
+    {
+      "node_id": "mono-20",
+      "tag": "td",
+      "cls": "mono",
+      "text": "AT+RST"
+    },
+    {
+      "node_id": "td-28",
+      "tag": "td",
+      "cls": "",
+      "text": "6 B"
+    },
+    {
+      "node_id": "td-29",
+      "tag": "td",
+      "cls": "",
+      "text": "超时"
+    },
+    {
+      "node_id": "tag-10",
+      "tag": "span",
+      "cls": "tag warn",
+      "text": "超时"
+    },
+    {
+      "node_id": "td-30",
+      "tag": "td",
+      "cls": "",
+      "text": "↻"
+    },
+    {
+      "node_id": "btn-14",
+      "tag": "button",
+      "cls": "btn sm ghost",
+      "text": "↻"
+    },
+    {
+      "node_id": "rail",
+      "tag": "aside",
+      "cls": "rail",
+      "text": "运行状态\nLIVE\n链路\n已连接\nRTT\n0.4 ms\nRX / TX\n184,320 / 92,120\n最后错误\nEX 02 · 14:32:11\n最近事件\n"
+    },
+    {
+      "node_id": "card-3",
+      "tag": "div",
+      "cls": "card",
+      "text": "运行状态\nLIVE\n链路\n已连接\nRTT\n0.4 ms\nRX / TX\n184,320 / 92,120\n最后错误\nEX 02 · 14:32:11"
+    },
+    {
+      "node_id": "card-h-3",
+      "tag": "div",
+      "cls": "card-h",
+      "text": "运行状态\nLIVE"
+    },
+    {
+      "node_id": "card-b-3",
+      "tag": "div",
+      "cls": "card-b",
+      "text": "链路\n已连接\nRTT\n0.4 ms\nRX / TX\n184,320 / 92,120\n最后错误\nEX 02 · 14:32:11"
+    },
+    {
+      "node_id": "kv-1",
+      "tag": "div",
+      "cls": "kv",
+      "text": "链路\n已连接\nRTT\n0.4 ms\nRX / TX\n184,320 / 92,120\n最后错误\nEX 02 · 14:32:11"
+    },
+    {
+      "node_id": "card-4",
+      "tag": "div",
+      "cls": "card",
+      "text": "最近事件\n保留 24h\n14:32:18\n响应 #127 · 10 寄存器 · 20 B\n14:32:11\n异常 #128 · 非法数据地址 EX 02\n14:"
+    },
+    {
+      "node_id": "card-h-4",
+      "tag": "div",
+      "cls": "card-h",
+      "text": "最近事件\n保留 24h"
+    },
+    {
+      "node_id": "card-b-4",
+      "tag": "div",
+      "cls": "card-b",
+      "text": "14:32:18\n响应 #127 · 10 寄存器 · 20 B\n14:32:11\n异常 #128 · 非法数据地址 EX 02\n14:32:08\n写确认 #1"
+    },
+    {
+      "node_id": "list-1",
+      "tag": "div",
+      "cls": "list",
+      "text": "14:32:18\n响应 #127 · 10 寄存器 · 20 B\n14:32:11\n异常 #128 · 非法数据地址 EX 02\n14:32:08\n写确认 #1"
+    },
+    {
+      "node_id": "li-1",
+      "tag": "div",
+      "cls": "li",
+      "text": "14:32:18\n响应 #127 · 10 寄存器 · 20 B"
+    },
+    {
+      "node_id": "li-2",
+      "tag": "div",
+      "cls": "li",
+      "text": "14:32:11\n异常 #128 · 非法数据地址 EX 02"
+    },
+    {
+      "node_id": "li-3",
+      "tag": "div",
+      "cls": "li",
+      "text": "14:32:08\n写确认 #129 · 40002 = 255"
+    },
+    {
+      "node_id": "li-4",
+      "tag": "div",
+      "cls": "li",
+      "text": "14:31:56\n心跳 · 0B · 仅保活"
+    },
+    {
+      "node_id": "card-5",
+      "tag": "div",
+      "cls": "card",
+      "text": "选中帧\n#127 · 12 B\n事务\n0x0001\n协议\nModbus / 6 B\n功能码\n0x03 · 读保持寄存器\n起始/数量\n40001 × 10\n00 "
+    },
+    {
+      "node_id": "card-h-5",
+      "tag": "div",
+      "cls": "card-h",
+      "text": "选中帧\n#127 · 12 B"
+    },
+    {
+      "node_id": "card-b-5",
+      "tag": "div",
+      "cls": "card-b",
+      "text": "事务\n0x0001\n协议\nModbus / 6 B\n功能码\n0x03 · 读保持寄存器\n起始/数量\n40001 × 10\n00 01 00 00 00 06 0"
+    },
+    {
+      "node_id": "kv-2",
+      "tag": "div",
+      "cls": "kv",
+      "text": "事务\n0x0001\n协议\nModbus / 6 B\n功能码\n0x03 · 读保持寄存器\n起始/数量\n40001 × 10"
+    },
+    {
+      "node_id": "frame-1",
+      "tag": "div",
+      "cls": "frame",
+      "text": "00 01 00 00 00 06 01 03 00 00 00 0A"
+    },
+    {
+      "node_id": "evidence",
+      "tag": "div",
+      "cls": "evidence",
+      "text": "证据保留 24h / 500MB\n·\n原始字节不改写\nRX 184,320\nTX 92,120\n丢弃 0\n渲染 1:1"
+    },
+    {
+      "node_id": "modal",
+      "tag": "div",
+      "cls": "modal-root",
+      "text": ""
+    },
+    {
+      "node_id": "modalbox",
+      "tag": "div",
+      "cls": "modal",
+      "text": ""
+    },
+    {
+      "node_id": "drawer-1",
+      "tag": "div",
+      "cls": "drawer",
+      "text": "扩展管理Class A · 受控✕"
+    }
+  ],
+  "tabs": [
+    {
+      "text": "收发记录默认",
+      "cls": "tab active"
+    },
+    {
+      "text": "发送历史",
+      "cls": "tab "
+    },
+    {
+      "text": "链路证据",
+      "cls": "tab "
+    }
+  ],
+  "nodes": [
+    {
+      "node_id": "dark-1",
+      "index": 0,
+      "tag": "body",
+      "id": "",
+      "cls": "dark size-1440",
+      "role": "",
+      "text": "跳到主内容\nPL\nProtoLink\nSET A · 1:1 原型\n«\n当前工作区\nworkspace\n…\\ProtoLink\\workspace\n工作台\n▦\n工作台总览\nA\n传输链路\n⌁\n串口工作台\nS\n⌁\nTCP 客户端\nB\n▤\nTCP 服务端\nB\n◌\nUDP 工作台\nB\n◈\nMQTT 客户端\nB\n◫\nMQTT 服务端\nB\n协议调试\n⌗\nModbus RTU 调试台\nC\n⌗\nModbus TCP 调试台\nC\n▥\n寄存器监视\nC\n自动化\n⚙\n自动化规则\nD\n▷\n脚本控制台\n",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(12, 17, 22)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "app-1",
+      "index": 1,
+      "tag": "div",
+      "id": "",
+      "cls": "app",
+      "role": "",
+      "text": "PL\nProtoLink\nSET A · 1:1 原型\n«\n当前工作区\nworkspace\n…\\ProtoLink\\workspace\n工作台\n▦\n工作台总览\nA\n传输链路\n⌁\n串口工作台\nS\n⌁\nTCP 客户端\nB\n▤\nTCP 服务端\nB\n◌\nUDP 工作台\nB\n◈\nMQTT 客户端\nB\n◫\nMQTT 服务端\nB\n协议调试\n⌗\nModbus RTU 调试台\nC\n⌗\nModbus TCP 调试台\nC\n▥\n寄存器监视\nC\n自动化\n⚙\n自动化规则\nD\n▷\n脚本控制台\nD\n共享能力",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1440,
+        "h": 900
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "grid",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "sidebar",
+      "index": 2,
+      "tag": "aside",
+      "id": "sidebar",
+      "cls": "nav",
+      "role": "",
+      "text": "PL\nProtoLink\nSET A · 1:1 原型\n«\n当前工作区\nworkspace\n…\\ProtoLink\\workspace\n工作台\n▦\n工作台总览\nA\n传输链路\n⌁\n串口工作台\nS\n⌁\nTCP 客户端\nB\n▤\nTCP 服务端\nB\n◌\nUDP 工作台\nB\n◈\nMQTT 客户端\nB\n◫\nMQTT 服务端\nB\n协议调试\n⌗\nModbus RTU 调试台\nC\n⌗\nModbus TCP 调试台\nC\n▥\n寄存器监视\nC\n自动化\n⚙\n自动化规则\nD\n▷\n脚本控制台\nD\n共享能力",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 200,
+        "h": 900
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(15, 21, 27)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "brand-1",
+      "index": 3,
+      "tag": "div",
+      "id": "",
+      "cls": "brand",
+      "role": "",
+      "text": "PL\nProtoLink\nSET A · 1:1 原型\n«",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 199,
+        "h": 61.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "ws-1",
+      "index": 4,
+      "tag": "button",
+      "id": "",
+      "cls": "ws",
+      "role": "",
+      "text": "当前工作区\nworkspace\n…\\ProtoLink\\workspace",
+      "rect": {
+        "x": 0,
+        "y": 61.5,
+        "w": 199,
+        "h": 76
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav",
+      "index": 5,
+      "tag": "div",
+      "id": "nav",
+      "cls": "navlist",
+      "role": "",
+      "text": "工作台\n▦\n工作台总览\nA\n传输链路\n⌁\n串口工作台\nS\n⌁\nTCP 客户端\nB\n▤\nTCP 服务端\nB\n◌\nUDP 工作台\nB\n◈\nMQTT 客户端\nB\n◫\nMQTT 服务端\nB\n协议调试\n⌗\nModbus RTU 调试台\nC\n⌗\nModbus TCP 调试台\nC\n▥\n寄存器监视\nC\n自动化\n⚙\n自动化规则\nD\n▷\n脚本控制台\nD\n共享能力\n▤\n报文分析台\nD\n∿\n事件波形\n新\nW\n◇\n数据工具\nD\n运维诊断\n◎\n网络诊断\nD",
+      "rect": {
+        "x": 0,
+        "y": 137.5,
+        "w": 199,
+        "h": 610.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "group-1",
+      "index": 6,
+      "tag": "div",
+      "id": "",
+      "cls": "group",
+      "role": "",
+      "text": "工作台",
+      "rect": {
+        "x": 8,
+        "y": 155.5,
+        "w": 183,
+        "h": 14.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9.5px",
+        "weight": "400",
+        "lineHeight": "14.25px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-1",
+      "index": 7,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "▦\n工作台总览\nA",
+      "rect": {
+        "x": 8,
+        "y": 173.75,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "group-2",
+      "index": 8,
+      "tag": "div",
+      "id": "",
+      "cls": "group",
+      "role": "",
+      "text": "传输链路",
+      "rect": {
+        "x": 8,
+        "y": 213.75,
+        "w": 183,
+        "h": 14.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9.5px",
+        "weight": "400",
+        "lineHeight": "14.25px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-2",
+      "index": 9,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item active",
+      "role": "",
+      "text": "⌁\n串口工作台\nS",
+      "rect": {
+        "x": 8,
+        "y": 232,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(240, 189, 106)",
+      "background": "rgba(224, 163, 62, 0.12)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-3",
+      "index": 10,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "⌁\nTCP 客户端\nB",
+      "rect": {
+        "x": 8,
+        "y": 262,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-4",
+      "index": 11,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "▤\nTCP 服务端\nB",
+      "rect": {
+        "x": 8,
+        "y": 292,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-5",
+      "index": 12,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "◌\nUDP 工作台\nB",
+      "rect": {
+        "x": 8,
+        "y": 322,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-6",
+      "index": 13,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "◈\nMQTT 客户端\nB",
+      "rect": {
+        "x": 8,
+        "y": 352,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-7",
+      "index": 14,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "◫\nMQTT 服务端\nB",
+      "rect": {
+        "x": 8,
+        "y": 382,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "group-3",
+      "index": 15,
+      "tag": "div",
+      "id": "",
+      "cls": "group",
+      "role": "",
+      "text": "协议调试",
+      "rect": {
+        "x": 8,
+        "y": 422,
+        "w": 183,
+        "h": 14.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9.5px",
+        "weight": "400",
+        "lineHeight": "14.25px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-8",
+      "index": 16,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "⌗\nModbus RTU 调试台\nC",
+      "rect": {
+        "x": 8,
+        "y": 440.25,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-9",
+      "index": 17,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "⌗\nModbus TCP 调试台\nC",
+      "rect": {
+        "x": 8,
+        "y": 470.25,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-10",
+      "index": 18,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "▥\n寄存器监视\nC",
+      "rect": {
+        "x": 8,
+        "y": 500.25,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "group-4",
+      "index": 19,
+      "tag": "div",
+      "id": "",
+      "cls": "group",
+      "role": "",
+      "text": "自动化",
+      "rect": {
+        "x": 8,
+        "y": 540.25,
+        "w": 183,
+        "h": 14.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9.5px",
+        "weight": "400",
+        "lineHeight": "14.25px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-11",
+      "index": 20,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "⚙\n自动化规则\nD",
+      "rect": {
+        "x": 8,
+        "y": 558.5,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-12",
+      "index": 21,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "▷\n脚本控制台\nD",
+      "rect": {
+        "x": 8,
+        "y": 588.5,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "group-5",
+      "index": 22,
+      "tag": "div",
+      "id": "",
+      "cls": "group",
+      "role": "",
+      "text": "共享能力",
+      "rect": {
+        "x": 8,
+        "y": 628.5,
+        "w": 183,
+        "h": 14.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9.5px",
+        "weight": "400",
+        "lineHeight": "14.25px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-13",
+      "index": 23,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "▤\n报文分析台\nD",
+      "rect": {
+        "x": 8,
+        "y": 646.75,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-14",
+      "index": 24,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "∿\n事件波形\n新\nW",
+      "rect": {
+        "x": 8,
+        "y": 676.75,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-15",
+      "index": 25,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "◇\n数据工具\nD",
+      "rect": {
+        "x": 8,
+        "y": 706.75,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "group-6",
+      "index": 26,
+      "tag": "div",
+      "id": "",
+      "cls": "group",
+      "role": "",
+      "text": "运维诊断",
+      "rect": {
+        "x": 8,
+        "y": 746.75,
+        "w": 183,
+        "h": 14.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9.5px",
+        "weight": "400",
+        "lineHeight": "14.25px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "nav-item-16",
+      "index": 27,
+      "tag": "a",
+      "id": "",
+      "cls": "nav-item",
+      "role": "",
+      "text": "◎\n网络诊断\nD",
+      "rect": {
+        "x": 8,
+        "y": 765,
+        "w": 183,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "12px",
+        "weight": "400",
+        "lineHeight": "18px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "group-7",
+      "index": 28,
+      "tag": "div",
+      "id": "",
+      "cls": "group",
+      "role": "",
+      "text": "扩展",
+      "rect": {
+        "x": 8,
+        "y": 759.25,
+        "w": 183,
+        "h": 14.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9.5px",
+        "weight": "400",
+        "lineHeight": "14.25px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "shell-1",
+      "index": 29,
+      "tag": "div",
+      "id": "",
+      "cls": "shell",
+      "role": "",
+      "text": "默认工作区 / 串口工作台\n链路 02 · RX 184,320\n⌘\n◐\n▭\n⚙\n?\nTRANSPORT · SERIAL\n串口工作台\n统一串口生命周期、收发控制、原始字节留痕与预设管理。\n● 可用\n会话配置\n暂停接收\n?\n收发记录默认\n发送历史\n链路证据\n●\nloop:// · 9600 8N1 · 已连接 · RX 18,240 / TX 842\n|\n最近事件 14:32:21\n状态\n正常\n空态\n等待\n加载\n异常\n故障\n收发记录\n6 条\n全部\n筛选\n导出\n时间\t向\t长度\t",
+      "rect": {
+        "x": 200,
+        "y": 0,
+        "w": 1240,
+        "h": 900
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "topbar-1",
+      "index": 30,
+      "tag": "div",
+      "id": "",
+      "cls": "topbar",
+      "role": "",
+      "text": "默认工作区 / 串口工作台\n链路 02 · RX 184,320\n⌘\n◐\n▭\n⚙\n?",
+      "rect": {
+        "x": 200,
+        "y": 0,
+        "w": 1240,
+        "h": 38
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(15, 21, 27)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "crumb-1",
+      "index": 31,
+      "tag": "div",
+      "id": "",
+      "cls": "crumb",
+      "role": "",
+      "text": "默认工作区 / 串口工作台",
+      "rect": {
+        "x": 212,
+        "y": 10.25,
+        "w": 120.31,
+        "h": 16.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "pagehead",
+      "index": 32,
+      "tag": "div",
+      "id": "pagehead",
+      "cls": "pagehead",
+      "role": "",
+      "text": "TRANSPORT · SERIAL\n串口工作台\n统一串口生命周期、收发控制、原始字节留痕与预设管理。\n● 可用\n会话配置\n暂停接收\n?",
+      "rect": {
+        "x": 200,
+        "y": 38,
+        "w": 1240,
+        "h": 88.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "eyebrow-1",
+      "index": 33,
+      "tag": "div",
+      "id": "",
+      "cls": "eyebrow",
+      "role": "",
+      "text": "TRANSPORT · SERIAL",
+      "rect": {
+        "x": 216,
+        "y": 50,
+        "w": 286,
+        "h": 14.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9.5px",
+        "weight": "400",
+        "lineHeight": "14.25px"
+      },
+      "color": "rgb(224, 163, 62)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "h1-1",
+      "index": 34,
+      "tag": "h1",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "串口工作台",
+      "rect": {
+        "x": 216,
+        "y": 66.25,
+        "w": 286,
+        "h": 31.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "21px",
+        "weight": "600",
+        "lineHeight": "31.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "sub-1",
+      "index": 35,
+      "tag": "div",
+      "id": "",
+      "cls": "sub",
+      "role": "",
+      "text": "统一串口生命周期、收发控制、原始字节留痕与预设管理。",
+      "rect": {
+        "x": 216,
+        "y": 99.75,
+        "w": 286,
+        "h": 16.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "chip-1",
+      "index": 36,
+      "tag": "span",
+      "id": "",
+      "cls": "chip ok",
+      "role": "",
+      "text": "● 可用",
+      "rect": {
+        "x": 1180.63,
+        "y": 72.25,
+        "w": 50.22,
+        "h": 21.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-1",
+      "index": 37,
+      "tag": "button",
+      "id": "",
+      "cls": "btn primary",
+      "role": "",
+      "text": "会话配置",
+      "rect": {
+        "x": 1238.84,
+        "y": 68.5,
+        "w": 70,
+        "h": 29.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "600",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(26, 20, 8)",
+      "background": "rgb(224, 163, 62)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-2",
+      "index": 38,
+      "tag": "button",
+      "id": "",
+      "cls": "btn ",
+      "role": "",
+      "text": "暂停接收",
+      "rect": {
+        "x": 1316.84,
+        "y": 68.5,
+        "w": 70,
+        "h": 29.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "400",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(19, 26, 33)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-3",
+      "index": 39,
+      "tag": "button",
+      "id": "",
+      "cls": "btn ghost",
+      "role": "",
+      "text": "?",
+      "rect": {
+        "x": 1394.84,
+        "y": 68.5,
+        "w": 29.16,
+        "h": 29.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "400",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tabs",
+      "index": 40,
+      "tag": "div",
+      "id": "tabs",
+      "cls": "tabs",
+      "role": "tablist",
+      "text": "收发记录默认\n发送历史\n链路证据",
+      "rect": {
+        "x": 200,
+        "y": 126.25,
+        "w": 1240,
+        "h": 34.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tab-1",
+      "index": 41,
+      "tag": "button",
+      "id": "",
+      "cls": "tab active",
+      "role": "tab",
+      "text": "收发记录默认",
+      "rect": {
+        "x": 216,
+        "y": 126.25,
+        "w": 93,
+        "h": 33.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "400",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(240, 189, 106)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tab-2",
+      "index": 42,
+      "tag": "button",
+      "id": "",
+      "cls": "tab ",
+      "role": "tab",
+      "text": "发送历史",
+      "rect": {
+        "x": 311,
+        "y": 126.25,
+        "w": 70,
+        "h": 33.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "400",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tab-3",
+      "index": 43,
+      "tag": "button",
+      "id": "",
+      "cls": "tab ",
+      "role": "tab",
+      "text": "链路证据",
+      "rect": {
+        "x": 383,
+        "y": 126.25,
+        "w": 70,
+        "h": 33.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "400",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "linkbar",
+      "index": 44,
+      "tag": "div",
+      "id": "linkbar",
+      "cls": "linkbar",
+      "role": "",
+      "text": "●\nloop:// · 9600 8N1 · 已连接 · RX 18,240 / TX 842\n|\n最近事件 14:32:21\n状态\n正常\n空态\n等待\n加载\n异常\n故障",
+      "rect": {
+        "x": 200,
+        "y": 160.5,
+        "w": 1240,
+        "h": 30
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgb(15, 21, 27)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "state-1",
+      "index": 45,
+      "tag": "span",
+      "id": "",
+      "cls": "state",
+      "role": "",
+      "text": "●",
+      "rect": {
+        "x": 216,
+        "y": 167.13,
+        "w": 6.34,
+        "h": 15.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "stateSeg",
+      "index": 46,
+      "tag": "div",
+      "id": "stateSeg",
+      "cls": "seg",
+      "role": "group",
+      "text": "正常\n空态\n等待\n加载\n异常\n故障",
+      "rect": {
+        "x": 1188,
+        "y": 163.13,
+        "w": 236,
+        "h": 23.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "content-1",
+      "index": 47,
+      "tag": "div",
+      "id": "",
+      "cls": "content",
+      "role": "",
+      "text": "收发记录\n6 条\n全部\n筛选\n导出\n时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20 B\tCRC OK\n14:32:08.552\t发\t7 B\t写单寄存器 40002 = 255\tCRC OK\n14:32:11.903\t收\t5 B\t异常响应 · 非法数据地址 (EX 02)\tEX 02\n14:32:18.220\t发\t9 B\t读",
+      "rect": {
+        "x": 200,
+        "y": 190.5,
+        "w": 1240,
+        "h": 651.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "grid",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "main",
+      "index": 48,
+      "tag": "div",
+      "id": "main",
+      "cls": "main",
+      "role": "",
+      "text": "收发记录\n6 条\n全部\n筛选\n导出\n时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20 B\tCRC OK\n14:32:08.552\t发\t7 B\t写单寄存器 40002 = 255\tCRC OK\n14:32:11.903\t收\t5 B\t异常响应 · 非法数据地址 (EX 02)\tEX 02\n14:32:18.220\t发\t9 B\t读",
+      "rect": {
+        "x": 212,
+        "y": 200.5,
+        "w": 906,
+        "h": 633.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-1",
+      "index": 49,
+      "tag": "div",
+      "id": "",
+      "cls": "card",
+      "role": "",
+      "text": "收发记录\n6 条\n全部\n筛选\n导出\n时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20 B\tCRC OK\n14:32:08.552\t发\t7 B\t写单寄存器 40002 = 255\tCRC OK\n14:32:11.903\t收\t5 B\t异常响应 · 非法数据地址 (EX 02)\tEX 02\n14:32:18.220\t发\t9 B\t读",
+      "rect": {
+        "x": 212,
+        "y": 200.5,
+        "w": 906,
+        "h": 358.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(19, 26, 33)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-h-1",
+      "index": 50,
+      "tag": "div",
+      "id": "",
+      "cls": "card-h",
+      "role": "",
+      "text": "收发记录\n6 条\n全部\n筛选\n导出",
+      "rect": {
+        "x": 213,
+        "y": 201.5,
+        "w": 904,
+        "h": 38.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-4",
+      "index": 51,
+      "tag": "button",
+      "id": "",
+      "cls": "btn sm ghost",
+      "role": "",
+      "text": "导出",
+      "rect": {
+        "x": 1068,
+        "y": 208.5,
+        "w": 39,
+        "h": 23.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-b-1",
+      "index": 52,
+      "tag": "div",
+      "id": "",
+      "cls": "card-b flush tbl-wrap ",
+      "role": "",
+      "text": "时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20 B\tCRC OK\n14:32:08.552\t发\t7 B\t写单寄存器 40002 = 255\tCRC OK\n14:32:11.903\t收\t5 B\t异常响应 · 非法数据地址 (EX 02)\tEX 02\n14:32:18.220\t发\t9 B\t读输入寄存器 30001 × 4\tCR",
+      "rect": {
+        "x": 213,
+        "y": 240.25,
+        "w": 904,
+        "h": 179
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "table-1",
+      "index": 53,
+      "tag": "table",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "时间\t向\t长度\t摘要 / 原始字节\t校验\n14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20 B\tCRC OK\n14:32:08.552\t发\t7 B\t写单寄存器 40002 = 255\tCRC OK\n14:32:11.903\t收\t5 B\t异常响应 · 非法数据地址 (EX 02)\tEX 02\n14:32:18.220\t发\t9 B\t读输入寄存器 30001 × 4\tCR",
+      "rect": {
+        "x": 213,
+        "y": 240.25,
+        "w": 904,
+        "h": 179
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "thead-1",
+      "index": 54,
+      "tag": "thead",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "时间\t向\t长度\t摘要 / 原始字节\t校验",
+      "rect": {
+        "x": 213,
+        "y": 240.25,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-header-group",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-1",
+      "index": 55,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "时间\t向\t长度\t摘要 / 原始字节\t校验",
+      "rect": {
+        "x": 213,
+        "y": 240.25,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-1",
+      "index": 56,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "时间",
+      "rect": {
+        "x": 213,
+        "y": 240.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-2",
+      "index": 57,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "向",
+      "rect": {
+        "x": 393.8,
+        "y": 240.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-3",
+      "index": 58,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "长度",
+      "rect": {
+        "x": 574.59,
+        "y": 240.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-4",
+      "index": 59,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "摘要 / 原始字节",
+      "rect": {
+        "x": 755.39,
+        "y": 240.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-5",
+      "index": 60,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "校验",
+      "rect": {
+        "x": 936.19,
+        "y": 240.25,
+        "w": 180.81,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tbody-1",
+      "index": 61,
+      "tag": "tbody",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK\n14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20 B\tCRC OK\n14:32:08.552\t发\t7 B\t写单寄存器 40002 = 255\tCRC OK\n14:32:11.903\t收\t5 B\t异常响应 · 非法数据地址 (EX 02)\tEX 02\n14:32:18.220\t发\t9 B\t读输入寄存器 30001 × 4\tCRC OK\n14:32:18.236\t收\t1",
+      "rect": {
+        "x": 213,
+        "y": 265.75,
+        "w": 904,
+        "h": 153
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row-group",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "sel-1",
+      "index": 62,
+      "tag": "tr",
+      "id": "",
+      "cls": "sel",
+      "role": "",
+      "text": "14:31:52.104\t发\t7 B\t写保持寄存器 40001 × 10\tCRC OK",
+      "rect": {
+        "x": 213,
+        "y": 265.75,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-1",
+      "index": 63,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:31:52.104",
+      "rect": {
+        "x": 213,
+        "y": 265.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(224, 163, 62, 0.1)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-1",
+      "index": 64,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "发",
+      "rect": {
+        "x": 393.8,
+        "y": 265.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(224, 163, 62, 0.1)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-2",
+      "index": 65,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "7 B",
+      "rect": {
+        "x": 574.59,
+        "y": 265.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(224, 163, 62, 0.1)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-3",
+      "index": 66,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "写保持寄存器 40001 × 10",
+      "rect": {
+        "x": 755.39,
+        "y": 265.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(224, 163, 62, 0.1)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-2",
+      "index": 67,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 936.19,
+        "y": 265.75,
+        "w": 180.81,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(224, 163, 62, 0.1)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-1",
+      "index": 68,
+      "tag": "span",
+      "id": "",
+      "cls": "tag ok",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 944.19,
+        "y": 271.25,
+        "w": 41.64,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-2",
+      "index": 69,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:31:52.118\t收\t20 B\t响应 · 10 寄存器 / 20 B\tCRC OK",
+      "rect": {
+        "x": 213,
+        "y": 291.25,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-3",
+      "index": 70,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:31:52.118",
+      "rect": {
+        "x": 213,
+        "y": 291.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-4",
+      "index": 71,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "收",
+      "rect": {
+        "x": 393.8,
+        "y": 291.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-5",
+      "index": 72,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "20 B",
+      "rect": {
+        "x": 574.59,
+        "y": 291.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-6",
+      "index": 73,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "响应 · 10 寄存器 / 20 B",
+      "rect": {
+        "x": 755.39,
+        "y": 291.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-4",
+      "index": 74,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 936.19,
+        "y": 291.25,
+        "w": 180.81,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-2",
+      "index": 75,
+      "tag": "span",
+      "id": "",
+      "cls": "tag ok",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 944.19,
+        "y": 296.75,
+        "w": 41.64,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-3",
+      "index": 76,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:32:08.552\t发\t7 B\t写单寄存器 40002 = 255\tCRC OK",
+      "rect": {
+        "x": 213,
+        "y": 316.75,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-5",
+      "index": 77,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:32:08.552",
+      "rect": {
+        "x": 213,
+        "y": 316.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-7",
+      "index": 78,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "发",
+      "rect": {
+        "x": 393.8,
+        "y": 316.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-8",
+      "index": 79,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "7 B",
+      "rect": {
+        "x": 574.59,
+        "y": 316.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-9",
+      "index": 80,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "写单寄存器 40002 = 255",
+      "rect": {
+        "x": 755.39,
+        "y": 316.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-6",
+      "index": 81,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 936.19,
+        "y": 316.75,
+        "w": 180.81,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-3",
+      "index": 82,
+      "tag": "span",
+      "id": "",
+      "cls": "tag ok",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 944.19,
+        "y": 322.25,
+        "w": 41.64,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-4",
+      "index": 83,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:32:11.903\t收\t5 B\t异常响应 · 非法数据地址 (EX 02)\tEX 02",
+      "rect": {
+        "x": 213,
+        "y": 342.25,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-7",
+      "index": 84,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:32:11.903",
+      "rect": {
+        "x": 213,
+        "y": 342.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-10",
+      "index": 85,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "收",
+      "rect": {
+        "x": 393.8,
+        "y": 342.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-11",
+      "index": 86,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "5 B",
+      "rect": {
+        "x": 574.59,
+        "y": 342.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-12",
+      "index": 87,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "异常响应 · 非法数据地址 (EX 02)",
+      "rect": {
+        "x": 755.39,
+        "y": 342.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-8",
+      "index": 88,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "EX 02",
+      "rect": {
+        "x": 936.19,
+        "y": 342.25,
+        "w": 180.81,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-4",
+      "index": 89,
+      "tag": "span",
+      "id": "",
+      "cls": "tag err",
+      "role": "",
+      "text": "EX 02",
+      "rect": {
+        "x": 944.19,
+        "y": 347.75,
+        "w": 36.38,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(224, 92, 92)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-5",
+      "index": 90,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:32:18.220\t发\t9 B\t读输入寄存器 30001 × 4\tCRC OK",
+      "rect": {
+        "x": 213,
+        "y": 367.75,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-9",
+      "index": 91,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:32:18.220",
+      "rect": {
+        "x": 213,
+        "y": 367.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-13",
+      "index": 92,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "发",
+      "rect": {
+        "x": 393.8,
+        "y": 367.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-14",
+      "index": 93,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "9 B",
+      "rect": {
+        "x": 574.59,
+        "y": 367.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-15",
+      "index": 94,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "读输入寄存器 30001 × 4",
+      "rect": {
+        "x": 755.39,
+        "y": 367.75,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-10",
+      "index": 95,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 936.19,
+        "y": 367.75,
+        "w": 180.81,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-5",
+      "index": 96,
+      "tag": "span",
+      "id": "",
+      "cls": "tag ok",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 944.19,
+        "y": 373.25,
+        "w": 41.64,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-6",
+      "index": 97,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:32:18.236\t收\t12 B\t响应 · 4 寄存器 / 4 B\tCRC OK",
+      "rect": {
+        "x": 213,
+        "y": 393.25,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-11",
+      "index": 98,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:32:18.236",
+      "rect": {
+        "x": 213,
+        "y": 393.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-16",
+      "index": 99,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "收",
+      "rect": {
+        "x": 393.8,
+        "y": 393.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-17",
+      "index": 100,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "12 B",
+      "rect": {
+        "x": 574.59,
+        "y": 393.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-18",
+      "index": 101,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "响应 · 4 寄存器 / 4 B",
+      "rect": {
+        "x": 755.39,
+        "y": 393.25,
+        "w": 180.8,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-12",
+      "index": 102,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 936.19,
+        "y": 393.25,
+        "w": 180.81,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-6",
+      "index": 103,
+      "tag": "span",
+      "id": "",
+      "cls": "tag ok",
+      "role": "",
+      "text": "CRC OK",
+      "rect": {
+        "x": 944.19,
+        "y": 398.75,
+        "w": 41.64,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "send-1",
+      "index": 104,
+      "tag": "div",
+      "id": "",
+      "cls": "send",
+      "role": "",
+      "text": "HEX\n文本\n编码\nUTF-8\nGBK\n行尾\n无\nCRLF\n校验\n无\nCRC16\n序列\n文件\n预设 ▾\n清空\n发送\n7 B\n·\n校验 CRC16 = C5 CD\nCtrl + Enter 发送\n上次 14:32:21.003",
+      "rect": {
+        "x": 213,
+        "y": 419.25,
+        "w": 904,
+        "h": 138.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "send-top-1",
+      "index": 105,
+      "tag": "div",
+      "id": "",
+      "cls": "send-top",
+      "role": "",
+      "text": "HEX\n文本\n编码\nUTF-8\nGBK\n行尾\n无\nCRLF\n校验\n无\nCRC16\n序列\n文件\n预设 ▾",
+      "rect": {
+        "x": 223,
+        "y": 428.25,
+        "w": 884,
+        "h": 29.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "field-1",
+      "index": 106,
+      "tag": "span",
+      "id": "",
+      "cls": "field",
+      "role": "",
+      "text": "编码\nUTF-8\nGBK",
+      "rect": {
+        "x": 303.97,
+        "y": 430.88,
+        "w": 89,
+        "h": 24
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "field-2",
+      "index": 107,
+      "tag": "span",
+      "id": "",
+      "cls": "field",
+      "role": "",
+      "text": "行尾\n无\nCRLF",
+      "rect": {
+        "x": 398.97,
+        "y": 430.88,
+        "w": 84,
+        "h": 24
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "field-3",
+      "index": 108,
+      "tag": "span",
+      "id": "",
+      "cls": "field",
+      "role": "",
+      "text": "校验\n无\nCRC16",
+      "rect": {
+        "x": 488.97,
+        "y": 430.88,
+        "w": 92,
+        "h": 24
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-5",
+      "index": 109,
+      "tag": "button",
+      "id": "",
+      "cls": "btn ghost",
+      "role": "",
+      "text": "序列",
+      "rect": {
+        "x": 941.23,
+        "y": 428.25,
+        "w": 47,
+        "h": 29.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "400",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-6",
+      "index": 110,
+      "tag": "button",
+      "id": "",
+      "cls": "btn ghost",
+      "role": "",
+      "text": "文件",
+      "rect": {
+        "x": 994.23,
+        "y": 428.25,
+        "w": 47,
+        "h": 29.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "400",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-7",
+      "index": 111,
+      "tag": "button",
+      "id": "",
+      "cls": "btn ghost",
+      "role": "",
+      "text": "预设 ▾",
+      "rect": {
+        "x": 1047.23,
+        "y": 428.25,
+        "w": 59.77,
+        "h": 29.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "400",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "send-box-1",
+      "index": 112,
+      "tag": "div",
+      "id": "",
+      "cls": "send-box",
+      "role": "",
+      "text": "清空\n发送",
+      "rect": {
+        "x": 223,
+        "y": 464.5,
+        "w": 884,
+        "h": 63.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "send-side-1",
+      "index": 113,
+      "tag": "div",
+      "id": "",
+      "cls": "send-side",
+      "role": "",
+      "text": "清空\n发送",
+      "rect": {
+        "x": 1060,
+        "y": 464.5,
+        "w": 47,
+        "h": 63.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-8",
+      "index": 114,
+      "tag": "button",
+      "id": "",
+      "cls": "btn",
+      "role": "",
+      "text": "清空",
+      "rect": {
+        "x": 1060,
+        "y": 464.5,
+        "w": 47,
+        "h": 29.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "400",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(19, 26, 33)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-9",
+      "index": 115,
+      "tag": "button",
+      "id": "",
+      "cls": "btn primary",
+      "role": "",
+      "text": "发送",
+      "rect": {
+        "x": 1060,
+        "y": 498.75,
+        "w": 47,
+        "h": 29.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11.5px",
+        "weight": "600",
+        "lineHeight": "17.25px"
+      },
+      "color": "rgb(26, 20, 8)",
+      "background": "rgb(224, 163, 62)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "send-meta-1",
+      "index": 116,
+      "tag": "div",
+      "id": "",
+      "cls": "send-meta",
+      "role": "",
+      "text": "7 B\n·\n校验 CRC16 = C5 CD\nCtrl + Enter 发送\n上次 14:32:21.003",
+      "rect": {
+        "x": 223,
+        "y": 535,
+        "w": 884,
+        "h": 15
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "400",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-2",
+      "index": 117,
+      "tag": "div",
+      "id": "",
+      "cls": "card",
+      "role": "",
+      "text": "发送历史\n最近 4 条 · 本会话\n全部\n清空\n时间\t内容\t长度\t结果\t\n14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发送\t↻\n14:32:08.552\t01 06 00 01 00 FF …\t8 B\t已确认\t↻\n14:31:52.104\t01 10 00 00 00 02 04 00 64 00 2A\t11 B\t已确认\t↻\n14:31:20.880\tAT+RST\t6 B\t超时\t↻",
+      "rect": {
+        "x": 212,
+        "y": 567,
+        "w": 906,
+        "h": 197.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(19, 26, 33)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-h-2",
+      "index": 118,
+      "tag": "div",
+      "id": "",
+      "cls": "card-h",
+      "role": "",
+      "text": "发送历史\n最近 4 条 · 本会话\n全部\n清空",
+      "rect": {
+        "x": 213,
+        "y": 568,
+        "w": 904,
+        "h": 38.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-10",
+      "index": 119,
+      "tag": "button",
+      "id": "",
+      "cls": "btn sm ghost",
+      "role": "",
+      "text": "清空",
+      "rect": {
+        "x": 1068,
+        "y": 575,
+        "w": 39,
+        "h": 23.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-b-2",
+      "index": 120,
+      "tag": "div",
+      "id": "",
+      "cls": "card-b flush",
+      "role": "",
+      "text": "时间\t内容\t长度\t结果\t\n14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发送\t↻\n14:32:08.552\t01 06 00 01 00 FF …\t8 B\t已确认\t↻\n14:31:52.104\t01 10 00 00 00 02 04 00 64 00 2A\t11 B\t已确认\t↻\n14:31:20.880\tAT+RST\t6 B\t超时\t↻",
+      "rect": {
+        "x": 213,
+        "y": 606.75,
+        "w": 904,
+        "h": 157
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "table-2",
+      "index": 121,
+      "tag": "table",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "时间\t内容\t长度\t结果\t\n14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发送\t↻\n14:32:08.552\t01 06 00 01 00 FF …\t8 B\t已确认\t↻\n14:31:52.104\t01 10 00 00 00 02 04 00 64 00 2A\t11 B\t已确认\t↻\n14:31:20.880\tAT+RST\t6 B\t超时\t↻",
+      "rect": {
+        "x": 213,
+        "y": 606.75,
+        "w": 904,
+        "h": 157
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "thead-2",
+      "index": 122,
+      "tag": "thead",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "时间\t内容\t长度\t结果",
+      "rect": {
+        "x": 213,
+        "y": 606.75,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-header-group",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-7",
+      "index": 123,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "时间\t内容\t长度\t结果",
+      "rect": {
+        "x": 213,
+        "y": 606.75,
+        "w": 904,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-6",
+      "index": 124,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "时间",
+      "rect": {
+        "x": 213,
+        "y": 606.75,
+        "w": 153.86,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-7",
+      "index": 125,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "内容",
+      "rect": {
+        "x": 366.86,
+        "y": 606.75,
+        "w": 461.63,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-8",
+      "index": 126,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "长度",
+      "rect": {
+        "x": 828.48,
+        "y": 606.75,
+        "w": 96.16,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-9",
+      "index": 127,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "结果",
+      "rect": {
+        "x": 924.64,
+        "y": 606.75,
+        "w": 115.39,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "th-10",
+      "index": 128,
+      "tag": "th",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "",
+      "rect": {
+        "x": 1040.03,
+        "y": 606.75,
+        "w": 76.97,
+        "h": 25.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "500",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tbody-2",
+      "index": 129,
+      "tag": "tbody",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发送\t↻\n14:32:08.552\t01 06 00 01 00 FF …\t8 B\t已确认\t↻\n14:31:52.104\t01 10 00 00 00 02 04 00 64 00 2A\t11 B\t已确认\t↻\n14:31:20.880\tAT+RST\t6 B\t超时\t↻",
+      "rect": {
+        "x": 213,
+        "y": 632.25,
+        "w": 904,
+        "h": 131
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row-group",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-8",
+      "index": 130,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:32:21.003\t01 03 00 00 00 0A C5 CD\t7 B\t已发送\t↻",
+      "rect": {
+        "x": 213,
+        "y": 632.25,
+        "w": 904,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-13",
+      "index": 131,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:32:21.003",
+      "rect": {
+        "x": 213,
+        "y": 632.25,
+        "w": 153.86,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-14",
+      "index": 132,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "01 03 00 00 00 0A C5 CD",
+      "rect": {
+        "x": 366.86,
+        "y": 632.25,
+        "w": 461.63,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-19",
+      "index": 133,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "7 B",
+      "rect": {
+        "x": 828.48,
+        "y": 632.25,
+        "w": 96.16,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-20",
+      "index": 134,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "已发送",
+      "rect": {
+        "x": 924.64,
+        "y": 632.25,
+        "w": 115.39,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-7",
+      "index": 135,
+      "tag": "span",
+      "id": "",
+      "cls": "tag ok",
+      "role": "",
+      "text": "已发送",
+      "rect": {
+        "x": 932.64,
+        "y": 641.38,
+        "w": 37,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-21",
+      "index": 136,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "↻",
+      "rect": {
+        "x": 1040.03,
+        "y": 632.25,
+        "w": 76.97,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-11",
+      "index": 137,
+      "tag": "button",
+      "id": "",
+      "cls": "btn sm ghost",
+      "role": "",
+      "text": "↻",
+      "rect": {
+        "x": 1048.03,
+        "y": 636.75,
+        "w": 26.22,
+        "h": 23.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-9",
+      "index": 138,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:32:08.552\t01 06 00 01 00 FF …\t8 B\t已确认\t↻",
+      "rect": {
+        "x": 213,
+        "y": 665,
+        "w": 904,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-15",
+      "index": 139,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:32:08.552",
+      "rect": {
+        "x": 213,
+        "y": 665,
+        "w": 153.86,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-16",
+      "index": 140,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "01 06 00 01 00 FF …",
+      "rect": {
+        "x": 366.86,
+        "y": 665,
+        "w": 461.63,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-22",
+      "index": 141,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "8 B",
+      "rect": {
+        "x": 828.48,
+        "y": 665,
+        "w": 96.16,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-23",
+      "index": 142,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "已确认",
+      "rect": {
+        "x": 924.64,
+        "y": 665,
+        "w": 115.39,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-8",
+      "index": 143,
+      "tag": "span",
+      "id": "",
+      "cls": "tag ok",
+      "role": "",
+      "text": "已确认",
+      "rect": {
+        "x": 932.64,
+        "y": 674.13,
+        "w": 37,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-24",
+      "index": 144,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "↻",
+      "rect": {
+        "x": 1040.03,
+        "y": 665,
+        "w": 76.97,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-12",
+      "index": 145,
+      "tag": "button",
+      "id": "",
+      "cls": "btn sm ghost",
+      "role": "",
+      "text": "↻",
+      "rect": {
+        "x": 1048.03,
+        "y": 669.5,
+        "w": 26.22,
+        "h": 23.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-10",
+      "index": 146,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:31:52.104\t01 10 00 00 00 02 04 00 64 00 2A\t11 B\t已确认\t↻",
+      "rect": {
+        "x": 213,
+        "y": 697.75,
+        "w": 904,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-17",
+      "index": 147,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:31:52.104",
+      "rect": {
+        "x": 213,
+        "y": 697.75,
+        "w": 153.86,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-18",
+      "index": 148,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "01 10 00 00 00 02 04 00 64 00 2A",
+      "rect": {
+        "x": 366.86,
+        "y": 697.75,
+        "w": 461.63,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-25",
+      "index": 149,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "11 B",
+      "rect": {
+        "x": 828.48,
+        "y": 697.75,
+        "w": 96.16,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-26",
+      "index": 150,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "已确认",
+      "rect": {
+        "x": 924.64,
+        "y": 697.75,
+        "w": 115.39,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-9",
+      "index": 151,
+      "tag": "span",
+      "id": "",
+      "cls": "tag ok",
+      "role": "",
+      "text": "已确认",
+      "rect": {
+        "x": 932.64,
+        "y": 706.88,
+        "w": 37,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(62, 207, 142)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-27",
+      "index": 152,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "↻",
+      "rect": {
+        "x": 1040.03,
+        "y": 697.75,
+        "w": 76.97,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-13",
+      "index": 153,
+      "tag": "button",
+      "id": "",
+      "cls": "btn sm ghost",
+      "role": "",
+      "text": "↻",
+      "rect": {
+        "x": 1048.03,
+        "y": 702.25,
+        "w": 26.22,
+        "h": 23.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tr-11",
+      "index": 154,
+      "tag": "tr",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "14:31:20.880\tAT+RST\t6 B\t超时\t↻",
+      "rect": {
+        "x": 213,
+        "y": 730.5,
+        "w": 904,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-row",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-19",
+      "index": 155,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "14:31:20.880",
+      "rect": {
+        "x": 213,
+        "y": 730.5,
+        "w": 153.86,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "mono-20",
+      "index": 156,
+      "tag": "td",
+      "id": "",
+      "cls": "mono",
+      "role": "",
+      "text": "AT+RST",
+      "rect": {
+        "x": 366.86,
+        "y": 730.5,
+        "w": 461.63,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-28",
+      "index": 157,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "6 B",
+      "rect": {
+        "x": 828.48,
+        "y": 730.5,
+        "w": 96.16,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-29",
+      "index": 158,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "超时",
+      "rect": {
+        "x": 924.64,
+        "y": 730.5,
+        "w": 115.39,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "tag-10",
+      "index": 159,
+      "tag": "span",
+      "id": "",
+      "cls": "tag warn",
+      "role": "",
+      "text": "超时",
+      "rect": {
+        "x": 932.64,
+        "y": 739.63,
+        "w": 28,
+        "h": 15.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "9px",
+        "weight": "400",
+        "lineHeight": "13.5px"
+      },
+      "color": "rgb(224, 163, 62)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "td-30",
+      "index": 160,
+      "tag": "td",
+      "id": "",
+      "cls": "",
+      "role": "",
+      "text": "↻",
+      "rect": {
+        "x": 1040.03,
+        "y": 730.5,
+        "w": 76.97,
+        "h": 32.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "table-cell",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "btn-14",
+      "index": 161,
+      "tag": "button",
+      "id": "",
+      "cls": "btn sm ghost",
+      "role": "",
+      "text": "↻",
+      "rect": {
+        "x": 1048.03,
+        "y": 735,
+        "w": 26.22,
+        "h": 23.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "inline-block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "rail",
+      "index": 162,
+      "tag": "aside",
+      "id": "rail",
+      "cls": "rail",
+      "role": "",
+      "text": "运行状态\nLIVE\n链路\n已连接\nRTT\n0.4 ms\nRX / TX\n184,320 / 92,120\n最后错误\nEX 02 · 14:32:11\n最近事件\n保留 24h\n14:32:18\n响应 #127 · 10 寄存器 · 20 B\n14:32:11\n异常 #128 · 非法数据地址 EX 02\n14:32:08\n写确认 #129 · 40002 = 255\n14:31:56\n心跳 · 0B · 仅保活\n选中帧\n#127 · 12 B\n事务\n0x0001\n协议\nModb",
+      "rect": {
+        "x": 1128,
+        "y": 200.5,
+        "w": 300,
+        "h": 633.5
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-3",
+      "index": 163,
+      "tag": "div",
+      "id": "",
+      "cls": "card",
+      "role": "",
+      "text": "运行状态\nLIVE\n链路\n已连接\nRTT\n0.4 ms\nRX / TX\n184,320 / 92,120\n最后错误\nEX 02 · 14:32:11",
+      "rect": {
+        "x": 1128,
+        "y": 200.5,
+        "w": 300,
+        "h": 125.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(19, 26, 33)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-h-3",
+      "index": 164,
+      "tag": "div",
+      "id": "",
+      "cls": "card-h",
+      "role": "",
+      "text": "运行状态\nLIVE",
+      "rect": {
+        "x": 1129,
+        "y": 201.5,
+        "w": 298,
+        "h": 32.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-b-3",
+      "index": 165,
+      "tag": "div",
+      "id": "",
+      "cls": "card-b",
+      "role": "",
+      "text": "链路\n已连接\nRTT\n0.4 ms\nRX / TX\n184,320 / 92,120\n最后错误\nEX 02 · 14:32:11",
+      "rect": {
+        "x": 1129,
+        "y": 233.75,
+        "w": 298,
+        "h": 91
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "kv-1",
+      "index": 166,
+      "tag": "div",
+      "id": "",
+      "cls": "kv",
+      "role": "",
+      "text": "链路\n已连接\nRTT\n0.4 ms\nRX / TX\n184,320 / 92,120\n最后错误\nEX 02 · 14:32:11",
+      "rect": {
+        "x": 1139,
+        "y": 241.75,
+        "w": 278,
+        "h": 75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "grid",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-4",
+      "index": 167,
+      "tag": "div",
+      "id": "",
+      "cls": "card",
+      "role": "",
+      "text": "最近事件\n保留 24h\n14:32:18\n响应 #127 · 10 寄存器 · 20 B\n14:32:11\n异常 #128 · 非法数据地址 EX 02\n14:32:08\n写确认 #129 · 40002 = 255\n14:31:56\n心跳 · 0B · 仅保活",
+      "rect": {
+        "x": 1128,
+        "y": 333.75,
+        "w": 300,
+        "h": 131.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(19, 26, 33)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-h-4",
+      "index": 168,
+      "tag": "div",
+      "id": "",
+      "cls": "card-h",
+      "role": "",
+      "text": "最近事件\n保留 24h",
+      "rect": {
+        "x": 1129,
+        "y": 334.75,
+        "w": 298,
+        "h": 32.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-b-4",
+      "index": 169,
+      "tag": "div",
+      "id": "",
+      "cls": "card-b",
+      "role": "",
+      "text": "14:32:18\n响应 #127 · 10 寄存器 · 20 B\n14:32:11\n异常 #128 · 非法数据地址 EX 02\n14:32:08\n写确认 #129 · 40002 = 255\n14:31:56\n心跳 · 0B · 仅保活",
+      "rect": {
+        "x": 1129,
+        "y": 367,
+        "w": 298,
+        "h": 97
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "list-1",
+      "index": 170,
+      "tag": "div",
+      "id": "",
+      "cls": "list",
+      "role": "",
+      "text": "14:32:18\n响应 #127 · 10 寄存器 · 20 B\n14:32:11\n异常 #128 · 非法数据地址 EX 02\n14:32:08\n写确认 #129 · 40002 = 255\n14:31:56\n心跳 · 0B · 仅保活",
+      "rect": {
+        "x": 1139,
+        "y": 375,
+        "w": 278,
+        "h": 81
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "li-1",
+      "index": 171,
+      "tag": "div",
+      "id": "",
+      "cls": "li",
+      "role": "",
+      "text": "14:32:18\n响应 #127 · 10 寄存器 · 20 B",
+      "rect": {
+        "x": 1139,
+        "y": 375,
+        "w": 278,
+        "h": 15.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "li-2",
+      "index": 172,
+      "tag": "div",
+      "id": "",
+      "cls": "li",
+      "role": "",
+      "text": "14:32:11\n异常 #128 · 非法数据地址 EX 02",
+      "rect": {
+        "x": 1139,
+        "y": 396.75,
+        "w": 278,
+        "h": 15.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "li-3",
+      "index": 173,
+      "tag": "div",
+      "id": "",
+      "cls": "li",
+      "role": "",
+      "text": "14:32:08\n写确认 #129 · 40002 = 255",
+      "rect": {
+        "x": 1139,
+        "y": 418.5,
+        "w": 278,
+        "h": 15.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "li-4",
+      "index": 174,
+      "tag": "div",
+      "id": "",
+      "cls": "li",
+      "role": "",
+      "text": "14:31:56\n心跳 · 0B · 仅保活",
+      "rect": {
+        "x": 1139,
+        "y": 440.25,
+        "w": 278,
+        "h": 15.75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-5",
+      "index": 175,
+      "tag": "div",
+      "id": "",
+      "cls": "card",
+      "role": "",
+      "text": "选中帧\n#127 · 12 B\n事务\n0x0001\n协议\nModbus / 6 B\n功能码\n0x03 · 读保持寄存器\n起始/数量\n40001 × 10\n00 01 00 00 00 06 01 03 00 00 00 0A",
+      "rect": {
+        "x": 1128,
+        "y": 473,
+        "w": 300,
+        "h": 166.09
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(19, 26, 33)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-h-5",
+      "index": 176,
+      "tag": "div",
+      "id": "",
+      "cls": "card-h",
+      "role": "",
+      "text": "选中帧\n#127 · 12 B",
+      "rect": {
+        "x": 1129,
+        "y": 474,
+        "w": 298,
+        "h": 32.25
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(139, 154, 171)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "card-b-5",
+      "index": 177,
+      "tag": "div",
+      "id": "",
+      "cls": "card-b",
+      "role": "",
+      "text": "事务\n0x0001\n协议\nModbus / 6 B\n功能码\n0x03 · 读保持寄存器\n起始/数量\n40001 × 10\n00 01 00 00 00 06 01 03 00 00 00 0A",
+      "rect": {
+        "x": 1129,
+        "y": 506.25,
+        "w": 298,
+        "h": 131.84
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "11px",
+        "weight": "400",
+        "lineHeight": "16.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "kv-2",
+      "index": 178,
+      "tag": "div",
+      "id": "",
+      "cls": "kv",
+      "role": "",
+      "text": "事务\n0x0001\n协议\nModbus / 6 B\n功能码\n0x03 · 读保持寄存器\n起始/数量\n40001 × 10",
+      "rect": {
+        "x": 1139,
+        "y": 514.25,
+        "w": 278,
+        "h": 75
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "15.75px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(0, 0, 0, 0)",
+      "display": "grid",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "frame-1",
+      "index": 179,
+      "tag": "div",
+      "id": "",
+      "cls": "frame",
+      "role": "",
+      "text": "00 01 00 00 00 06 01 03 00 00 00 0A",
+      "rect": {
+        "x": 1139,
+        "y": 596.25,
+        "w": 278,
+        "h": 33.84
+      },
+      "font": {
+        "family": "\"Cascadia Mono\", Consolas, monospace",
+        "size": "10.5px",
+        "weight": "400",
+        "lineHeight": "17.85px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(15, 21, 27)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "evidence",
+      "index": 180,
+      "tag": "div",
+      "id": "evidence",
+      "cls": "evidence",
+      "role": "",
+      "text": "证据保留 24h / 500MB\n·\n原始字节不改写\nRX 184,320\nTX 92,120\n丢弃 0\n渲染 1:1",
+      "rect": {
+        "x": 200,
+        "y": 842,
+        "w": 1240,
+        "h": 26
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "10px",
+        "weight": "400",
+        "lineHeight": "15px"
+      },
+      "color": "rgb(95, 111, 128)",
+      "background": "rgb(15, 21, 27)",
+      "display": "flex",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "modal",
+      "index": 181,
+      "tag": "div",
+      "id": "modal",
+      "cls": "modal-root",
+      "role": "presentation",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgba(4, 7, 10, 0.62)",
+      "display": "none",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "modalbox",
+      "index": 182,
+      "tag": "div",
+      "id": "modalbox",
+      "cls": "modal",
+      "role": "dialog",
+      "text": "",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(19, 26, 33)",
+      "display": "block",
+      "visibility": "visible"
+    },
+    {
+      "node_id": "drawer-1",
+      "index": 183,
+      "tag": "div",
+      "id": "",
+      "cls": "drawer",
+      "role": "dialog",
+      "text": "扩展管理Class A · 受控✕",
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 0,
+        "h": 0
+      },
+      "font": {
+        "family": "\"Segoe UI\", \"Microsoft YaHei\", sans-serif",
+        "size": "13px",
+        "weight": "400",
+        "lineHeight": "19.5px"
+      },
+      "color": "rgb(221, 230, 239)",
+      "background": "rgb(19, 26, 33)",
+      "display": "flex",
+      "visibility": "visible"
+    }
+  ],
+  "sha256": "173e72a28bd4e9e922be2f39c6b38f723316944597e6fadbaa66f4dbc76232b1"
+}

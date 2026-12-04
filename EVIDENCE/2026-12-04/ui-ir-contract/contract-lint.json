@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "contracts": [
+    {
+      "contract": "serial_studio.yaml",
+      "page": "serial_studio",
+      "ok": true,
+      "errors": [],
+      "warnings": [
+        "required region page_header is currently a product_gap"
+      ],
+      "regions": 8,
+      "states": 8,
+      "actions": 7
+    }
+  ]
+}

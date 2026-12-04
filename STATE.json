@@ -22,12 +22,13 @@
       "updated_at": "2026-12-04T00:30:00+08:00"
     }
   ],
-  "tasks": ["TASK-0001", "TASK-0002"],
+  "tasks": ["TASK-0001", "TASK-0002", "TASK-0003"],
   "blockers": [
     "无真实设备：真机 / HIL / 弱网 / 长稳 / 50k / 100k 均未验，只能用代码与离屏验证",
     "CI ci.yml 自 2026-11-29 起仍红；governance.yml 绿，本地无 token 复核最新 run",
     "workspace/workspace 嵌套已登记 10 条清单，未删除未移动，等 owner 批准后归档",
-    "像素门 0/16 未变；demo 同源只证明可渲染，不等于像素还原通过"
+    "像素门 0/16 未变；demo 同源只证明可渲染，不等于像素还原通过",
+    "U0 合同目录迁移未完成：design/p8/contracts/*.yaml 仍被 registry/root audit 引用，暂保留为 legacy 快照"
   ],
   "truth": {
     "intent": "PROJECT.md",
@@ -43,9 +44,9 @@
     "by": "night-r1-spine full suite + check_core + root audit"
   },
   "next_actions": [
+    "按 design/p8/WORKFLOW_SET_A_1TO1.md V2 继续 U3：serial_studio 接 serial_studio.normal fixture，补 P7PageHeader/常驻右栏/证据条，再重跑九维 verifier；未过 U3 不进 U4",
+    "U0 收尾：把 design/p8/contracts/*.yaml 迁到实现快照目录并同步 registry/root audit 引用；同时拍板页面分母 300+20 还是 320",
     "有真实设备后先做 HIL 冒烟：串口、TCP、UDP、Modbus RTU/TCP 各一条真实链路",
-    "用 demo fixture 重算 Dashboard 像素，再按 W5 逐页重建其余 15 页",
-    "owner 批准后归档 workspace/workspace 嵌套与 dist 旧证据，先出清单不直接删除",
-    "拆分 CI：core gate 与 release delivery 分离，先让主 ci.yml 可诊断"
+    "owner 批准后归档 workspace/workspace 嵌套与 dist 旧证据，先出清单不直接删除"
   ]
 }
