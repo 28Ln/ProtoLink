@@ -27,8 +27,8 @@ regions:
     component: PageHeader
     object_name: P7PageHeader
     prototype_node: pagehead
-    status: product_gap
-    gap: "serial_studio 是裸 QWidget，没有 WorkbenchPage/PageHeader；全局 Hero 是通用工作区头，不是本页的 TRANSPORT·SERIAL 页头。"
+    status: implemented
+    notes: "SerialStudioPanel 在宿主页面启用 page chrome 时显示 P7PageHeader；standalone 测试只保留工作台主体。"
   - id: link_bar
     required: true
     component: LinkBar
@@ -59,25 +59,25 @@ regions:
     gap: "控件存在，但顶栏字段顺序、发送侧栏、预设/校验区与 reference 不完全一致。"
   - id: send_history
     required: true
-    component: SendHistory
-    object_name: SerialSendHistory
+    component: SendHistoryTable
+    object_name: SerialSendHistoryTable
     prototype_node: card-2
-    status: partial
-    gap: "生产是只读 QPlainTextEdit；reference 是 4 行表格（时间/内容/长度/结果/重发）。"
+    status: implemented
+    notes: "4 行表格（时间/内容/长度/结果），仅页面宿主启用 send-history card 时显示。"
   - id: rail
     required: true
-    component: SerialContextPanel
-    object_name: SerialRailTabs
+    component: SerialRail
+    object_name: SerialRail
     prototype_node: rail
-    status: partial
-    gap: "右栏是 状态/帧详情 两个 QTabWidget 页；reference 是三张常驻卡片：运行状态、最近事件、选中帧。"
+    status: implemented
+    notes: "右栏三张常驻卡片：运行状态、最近事件、选中帧。"
   - id: evidence_strip
     required: false
     component: EvidenceStrip
     object_name: P7EvidenceStrip
     prototype_node: evidence
-    status: product_gap
-    gap: "serial_studio 未挂 P7EvidenceStrip；reference 底部证据条没有对应实例。"
+    status: implemented
+    notes: "SerialStudioPanel 在宿主页面启用 page chrome 时显示底部证据条。"
 
 components:
   PageHeader:
@@ -110,17 +110,17 @@ components:
     props: [mode, encoding, line_ending, checksum, payload_text, byte_count, preset, send_enabled]
     slots: [send_side_actions, send_meta]
     token_refs: [color.panel, color.panel2, color.line, color.text, color.muted, color.gold, color.accent_ink, type.control, type.mono]
-  SendHistory:
-    type: SendHistory
-    object_name: SerialSendHistory
+  SendHistoryTable:
+    type: SendHistoryTable
+    object_name: SerialSendHistoryTable
     props: [columns, rows, empty_text]
     slots: []
     token_refs: [color.panel, color.line, color.text, color.dim, color.green, color.warn, type.table]
-  SerialContextPanel:
-    type: SerialContextPanel
-    object_name: SerialRailTabs
+  SerialRail:
+    type: SerialRail
+    object_name: SerialRail
     props: [runtime_state, recent_events, selected_frame, frame_fields, raw_bytes]
-    slots: [status_page, frame_detail_page]
+    slots: [run_card, events_card, frame_card]
     token_refs: [color.panel, color.line, color.text, color.muted, color.dim, color.green, color.red, type.card-title, type.kv, type.frame]
   EvidenceStrip:
     type: EvidenceStrip

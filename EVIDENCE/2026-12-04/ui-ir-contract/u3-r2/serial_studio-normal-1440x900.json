@@ -1,0 +1,395 @@
+{
+  "schema": "protolink.alignment-report/v1",
+  "page": "serial_studio",
+  "state": "normal",
+  "theme": "dark",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "generated_at": "2026-12-04T11:12:04.225510+00:00",
+  "verdict": "red_baseline",
+  "gate": "fail",
+  "contract": "design/p8/contracts/normative/serial_studio.yaml",
+  "contract_sha256": "a8d7c5293bf75bace7f37f12a4c9b7133c15af4a9476b0473e892cb827c4fc97",
+  "reference_sha256": "173e72a28bd4e9e922be2f39c6b38f723316944597e6fadbaa66f4dbc76232b1",
+  "fixture_sha256": "b5d52a851814447babe43fd0c8c77689b6347cd11c07499f5e93307fb24d9d46",
+  "dimensions": {
+    "structure": {
+      "pass": true,
+      "required": 7,
+      "mapped": 8,
+      "visible_mapped": 8,
+      "missing_required": [],
+      "product_gaps": [],
+      "regions": [
+        {
+          "id": "page_header",
+          "required": true,
+          "status": "implemented",
+          "object_name": "P7PageHeader",
+          "prototype_node": "pagehead",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 210,
+            "y": 49,
+            "w": 908,
+            "h": 71
+          },
+          "reference": {
+            "x": 200,
+            "y": 38,
+            "w": 1240,
+            "h": 88.25
+          },
+          "bounds_delta_px": 332.0,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 19.5
+          }
+        },
+        {
+          "id": "link_bar",
+          "required": true,
+          "status": "implemented",
+          "object_name": "SerialLinkBar",
+          "prototype_node": "linkbar",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 211,
+            "y": 162,
+            "w": 906,
+            "h": 30
+          },
+          "reference": {
+            "x": 200,
+            "y": 160.5,
+            "w": 1240,
+            "h": 30
+          },
+          "bounds_delta_px": 334.0,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 15.75
+          }
+        },
+        {
+          "id": "tabs",
+          "required": true,
+          "status": "implemented",
+          "object_name": "P7PageTabWidget",
+          "prototype_node": "tabs",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 210,
+            "y": 123,
+            "w": 908,
+            "h": 691
+          },
+          "reference": {
+            "x": 200,
+            "y": 126.25,
+            "w": 1240,
+            "h": 34.25
+          },
+          "bounds_delta_px": 656.75,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 19.5
+          }
+        },
+        {
+          "id": "receive_table",
+          "required": true,
+          "status": "partial",
+          "object_name": "RxTable",
+          "prototype_node": "card-1",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 211,
+            "y": 226,
+            "w": 906,
+            "h": 300
+          },
+          "reference": {
+            "x": 212,
+            "y": 200.5,
+            "w": 906,
+            "h": 358.5
+          },
+          "bounds_delta_px": 58.5,
+          "type": {
+            "actual_line_height": 13,
+            "reference_line_height": 19.5
+          }
+        },
+        {
+          "id": "send_console",
+          "required": true,
+          "status": "partial",
+          "object_name": "TxConsole",
+          "prototype_node": "send-1",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 211,
+            "y": 444,
+            "w": 906,
+            "h": 224
+          },
+          "reference": {
+            "x": 213,
+            "y": 419.25,
+            "w": 904,
+            "h": 138.75
+          },
+          "bounds_delta_px": 85.25,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 19.5
+          }
+        },
+        {
+          "id": "send_history",
+          "required": true,
+          "status": "implemented",
+          "object_name": "SerialSendHistoryTable",
+          "prototype_node": "card-2",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 211,
+            "y": 688,
+            "w": 906,
+            "h": 125
+          },
+          "reference": {
+            "x": 212,
+            "y": 567,
+            "w": 906,
+            "h": 197.75
+          },
+          "bounds_delta_px": 121.0,
+          "type": {
+            "actual_line_height": 13,
+            "reference_line_height": 19.5
+          }
+        },
+        {
+          "id": "rail",
+          "required": true,
+          "status": "implemented",
+          "object_name": "SerialRail",
+          "prototype_node": "rail",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 1140,
+            "y": 105,
+            "w": 298,
+            "h": 732
+          },
+          "reference": {
+            "x": 1128,
+            "y": 200.5,
+            "w": 300,
+            "h": 633.5
+          },
+          "bounds_delta_px": 98.5,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 19.5
+          }
+        },
+        {
+          "id": "evidence_strip",
+          "required": false,
+          "status": "implemented",
+          "object_name": "P7EvidenceStrip",
+          "prototype_node": "evidence",
+          "present": true,
+          "visible": true,
+          "actual": {
+            "x": 210,
+            "y": 817,
+            "w": 908,
+            "h": 20
+          },
+          "reference": {
+            "x": 200,
+            "y": 842,
+            "w": 1240,
+            "h": 26
+          },
+          "bounds_delta_px": 332.0,
+          "type": {
+            "actual_line_height": 17,
+            "reference_line_height": 15.0
+          }
+        }
+      ]
+    },
+    "bounds": {
+      "pass": false,
+      "checked": 8,
+      "matched": 0,
+      "max_delta_px": 656.75,
+      "tolerance_px": 2
+    },
+    "type": {
+      "pass": false,
+      "checked": 8,
+      "matched": 1,
+      "note": "line-height proxy; full type-role mapping is U3-04 follow-up"
+    },
+    "color": {
+      "pass": false,
+      "checked": 0,
+      "matched": 0,
+      "note": "palette Window vs reference background; token roles are not fully wired"
+    },
+    "icons": {
+      "pass": false,
+      "status": "not_wired",
+      "note": "icon map assertion is not implemented in the red baseline"
+    },
+    "states": {
+      "pass": false,
+      "endpoint_checked": 2,
+      "endpoint_ok": 1,
+      "rows": [
+        {
+          "state": "normal",
+          "endpoint": "empty",
+          "ok": false
+        },
+        {
+          "state": "empty",
+          "endpoint": "empty",
+          "ok": true
+        }
+      ],
+      "note": "set_state endpoint only; business reachability remains 0/16 and is not claimed here"
+    },
+    "interactions": {
+      "pass": false,
+      "checked": 7,
+      "found": 5,
+      "rows": [
+        {
+          "action": "open_session_config",
+          "trigger": "页头 会话配置 / link_bar 配置",
+          "found": true,
+          "control": "会话配置"
+        },
+        {
+          "action": "toggle_pause",
+          "trigger": "link_bar 暂停接收",
+          "found": true,
+          "control": "接收"
+        },
+        {
+          "action": "select_receive_row",
+          "trigger": "收发记录表行",
+          "found": false,
+          "control": ""
+        },
+        {
+          "action": "switch_page_tab",
+          "trigger": "PageTabs 三个 Tab",
+          "found": false,
+          "control": ""
+        },
+        {
+          "action": "send_payload",
+          "trigger": "TxConsole 发送",
+          "found": true,
+          "control": "TxConsole"
+        },
+        {
+          "action": "clear_history",
+          "trigger": "发送历史 清空",
+          "found": true,
+          "control": "发送"
+        },
+        {
+          "action": "export_evidence",
+          "trigger": "链路证据 导出",
+          "found": true,
+          "control": "链路"
+        }
+      ]
+    },
+    "a11y": {
+      "pass": false,
+      "checked": 8,
+      "named": 0,
+      "rows": [
+        {
+          "region": "page_header",
+          "min_size_ok": false,
+          "focus_policy": 0,
+          "accessible_name": ""
+        },
+        {
+          "region": "link_bar",
+          "min_size_ok": false,
+          "focus_policy": 0,
+          "accessible_name": ""
+        },
+        {
+          "region": "tabs",
+          "min_size_ok": false,
+          "focus_policy": 1,
+          "accessible_name": ""
+        },
+        {
+          "region": "receive_table",
+          "min_size_ok": false,
+          "focus_policy": 11,
+          "accessible_name": ""
+        },
+        {
+          "region": "send_console",
+          "min_size_ok": false,
+          "focus_policy": 0,
+          "accessible_name": ""
+        },
+        {
+          "region": "send_history",
+          "min_size_ok": false,
+          "focus_policy": 0,
+          "accessible_name": ""
+        },
+        {
+          "region": "rail",
+          "min_size_ok": false,
+          "focus_policy": 0,
+          "accessible_name": ""
+        },
+        {
+          "region": "evidence_strip",
+          "min_size_ok": false,
+          "focus_policy": 0,
+          "accessible_name": ""
+        }
+      ],
+      "note": "minimum hit size only; focus chain is not yet asserted"
+    },
+    "screenshot": {
+      "size": [
+        1440,
+        900
+      ],
+      "ssim": 0.23877,
+      "mae": 13.297,
+      "pass": false,
+      "shot": "dist/verify/alignment/serial_studio/normal/1440x900.png",
+      "reference": "design/p8/reference/serial_studio/1440x900.png"
+    }
+  }
+}

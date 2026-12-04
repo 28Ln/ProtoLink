@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 from collections import Counter
 from datetime import datetime, timedelta
+from pathlib import Path
 
 from PySide6.QtCore import QEvent, QPoint, QTimer, Qt
 from PySide6.QtGui import QColor, QFont, QKeySequence, QPainter, QPalette, QPixmap, QShortcut
@@ -73,6 +74,7 @@ from protolink.ui.packet_inspector_panel import PacketInspectorPanel
 from protolink.ui.register_monitor_panel import RegisterMonitorPanel
 from protolink.ui.script_console_panel import ScriptConsolePanel
 from protolink.ui.serial_panel import SerialStudioPanel
+from protolink.ui.serial_context import SerialRailCard
 from protolink.ui.tcp_client_panel import TcpClientPanel
 from protolink.ui.tcp_server_panel import TcpServerPanel
 from protolink.ui.temp_handoff_dialog import TempHandoffDialog
@@ -92,7 +94,8 @@ from protolink.ui.widgets.state_chip import StateChip
 from protolink.ui.widgets.toast import Toast
 
 
-WINDOW_EDGE_MARGIN = 6
+WINDOW_EDGE_MARGIN = 0
+WINDOW_RESIZE_MARGIN = 6
 CONTENT_SPLITTER_DETAIL_WIDTH = 390
 PACKET_DOCK_TARGET_HEIGHT = 208
 PACKET_DOCK_COMPACT_HEIGHT = 32
@@ -101,6 +104,7 @@ PACKET_DOCK_COMPACT_HEIGHT = 32
 # (DESIGN_SPEC §3.1 in the P7 brief: one page head, no double title).
 P7_HEADER_PAGES: set[str] = {
     "dashboard",
+    "serial_studio",
     "tcp_client",
     "tcp_server",
     "udp_lab",
@@ -244,7 +248,7 @@ class WindowTitleBar(QFrame):
         self._window = window
         self.setObjectName("TitleBar")
 
-        self.setFixedHeight(38)
+        self.setFixedHeight(47)
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
@@ -437,6 +441,7 @@ class ProtoLinkMainWindow(QMainWindow):
         self.modules = order_modules_for_nav(build_module_catalog())
         self._panel_pages: dict[str, QWidget] = {}
         self._module_context_pages: dict[str, QWidget] = {}
+        self._fixture_applied_pages: set[str] = set()
         self._set_a_pages = {page["key"]: page for page in load_pages()}
         self._initial_layout_applied = False
         self._module_context_visible = True
@@ -446,6 +451,37 @@ class ProtoLinkMainWindow(QMainWindow):
         self._build_ui()
         self._populate_modules()
         self.module_list.setCurrentRow(0)
+
+    def _apply_ui_fixture_from_env(self) -> bool:
+        """Demo/verification-only fixture entry; production env is untouched."""
+        page = os.environ.get("PROTOLINK_FIXTURE_PAGE", "").strip()
+        if page != "serial_studio":
+            return False
+        configured = os.environ.get("PROTOLINK_FIXTURE_PATH", "").strip()
+        candidates = []
+        if configured:
+            candidates.append(Path(configured).expanduser())
+        candidates.append(
+            Path(__file__).resolve().parents[3]
+            / "design"
+            / "p8"
+            / "fixtures"
+            / "serial_studio.normal.json"
+        )
+        path = next((candidate for candidate in candidates if candidate.exists()), None)
+        if path is None:
+            return False
+        import json
+
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            return False
+        panel = getattr(self, "serial_panel", None)
+        if panel is not None and hasattr(panel, "apply_ui_fixture"):
+            panel.apply_ui_fixture(payload)
+            return True
+        return False
 
     def _setup_window(self) -> None:
         self.setWindowTitle(APPLICATION_TITLE)
@@ -509,7 +545,7 @@ class ProtoLinkMainWindow(QMainWindow):
 
         body = QWidget()
         body_layout = QHBoxLayout(body)
-        body_layout.setContentsMargins(8, 8, 8, 8)
+        body_layout.setContentsMargins(0, 0, 0, 0)
         body_layout.setSpacing(8)
 
         sidebar = self._build_sidebar()
@@ -721,6 +757,7 @@ class ProtoLinkMainWindow(QMainWindow):
         self.content_splitter = QSplitter(Qt.Orientation.Horizontal)
         self.content_splitter.setObjectName("MainContentSplitter")
         self.content_splitter.setChildrenCollapsible(False)
+        self.content_splitter.setHandleWidth(20)
         self.content_splitter.addWidget(panel_surface)
         self.content_splitter.addWidget(context_surface)
         self.content_splitter.setStretchFactor(0, 4)
@@ -1339,6 +1376,7 @@ class ProtoLinkMainWindow(QMainWindow):
         )
 
         self.serial_panel = SerialStudioPanel(self.serial_service)
+        self.serial_panel.enable_page_chrome()
         self._register_panel_page(
             "serial_studio",
             self.serial_panel,
@@ -1489,10 +1527,18 @@ class ProtoLinkMainWindow(QMainWindow):
         spec = self._set_a_pages.get(module_name)
         if not spec:
             return
-        page = widget if isinstance(widget, WorkbenchPage) else widget.findChild(WorkbenchPage)
-        if page is None or not hasattr(page, "header"):
+        header = None
+        if isinstance(widget, WorkbenchPage):
+            header = widget.header
+        else:
+            page = widget.findChild(WorkbenchPage)
+            if page is not None:
+                header = page.header
+            else:
+                header = widget.findChild(PageHeader)
+        if header is None or not hasattr(header, "set_page"):
             return
-        page.header.set_page(
+        header.set_page(
             eyebrow=str(spec.get("eyebrow", "")),
             title=str(spec.get("title", "")),
             subtitle=str(spec.get("sub", "")),
@@ -1508,44 +1554,35 @@ class ProtoLinkMainWindow(QMainWindow):
         return scroll
 
     def _build_serial_context_surface(self) -> QWidget:
-        """Serial rail: 状态 / 帧详情 tabs, default 帧详情 (DESIGN_SPEC §4.4)."""
+        """Serial rail: 运行状态 / 最近事件 / 选中帧, all persistent cards."""
         panel = self.serial_panel.context_widget
         surface = QWidget()
+        surface.setObjectName("SerialRail")
         layout = QVBoxLayout(surface)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(6)
 
-        tabs = QTabWidget()
-        tabs.setObjectName("SerialRailTabs")
-        tabs.setDocumentMode(True)
+        run_card = SerialRailCard("运行状态", chip_text="LIVE", chip_state="normal")
+        run_card.setFixedHeight(150)
+        run_card.body.addWidget(panel.run_summary)
+        run_card.body.addStretch(1)
 
-        status_page = QWidget()
-        status_layout = QVBoxLayout(status_page)
-        status_layout.setContentsMargins(0, 2, 0, 0)
-        status_layout.setSpacing(0)
-        status_scroll = QScrollArea()
-        status_scroll.setWidgetResizable(True)
-        status_scroll.setFrameShape(QFrame.Shape.NoFrame)
-        status_scroll.setObjectName("ContextScrollArea")
-        status_scroll.setHorizontalScrollBarPolicy(Qt.ScrollBarPolicy.ScrollBarAlwaysOff)
-        status_scroll.setWidget(panel)
-        status_layout.addWidget(status_scroll, 1)
+        events_card = SerialRailCard("最近事件", chip_text="保留 24h", chip_state="normal")
+        events_card.setFixedHeight(150)
+        events_card.body.addWidget(panel.rail_events_label)
+        events_card.body.addStretch(1)
 
-        frame_page = QWidget()
-        frame_layout = QVBoxLayout(frame_page)
-        frame_layout.setContentsMargins(0, 2, 0, 0)
-        frame_layout.setSpacing(0)
-        frame_layout.addWidget(panel.frame_detail, 1)
+        frame_card = panel.frame_detail
+        frame_card.setFixedHeight(220)
 
-        tabs.addTab(status_page, "状态")
-        tabs.addTab(frame_page, "帧详情")
-        # frame detail is the default right-rail tab
-        tabs.setCurrentIndex(1)
-
-        layout.addWidget(tabs, 1)
-        self.serial_rail_tabs = tabs
-        self.serial_status_page = status_page
-        self.serial_frame_page = frame_page
+        layout.addSpacing(55)
+        layout.addWidget(run_card)
+        layout.addWidget(events_card)
+        layout.addWidget(frame_card)
+        layout.addStretch(1)
+        self.serial_rail_run_card = run_card
+        self.serial_rail_events_card = events_card
+        self.serial_rail_frame_card = frame_card
         return surface
 
     def _wrap_panel(self, panel: QWidget) -> QWidget:
@@ -1612,6 +1649,8 @@ class ProtoLinkMainWindow(QMainWindow):
         if hasattr(self, "hero"):
             self.hero.setVisible(module.key not in P7_HEADER_PAGES)
         self._current_module_key = module.key
+        if module.key not in self._fixture_applied_pages and self._apply_ui_fixture_from_env():
+            self._fixture_applied_pages.add(module.key)
         self._apply_compact_rail(module.key == "serial_studio" or module.key in P7_HEADER_PAGES)
 
     def _apply_compact_rail(self, active: bool) -> None:
@@ -1897,14 +1936,14 @@ class ProtoLinkMainWindow(QMainWindow):
         height = self.height()
         edges = Qt.Edge(0)
 
-        if x <= WINDOW_EDGE_MARGIN:
+        if x <= WINDOW_RESIZE_MARGIN:
             edges |= Qt.Edge.LeftEdge
-        elif x >= width - WINDOW_EDGE_MARGIN:
+        elif x >= width - WINDOW_RESIZE_MARGIN:
             edges |= Qt.Edge.RightEdge
 
-        if y <= WINDOW_EDGE_MARGIN:
+        if y <= WINDOW_RESIZE_MARGIN:
             edges |= Qt.Edge.TopEdge
-        elif y >= height - WINDOW_EDGE_MARGIN:
+        elif y >= height - WINDOW_RESIZE_MARGIN:
             edges |= Qt.Edge.BottomEdge
 
         return edges

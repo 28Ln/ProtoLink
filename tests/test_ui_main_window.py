@@ -169,24 +169,19 @@ def test_main_window_exposes_packet_console_as_dock(qapp: QApplication, tmp_path
     qapp.processEvents()
     assert window.name_label.text() == "运行状态"
     assert window.serial_panel.isVisible() is True
-    # v9 (P3-01): serial rail is a 状态/帧详情 tab pair, default 帧详情; the
-    # shared summary tabs are replaced for this page.
+    # Set A serial rail is three persistent cards, not a 状态/帧详情 tab pair.
     assert window.module_context_stack.currentWidget() is not window.module_context_tabs
-    assert window.serial_rail_tabs.count() == 2
-    assert window.serial_rail_tabs.tabText(0) == "状态"
-    assert window.serial_rail_tabs.tabText(1) == "帧详情"
-    assert window.serial_rail_tabs.currentIndex() == 1
-    # status folds live on the 状态 tab; select it to assert they render
-    window.serial_rail_tabs.setCurrentIndex(0)
-    qapp.processEvents()
-    assert window.serial_panel.context_widget.link_fold.isVisible() is True
-    window.serial_rail_tabs.setCurrentIndex(1)
-    qapp.processEvents()
+    assert window.serial_rail_run_card.isVisible() is True
+    assert window.serial_rail_events_card.isVisible() is True
+    assert window.serial_rail_frame_card.isVisible() is True
+    assert window.serial_rail_run_card.title_label.text() == "运行状态"
+    assert window.serial_rail_events_card.title_label.text() == "最近事件"
+    assert window.serial_rail_frame_card.card_title.text() == "选中帧"
     panel_height = window.serial_panel.height()
     window.statusBar().hide()
     qapp.processEvents()
     assert window.serial_panel.height() >= panel_height
-    assert window.serial_rail_tabs.isVisible() is True
+    assert window.serial_rail_run_card.isVisible() is True
     window.statusBar().show()
     qapp.processEvents()
     window.close()
@@ -260,9 +255,10 @@ def test_serial_page_rail_widths_and_console_height(qapp: QApplication, tmp_path
     window._select_module_by_key("serial_studio")
     qapp.processEvents()
 
-    # four-row serial shell: rail is a 状态/帧详情 tab pair, default 帧详情
-    assert window.serial_rail_tabs.count() == 2
-    assert window.serial_rail_tabs.currentIndex() == 1
+    # three-card serial rail replaces the old 状态/帧详情 tabs
+    assert window.serial_rail_run_card.height() == 150
+    assert window.serial_rail_events_card.height() == 150
+    assert window.serial_rail_frame_card.isVisible() is True
     # 1440: Set A rail 300, send workbench 224
     assert 290 <= window.module_context_surface.width() <= 310
     assert window.serial_panel.console.height() == 224
@@ -391,9 +387,6 @@ def test_context_rail_has_no_horizontal_overflow(qapp, tmp_path, key, size):
     qapp.processEvents()
     window._select_module_by_key(key)
     qapp.processEvents()
-    if key == "serial_studio" and hasattr(window, "serial_rail_tabs"):
-        window.serial_rail_tabs.setCurrentIndex(0)
-        qapp.processEvents()
     window.resize(*size)
     window.resize(*size)  # force a re-layout pass
     qapp.processEvents()

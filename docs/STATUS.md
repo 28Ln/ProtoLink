@@ -89,12 +89,13 @@
 | U0 像素门 | `audit_pixel_diff.py` 增加 `--page/--theme/--size`；失败退出码 1；全量 96 对仍 0 通过 | `design/p8/verify/audit_pixel_diff.py`、`dist/verify/pixel/summary.json` |
 | U1 reference | `serial_studio × normal × dark × 1440x900`；真实视口 `1440×900@1`；184 个节点；SHA256 `173e72a2…` | `design/p8/reference/serial_studio/1440x900.json`、`.png` |
 | U1 fixture | 6 条收发记录、4 条发送历史、右栏运行状态/最近事件/选中帧；SHA256 `b5d52a85…` | `design/p8/fixtures/serial_studio.normal.json` |
-| U2 规范合同 | 8 个 region、8 个 state（normal designed；empty/loading/waiting/error/fault/paused/pressure 为 todo）、7 个 action；lint PASS，1 条 WARN：`page_header` 是 product_gap | `design/p8/contracts/normative/serial_studio.yaml`、`dist/verify/contracts/lint.json` |
-| U3 红色基线 | `structure` 6/7，缺 `page_header`；`bounds` 0/4，max Δ **541.75px**；`screenshot` SSIM **0.15868**、MAE **13.358**；interactions 4/7；states endpoint 1/2；九维全部 FAIL | `dist/verify/alignment/serial_studio/normal/1440x900.json`、`.png` |
-| 阶段结论 | 现在不是“16 页正在对齐”，而是“基础设施 + 第一页 reference/fixture/合同已就位，U3 红色基线已出”；1:1 门禁仍是 **25/100**，像素仍 **0/16** | 本文件 §2.1、§3 |
-| 回归 | `check_core.py --json` 0 FAIL（1 WARN：根 `dist/`）；全量测试 **579 passed / 97 files，0 failed** | `EVIDENCE/2026-12-04/ui-ir-contract/README.md` |
+| U2 规范合同 | 8 个 region、8 个 state（normal designed；其余为 todo）、7 个 action；`page_header` / `evidence_strip` / `send_history` / `rail` 已从 product_gap 改为 implemented；lint PASS，0 WARN | `design/p8/contracts/normative/serial_studio.yaml`、`dist/verify/contracts/lint.json` |
+| U3 首轮基线 | `structure` 6/7，缺 `page_header`；`bounds` 0/4，max Δ **541.75px**；`screenshot` SSIM **0.15868**、MAE **13.358**；interactions 4/7；states endpoint 1/2；九维全部 FAIL | 旧基线副本见 `EVIDENCE/2026-12-04/ui-ir-contract/alignment/` |
+| U3 第二轮（当前） | `structure` **7/7 PASS**（无 missing / product_gap）；页面补页头、证据条、6 行 fixture、4 行发送历史表、右栏三卡；壳层 0px 外边距、200px 侧栏、20px splitter、47px titlebar；`bounds` 0/8，max Δ **656.75px**；`screenshot` SSIM **0.23877**、MAE **13.297**；仍 `red_baseline` | `dist/verify/alignment/serial_studio/normal/1440x900.json`、`.png`、`qt-tree.json`；复跑证据将归档到 `EVIDENCE/2026-12-04/ui-ir-contract/u3-r2/` |
+| 阶段结论 | 现在不是“16 页正在对齐”，而是“基础设施 + 第一页结构已打通，像素/边界仍在收敛”；1:1 门禁仍是 **25/100**，像素仍 **0/16** | 本文件 §2.1、§3 |
+| 回归 | `check_core.py --json` 0 FAIL（1 WARN：根 `dist/`）；全量测试 **580 passed / 1 skipped，0 failed** | `pytest -q`；`EVIDENCE/2026-12-04/ui-ir-contract/full-suite.txt` |
 
-> V2 的关键变化是合同方向：以前的 16 份 YAML 是从运行代码反向生成，只能证明代码与代码自己一致；现在 `serial_studio` 的规范合同从设计意图写，reference/fixture 有独立 SHA256，verifier 能分别报结构、bounds、字号、颜色、图标、状态、交互、a11y、截图。红色基线不是失败汇报，而是下一轮修改的验收起点。
+> V2 的关键变化是合同方向：以前的 16 份 YAML 是从运行代码反向生成，只能证明代码与代码自己一致；现在 `serial_studio` 的规范合同从设计意图写，reference/fixture 有独立 SHA256，verifier 能分别报结构、bounds、字号、颜色、图标、状态、交互、a11y、截图。结构通过只是第一关：当前页面头/页签/链路条仍被 splitter 限制在左侧 908px，而 reference 要求跨 1240px；右栏三卡虽已落地，纵向起点仍比 reference 早约 95px。下一轮必须拆开这层壳，而不是用平均分宣称 1:1。
 
 ### 2.3 功能方向边界（已验 / 未验）
 

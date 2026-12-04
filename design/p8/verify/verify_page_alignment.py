@@ -244,6 +244,10 @@ def main() -> int:
     app.setFont(QFont("Microsoft YaHei", 9))
     out_dir = OUT / args.page / args.state
     out_dir.mkdir(parents=True, exist_ok=True)
+    fixture_path = FIXTURES / f"{args.page}.{args.state}.json"
+    if fixture_path.exists():
+        os.environ["PROTOLINK_FIXTURE_PAGE"] = args.page
+        os.environ["PROTOLINK_FIXTURE_PATH"] = str(fixture_path)
     context = bootstrap_app_context(out_dir / "_ws", persist_settings=False)
     window = _build_window(context)
     window.set_theme(args.theme)

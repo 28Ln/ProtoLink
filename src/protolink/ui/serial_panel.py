@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import re
 import threading
+from dataclasses import replace
 from datetime import datetime
 from pathlib import Path
+from typing import Any, Mapping
 
 from PySide6.QtCore import QObject, QTimer, Qt, Signal
 from PySide6.QtWidgets import (
@@ -13,12 +16,15 @@ from PySide6.QtWidgets import (
     QFrame,
     QGridLayout,
     QHBoxLayout,
+    QHeaderView,
     QLabel,
     QLineEdit,
     QPlainTextEdit,
     QPushButton,
     QSizePolicy,
     QSpinBox,
+    QTableWidget,
+    QTableWidgetItem,
     QToolButton,
     QVBoxLayout,
     QWidget,
@@ -37,7 +43,7 @@ from protolink.presentation import display_connection_state
 from protolink.ui.text import CURRENT_DRAFT_TEXT
 from protolink.ui.widgets.receive_log import ReceiveLogView, ReceiveRecord
 from protolink.ui.widgets.serial_primitives import InlineNotice, SamplingChip, WindowCountChip
-from protolink.ui.widgets.p7_primitives import PageStateOverlay, PageTabs
+from protolink.ui.widgets.p7_primitives import EvidenceStrip, PageHeader, PageStateOverlay, PageTabs
 from protolink.ui.widgets.state_chip import StateChip
 from protolink.ui.widgets.tx_console import TxConsole
 from protolink.ui.serial_context import SerialContextPanel, SerialRuntimeStats
@@ -322,6 +328,7 @@ class SerialStudioPanel(QWidget):
         self._events: list[tuple[str, str, str]] = []
         self._stats_dirty = True
         self._selected_frame_id: str | None = None
+        self._fixture_active = False
         self._sequence_runner: SequenceRunner | None = None
         self._sequence_thread: threading.Thread | None = None
         self._inbound_event = threading.Event()
@@ -406,16 +413,47 @@ class SerialStudioPanel(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(3)
 
-        self.link_bar = self._build_link_bar()
-        root.addWidget(self.link_bar)
-        root.addWidget(self._build_state_banner())
-        root.addWidget(self._build_receive_toolbar())
-        root.addWidget(self._build_pause_note())
-        root.addWidget(self._build_pressure_notice())
+        self.page_header = PageHeader()
+        self.page_header.set_page(
+            eyebrow="TRANSPORT · SERIAL",
+            title="串口工作台",
+            subtitle="统一串口生命周期、收发控制、原始字节留痕与预设管理。",
+        )
+        self.page_header.set_state("normal", "可用")
+        self.page_header.add_action(
+            "扫描端口", tooltip="刷新本机可用串口", callback=self._on_refresh_ports
+        )
+        self.page_header.add_action(
+            "会话配置",
+            primary=True,
+            tooltip="打开串口会话配置",
+            callback=self._show_config,
+        )
+        # Standalone panel tests and embedded previews keep the workbench body
+        # only; the page host calls enable_page_chrome() for the full page.
+        self.page_header.setVisible(False)
+        root.addWidget(self.page_header)
+
         self.tabs = PageTabs(("收发记录", "发送历史", "链路证据"))
         root.addWidget(self.tabs, 1)
-        self.tabs.add_tab("收发记录", self._build_receive_view(), stretch=1)
-        self.tabs.add_tab("收发记录", self._build_console(), stretch=0)
+
+        self.receive_page = QWidget()
+        receive_layout = QVBoxLayout(self.receive_page)
+        receive_layout.setContentsMargins(0, 0, 0, 0)
+        receive_layout.setSpacing(3)
+
+        self.link_bar = self._build_link_bar()
+        receive_layout.addWidget(self.link_bar)
+        receive_layout.addWidget(self._build_state_banner())
+        receive_layout.addWidget(self._build_receive_toolbar())
+        receive_layout.addWidget(self._build_pause_note())
+        receive_layout.addWidget(self._build_pressure_notice())
+        receive_layout.addWidget(self._build_receive_view(), 1)
+        receive_layout.addWidget(self._build_console(), 0)
+        self.send_history_card = self._build_send_history_card()
+        self.send_history_card.setVisible(False)
+        receive_layout.addWidget(self.send_history_card, 0)
+        self.tabs.add_tab("收发记录", self.receive_page, stretch=1)
 
         self.send_history_view = QPlainTextEdit()
         self.send_history_view.setObjectName("SerialSendHistory")
@@ -428,8 +466,29 @@ class SerialStudioPanel(QWidget):
         self.link_evidence_view.setReadOnly(True)
         self.link_evidence_view.setPlaceholderText("链路事件、错误码与恢复动作会追加到这里。")
         self.tabs.add_tab("链路证据", self.link_evidence_view, stretch=1)
+
+        self.evidence_strip = EvidenceStrip()
+        self.evidence_strip.set_evidence(
+            total=0,
+            rendered=0,
+            retention="保留 24h / 500MB",
+            errors=0,
+            note="原始字节只读 · 导出不改写源数据",
+        )
+        self.evidence_strip.setVisible(False)
+        root.addWidget(self.evidence_strip)
+
         self.context_widget.preset_layout.addWidget(self._build_preset_editor())
         self.state_overlay = PageStateOverlay(self, top_widget=self.link_bar)
+
+    def enable_page_chrome(self) -> None:
+        """Show the page header and evidence strip when hosted as a full page."""
+        if hasattr(self, "page_header"):
+            self.page_header.setVisible(True)
+        if hasattr(self, "evidence_strip"):
+            self.evidence_strip.setVisible(True)
+        if hasattr(self, "send_history_card"):
+            self.send_history_card.setVisible(True)
 
     def set_state(
         self,
@@ -483,8 +542,8 @@ class SerialStudioPanel(QWidget):
         )
         return self.pressure_notice
 
-    def _current_page_state(self) -> str:
-        snap = self.service.snapshot
+    def _current_page_state(self, snapshot: SerialSessionSnapshot | None = None) -> str:
+        snap = snapshot if snapshot is not None else self.service.snapshot
         if snap.connection_state == ConnectionState.CONNECTED:
             return "normal"
         if snap.connection_state == ConnectionState.ERROR:
@@ -727,6 +786,70 @@ class SerialStudioPanel(QWidget):
         self.receive_view.frame_selected.connect(self._on_frame_selected)
         return self.receive_view
 
+    def _build_send_history_card(self) -> QWidget:
+        card = QFrame()
+        card.setObjectName("SerialSendHistoryCard")
+        card.setFixedHeight(150)
+        layout = QVBoxLayout(card)
+        layout.setContentsMargins(0, 4, 0, 0)
+        layout.setSpacing(2)
+        header = QHBoxLayout()
+        header.setContentsMargins(0, 0, 0, 0)
+        title = QLabel("发送历史")
+        title.setObjectName("SectionTitle")
+        header.addWidget(title)
+        note = QLabel("最近 4 条 · 本会话")
+        note.setObjectName("MetaLabel")
+        header.addWidget(note)
+        header.addStretch(1)
+        layout.addLayout(header)
+        self.send_history_table = QTableWidget(0, 4)
+        self.send_history_table.setObjectName("SerialSendHistoryTable")
+        self.send_history_table.setHorizontalHeaderLabels(("时间", "内容", "长度", "结果"))
+        self.send_history_table.verticalHeader().setVisible(False)
+        self.send_history_table.setShowGrid(False)
+        self.send_history_table.setSelectionMode(QTableWidget.SelectionMode.NoSelection)
+        self.send_history_table.setEditTriggers(QTableWidget.EditTrigger.NoEditTriggers)
+        self.send_history_table.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        header_view = self.send_history_table.horizontalHeader()
+        header_view.setSectionResizeMode(0, QHeaderView.ResizeMode.ResizeToContents)
+        header_view.setSectionResizeMode(1, QHeaderView.ResizeMode.Stretch)
+        header_view.setSectionResizeMode(2, QHeaderView.ResizeMode.ResizeToContents)
+        header_view.setSectionResizeMode(3, QHeaderView.ResizeMode.ResizeToContents)
+        layout.addWidget(self.send_history_table, 1)
+        return card
+
+    def _set_send_history_rows(self, rows: list[list[str]]) -> None:
+        if not hasattr(self, "send_history_table"):
+            return
+        table = self.send_history_table
+        table.setRowCount(min(4, len(rows)))
+        for row_index, row in enumerate(rows[:4]):
+            values = list(row[:4])
+            while len(values) < 4:
+                values.append("")
+            for column, value in enumerate(values):
+                item = QTableWidgetItem(str(value))
+                if column in (2, 3):
+                    item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+                table.setItem(row_index, column, item)
+
+    def _prepend_send_history_row(
+        self, timestamp: str, preview: str, length: int, result: str = "已发送"
+    ) -> None:
+        if not hasattr(self, "send_history_table"):
+            return
+        table = self.send_history_table
+        table.insertRow(0)
+        values = (timestamp, preview, f"{length} B", result)
+        for column, value in enumerate(values):
+            item = QTableWidgetItem(value)
+            if column in (2, 3):
+                item.setTextAlignment(Qt.AlignmentFlag.AlignCenter)
+            table.setItem(0, column, item)
+        while table.rowCount() > 4:
+            table.removeRow(table.rowCount() - 1)
+
     def _build_console(self) -> QWidget:
         self.console = TxConsole(compact=False)
         self.console.setFixedHeight(self._CONSOLE_HEIGHT)
@@ -802,7 +925,9 @@ class SerialStudioPanel(QWidget):
         return editor
 
     # ----------------------------------------------------------------- state
-    def refresh(self, snapshot: SerialSessionSnapshot) -> None:
+    def refresh(self, snapshot: SerialSessionSnapshot, *, force: bool = False) -> None:
+        if self._fixture_active and not force:
+            return
         previous_state = self._snapshot.connection_state
         self._snapshot = snapshot
         state_text = display_connection_state(snapshot.connection_state)
@@ -825,6 +950,11 @@ class SerialStudioPanel(QWidget):
         self.link_params.setText(f"{snapshot.baudrate} · 8N1")
         self.link_params.setToolTip(f"{snapshot.baudrate} · {SERIAL_FORMAT_TEXT}")
         self.link_state.set_state(chip_state, state_text)
+        if hasattr(self, "page_header"):
+            self.page_header.set_state(
+                "normal" if connected else ("processing" if busy else "empty"),
+                "已连接" if connected else ("连接中" if busy else "未连接"),
+            )
         self.link_pause_button.setEnabled(connected or busy)
         self.pause_rx_button.setEnabled(connected or busy)
         self.console.send_button.setEnabled(connected)
@@ -843,7 +973,7 @@ class SerialStudioPanel(QWidget):
         self._rebuild_presets(snapshot)
         self._set_config_controls(snapshot)
         self._apply_snapshot_to_console(snapshot)
-        self._apply_page_state(self._current_page_state())
+        self._apply_page_state(self._current_page_state(snapshot))
 
         if connected and previous_state != ConnectionState.CONNECTED:
             self._add_event(f"串口打开 · {target}", "ok")
@@ -866,6 +996,7 @@ class SerialStudioPanel(QWidget):
             self.console.stop()
         self._snapshot = snapshot
         self._mark_stats_dirty()
+        self._refresh_evidence_strip()
 
     def _set_config_controls(self, snapshot: SerialSessionSnapshot) -> None:
         self._syncing_controls = True
@@ -903,6 +1034,127 @@ class SerialStudioPanel(QWidget):
                 self.console.set_input_text(snapshot.send_text)
             finally:
                 self._syncing_controls = False
+
+    # ------------------------------------------------------------ demo fixture
+    def apply_ui_fixture(self, fixture: Mapping[str, Any]) -> None:
+        """Load a ``protolink.ui-fixture/v1`` payload for demo/verification only.
+
+        The fixture is applied through the same widgets as live data, so the
+        alignment verifier sees real Qt geometry rather than a painted mock.
+        Production startup never calls this unless the caller sets the
+        ``PROTOLINK_FIXTURE_PAGE`` environment variable.
+        """
+        if fixture.get("schema") != "protolink.ui-fixture/v1":
+            raise ValueError(f"unsupported UI fixture schema: {fixture.get('schema')!r}")
+        if fixture.get("page") != "serial_studio":
+            raise ValueError(f"fixture page {fixture.get('page')!r} is not serial_studio")
+
+        link_line = ""
+        for line in str(fixture.get("linkbar", "")).splitlines():
+            if "·" in line and "RX" in line:
+                link_line = line.strip()
+                break
+        link_parts = [part.strip() for part in link_line.split("·")] if link_line else []
+        target = link_parts[0] if link_parts else "loop://"
+        params = link_parts[1] if len(link_parts) > 1 else "9600 8N1"
+        metrics = link_parts[3] if len(link_parts) > 3 else "RX 18,240 · TX 842"
+
+        rows = (fixture.get("receive") or {}).get("rows") or []
+        records = []
+        for index, row in enumerate(rows):
+            if not isinstance(row, list) or len(row) < 5:
+                continue
+            timestamp_text = str(row[0])
+            try:
+                timestamp = datetime.strptime(
+                    f"{datetime.now():%Y-%m-%d} {timestamp_text}", "%Y-%m-%d %H:%M:%S.%f"
+                )
+            except ValueError:
+                timestamp = datetime.now()
+            try:
+                length = max(0, int(str(row[2]).split()[0]))
+            except (ValueError, IndexError):
+                length = 0
+            direction = (
+                MessageDirection.OUTBOUND if str(row[1]).strip() == "发" else MessageDirection.INBOUND
+            )
+            payload = bytes((index * 17 + offset) % 256 for offset in range(length))
+            records.append(
+                ReceiveRecord(
+                    timestamp=timestamp,
+                    direction=direction,
+                    payload=payload,
+                    metadata={"checksum": str(row[4]), "summary": str(row[3])},
+                    sequence=index + 1,
+                )
+            )
+        self.receive_view.clear_records()
+        if records:
+            self.receive_view.append_batch(records)
+
+        history_rows = (fixture.get("send_history") or {}).get("rows") or []
+        self._set_send_history_rows([list(row) for row in history_rows])
+        self.send_history_view.setPlainText(
+            "\n".join("  ".join(str(cell) for cell in row) for row in history_rows)
+        )
+
+        rail_text = str((fixture.get("rail") or {}).get("text", ""))
+        rail_lines = [line.strip() for line in rail_text.splitlines() if line.strip()]
+        events: list[tuple[str, str, str]] = []
+        for index, line in enumerate(rail_lines):
+            if re.fullmatch(r"\d{2}:\d{2}:\d{2}", line) and index + 1 < len(rail_lines):
+                text = rail_lines[index + 1]
+                events.append((line, text, "warn" if "异常" in text else "ok"))
+
+        snapshot = replace(
+            self._snapshot,
+            target=target,
+            baudrate=int(params.split()[0]) if params.split() and params.split()[0].isdigit() else 9600,
+            connection_state=ConnectionState.CONNECTED,
+            last_error="EX 02 · 14:32:11",
+            preset_names=(),
+            selected_preset_name=None,
+        )
+        self._fixture_active = True
+        self.refresh(snapshot, force=True)
+        self.link_target.setText(target)
+        self.link_params.setText(params)
+        self.link_metrics.setText(metrics)
+        self.link_state.set_state("normal", "已连接")
+        self.page_header.set_state("normal", "已连接")
+
+        stats = SerialRuntimeStats(
+            rx_frames=184320,
+            tx_frames=92120,
+            rx_bytes=184320,
+            tx_bytes=92120,
+            errors=1,
+            buffer_bytes=0,
+            avg_interval_ms=0.4,
+            selected_preset="心跳",
+        )
+        self._stats = stats
+        self._stats_dirty = False
+        self.context_widget.update_state(snapshot, stats)
+        self.context_widget.set_events(events)
+        if records:
+            frame_id = self.receive_view.model.frame_id_at(len(records) - 1)
+            if frame_id:
+                self._on_frame_selected(frame_id)
+        self._refresh_evidence_strip()
+
+    def _refresh_evidence_strip(self) -> None:
+        if not hasattr(self, "evidence_strip") or not hasattr(self, "receive_view"):
+            return
+        stats = self.receive_view.stats()
+        self.evidence_strip.set_evidence(
+            total=stats.retained_count,
+            rendered=self.receive_view.visible_count(),
+            sampling=self.receive_view.model.downsampling_ratio,
+            retention=self._snapshot.retention,
+            errors=self._stats.errors,
+            note="原始字节只读 · 导出不改写源数据",
+        )
 
     def _on_message(self, message: RawTransportMessage) -> None:
         self._record_sequence += 1
@@ -949,6 +1201,9 @@ class SerialStudioPanel(QWidget):
             preview += f" … (+{len(payload) - 48} B)"
         self.send_history_view.appendPlainText(
             f"{datetime.now().strftime('%H:%M:%S.%f')[:-3]} · {len(payload)} B · {preview}"
+        )
+        self._prepend_send_history_row(
+            datetime.now().strftime("%H:%M:%S.%f")[:-3], preview, len(payload)
         )
 
     def _on_console_status(self, message: str, tone: str) -> None:

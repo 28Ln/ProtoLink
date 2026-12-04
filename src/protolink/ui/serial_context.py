@@ -40,6 +40,74 @@ class SerialRuntimeStats:
     selected_preset: str | None = None
 
 
+class SerialRailCard(QFrame):
+    """A persistent right-rail card with a title row and body layout."""
+
+    def __init__(
+        self,
+        title: str,
+        *,
+        chip_text: str | None = None,
+        chip_state: str = "normal",
+        parent: QWidget | None = None,
+    ) -> None:
+        super().__init__(parent)
+        self.setObjectName("SerialRailCard")
+        root = QVBoxLayout(self)
+        root.setContentsMargins(10, 8, 10, 8)
+        root.setSpacing(4)
+        header = QHBoxLayout()
+        header.setContentsMargins(0, 0, 0, 0)
+        header.setSpacing(6)
+        self.title_label = QLabel(title)
+        self.title_label.setObjectName("SectionTitle")
+        header.addWidget(self.title_label)
+        header.addStretch(1)
+        self.state_chip = None
+        if chip_text:
+            self.state_chip = StateChip(chip_text, chip_state)
+            header.addWidget(self.state_chip)
+        root.addLayout(header)
+        self.body = QVBoxLayout()
+        self.body.setContentsMargins(0, 0, 0, 0)
+        self.body.setSpacing(3)
+        root.addLayout(self.body, 1)
+
+
+class SerialRunSummary(QWidget):
+    """Compact run-state rows matching the prototype's 运行状态 card."""
+
+    def __init__(self, parent: QWidget | None = None) -> None:
+        super().__init__(parent)
+        grid = QGridLayout(self)
+        grid.setContentsMargins(0, 2, 0, 0)
+        grid.setHorizontalSpacing(10)
+        grid.setVerticalSpacing(5)
+        grid.setColumnStretch(1, 1)
+        self._values: dict[str, QLabel] = {}
+        for row, (key, value) in enumerate(
+            (("链路", "—"), ("RTT", "—"), ("RX / TX", "—"), ("最后错误", "—"))
+        ):
+            key_label = QLabel(key)
+            key_label.setObjectName("ContextKey")
+            value_label = QLabel(value)
+            value_label.setObjectName("ContextValue")
+            value_label.setAlignment(Qt.AlignmentFlag.AlignRight | Qt.AlignmentFlag.AlignVCenter)
+            value_label.setWordWrap(False)
+            grid.addWidget(key_label, row, 0)
+            grid.addWidget(value_label, row, 1)
+            self._values[key] = value_label
+
+    def update_state(self, snapshot: SerialSessionSnapshot, stats: SerialRuntimeStats) -> None:
+        connected = snapshot.connection_state == ConnectionState.CONNECTED
+        self._values["链路"].setText("已连接" if connected else display_connection_state(snapshot.connection_state))
+        self._values["RTT"].setText(
+            f"{stats.avg_interval_ms:.1f} ms" if stats.avg_interval_ms is not None else "—"
+        )
+        self._values["RX / TX"].setText(f"{stats.rx_frames:,} / {stats.tx_frames:,}")
+        self._values["最后错误"].setText(snapshot.last_error or "—")
+
+
 class SerialContextPanel(QWidget):
     """Right-hand status folds for the serial workbench.
 
@@ -127,6 +195,14 @@ class SerialContextPanel(QWidget):
         # Frame evidence rail (P2-03); promoted to the default "帧详情" tab by P3-01.
         self.frame_detail = FrameDetail()
 
+        # Set A right rail: three persistent cards. These widgets are owned by
+        # the context panel and mounted by the shell into card bodies.
+        self.run_summary = SerialRunSummary()
+        self.rail_events_label = QLabel("还没有事件。")
+        self.rail_events_label.setObjectName("SerialRailEvents")
+        self.rail_events_label.setWordWrap(True)
+        self.rail_events_label.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+
     def show_frame(self, frame) -> None:
         self.frame_detail.show_frame(frame)
 
@@ -152,6 +228,7 @@ class SerialContextPanel(QWidget):
         return widget, values
 
     def update_state(self, snapshot: SerialSessionSnapshot, stats: SerialRuntimeStats) -> None:
+        self.run_summary.update_state(snapshot, stats)
         connected = snapshot.connection_state == ConnectionState.CONNECTED
         target = snapshot.target or "未选择串口"
         state_text = display_connection_state(snapshot.connection_state)
@@ -221,10 +298,14 @@ class SerialContextPanel(QWidget):
         if not events:
             self.events_label.setText("还没有事件。")
             self.events_fold.set_header("最近事件", "—")
+            if hasattr(self, "rail_events_label"):
+                self.rail_events_label.setText("还没有事件。")
             return
         lines = [f"{timestamp}  {text}" for timestamp, text, _tone in events[-5:]]
         self.events_label.setText("\n".join(lines))
         self.events_fold.set_header("最近事件", events[-1][0])
+        if hasattr(self, "rail_events_label"):
+            self.rail_events_label.setText("\n".join(lines))
 
 
 class FrameDetail(QFrame):
@@ -251,12 +332,16 @@ class FrameDetail(QFrame):
         header_row = QHBoxLayout()
         header_row.setContentsMargins(0, 0, 0, 0)
         header_row.setSpacing(6)
+        self.card_title = QLabel("选中帧")
+        self.card_title.setObjectName("SectionTitle")
         self.state_chip = StateChip("帧详情", "empty")
         self.title_label = QLabel("未选择帧")
         self.title_label.setObjectName("FrameDetailHeader")
+        header_row.addWidget(self.card_title)
+        header_row.addStretch(1)
         header_row.addWidget(self.state_chip)
-        header_row.addWidget(self.title_label, 1)
         root.addLayout(header_row)
+        root.addWidget(self.title_label)
 
         self.meta_label = QLabel("在接收表中选中一行查看原始字节与关联事务。")
         self.meta_label.setObjectName("FrameDetailMeta")

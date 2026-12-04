@@ -467,6 +467,36 @@ def test_pressure_notice_appears_above_80_percent(qapp: QApplication, tmp_path) 
     panel.close()
 
 
+def test_page_chrome_fixture_renders_send_history_table(qapp: QApplication, tmp_path) -> None:
+    import json
+    from pathlib import Path
+
+    context = bootstrap_app_context(tmp_path, persist_settings=False)
+    panel = SerialStudioPanel(context.serial_session_service)
+    panel.enable_page_chrome()
+    fixture_path = (
+        Path(__file__).resolve().parent.parent
+        / "design"
+        / "p8"
+        / "fixtures"
+        / "serial_studio.normal.json"
+    )
+    panel.apply_ui_fixture(json.loads(fixture_path.read_text(encoding="utf-8")))
+    panel.show()
+    qapp.processEvents()
+
+    assert panel.page_header.isVisibleTo(panel) is True
+    assert panel.evidence_strip.isVisibleTo(panel) is True
+    assert panel.send_history_card.isVisibleTo(panel) is True
+    assert panel.send_history_table.rowCount() == 4
+    assert panel.send_history_table.item(0, 1).text().startswith("01 03 00 00")
+    assert panel.receive_view.record_count() == 6
+    assert panel.link_bar.isVisibleTo(panel) is True
+
+    context.serial_session_service.shutdown()
+    panel.close()
+
+
 def test_no_demo_mock_placeholder_text(qapp: QApplication, tmp_path) -> None:
     context = bootstrap_app_context(tmp_path, persist_settings=False)
     panel = SerialStudioPanel(context.serial_session_service)
