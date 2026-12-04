@@ -43,5 +43,5 @@
 - 开始：2026-12-04
 - 完成：—
 - 本轮：U0 部分（生成器改到 dist、像素门可失败、schema 建立；旧根合同保留为 legacy，未迁移引用）、U1 完成、U2 完成、U3 第二轮完成（结构 7/7，SSIM 0.23877；像素/gate 未通过）。
-- 提交：`31355cf` + 本轮 U3 待提交；check_core 0 FAIL；root audit 待提交后复跑；全量 580 passed / 1 skipped。
+- 提交：`31355cf`（基础设施）、`ed4817a`（U3 代码/合同/证据）、`b177c06`（legacy 快照刷新）；check_core 0 FAIL；root audit 23/23；全量 580 passed / 1 skipped。
 - 证据：`EVIDENCE/2026-12-04/ui-ir-contract/`

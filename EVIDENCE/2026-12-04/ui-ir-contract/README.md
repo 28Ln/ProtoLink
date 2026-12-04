@@ -9,8 +9,8 @@
 - 第一页 `serial_studio × normal × dark × 1440×900` 已从红色基线推进到 **structure 7/7 PASS**；screenshot SSIM 从 `0.15868` 提升到 `0.23877`，MAE 从 `13.358` 到 `13.297`。
 - 仍未通过：`bounds` 0/8（max Δ 656.75px）、screenshot 远低于 `0.90 / 8.0`；gate 仍 `fail`，不能宣称 1:1。
 - 逐页像素仍 **0/16**；1:1 门禁仍 **25/100**。本轮新增的是第一页结构打通与可见收敛，不是页面通过。
-- 全量测试 **580 passed / 1 skipped，0 failed**；`check_core.py --json` 0 FAIL（1 个已知 WARN：根目录 `dist/`）。
-- 提交：`31355cf`（基础设施）+ 本轮 U3 待提交。
+- 全量测试 **580 passed / 1 skipped，0 failed**；`check_core.py --json` 0 FAIL（1 个已知 WARN：根目录 `dist/`）；root audit **23/23 PASS**。
+- 提交：`31355cf`（基础设施）、`ed4817a`（U3 代码/合同/证据）、`b177c06`（legacy 快照刷新）。
 
 ## 产物
 

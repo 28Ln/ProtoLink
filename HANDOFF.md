@@ -9,7 +9,7 @@
   - U2：`design/p8/contracts/normative/serial_studio.yaml` 完成 8 region / 8 state / 7 action；lint PASS，0 WARN；`page_header` / `evidence_strip` / `send_history` / `rail` 已从 product_gap 改为 implemented。
   - U3 首轮基线：`verify_page_alignment.py` 输出九维报告；structure 6/7 缺 `page_header`，bounds 0/4 max Δ 541.75px，screenshot SSIM 0.15868 / MAE 13.358；全部九维 FAIL，退出码 1。
   - U3 第二轮：`serial_studio` 补页头/证据条/6 行 fixture/4 行发送历史表；右栏从“状态/帧详情”Tab 改为运行状态/最近事件/选中帧三张常驻卡片；壳层外边距 0、侧栏 200、splitter 20、titlebar 47；structure **7/7 PASS**，screenshot SSIM **0.23877** / MAE **13.297**；`bounds` 仍 0/8 max Δ 656.75px，gate 仍 fail。
-- 证据：`EVIDENCE/2026-12-04/ui-ir-contract/`（旧基线）+ `EVIDENCE/2026-12-04/ui-ir-contract/u3-r2/`（本轮）；报告 `dist/verify/alignment/serial_studio/normal/1440x900.json`。
+- 证据：`EVIDENCE/2026-12-04/ui-ir-contract/`（旧基线）+ `EVIDENCE/2026-12-04/ui-ir-contract/u3-r2/`（本轮）；报告 `dist/verify/alignment/serial_studio/normal/1440x900.json`。提交 `ed4817a` + `b177c06`。
 - 未完成：U0 合同目录迁移；U3 页面头/页签/链路条仍被 splitter 限制在左侧 908px，而 reference 要求跨 1240px；右栏卡片纵向起点仍早约 95px；像素仍 0/16。全量测试已跑：580 passed / 1 skipped，0 failed；`check_core` 0 FAIL；root audit 需在提交后复跑。
 - 下一步 3 件：
   1. U3b：把页头/页签/链路条提出 splitter，做成跨 1240px 的 serial 顶部区，右栏从 linkbar 下方开始；再重跑九维 verifier。

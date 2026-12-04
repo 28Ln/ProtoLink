@@ -40,9 +40,9 @@
     "governance": "governance/00-START-HERE.md"
   },
   "last_verified": {
-    "commit": "31355cf",
-    "at": "2026-12-04T12:20:00+08:00",
-    "by": "UI IR V2: full suite 579/97, check_core 0 FAIL, root audit 23/23"
+    "commit": "b177c06",
+    "at": "2026-12-04T17:50:00+08:00",
+    "by": "U3 serial structure 7/7, screenshot 0.23877; full suite 580 passed; check_core 0 FAIL; root audit 23/23"
   },
   "next_actions": [
     "U3b：把 serial_studio 的页头/页签/链路条提出 splitter，做成跨主列+右栏的 1240px 顶部区，右栏从 linkbar 下方开始；再重跑九维 verifier",
