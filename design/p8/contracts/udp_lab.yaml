@@ -1,4 +1,4 @@
-# 由 design/p8/contracts/build_contracts.py 从真实代码生成；手改需同时改脚本。
+# 实现快照：由 design/p8/contracts/build_contracts.py 从真实代码生成；不是验收真值。
 page: udp_lab
 contract_id: DC-PL-005
 version: 1.0.0
@@ -8,8 +8,8 @@ compatibility: backward-compatible
 name: UDP 工作台
 family: B
 contract_version: 1
-source_commit: 77bd2d61f8c01909add7608ae3a2460e3271e802
-generated_at: 2026-12-03T16:44:29.908497+00:00
+source_commit: ed4817af983714f81bf880e8333fb4cedce87f0e
+generated_at: 2026-12-04T11:23:55.022368+00:00
 registered: true
 
 regions:
