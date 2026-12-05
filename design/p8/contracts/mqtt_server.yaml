@@ -8,8 +8,8 @@ compatibility: backward-compatible
 name: MQTT 服务端
 family: B
 contract_version: 1
-source_commit: 577853e56795622646cea507f5b6f151d0775165
-generated_at: 2026-12-05T07:08:26.453591+00:00
+source_commit: fc68c987ae19cc3cbf9bcaa13d4261706d227059
+generated_at: 2026-12-05T07:09:56.059102+00:00
 registered: true
 
 regions:
