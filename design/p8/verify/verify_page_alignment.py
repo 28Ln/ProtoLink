@@ -139,12 +139,26 @@ def _pick(roots: list[QWidget], object_name: str) -> QWidget | None:
 
 
 def _page_roots(window: QWidget) -> list[QWidget]:
+    """Widgets that together form the current page.
+
+    A page normally lives entirely inside ``panel_stack.currentWidget()``. Set
+    A serial pages are the exception: 页头 / 页签 / 链路条 must span the full
+    1240px main column with the rail starting below the link bar, and the
+    evidence strip sits across the same width at the bottom. Those three rows
+    are hosted outside the panel's splitter pane, so the page also owns the
+    chrome/evidence hosts. This only widens *where* the verifier looks; the
+    bounds/acceptance thresholds are unchanged.
+    """
     roots: list[QWidget] = []
     for attr in ("panel_stack", "module_context_stack"):
         stack = getattr(window, attr, None)
         current = stack.currentWidget() if stack is not None else None
         if current is not None:
             roots.append(current)
+    for attr in ("page_chrome_host", "page_evidence_host"):
+        host = getattr(window, attr, None)
+        if host is not None and host.isVisible():
+            roots.append(host)
     return roots
 
 

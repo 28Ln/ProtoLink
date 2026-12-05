@@ -134,10 +134,22 @@ QMainWindow {{
     background: {p.bg};
 }}
 
+/* The reference shell has no gap between the page surface and the bottom
+   evidence dock. Collapse QMainWindow's default 5px separator so the 900px
+   canvas is sidebar + shell + 32px dock, edge to edge. */
+QMainWindow::separator {{
+    height: 0px;
+    width: 0px;
+    background: {p.bg};
+}}
+
 QFrame#WindowSurface {{
     background: {p.surface};
-    border: 1px solid {p.line_strong};
-    border-radius: 6px;
+    /* Reference canvas is a bare 1440x900 viewport: sidebar starts at x=0,
+       shell at x=200, and the evidence row ends at y=868. A 1px frame would
+       shift every page rect by 1px, so the surface paints edge to edge. */
+    border: none;
+    border-radius: 0;
 }}
 
 QFrame#TitleBar {{
@@ -764,6 +776,33 @@ QTabBar::tab:selected {{
 }}
 QTabBar::tab:hover:!selected {{
     background: {p.hover};
+    color: {p.text};
+}}
+
+/* Set A page tab bar: a bare 34px strip, not a card (reference y=126,
+   h=34; the strip's own bottom border is the only line). */
+QTabBar#P7PageTabBar {{
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid {p.line};
+}}
+QTabBar#P7PageTabBar::tab {{
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid transparent;
+    border-radius: 0;
+    margin-right: 2px;
+    padding: 6px 14px;
+    font-size: 11.5px;
+    color: {p.muted};
+}}
+QTabBar#P7PageTabBar::tab:selected {{
+    background: transparent;
+    color: {p.text};
+    border-bottom: 2px solid {p.accent};
+}}
+QTabBar#P7PageTabBar::tab:hover:!selected {{
+    background: transparent;
     color: {p.text};
 }}
 

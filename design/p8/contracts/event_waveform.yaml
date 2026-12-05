@@ -8,8 +8,8 @@ compatibility: backward-compatible
 name: 事件波形
 family: W
 contract_version: 1
-source_commit: ed4817af983714f81bf880e8333fb4cedce87f0e
-generated_at: 2026-12-04T11:23:55.022368+00:00
+source_commit: 577853e56795622646cea507f5b6f151d0775165
+generated_at: 2026-12-05T07:08:26.453591+00:00
 registered: true
 
 regions:

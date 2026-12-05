@@ -8,8 +8,8 @@ compatibility: backward-compatible
 name: 串口工作台
 family: serial
 contract_version: 1
-source_commit: ed4817af983714f81bf880e8333fb4cedce87f0e
-generated_at: 2026-12-04T11:23:55.022368+00:00
+source_commit: 577853e56795622646cea507f5b6f151d0775165
+generated_at: 2026-12-05T07:08:26.453591+00:00
 registered: true
 
 regions:
@@ -38,7 +38,7 @@ controls:
   inputs: ["QLineEdit", "RxFind", "qt_spinbox_lineedit"]
   combos: ["QComboBox", "SerialTargetCombo", "TxChecksum", "TxEncoding", "TxLineEnding", "TxMode", "TxPreset"]
   tables: ["RxTable", "SerialSendHistoryTable", "TxSeqTable"]
-  buttons: ["从模板开始", "会话配置", "保存并连接", "停止", "关闭串口", "刷新", "发送", "取消", "复制", "完成", "开始", "开始序列", "扫描端口", "暂停", "测试连接", "选择文件"]
+  buttons: ["从模板开始", "会话配置", "保存并连接", "停止", "关闭串口", "刷新", "发送", "取消", "复制", "完成", "开始", "开始序列", "扫描端口", "暂停", "暂停接收", "测试连接", "选择文件"]
 
 copy_source: src/protolink/catalog.py
 sizes: ["1440x900", "1280x800", "1180x760"]

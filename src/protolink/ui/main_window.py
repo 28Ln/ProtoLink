@@ -248,7 +248,7 @@ class WindowTitleBar(QFrame):
         self._window = window
         self.setObjectName("TitleBar")
 
-        self.setFixedHeight(47)
+        self.setFixedHeight(38)
         layout = QHBoxLayout(self)
         layout.setContentsMargins(0, 0, 0, 0)
         layout.setSpacing(0)
@@ -540,16 +540,21 @@ class ProtoLinkMainWindow(QMainWindow):
         surface_layout.setContentsMargins(0, 0, 0, 0)
         surface_layout.setSpacing(0)
 
-        self.title_bar = WindowTitleBar(self)
-        surface_layout.addWidget(self.title_bar)
-
         body = QWidget()
         body_layout = QHBoxLayout(body)
         body_layout.setContentsMargins(0, 0, 0, 0)
-        body_layout.setSpacing(8)
+        # Prototype: sidebar 0–200, shell 200–1440 with no gutter between them.
+        body_layout.setSpacing(0)
 
         sidebar = self._build_sidebar()
         content = self._build_content_area()
+
+        # Reference: the 200px sidebar runs the full 900px height; the 38px
+        # topbar only spans the shell (x=200..1440). Mounting the title bar
+        # inside the content column reproduces that split.
+        self.title_bar = WindowTitleBar(self)
+        content_layout = content.layout()
+        content_layout.insertWidget(0, self.title_bar)
 
         body_layout.addWidget(sidebar)
         body_layout.addWidget(content, 1)
@@ -641,7 +646,11 @@ class ProtoLinkMainWindow(QMainWindow):
         content = QWidget()
         content_layout = QVBoxLayout(content)
         content_layout.setContentsMargins(0, 0, 0, 0)
-        content_layout.setSpacing(8)
+        # Zero spacing: the prototype shell stacks topbar / pagehead / tabs /
+        # linkbar / content / evidence edge to edge (pagehead→tabs and
+        # linkbar→content touch directly), so the page chrome and body must not
+        # inherit the old 8px band.
+        content_layout.setSpacing(0)
 
         hero = QFrame()
         hero.setObjectName("Hero")
@@ -691,8 +700,31 @@ class ProtoLinkMainWindow(QMainWindow):
         panel_layout.setContentsMargins(0, 0, 0, 0)
         panel_layout.setSpacing(0)
 
+        # Pages that own a cross-content top zone (Set A serial: 页头 / 页签 /
+        # 链路条 across the 1240px main column) mount their chrome here, above
+        # the splitter, so the right rail starts *below* the link bar exactly
+        # as the reference does.
+        self.page_chrome_host = QWidget()
+        self.page_chrome_host.setObjectName("PageChromeHost")
+        self.page_chrome_host.setVisible(False)
+        page_chrome_layout = QVBoxLayout(self.page_chrome_host)
+        page_chrome_layout.setContentsMargins(0, 0, 0, 0)
+        page_chrome_layout.setSpacing(0)
+
         self.panel_stack = QStackedWidget()
         self.panel_stack.setObjectName("PanelStack")
+
+        # Pages that own a cross-content top zone (Set A serial: 页头 / 页签 /
+        # 链路条 across the 1240px main column) use this host *outside* the
+        # splitter, so the right rail starts below the link bar exactly as the
+        # reference does. The host joins the splitter's left column when a
+        # serial page is active and detaches otherwise.
+        self.page_chrome_host = QWidget()
+        self.page_chrome_host.setObjectName("PageChromeHost")
+        self.page_chrome_host.setVisible(False)
+        page_chrome_layout = QVBoxLayout(self.page_chrome_host)
+        page_chrome_layout.setContentsMargins(0, 0, 0, 0)
+        page_chrome_layout.setSpacing(0)
 
         panel_layout.addWidget(self.panel_stack, 1)
 
@@ -721,6 +753,12 @@ class ProtoLinkMainWindow(QMainWindow):
         self.meta_label = QLabel()
         self.meta_label.setObjectName("MetaLabel")
         self.meta_label.setWordWrap(True)
+        self._section_header_widget = QWidget()
+        section_header_host = QVBoxLayout(self._section_header_widget)
+        section_header_host.setContentsMargins(0, 0, 0, 0)
+        section_header_host.setSpacing(0)
+        section_header_host.addLayout(section_header)
+        section_header_host.addWidget(self.meta_label)
 
         self.module_context_tabs = QTabWidget()
         self.module_context_tabs.setObjectName("MainContentTabs")
@@ -747,8 +785,7 @@ class ProtoLinkMainWindow(QMainWindow):
         self.module_context_tabs.addTab(summary_page, "概览")
         self.module_context_tabs.addTab(acceptance_page, "清单")
 
-        context_layout.addLayout(section_header)
-        context_layout.addWidget(self.meta_label)
+        context_layout.addWidget(self._section_header_widget)
         self.module_context_stack = QStackedWidget()
         self.module_context_stack.setObjectName("ModuleContextStack")
         self.module_context_stack.addWidget(self.module_context_tabs)
@@ -757,15 +794,40 @@ class ProtoLinkMainWindow(QMainWindow):
         self.content_splitter = QSplitter(Qt.Orientation.Horizontal)
         self.content_splitter.setObjectName("MainContentSplitter")
         self.content_splitter.setChildrenCollapsible(False)
-        self.content_splitter.setHandleWidth(20)
+        # Reference `.content` gap is 10px between main and rail.
+        self.content_splitter.setHandleWidth(10)
         self.content_splitter.addWidget(panel_surface)
         self.content_splitter.addWidget(context_surface)
         self.content_splitter.setStretchFactor(0, 4)
         self.content_splitter.setStretchFactor(1, 1)
         self.module_context_surface = context_surface
 
+        # Reference `.content` insets the main/rail row by 12px either side and
+        # 10px above / 8px below, matching the prototype's
+        # `padding:10px 12px 8px` grid.
+        content_row = QWidget()
+        content_row.setObjectName("PageContentRow")
+        content_row_layout = QVBoxLayout(content_row)
+        content_row_layout.setContentsMargins(12, 10, 12, 8)
+        content_row_layout.setSpacing(0)
+        content_row_layout.addWidget(self.content_splitter, 1)
+        self.page_content_row = content_row
+
+        self._content_row_layout = content_row_layout
+
+        # Bottom evidence strip host: full main-column width below the splitter
+        # (reference y=842, w=1240), same rationale as page_chrome_host.
+        self.page_evidence_host = QWidget()
+        self.page_evidence_host.setObjectName("PageEvidenceHost")
+        self.page_evidence_host.setVisible(False)
+        page_evidence_layout = QVBoxLayout(self.page_evidence_host)
+        page_evidence_layout.setContentsMargins(0, 0, 0, 0)
+        page_evidence_layout.setSpacing(0)
+
         content_layout.addWidget(hero)
-        content_layout.addWidget(self.content_splitter, 1)
+        content_layout.addWidget(self.page_chrome_host, 0)
+        content_layout.addWidget(content_row, 1)
+        content_layout.addWidget(self.page_evidence_host, 0)
 
         self._build_module_panels()
         return content
@@ -1636,6 +1698,7 @@ class ProtoLinkMainWindow(QMainWindow):
         self.acceptance_text.setPlainText("\n".join(f"• {item}" for item in module.acceptance))
         self.panel_stack.setCurrentWidget(self._panel_pages.get(module.key, self.dashboard_panel))
         self.module_context_stack.setCurrentWidget(custom_context or self.module_context_tabs)
+        self._sync_page_chrome(module.key)
         self.title_bar.set_context_text(None if module.key == "dashboard" else module_title)
         if module.key == "dashboard":
             self.hero_title_label.setText("连接、调试与分析")
@@ -1653,13 +1716,45 @@ class ProtoLinkMainWindow(QMainWindow):
             self._fixture_applied_pages.add(module.key)
         self._apply_compact_rail(module.key == "serial_studio" or module.key in P7_HEADER_PAGES)
 
-    def _apply_compact_rail(self, active: bool) -> None:
-        """Compact rail (300/278) for P7 pages; 34px Dock only for evidence pages.
+    def _sync_page_chrome(self, module_key: str) -> None:
+        """Mount the serial top zone above the splitter only on serial_studio.
 
-        P7 pages narrow the context rail to 300/278 (matching the serial page),
-        but the bottom packet console stays full (132px) except on pages that
-        already surface the same evidence inline (serial, packet_inspector).
+        The reference draws 页头 / 页签 / 链路条 across the full 1240px main
+        column with the right rail starting *below* the link bar, and the
+        evidence strip across the same 1240px at the bottom. Keeping the chrome
+        inside the splitter's left pane caps it at 908px, so the host owns both
+        full-width rows and the panel hands them over. Every other page keeps
+        its chrome inside its panel (behaviour unchanged).
         """
+        panel = getattr(self, "serial_panel", None)
+        if panel is None or not hasattr(panel, "mount_page_chrome"):
+            return
+        hosted = module_key == "serial_studio"
+        if hosted:
+            if panel.page_chrome.parentWidget() is not self.page_chrome_host:
+                panel.mount_page_chrome(self.page_chrome_host.layout())
+            if panel.evidence_strip.parentWidget() is not self.page_evidence_host:
+                panel.mount_evidence_strip(self.page_evidence_host.layout())
+            self.page_chrome_host.setVisible(True)
+            self.page_evidence_host.setVisible(True)
+            # The reference shell has no status bar: the 32px evidence dock is
+            # the last row of the 900px canvas. Hide it on serial so the
+            # evidence strip lands at y=842 and the dock at y=868.
+            self.statusBar().setVisible(False)
+            # Reference rail starts at the link bar's bottom edge, with no
+            # module title band above it.
+            self._section_header_widget.setVisible(False)
+        else:
+            self.page_chrome_host.setVisible(False)
+            self.page_evidence_host.setVisible(False)
+            self._section_header_widget.setVisible(True)
+            if panel.page_chrome.parentWidget() is self.page_chrome_host:
+                panel.unmount_page_chrome()
+            if panel.evidence_strip.parentWidget() is self.page_evidence_host:
+                panel.unmount_evidence_strip()
+            self.statusBar().setVisible(True)
+
+    def _apply_compact_rail(self, active: bool) -> None:
         if not hasattr(self, "packet_console") or not hasattr(self, "module_context_surface"):
             return
         compact = self.width() < 1366

@@ -329,6 +329,7 @@ class SerialStudioPanel(QWidget):
         self._stats_dirty = True
         self._selected_frame_id: str | None = None
         self._fixture_active = False
+        self._hosted = False
         self._sequence_runner: SequenceRunner | None = None
         self._sequence_thread: threading.Thread | None = None
         self._inbound_event = threading.Event()
@@ -360,6 +361,10 @@ class SerialStudioPanel(QWidget):
 
     def resizeEvent(self, event) -> None:  # noqa: N802
         super().resizeEvent(event)
+        self._apply_height_budget()
+
+    def _apply_height_budget(self) -> None:
+        """Pick table/history heights for the current host window size."""
         if not hasattr(self, "receive_view"):
             return
         window = self.window()
@@ -370,10 +375,32 @@ class SerialStudioPanel(QWidget):
         self.set_console_height(self._CONSOLE_HEIGHT_COMPACT if compact else self._CONSOLE_HEIGHT)
         # Receive keeps its 300px contract in a normal window; in a real compact
         # window (1280x800) it relaxes to ~7 rows. A standalone panel keeps 300.
+        # When hosted as a full Set A page the reference fixes the internal
+        # rows: card-1 is 358.5px (toolbar 39 + table 179 + send 138.75), the
+        # history card is 197.75px, and both sit in one 633.5px column. Mirror
+        # those heights so every row lands on the reference grid; compact
+        # viewports still use the 198px workbench contract.
         embedded = window is not None and window is not self
-        receive_min = 240 if (embedded and win_h < 840) else self._RECEIVE_MIN_HEIGHT
-        if self.receive_view.minimumHeight() != receive_min:
-            self.receive_view.setMinimumHeight(receive_min)
+        if embedded and self._hosted:
+            self.receive_view.table.setMinimumHeight(0)
+            self.receive_view.setMinimumHeight(300 if compact else 240)
+            self.set_console_height(
+                self._CONSOLE_HEIGHT_COMPACT if compact else self._CONSOLE_HEIGHT
+            )
+            history_height = 150 if compact else 198
+            self._receive_toolbar.setFixedHeight(39)
+        elif embedded and win_h < 840:
+            self.receive_view.setMinimumHeight(240)
+            self.set_console_height(self._CONSOLE_HEIGHT_COMPACT)
+            history_height = 150
+            self._receive_toolbar.setFixedHeight(28)
+        else:
+            self.receive_view.setMinimumHeight(self._RECEIVE_MIN_HEIGHT)
+            self.set_console_height(self._CONSOLE_HEIGHT)
+            history_height = 150
+            self._receive_toolbar.setFixedHeight(28)
+        if self.send_history_card.height() != history_height:
+            self.send_history_card.setFixedHeight(history_height)
 
     # ------------------------------------------------------------------ build
     def _build_config_dialog(self) -> None:
@@ -413,6 +440,16 @@ class SerialStudioPanel(QWidget):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(3)
 
+        # Page chrome (header / tab bar / link bar) is a separate column so a
+        # host page can mount it above the main-content splitter and span the
+        # full 1240px main column. The reference puts the right rail *below*
+        # the link bar, so the chrome cannot live inside the splitter pane.
+        self.page_chrome = QWidget()
+        self.page_chrome.setObjectName("SerialPageChrome")
+        chrome_layout = QVBoxLayout(self.page_chrome)
+        chrome_layout.setContentsMargins(0, 0, 0, 0)
+        chrome_layout.setSpacing(0)
+
         self.page_header = PageHeader()
         self.page_header.set_page(
             eyebrow="TRANSPORT · SERIAL",
@@ -429,21 +466,42 @@ class SerialStudioPanel(QWidget):
             tooltip="打开串口会话配置",
             callback=self._show_config,
         )
+        self.page_header.add_action(
+            "暂停接收",
+            tooltip="暂停只停止渲染；后台仍写入接收缓冲",
+            callback=lambda: self._set_paused(not self._link_pause_pressed()),
+        )
         # Standalone panel tests and embedded previews keep the workbench body
         # only; the page host calls enable_page_chrome() for the full page.
         self.page_header.setVisible(False)
-        root.addWidget(self.page_header)
+        chrome_layout.addWidget(self.page_header)
 
-        self.tabs = PageTabs(("收发记录", "发送历史", "链路证据"))
-        root.addWidget(self.tabs, 1)
+        # The tab strip is a real QTabBar mounted above the link bar; the tab
+        # pages stay in ``self.tabs.tabs`` below it. See PageTabs(external_bar).
+        self.tabs = PageTabs(("收发记录", "发送历史", "链路证据"), external_bar=True)
+        chrome_layout.addWidget(self.tabs.bar)
+        self.tabs.bar.setVisible(False)
+
+        self.link_bar = self._build_link_bar()
+        chrome_layout.addWidget(self.link_bar)
+
+        self.body_column = QWidget()
+        self.body_column.setObjectName("SerialBodyColumn")
+        body_layout = QVBoxLayout(self.body_column)
+        body_layout.setContentsMargins(0, 0, 0, 0)
+        body_layout.setSpacing(0)
+        body_layout.addWidget(self.tabs.tabs, 1)
 
         self.receive_page = QWidget()
         receive_layout = QVBoxLayout(self.receive_page)
         receive_layout.setContentsMargins(0, 0, 0, 0)
-        receive_layout.setSpacing(3)
+        receive_layout.setSpacing(0)
 
-        self.link_bar = self._build_link_bar()
-        receive_layout.addWidget(self.link_bar)
+        # Reference heights: card-1 is 358.5px (toolbar 39 + table 179 +
+        # send 138.75 ≈ 357) and card-2 is 197.75px, with a 8.75px stack gap
+        # between them. Keep the table flexible and pin the rest so the column
+        # fits the reference's 633.5px body without running past the evidence
+        # strip.
         receive_layout.addWidget(self._build_state_banner())
         receive_layout.addWidget(self._build_receive_toolbar())
         receive_layout.addWidget(self._build_pause_note())
@@ -476,19 +534,72 @@ class SerialStudioPanel(QWidget):
             note="原始字节只读 · 导出不改写源数据",
         )
         self.evidence_strip.setVisible(False)
-        root.addWidget(self.evidence_strip)
+
+        root.addWidget(self.page_chrome, 0)
+        root.addWidget(self.body_column, 1)
+        root.addWidget(self.evidence_strip, 0)
 
         self.context_widget.preset_layout.addWidget(self._build_preset_editor())
-        self.state_overlay = PageStateOverlay(self, top_widget=self.link_bar)
+        self.state_overlay = PageStateOverlay(self, top_widget=self.page_chrome)
 
     def enable_page_chrome(self) -> None:
-        """Show the page header and evidence strip when hosted as a full page."""
-        if hasattr(self, "page_header"):
-            self.page_header.setVisible(True)
+        """Show the page header, tab strip, link bar and evidence strip."""
+        for widget in (self.page_header, self.tabs.bar, self.link_bar):
+            widget.setVisible(True)
         if hasattr(self, "evidence_strip"):
             self.evidence_strip.setVisible(True)
         if hasattr(self, "send_history_card"):
             self.send_history_card.setVisible(True)
+
+    def mount_page_chrome(self, host_layout) -> None:
+        """Reparent the top chrome into a host column above the page splitter.
+
+        The reference draws 页头 / 页签 / 链路条 across the full 1240px main
+        column, with the right rail starting below the link bar. Keeping the
+        chrome inside the splitter's left pane caps it at 908px, so the host
+        owns the column and this panel hands it the chrome widget.
+        """
+        if self.page_chrome.parentWidget() is self:
+            self.layout().removeWidget(self.page_chrome)
+        self.page_chrome.setParent(None)
+        host_layout.addWidget(self.page_chrome)
+        self.page_chrome.setVisible(True)
+        self._hosted = True
+        self._apply_height_budget()
+
+    def _link_pause_pressed(self) -> bool:
+        return bool(self.link_pause_button.isChecked())
+
+    def unmount_page_chrome(self) -> None:
+        """Return the chrome to the panel column (standalone / other pages)."""
+        self._hosted = False
+        layout = self.layout()
+        if layout is not None:
+            try:
+                layout.removeWidget(self.page_chrome)
+            except (RuntimeError, ValueError):
+                pass
+        layout.addWidget(self.page_chrome, 0)
+        self.page_chrome.setVisible(True)
+
+    def mount_evidence_strip(self, host_layout) -> None:
+        """Move the bottom evidence strip into the host's full-width row."""
+        if self.evidence_strip.parentWidget() is self:
+            self.layout().removeWidget(self.evidence_strip)
+        self.evidence_strip.setParent(None)
+        host_layout.addWidget(self.evidence_strip)
+        self.evidence_strip.setVisible(True)
+
+    def unmount_evidence_strip(self) -> None:
+        """Return the evidence strip to the panel column."""
+        layout = self.layout()
+        if layout is not None:
+            try:
+                layout.removeWidget(self.evidence_strip)
+            except (RuntimeError, ValueError):
+                pass
+        layout.addWidget(self.evidence_strip, 0)
+        self.evidence_strip.setVisible(False)
 
     def set_state(
         self,
@@ -679,7 +790,10 @@ class SerialStudioPanel(QWidget):
     def _build_receive_toolbar(self) -> QWidget:
         bar = QFrame()
         bar.setObjectName("RxToolbar")
+        # Reference card-1 header row is 38.75px tall; standalone previews keep
+        # the older 28px strip so the panel's minimum height hint stays small.
         bar.setFixedHeight(28)
+        self._receive_toolbar = bar
         layout = QHBoxLayout(bar)
         layout.setContentsMargins(6, 2, 6, 2)
         layout.setSpacing(5)

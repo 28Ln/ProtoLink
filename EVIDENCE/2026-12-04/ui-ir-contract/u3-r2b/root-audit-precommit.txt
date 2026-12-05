@@ -1,0 +1,4 @@
+{"pass": 21, "warn": 0, "fail": 2, "total": 23, "coverage": "23/23 root checks executed", "verdict": "FAIL"}
+FAIL ROOT-001 工作树干净: 发现 10 条未提交改动
+FAIL ROOT-002 无未跟踪的非忽略文件: 发现 8 个未跟踪文件
+root audit: 2 failure(s)

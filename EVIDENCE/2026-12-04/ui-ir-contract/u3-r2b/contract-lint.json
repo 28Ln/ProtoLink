@@ -1,0 +1,15 @@
+{
+  "ok": true,
+  "contracts": [
+    {
+      "contract": "serial_studio.yaml",
+      "page": "serial_studio",
+      "ok": true,
+      "errors": [],
+      "warnings": [],
+      "regions": 8,
+      "states": 8,
+      "actions": 7
+    }
+  ]
+}

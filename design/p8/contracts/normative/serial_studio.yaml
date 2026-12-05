@@ -39,10 +39,10 @@ regions:
   - id: tabs
     required: true
     component: PageTabs
-    object_name: P7PageTabWidget
+    object_name: P7PageTabBar
     prototype_node: tabs
     status: implemented
-    notes: "三个页内 Tab：收发记录 / 发送历史 / 链路证据。"
+    notes: "页签 region 指向真实 tab bar（P7PageTabBar，34px），不是承载页面的 QTabWidget 主体；后者高度随内容撑满，不能代表页签条。"
   - id: receive_table
     required: true
     component: ReceiveLogView
@@ -60,10 +60,10 @@ regions:
   - id: send_history
     required: true
     component: SendHistoryTable
-    object_name: SerialSendHistoryTable
+    object_name: SerialSendHistoryCard
     prototype_node: card-2
     status: implemented
-    notes: "4 行表格（时间/内容/长度/结果），仅页面宿主启用 send-history card 时显示。"
+    notes: "region 指向发送历史卡（SerialSendHistoryCard，标题行 + 4 行表格），与 reference 的 card-2 同层级；内层 QTableWidget 只是卡内容。"
   - id: rail
     required: true
     component: SerialRail
@@ -94,7 +94,7 @@ components:
     token_refs: [color.panel2, color.line, color.muted, color.green, color.gold, type.linkbar]
   PageTabs:
     type: PageTabs
-    object_name: P7PageTabs
+    object_name: P7PageTabBar
     props: [tabs, active_index]
     slots: [收发记录, 发送历史, 链路证据]
     token_refs: [color.line, color.gold2, color.muted, type.tab]
@@ -112,7 +112,7 @@ components:
     token_refs: [color.panel, color.panel2, color.line, color.text, color.muted, color.gold, color.accent_ink, type.control, type.mono]
   SendHistoryTable:
     type: SendHistoryTable
-    object_name: SerialSendHistoryTable
+    object_name: SerialSendHistoryCard
     props: [columns, rows, empty_text]
     slots: []
     token_refs: [color.panel, color.line, color.text, color.dim, color.green, color.warn, type.table]

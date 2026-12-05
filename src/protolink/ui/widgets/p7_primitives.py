@@ -23,6 +23,7 @@ from PySide6.QtWidgets import (
     QLabel,
     QPushButton,
     QStackedWidget,
+    QTabBar,
     QTabWidget,
     QTableView,
     QToolButton,
@@ -68,8 +69,10 @@ class PageHeader(QFrame):
         self.setObjectName("P7PageHeader")
 
         root = QHBoxLayout(self)
-        root.setContentsMargins(12, 6, 12, 6)
+        # Reference .pagehead: padding 12px 16px 10px, flex:none, 88.25px band.
+        root.setContentsMargins(16, 12, 16, 10)
         root.setSpacing(12)
+        self.setMinimumHeight(88)
 
         copy = QVBoxLayout()
         copy.setContentsMargins(0, 0, 0, 0)
@@ -220,6 +223,8 @@ class EvidenceStrip(QFrame):
     def __init__(self, parent: QWidget | None = None) -> None:
         super().__init__(parent)
         self.setObjectName("P7EvidenceStrip")
+        # Reference evidence row is 26px tall (y=842..868).
+        self.setFixedHeight(26)
 
         root = QHBoxLayout(self)
         root.setContentsMargins(8, 4, 8, 4)
@@ -811,7 +816,13 @@ class PageTabs(QFrame):
     evidence strip stay outside the strip so every tab keeps the same chrome.
     """
 
-    def __init__(self, tab_titles: Sequence[str], parent: QWidget | None = None) -> None:
+    def __init__(
+        self,
+        tab_titles: Sequence[str],
+        parent: QWidget | None = None,
+        *,
+        external_bar: bool = False,
+    ) -> None:
         super().__init__(parent)
         self.setObjectName("P7PageTabs")
         root = QVBoxLayout(self)
@@ -821,17 +832,51 @@ class PageTabs(QFrame):
         self.tabs = QTabWidget()
         self.tabs.setObjectName("P7PageTabWidget")
         self.tabs.setDocumentMode(True)
-        root.addWidget(self.tabs)
         self._pages: dict[str, QWidget] = {}
+        if external_bar:
+            # A page whose chrome (link bar) sits *between* the tab strip and
+            # the tab pages cannot use QTabWidget's built-in bar, because that
+            # bar is glued to the top of the stacked pages. The page mounts a
+            # real mirror QTabBar itself and hides the built-in one; both bars
+            # drive the same QTabWidget, so tab switching still swaps the real
+            # page widgets. This is a layout change, not a fake strip.
+            self._external_bar = True
+            self._syncing_tab = False
+            self.bar = QTabBar(self)
+            self.bar.setObjectName("P7PageTabBar")
+            self.bar.setDocumentMode(True)
+            self.bar.setExpanding(False)
+            self.bar.setFixedHeight(34)
+            self.tabs.tabBar().hide()
+            # The external bar already draws the strip; drop QTabWidget's pane
+            # border and 2px top margin so the page body starts flush at the
+            # bar's own bottom edge (reference card-1 y=200.5).
+            self.tabs.setStyleSheet("QTabWidget::pane { border: 0; margin: 0; }")
+            self.tabs.currentChanged.connect(self._sync_bar_from_tabs)
+            self.bar.currentChanged.connect(self._sync_tabs_from_bar)
+        else:
+            self._external_bar = False
+            # The tab *bar* is the page-level "tabs" region in the normative
+            # contract, not the whole stacked widget. Give it a stable object
+            # name so the verifier can assert the real bar instead of the tab
+            # body (which stretches with content).
+            self.bar = self.tabs.tabBar()
+            self.bar.setObjectName("P7PageTabBar")
+            self.bar.setFixedHeight(34)
+            root.addWidget(self.tabs)
         for title in tab_titles:
             page = QWidget()
             page.setObjectName(f"P7PageTab_{len(self._pages)}")
             layout = QVBoxLayout(page)
-            layout.setContentsMargins(0, 6, 0, 0)
-            layout.setSpacing(8)
+            # No inset: the page body must start at the tab strip's own top
+            # edge so the workbench keeps the reference's full 633.5px column.
+            layout.setContentsMargins(0, 0, 0, 0)
+            layout.setSpacing(0)
             page_layout = layout
             self._pages[title] = page
             self.tabs.addTab(page, title)
+            if self._external_bar:
+                self.bar.addTab(title)
             # keep the layout addressable for add_tab
             page.setProperty("pl_layout_index", str(len(self._pages) - 1))
 
@@ -856,6 +901,24 @@ class PageTabs(QFrame):
 
     def current_title(self) -> str:
         return self.tabs.tabText(self.tabs.currentIndex()) if self.tabs.count() else ""
+
+    def _sync_bar_from_tabs(self, index: int) -> None:
+        if getattr(self, "_syncing_tab", False):
+            return
+        self._syncing_tab = True
+        try:
+            self.bar.setCurrentIndex(index)
+        finally:
+            self._syncing_tab = False
+
+    def _sync_tabs_from_bar(self, index: int) -> None:
+        if getattr(self, "_syncing_tab", False):
+            return
+        self._syncing_tab = True
+        try:
+            self.tabs.setCurrentIndex(index)
+        finally:
+            self._syncing_tab = False
 
 
 class WorkbenchPage(QFrame):

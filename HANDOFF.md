@@ -1,5 +1,33 @@
 # HANDOFF
 
+## 2026-12-05 U3b 壳层改造 session
+
+- 目标：把 `serial_studio` 的页头 / 页签 / 链路条从左侧 splitter 的 908px 内提到跨主内容 1240px 的顶部区，右栏从 link_bar 下方开始；不做 U4、不铺 16 页、不做通用转译器。
+- 已完成：
+  - `SerialStudioPanel` 拆出 `page_chrome`（页头 + 真实 `QTabBar` + 链路条）与 `body_column`；`mount_page_chrome()` / `unmount_page_chrome()` / `mount_evidence_strip()` / `unmount_evidence_strip()` 交给宿主。
+  - `ProtoLinkMainWindow` 新增 `page_chrome_host`（splitter 上方）与 `page_evidence_host`（下方），只在 `serial_studio` 挂载；其它页保持原行为。
+  - `PageTabs(external_bar=True)`：页签 region 用真实 `QTabBar`（`P7PageTabBar`，34px，非拉伸），与 `QTabWidget` 双向同步；切换仍换真实页面控件。
+  - 壳层几何对齐 reference：titlebar 38px、sidebar 通高、body/content 间距 0、content 行 12/10/12/8、主/栏 gap 10、WindowSurface 无边框、QMainWindow separator 0、serial 页隐藏状态栏；`EvidenceStrip` 26px、`PageHeader` 88px。
+  - 语义修正（非改阈值）：`tabs` region → `P7PageTabBar`；`send_history` region → `SerialSendHistoryCard`；verifier `_page_roots()` 增加两个宿主根。
+- 九维结果：`structure` **7/7 PASS**（missing/product_gap 空）；`bounds` **5/8、max 118.5px**（页头/页签/链路条/证据条 Δ≤2px，rail Δ2px）；`screenshot` SSIM **0.24304** / MAE **13.072**（基线 0.23877 / 13.297，不回退）；gate 仍 `fail`，type/color/icons/states/interactions/a11y 六维红。
+- 证据：`EVIDENCE/2026-12-04/ui-ir-contract/u3-r2b/`（README、alignment json/png/qt-tree、check-core、contract-lint、targeted-tests、full-suite、root-audit-precommit）。
+- 门禁：定向测试 42 passed / 1 skipped；全量 **580 passed / 1 skipped**；`check_core` 19 PASS / 1 WARN / 0 FAIL；合同 lint PASS。
+- 未完成 / 阻塞：
+  - `scripts/run_full_test_suite.py` 逐文件入口在 `test_ui_script_console_panel.py` 退出时报 Windows 堆损坏（0xC0000374）；**基线 30c19b2 同样复现**，不是本轮引入；单进程 `pytest tests/` 580/1 通过。
+  - 发送台 224px（reference 138.75）、收发表 300px（reference 179）：reference 把发送条嵌在收发卡内部，生产是独立控件，属控件结构差异，未合并。
+  - 像素仍 0/16；U3 未过，不进入 U4，不铺 16 页。
+- 下一步 3 件：
+  1. U3 收口：决定是否把发送条并入收发卡内部结构（会动 `TxConsole` / `ReceiveLogView` 组合），或把该差异登记为合同例外；然后重跑九维。
+  2. 逐维点亮 type / color / icons / a11y 的断言（当前是占位说明），不靠截图总分。
+  3. 全量逐文件入口的堆损坏先复现定位（是否 PySide6 offscreen 销毁顺序），再决定是否改 runner。
+- 下一个 AI 先跑：
+  ```powershell
+  python scripts/governance/check_core.py --json
+  .\.venv\Scripts\python.exe design\p8\verify\check_contracts.py
+  .\.venv\Scripts\python.exe design\p8\verify\verify_page_alignment.py --page serial_studio --state normal --theme dark --width 1440 --height 900
+  ```
+  第三条当前预期退出 1；structure/bounds/截图三项见 `EVIDENCE/2026-12-04/ui-ir-contract/u3-r2b/README.md`。
+
 ## 2026-12-04 UI IR / V2 session
 
 - 目标：把“HTML 原型 → 任意项目语言”的缺口落到 ProtoLink 的可执行流程，不再从生产代码反生成合同。

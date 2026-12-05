@@ -28,8 +28,9 @@
     "CI ci.yml 自 2026-11-29 起仍红；governance.yml 绿，本地无 token 复核最新 run",
     "workspace/workspace 嵌套已登记 10 条清单，未删除未移动，等 owner 批准后归档",
     "像素门 0/16 未变；demo 同源只证明可渲染，不等于像素还原通过",
-    "U3 未通过：structure 7/7 已 PASS，但 bounds 0/8、SSIM 0.23877 / MAE 13.297；页头/页签/链路条仍被 splitter 限制在 908px，reference 要求跨 1240px",
-    "U0 合同目录迁移未完成：design/p8/contracts/*.yaml 仍被 registry/root audit 引用，暂保留为 legacy 快照"
+    "U3 未通过：structure 7/7 已 PASS，U3b 后 bounds 5/8、max 118.5px，SSIM 0.24304 / MAE 13.072；发送台 224 vs 138.75、收发表 300 vs 179 属控件结构差异（reference 把发送条嵌在收发卡内），未合并",
+    "U0 合同目录迁移未完成：design/p8/contracts/*.yaml 仍被 registry/root audit 引用，暂保留为 legacy 快照",
+    "scripts/run_full_test_suite.py 逐文件入口在 test_ui_script_console_panel.py 退出时报 Windows 堆损坏 0xC0000374；基线 30c19b2 同样复现，单进程全量 580/1 通过"
   ],
   "truth": {
     "intent": "PROJECT.md",
@@ -40,14 +41,15 @@
     "governance": "governance/00-START-HERE.md"
   },
   "last_verified": {
-    "commit": "b177c06",
-    "at": "2026-12-04T17:50:00+08:00",
-    "by": "U3 serial structure 7/7, screenshot 0.23877; full suite 580 passed; check_core 0 FAIL; root audit 23/23"
+    "commit": "30c19b2",
+    "at": "2026-12-05T15:00:00+08:00",
+    "by": "U3b shell: page_header/tabs/link_bar span 1240px, rail starts below link bar; structure 7/7, bounds 5/8 max 118.5px, screenshot SSIM 0.24304 / MAE 13.072; full suite 580 passed/1 skipped (single process); check_core 0 FAIL"
   },
   "next_actions": [
-    "U3b：把 serial_studio 的页头/页签/链路条提出 splitter，做成跨主列+右栏的 1240px 顶部区，右栏从 linkbar 下方开始；再重跑九维 verifier",
+    "U3 收口：决定是否把发送条并入收发卡内部结构（动 TxConsole / ReceiveLogView 组合），或把 224 vs 138.75、300 vs 179 登记为合同例外；然后重跑九维",
+    "逐维点亮 type / color / icons / a11y 断言，不靠截图总分",
+    "全量逐文件入口 0xC0000374 堆损坏先复现定位（PySide6 offscreen 销毁顺序），再决定是否改 runner",
     "U0 收尾：把 design/p8/contracts/*.yaml 迁到实现快照目录并同步 registry/root audit 引用；同时拍板页面分母 300+20 还是 320",
-    "有真实设备后先做 HIL 冒烟：串口、TCP、UDP、Modbus RTU/TCP 各一条真实链路",
-    "owner 批准后归档 workspace/workspace 嵌套与 dist 旧证据，先出清单不直接删除"
+    "有真实设备后先做 HIL 冒烟：串口、TCP、UDP、Modbus RTU/TCP 各一条真实链路"
   ]
 }
